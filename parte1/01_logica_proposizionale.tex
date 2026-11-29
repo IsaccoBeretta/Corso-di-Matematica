@@ -1,0 +1,1624 @@
+% ============================================================
+%  Capitolo 1 -- Logica proposizionale
+%  Scheletro di lavoro. Ogni sezione contiene una nota per il
+%  docente con il contenuto previsto e, dove utile, un esempio
+%  di ambiente gia' pronto da riempire/estendere.
+% ============================================================
+\Egg{$\Modello p\vee\neg p$}
+\chapter{Logica proposizionale}
+\label{cap:logica-proposizionale}
+
+La logica non è una disciplina unica, ma una famiglia di linguaggi formali, ciascuno con una propria sintassi e una propria semantica: in questo corso ne incontreremo alcune tra le più semplici e classiche, cominciando dalla \emph{logica proposizionale}. La logica proposizionale è la più semplice fra quelle che affronteremo, e si caratterizza per non avere vere e proprie parole: i suoi mattoncini fondamentali sono già frasi complete, le \emph{proposizioni}. È, in questo senso, la logica delle proposizioni. Queste frasi potranno essere composte fra loro tramite i \emph{connettivi proposizionali}, per formarne di via via più complesse.
+
+Vedremo, come schema ricorrente in questo corso, che quanto più semplici sono le regole di un linguaggio, tanto meno potente è il linguaggio stesso: guadagniamo semplicità, ma paghiamo con limitazioni su ciò che siamo in grado di esprimere.
+
+\section{Sintassi della logica proposizionale}
+\label{sec:sintassi-pl}
+
+Cominciamo dalla sintassi, ossia l'insieme delle regole grammaticali che stabiliscono quali simboli sono ammessi nel linguaggio della logica proposizionale (che indicheremo con la sigla \textbf{PL}), e come questi simboli possono essere combinati per costruire le formule.
+
+\subsection*{L'alfabeto di PL}
+
+\graffito{Da ora in poi useremo i simboli $p,q,r,s,t,\dots$, ossia le lettere minuscole, per denotare le variabili proposizionali.}
+
+\begin{definizione}[Alfabeto proposizionale]
+L'\emph{alfabeto} di un linguaggio proposizionale è assegnato da:
+\begin{enumerate}
+  \item un insieme $X = \{p,q,r,s, \dots\}$ di simboli, che chiamiamo \emph{variabili proposizionali};
+  \item i simboli $\bot$ (\emph{falso}) e $\top$ (\emph{vero});
+  \item i \emph{connettivi proposizionali}, elencati nella tabella seguente;
+  \item le parentesi $($ e $)$, simboli ausiliari che servono solo a delimitare le parti di una formula.
+\end{enumerate}
+\begin{center}
+\begin{tabular}{ccl}
+\toprule
+\textsc{Connettivo} & \textsc{Nome} & \textsc{Si legge} \\
+\midrule
+$\neg$            & negazione      & non \\
+$\wedge$          & congiunzione   & \dots\ e \dots \\
+$\vee$            & disgiunzione   & \dots\ o \dots \\
+$\rightarrow$     & implicazione   & se \dots\ allora \dots \\
+$\leftrightarrow$ & biimplicazione & \dots\ esattamente quando \dots \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{definizione}
+
+Tre precisazioni sulla definizione.
+\begin{enumerate}
+  \item Le variabili sostituiscono intere proposizioni del linguaggio naturale con un simbolo astratto. L'unica proprietà che conservano è la possibilità di essere vere o false. Le variabili sono anche l'unico simbolo di PL che può essere scelto liberamente: gli altri simboli --- $\bot$, $\top$ e i connettivi --- sono sempre gli stessi, qualunque sia il linguaggio proposizionale che stiamo considerando.
+  \item I simboli $\bot$ e $\top$ rappresentano un falso e un vero ``di principio'', che non dipendono da alcuna circostanza --- a differenza delle variabili, il cui valore di verità può cambiare da un caso all'altro.
+  \item Il nome di un connettivo (``congiunzione'', ``implicazione'') è solo una convenzione mnemonica: il significato effettivo del connettivo sarà fissato dalla semantica (Sezione~\ref{sec:semantica-pl}), non dall'uso che se ne fa nel linguaggio naturale. Questo è importante perché il linguaggio naturale possiede moltissime altre strutture --- avversative come ``tuttavia'', concessive come ``sebbene'', avverbi temporali come ``prima'' o ``mentre'' --- che PL non è in grado di distinguere: tutte queste sfumature vengono appiattite sui soli cinque connettivi della tabella.
+\end{enumerate}
+
+\subsection*{Le formule}
+
+Una volta fissato l'alfabeto, possiamo combinarne i simboli per costruire formule via via più complesse. Il procedimento è \emph{ricorsivo}: si parte dalle formule più semplici possibili --- le variabili proposizionali, $\bot$ e $\top$ --- e se ne costruiscono di nuove applicando i connettivi a formule già ottenute, un numero finito di volte.
+
+\graffito{Da ora in poi useremo le lettere greche minuscole $\alpha,\beta,\gamma,\dots$ per denotare formule generiche.}
+
+\begin{definizione}[Formula - Regole di Formazione]\label{def:formula_ben_formata}
+Supponiamo che $X$ sia un insieme di variabili. Le \emph{formule} generate da $X$ sono le successioni di simboli ottenute applicando un numero finito di volte le regole di formazione seguenti.
+\begin{enumerate}
+  \item Ogni variabile $p \in X$ è una formula.
+  \item I simboli $\bot$ e $\top$ sono formule.
+  \item Se $\alpha$ è una formula, allora $\neg \alpha$ è una formula.
+  \item Se $\alpha$ e $\beta$ sono formule, allora $(\alpha \wedge \beta)$, $(\alpha \vee \beta)$, $(\alpha \to \beta)$ e $(\alpha \leftrightarrow \beta)$ sono formule.
+\end{enumerate}
+L'insieme di tutte le formule generate da $X$ si chiama il \emph{linguaggio proposizionale generato da $X$}, e si indica con $L(X)$, o semplicemente con $L$ quando l'insieme delle variabili non è rilevante. Le formule ottenute dalle regole 1 e 2, che non richiedono alcun connettivo, si dicono \emph{formule atomiche}.
+\end{definizione}
+
+Le formule atomiche sono dunque le uniche formule con cui la costruzione può cominciare: ogni altra formula si ottiene da esse applicando un numero finito di volte le regole 3 e 4. Osserviamo anche che ogni formula, essendo costruita in un numero finito di passi a partire da singoli simboli, contiene a sua volta un numero finito di simboli.
+
+\subsection*{Convenzioni di scrittura}
+Come in algebra, quando una formula diventa complessa conviene usare le parentesi per separarne le parti e rendere esplicito l'ordine in cui si applicano i connettivi. Consideriamo l'espressione aritmetica $(2 \times 3) + 4$: le parentesi ci dicono di moltiplicare prima $2$ per $3$ e di sommare poi $4$ al risultato, ottenendo $10$. Sappiamo però che la stessa espressione si può scrivere senza parentesi, $2 \times 3 + 4$, perché conveniamo che la moltiplicazione si applichi prima della somma: l'assenza di parentesi non introduce quindi alcuna ambiguità.
+
+In logica proposizionale vale lo stesso principio. A rigore, le regole di formazione producono sempre formule completamente parentesizzate (ad esempio $((\neg p) \wedge q) \rightarrow r$, e non $\neg p \wedge q \rightarrow r$), perché è solo grazie alle parentesi che una sequenza di simboli si analizza in un unico modo. Per non appesantire la notazione, conveniamo però un \textbf{ordine di applicazione} dei connettivi, dal più al meno vincolante, analogo a quello fra le operazioni aritmetiche.
+\begin{center}
+\begin{tabular}{cc}
+\toprule
+\textsc{Connettivo} & \textsc{Ordine} \\
+\midrule
+$\neg$ & 1 (si applica per primo) \\
+$\wedge, \vee$ & 2 \\
+$\to, \leftrightarrow$ & 3 (si applicano per ultimi) \\
+\bottomrule
+\end{tabular}
+\end{center}
+Grazie a questa convenzione, la formula $((\neg p) \wedge q) \rightarrow r$ si scrive semplicemente $\neg p \wedge q \rightarrow r$: la negazione si applica per prima, quindi al solo $p$; la congiunzione si applica poi a $\neg p$ e $q$; l'implicazione, meno vincolante, si applica per ultima. Omettiamo inoltre le parentesi più esterne. La convenzione non stabilisce invece una priorità fra connettivi dello stesso livello: in casi come $p\wedge q\vee r$ o $p\to q\leftrightarrow r$ le parentesi vanno sempre scritte.
+
+\begin{esempio}
+Consideriamo l'argomentazione:
+\begin{quote}\itshape
+``Se piove, prendo l'ombrello. Se prendo l'ombrello, non mi bagno. Dunque, se piove, non mi bagno.''
+\end{quote}
+Isoliamo le proposizioni atomiche e associamo a ciascuna una variabile:
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+\textsc{Variabile} & \textsc{Proposizione} \\
+\midrule
+$p$ & piove \\
+$q$ & prendo l'ombrello \\
+$r$ & mi bagno \\
+\bottomrule
+\end{tabular}
+\end{center}
+Traduciamo l'argomentazione in PL, affiancando a ogni frase la formula corrispondente.
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textsc{Proposizione} & \textsc{Formula} \\
+\midrule
+Se piove, prendo l'ombrello & $p \to q$ \\
+Se prendo l'ombrello, non mi bagno & $q \to \neg r$ \\
+Dunque, se piove, non mi bagno & $p \to \neg r$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Stabilire se questa conclusione sia davvero garantita dalle premesse è un problema che affronteremo occupandoci di semantica. Raccontiamo ora un caso concreto, per vedere quali sfumature del racconto la traduzione in PL non riesce a catturare.
+\begin{quote}\itshape
+``Sebbene ieri piovesse, non avevo preso l'ombrello, e infatti mi sono bagnato.''
+\end{quote}
+\begin{itemize}
+  \item ``\emph{Sebbene} piovesse, non avevo preso l'ombrello'' si traduce con $p \wedge \neg q$: esattamente la stessa formula che useremmo per ``piove e non prendo l'ombrello''. Il contrasto suggerito da ``sebbene'' --- il fatto che normalmente ci aspetteremmo $q$ quando vale $p$ --- non ha alcun simbolo che lo rappresenti, e va perso nella traduzione.
+  \item La frase distingue con cura i tempi verbali --- ``piovesse'' al congiuntivo imperfetto, ``avevo preso'' al trapassato prossimo, ``mi sono bagnato'' al passato prossimo, a marcare un preciso ordine degli eventi --- ma la traduzione non li distingue affatto: $p$, $q$ e $r$ sono semplicemente vere o false, senza alcun riferimento a quando lo sono, né a quale sia accaduto prima. PL non possiede alcun modo di codificare il tempo, perché ogni variabile ha un solo valore di verità, fissato una volta per tutte.
+\end{itemize}
+In entrambi i casi la traduzione è corretta --- cattura fedelmente il valore di verità della frase --- ma appiattisce su una manciata di simboli sfumature che il linguaggio naturale distingueva chiaramente: il prezzo dell'ipersemplificazione. Guadagniamo la possibilità di trattare meccanicamente un'argomentazione, ma perdiamo ogni informazione che non riguardi il puro collegamento fra proposizioni vere o false.
+\end{esempio}
+
+\begin{esercizio}
+Traduci in PL la seguente argomentazione, isolando le proposizioni atomiche e introducendo una variabile per ciascuna.
+\begin{quote}\itshape
+``Ogni volta che corro e fa caldo, sudo. Oggi ho corso ma non faceva caldo. Dunque non ho sudato.''
+\end{quote}
+L'argomentazione sembra convincente a un primo sguardo: sapresti spiegare perché, in realtà, non è corretta?
+\end{esercizio}
+
+\section{Verificare che una formula è ben formata}
+\label{sec:formule-ben-formate}
+Consideriamo la frase ``mangiato gatto il ha non topo'': non ha alcun senso, perché non rispetta le regole grammaticali del linguaggio naturale. Allo stesso modo, in logica proposizionale non tutte le sequenze di simboli sono formule: per esempio, la sequenza 
+
+\[p \wedge \vee q \leftrightarrow r \neg p\]
+
+non è una formula, perché non può essere ottenuta applicando le regole di formazione della Definizione~\ref{def:formula_ben_formata}. Per distinguere le une dalle altre, chiamiamo \emph{formula ben formata} una sequenza di simboli ottenuta correttamente tramite le regole di formazione, e \emph{formula mal formata} una sequenza che non lo è. D'ora in avanti, quando non c'è rischio di ambiguità, useremo semplicemente il termine \emph{formula} per indicare una formula ben formata.
+
+Per verificare che una sequenza di simboli sia davvero una formula abbiamo due strade equivalenti, a seconda che si parta dai simboli atomici o dalla sequenza data:
+
+\subsection*{Dalle foglie alla radice}
+
+Si parte dalle formule atomiche coinvolte e si applicano le regole di formazione, combinandole via via in formule più complesse, fino a ottenere la formula di partenza. Se questo procedimento ha successo, la sequenza di simboli è una formula: la costruzione produce un \textbf{albero delle sottoformule}, le cui foglie sono le formule atomiche e la cui radice è la formula di partenza.
+
+\begin{esempio}\label{es:albero-foglie-radice}
+Mostriamo che $(p \wedge q \to \bot) \leftrightarrow \neg p$ è una formula, ripristinando per chiarezza tutte le parentesi: $((p \wedge q) \to \bot) \leftrightarrow (\neg p)$. Applichiamo la congiunzione a $p$ e $q$, ottenendo $p \wedge q$; l'implicazione a $p \wedge q$ e $\bot$, ottenendo $(p \wedge q) \to \bot$; e, indipendentemente, la negazione a $p$, ottenendo $\neg p$. Combinando questi due risultati con la biimplicazione arriviamo alla radice, che è proprio la formula di partenza:
+\begin{center}
+\begin{forest} alberello
+[(p\wedge q\to\bot)\leftrightarrow\neg p
+  [(p\wedge q)\to\bot [p\wedge q [p][q]] [\bot]]
+  [\neg p [p]]
+]
+\end{forest}
+\end{center}
+La sequenza di partenza è dunque una formula.
+\end{esempio}
+
+\subsection*{Dalla radice alle foglie}
+
+In alternativa, possiamo partire dalla sequenza data e scomporla, individuando a ogni passo il connettivo principale --- l'ultimo che verrebbe applicato --- e dividendo la formula nelle sue parti immediate. Se il procedimento termina sempre in formule atomiche, la sequenza è una formula; se a un certo passo non è possibile individuare un connettivo principale su una parte che non sia già atomica, la sequenza non è una formula.
+
+\begin{esempio}\label{es:albero-radice-foglie}
+Verifichiamo di nuovo che $(p \wedge q \to \bot) \leftrightarrow \neg p$ sia una formula, questa volta scomponendola.
+\begin{center}
+\begin{tabular}{@{}>{\centering\arraybackslash}b{0.45\linewidth}>{\centering\arraybackslash}b{0.45\linewidth}@{}}
+\begin{forest} alberello
+[(p\wedge q\to\bot)\leftrightarrow\neg p
+  [(p\wedge q)\to\bot]
+  [\neg p]
+]
+\end{forest}
+&
+\begin{forest} alberello
+[(p\wedge q\to\bot)\leftrightarrow\neg p
+  [(p\wedge q)\to\bot
+    [p\wedge q]
+    [\bot]]
+  [\neg p [p]]
+]
+\end{forest}
+\\
+\textsc{Passo 1} & \textsc{Passo 2}
+\end{tabular}
+\end{center}
+Al Passo 1 individuiamo il connettivo principale --- la biimplicazione, l'unica non racchiusa in parentesi --- ottenendo le parti $(p\wedge q)\to\bot$ e $\neg p$. Al Passo 2 ripetiamo il procedimento su ciascuna parte: $(p\wedge q)\to\bot$ si scompone in $p\wedge q$ e $\bot$; $\neg p$ si scompone nella formula atomica $p$, con cui quel ramo termina. Manca un'ultima scomposizione, non rappresentata qui, quella di $p \wedge q$ nelle formule atomiche $p$ e $q$, con cui anche l'altro ramo termina. Essendo arrivati a formule atomiche in ogni ramo, la sequenza di partenza è una formula, e l'albero ottenuto è esattamente lo stesso di prima: i due procedimenti, pur muovendosi in direzioni opposte, producono sempre lo stesso albero delle sottoformule.
+
+Talvolta, per comodità stilistica, etichetteremo i nodi di un albero con il solo connettivo applicato, lasciando sottinteso che ogni nodo rappresenta comunque la formula ottenuta fino a quel punto:
+\begin{center}
+\begin{forest} alberello
+[\leftrightarrow
+  [\to [\wedge [p][q]] [\bot]]
+  [\neg [p]]
+]
+\end{forest}
+\end{center}
+\end{esempio}
+
+\begin{esempio}[Una sequenza che non è una formula]
+La sequenza $p \to \top \neg p$ non è una formula. Proviamo a costruirne l'albero scomponendola dalla radice: il connettivo principale dovrebbe essere l'implicazione, che dividerebbe la sequenza nelle due parti $p$ e $\top \neg p$.
+\begin{center}
+\begin{forest} alberello
+[p\to\top\neg p
+  [p]
+  [\textcolor{red}{\top\neg p}
+    [\textcolor{red}{\times}, edge={red, dashed}]
+  ]
+]
+\end{forest}
+\end{center}
+La parte sinistra, $p$, è una formula atomica: va bene. Ma la parte destra, $\top\neg p$, non può essere ulteriormente scomposta. La costruzione si blocca prima di raggiungere le foglie: questo basta per concludere che la sequenza data non è una formula.
+\end{esempio}
+
+\begin{esercizio}[Formule ben formate e albero di formazione]
+Per ciascuna delle seguenti successioni di simboli, costruisci l'albero di formazione (o mostra dove la costruzione si blocca) per stabilire se si tratta di una formula ben formata.
+\begin{enumerate}
+  \item $p \wedge q$
+  \item $\neg p \to q$
+  \item $p \wedge q \vee q \neg$
+  \item $(p \to q) \leftrightarrow \neg r$
+  \item $p \wedge q \to \bot$
+  \item $((p \vee q) \wedge \neg r) \to (p \leftrightarrow \top)$
+\end{enumerate}
+\end{esercizio}
+
+
+\section{Semantica di PL}
+\label{sec:semantica-pl}
+
+Ci siamo finora occupati della sintassi di PL. Una formula, però, non ha ancora per noi alcun significato: sappiamo riconoscere che $p \wedge q$ è una formula, ma non sappiamo dire se sia vera o falsa. Occuparsene è compito della semantica.
+
+Partiamo da un'osservazione sul linguaggio naturale: una stessa frase può essere vera in una circostanza e falsa in un'altra. La frase ``piove'' è vera oggi se oggi piove, falsa altrimenti; potrebbe essere vera domani anche se oggi è falsa. Allo stesso modo, la frase ``Isacco ha 30 anni'' è vera in un certo periodo della sua vita e falsa in ogni altro momento. Non ha senso chiedersi se una frase come queste sia vera o falsa in assoluto: ha senso solo chiederlo rispetto a una situazione specifica, che chiamiamo \emph{mondo possibile}.
+
+Assumiamo però che una frase sia sempre o vera o falsa, mai nessuna delle due, mai entrambe insieme. Questo vincolo si chiama \textbf{principio di bivalenza}, e in logica proposizionale lo assumiamo senza eccezioni: non ammettiamo frasi il cui valore di verità sia incerto (l'incertezza riguarda la nostra conoscenza, non la frase, che resta comunque vera o falsa), né frasi che siano vere e false allo stesso tempo.
+
+\begin{principio}[di bivalenza]\label{principio:bivalenza}
+In ogni mondo possibile, ogni proposizione è vera oppure falsa: mai entrambe le cose, mai nessuna delle due.
+\end{principio}
+
+
+Poiché le proposizioni del linguaggio naturale corrispondono alle variabili di PL, il principio di bivalenza si traduce così: \textbf{in ogni mondo possibile, ogni variabile ha uno e un solo valore di verità}. Formalizziamo i valori di verità con l'insieme $\Omega = \{0,1\}$, dove $1$ indica il vero e $0$ il falso. Questi simboli non vanno confusi con $\top$ e $\bot$: questi ultimi sono simboli del linguaggio oggetto, cioè fanno parte delle formule, mentre $0$ e $1$ appartengono al metalinguaggio e servono a registrare il valore di verità che una formula assume in un dato mondo possibile.
+
+Un mondo possibile, per PL, è dunque completamente determinato non appena conosciamo il valore di verità di ciascuna variabile: chiamiamo questa informazione una \emph{valutazione}.
+
+\begin{definizione}[Valutazione]
+Supponiamo che $X$ sia un insieme di variabili. Una \emph{valutazione} su $X$ è una funzione
+\begin{equation*}
+v \colon X \to \Omega
+\end{equation*}
+che assegna a ogni variabile un valore di verità.
+\end{definizione}
+
+Una valutazione descrive dunque un singolo mondo possibile, fissando quali variabili sono vere e quali false in quella situazione. Se $X = \{x_1, \dots, x_n\}$ ha $n$ elementi, i mondi possibili sono esattamente $2^n$: per ogni variabile abbiamo due scelte indipendenti, vero o falso, e le scelte per variabili diverse si combinano liberamente, due possibilità per $x_1$, che si accompagnano a due possibilità per $x_2$, e così via, per un totale di $2 \times 2 \times \cdots \times 2 = 2^n$ valutazioni distinte.
+
+\begin{esempio}[Una valutazione]
+Consideriamo tre proposizioni del linguaggio naturale, e le variabili che le rappresentano nel linguaggio proposizionale $L$ generato da $X = \{p,q,r\}$.
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+\textsc{Variabile} & \textsc{Proposizione} \\
+\midrule
+$p$ & Oggi piove \\
+$q$ & Porto l'ombrello \\
+$r$ & Mi bagno \\
+\bottomrule
+\end{tabular}
+\end{center}
+Il mondo possibile in cui oggi piove, non ho portato l'ombrello e di conseguenza mi sono bagnato corrisponde alla valutazione $v$ su $X$ definita da
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+$v(p)$ & $v(q)$ & $v(r)$ \\
+\midrule
+$1$ (vero) & $0$ (falso) & $1$ (vero) \\
+\bottomrule
+\end{tabular}
+\end{center}
+Questa è soltanto una delle $2^3 = 8$ valutazioni possibili su $X$: ciascuna corrisponde a un diverso mondo possibile, cioè a una diversa combinazione di valori di verità per $p$, $q$ e $r$.
+\end{esempio}
+
+\subsection*{Tavole di verità}
+
+Per rappresentare graficamente tutte le possibili valutazioni su un insieme di variabili usiamo le \emph{tavole di verità}: una colonna per variabile, una riga per valutazione. Per essere sicuri di elencarle tutte, senza ripetizioni, procediamo così. Contiamo le variabili: se sono $n$, la tavola avrà $2^n$ righe. Costruiamo allora una tabella vuota di $2^n$ righe, e la compiliamo una colonna alla volta, partendo da quella più a destra: alterniamo $0$ e $1$ a ogni riga, cioè $0,1,0,1,0,1,\dots$. Passando alla colonna successiva (spostandoci verso sinistra), alterniamo $0$ e $1$ a blocchi di due righe: $0,0,1,1,0,0,1,1,\dots$. Nella colonna ancora successiva, i blocchi sono di quattro righe: $0,0,0,0,1,1,1,1,\dots$. Il procedimento continua raddoppiando ogni volta la dimensione del blocco, fino ad arrivare alla colonna più a sinistra.
+
+Consideriamo il caso in cui $X = \{p,q,r\}$, ossia abbiamo tre variabili in tutto. Otteniamo $2^3 = 8$ valutazioni:
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+$p$ & $q$ & $r$ \\
+\midrule
+0&0&0\\ 0&0&1\\ 0&1&0\\ 0&1&1\\
+1&0&0\\ 1&0&1\\ 1&1&0\\ 1&1&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Estendere una valutazione a tutte le formule}
+
+Finora una valutazione $v$ assegna un valore di verità soltanto alle variabili. Vogliamo invece calcolare il valore di verità di una formula qualsiasi, anche quando è costruita combinando più connettivi. Sfruttiamo per farlo la struttura ricorsiva delle formule e il principio di composizionalità: il valore che $v$ assegna a una formula composta dipende esclusivamente dal valore che assegna alle sue sottoformule immediate.
+
+\begin{principio}[di composizionalità]\label{principio:composizionalita}
+Il valore di verità di una formula composta dipende esclusivamente dai valori di verità delle sue sottoformule immediate, combinati secondo il connettivo principale.
+\end{principio}
+
+\begin{teorema}\label{teo:estensione-valutazione}
+Ogni valutazione $v$ si estende \textit{in modo unico} a una funzione $L \to \Omega$ che assegna a ogni formula $\alpha$ un valore di verità $v(\alpha)$, in modo che siano soddisfatte le condizioni seguenti.
+\begin{enumerate}
+\item $v(\top)$ è sempre vero;
+\item $v(\bot)$ è sempre falso;
+\item $v(\neg\alpha)$ è il valore opposto di $v(\alpha)$;
+\item $v(\alpha\wedge\beta)$ è vero quando sia $v(\alpha)$ che $v(\beta)$ sono veri, falso in tutti gli altri casi;
+\item $v(\alpha\vee\beta)$ è falso quando sia $v(\alpha)$ che $v(\beta)$ sono falsi, vero in tutti gli altri casi;
+\item $v(\alpha\rightarrow\beta)$ è falso quando $v(\alpha)$ è vero e $v(\beta)$ falso, vero in tutti gli altri casi;
+\item $v(\alpha\leftrightarrow\beta)$ è vero quando $v(\alpha)$ e $v(\beta)$ sono uguali, falso quando sono diversi.
+\end{enumerate}
+\end{teorema}
+
+Le affermazioni del \Cref{teo:estensione-valutazione} sono riassunte nella tabella seguente, che mostra il valore che $v$ assegna a ciascuna formula costruita da $\alpha$ e $\beta$, in funzione dei valori di verità di $\alpha$ e $\beta$.
+\begin{center}
+\begin{tabular}{cc|ccccc}
+\toprule
+$\alpha$ & $\beta$ & $\neg\alpha$ & $\alpha\wedge\beta$ &
+$\alpha\vee\beta$ & $\alpha\rightarrow\beta$ & $\alpha\leftrightarrow\beta$\\
+\midrule
+0&0&1&0&0&1&1\\
+0&1&1&0&1&1&0\\
+1&0&0&0&1&0&0\\
+1&1&0&1&1&1&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+Non dimostriamo il teorema; commentiamo invece il significato di ciascuna clausola.
+\begin{enumerate}
+\item $v(\top)=1$ e $v(\bot)=0$ per ogni valutazione, indipendentemente dalle variabili: è proprio questo a rendere $\top$ e $\bot$ il vero e il falso in assoluto, invece che relativi a una particolare valutazione.
+\item $\neg\alpha$ è vera esattamente quando $\alpha$ è falsa, come nel linguaggio naturale: se un'affermazione è vera la sua negazione è falsa, e viceversa.
+\item $\alpha\wedge\beta$ è vera solo quando lo sono entrambe, come per la congiunzione ``e'' nel suo uso più comune --- ignoriamo qui le altre sfumature che ``e'' può avere nel linguaggio naturale, già discusse a inizio capitolo.
+\item $\alpha\vee\beta$ è vera quando almeno una delle due lo è: è la disgiunzione \emph{inclusiva}. Nel linguaggio naturale ``o'' può invece essere esclusivo, come in ``Tizio è destro o mancino'', dove normalmente escludiamo che sia entrambe le cose. In matematica adottiamo per convenzione il significato inclusivo.
+\item $\alpha\to\beta$ è falsa solo quando $\alpha$ è vera e $\beta$ è falsa. La differenza col linguaggio naturale emerge quando $\alpha$ è falsa: pensiamo a ``se piove, prendo l'ombrello''. Se non piove, nel linguaggio naturale l'affermazione ci sembra irrilevante; in matematica, invece, è vera per convenzione: l'unico caso che può smentirla è quello in cui $\alpha$ è vera e $\beta$ falsa.
+\item $\alpha\leftrightarrow\beta$ è vera quando $\alpha$ e $\beta$ hanno lo stesso valore di verità. È poco usata nel linguaggio naturale, ma frequente in matematica: ad esempio nel teorema ``un triangolo è isoscele se e soltanto se ha due angoli congruenti'', falso solo se esistesse un triangolo isoscele senza due angoli congruenti, o viceversa.
+\end{enumerate}
+Le scelte riassunte nella tabella sono ragionevolmente vicine a come i connettivi corrispondenti si comportano nel linguaggio naturale, ma non le riflettono fino in fondo: sono il significato che i connettivi hanno in matematica, e che useremo d'ora in avanti. Vediamo ora un esempio di come si applicano per calcolare il valore di verità di una formula composta.
+
+\begin{esempio}
+Calcoliamo il valore di verità di $\alpha \coloneqq x \vee y \to x \wedge \neg y$ per la valutazione $v(x) = v(y) = 0$, procedendo ricorsivamente sulle sottoformule, secondo l'albero di formazione, e applicando a ogni passo il \Cref{teo:estensione-valutazione}. Coloriamo di \textcolor{colorvero}{azzurro} le sottoformule vere e di \textcolor{colorfalso}{rosso} quelle false.
+\begin{center}
+\begin{forest} alberello
+[\textcolor{colorvero}{x\vee y \bm{\to} x\wedge\neg y = 1}
+  [\textcolor{colorfalso}{x \bm{\vee} y = 0}
+    [\textcolor{colorfalso}{x = 0}]
+    [\textcolor{colorfalso}{y = 0}]]
+  [\textcolor{colorfalso}{x \bm{\wedge} \neg y = 0}
+    [\textcolor{colorfalso}{x = 0}]
+    [\textcolor{colorvero}{\bm{\neg} y = 1}
+      [\textcolor{colorfalso}{y = 0}]]]
+]
+\end{forest}
+\end{center}
+Ripetendo il calcolo per le altre tre valutazioni di $x$ e $y$ otteniamo la tavola di verità completa di $\alpha$.
+\begin{center}
+\begin{tabular}{cc|cccc}
+\toprule
+$x$ & $y$ & $x\vee y$ & $\neg y$ & $x\wedge\neg y$ & $x \vee y \to x \wedge \neg y$\\
+\midrule
+0&0&0&1&0&1\\
+0&1&1&0&0&0\\
+1&0&1&1&1&1\\
+1&1&1&0&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{esempio}
+
+\subsection*{Modelli e formule soddisfacibili}
+
+\graffito{Da ora in poi useremo le lettere greche maiuscole $\Gamma,\Delta,\Sigma,\dots$ per denotare insiemi di formule.}
+
+\begin{definizione}[Modello]\label{def:modello_pl}
+Una valutazione $v$ è un \emph{modello} di una formula $\alpha$ se
+\[
+v(\alpha) = 1;
+\]
+in questo caso scriviamo $v \Modello \alpha$, che si legge ``$v$ soddisfa $\alpha$''. Una formula $\alpha$ si dice \emph{soddisfacibile} se ha \textbf{almeno un modello}.
+
+Più in generale, una valutazione $v$ è un modello di un insieme di formule $\Gamma$, e scriviamo $v \Modello \Gamma$, se $v$ è un modello di \textbf{ogni formula} di $\Gamma$. Anche $\Gamma$ si dice soddisfacibile se ha almeno un modello.
+\end{definizione}
+
+\begin{esempio}\label{esempio:festa}
+Stiamo organizzando una festa e tre amici pongono delle condizioni: ``Anna viene solo se viene anche Bruno.'' ``Se viene Bruno, Carla non viene.'' E noi vogliamo che venga almeno una fra Anna e Carla. Introduciamo le variabili
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+\textsc{Variabile} & \textsc{Proposizione}\\
+\midrule
+$p$ & Anna viene alla festa\\
+$q$ & Bruno viene alla festa\\
+$r$ & Carla viene alla festa\\
+\bottomrule
+\end{tabular}
+\end{center}
+e traduciamo le tre condizioni.
+\begin{itemize}
+  \item ``Anna viene solo se viene anche Bruno'': $\alpha_1 \coloneqq p \to q$.
+  \item ``Se viene Bruno, Carla non viene'': $\alpha_2 \coloneqq q \to \neg r$.
+  \item ``Viene almeno una fra Anna e Carla'': $\alpha_3 \coloneqq p \vee r$.
+\end{itemize}
+Chiediamoci ora: è possibile organizzare la festa rispettando tutte le condizioni? Rispondere significa chiedersi se esista una valutazione che rende vere contemporaneamente $\alpha_1$, $\alpha_2$ e $\alpha_3$, cioè se $\Gamma = \{\alpha_1, \alpha_2, \alpha_3\}$ sia soddisfacibile.
+
+La valutazione $v(p) = 1$, $v(q) = 1$, $v(r) = 0$ è un modello di $\Gamma$: Anna viene, quindi deve venire anche Bruno; Bruno viene, quindi Carla resta a casa; e la terza condizione è rispettata, perché Anna c'è. La risposta è dunque sì: $\Gamma$ è soddisfacibile, e il modello ci dice anche \emph{chi} invitare.
+\end{esempio}
+
+\subsection*{Stabilire la soddisfacibilità di una formula}
+
+\graffito{Per compattezza, da ora in poi scriviamo una valutazione come sequenza di 0 e 1, uno per variabile, nell'ordine in cui compare nella tavola di verità.}
+
+Per stabilire se una formula è soddisfacibile basta compilarne la tavola di verità e controllare se almeno una riga la rende vera. In tal caso la valutazione corrispondente a quella riga è un modello della formula. In generale, ogni riga in cui la formula è vera fornisce un modello diverso: una formula può quindi avere più di un modello.
+
+\begin{esempio}
+Consideriamo la formula $\alpha \coloneqq p \wedge (q \vee r)$.
+
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$p$ & $q$ & $r$ & $\alpha$\\
+\midrule
+0&0&0&0\\
+0&0&1&0\\
+0&1&0&0\\
+0&1&1&0\\
+1&0&0&0\\
+1&0&1&1\\
+1&1&0&1\\
+1&1&1&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+La formula è vera in tre righe, dunque $\alpha$ è soddisfacibile e ha esattamente tre modelli: $101$, $110$ e $111$.
+\end{esempio}
+
+\subsection*{Stabilire la soddisfacibilità di un insieme di formule}
+Per un insieme di formule procediamo allo stesso modo, ma cerchiamo una riga che le renda vere tutte simultaneamente: se una tale riga esiste, quella valutazione è un modello dell'insieme.
+
+\begin{esempio}
+Consideriamo gli insiemi di formule
+\[
+\Gamma = \{\, p \to \neg p \wedge q,\ p \leftrightarrow q \,\}, \qquad
+\Delta = \{\, p \wedge q,\ p \to \neg q \,\}
+\]
+e calcoliamo, separatamente, le tavole di verità delle loro formule.
+
+\medskip
+\noindent
+\begin{minipage}{0.5\linewidth}\centering
+\begin{tabular}{cc|cc}
+\toprule
+$p$ & $q$ & $p\to\neg p\wedge q$ & $p\leftrightarrow q$\\
+\midrule
+0&0&1&1\\ 0&1&1&0\\ 1&0&0&0\\ 1&1&0&1\\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\begin{minipage}{0.5\linewidth}\centering
+\begin{tabular}{cc|cc}
+\toprule
+$p$ & $q$ & $p\wedge q$ & $p\to\neg q$\\
+\midrule
+0&0&0&1\\ 0&1&0&1\\ 1&0&0&1\\ 1&1&1&0\\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\medskip
+
+Nella tavola di $\Gamma$ la riga $00$ è l'unica a rendere vere entrambe le formule: $\Gamma$ è dunque soddisfacibile, con l'unico modello $00$. Nella tavola di $\Delta$, invece, non c'è alcuna riga in cui entrambe le formule sono vere: $\Delta$ è dunque insoddisfacibile.
+\end{esempio}
+
+\begin{esercizio}[Condizioni compatibili]
+\begin{enumerate}
+  \item Nell'\cref{esempio:festa} esiste un secondo modello di $\Gamma$, cioè un altro modo di organizzare la festa. Trovalo con una tavola di verità.
+  \item Agli amici si aggiungono due nuove condizioni: ``Se viene Anna, viene anche Carla'' e ``Carla viene solo se viene Bruno''. Traducile in PL e stabilisci se la festa si può ancora organizzare.
+\end{enumerate}
+\end{esercizio}
+
+\begin{approfondimento}
+Quanto lavoro serve per costruire la tavola di verità di una formula con $n$ variabili? Abbiamo visto che le valutazioni possibili sono $2^n$, quindi la tavola ha $2^n$ righe. Supponiamo di impiegare un minuto per calcolare ciascuna riga: quanto tempo serve, al crescere di $n$?
+\begin{center}
+\begin{tabular}{ccl}
+\toprule
+$n$ & Righe ($2^n$) & Tempo (a 1 minuto a riga)\\
+\midrule
+3 & 8 & 8 minuti\\
+5 & 32 & circa mezz'ora\\
+10 & $\approx1000$ & 17 ore\\
+20 & $\approx 1000000$ & 2 anni\\
+30 & $\approx 1000000000$ & 2000 anni\\
+40 & $\approx 10^{12}$ & 2 milioni di anni\\
+50 & $\approx 10^{15}$ & 2 miliardi di anni\\
+\bottomrule
+\end{tabular}
+\end{center}
+Il pattern è chiaro: ogni volta che $n$ cresce di $10$, il numero di righe, e quindi il tempo necessario, si moltiplica per mille, dal momento che $2^{10} \approx 1000$. Questa è la \textbf{crescita esponenziale}: a differenza di un lavoro che raddoppia quando raddoppiano le variabili, qui basta \emph{aggiungerne una sola} per raddoppiare tutto il lavoro rimasto.
+
+Un computer calcola molto più velocemente di una persona: miliardi di righe al secondo anziché una al minuto. Ma la crescita esponenziale vince comunque: basta aumentare $n$ di qualche decina in più perché nessun computer, per quanto veloce, possa finire il calcolo entro un tempo ragionevole.
+
+Stabilire se una formula è \emph{soddisfacibile} --- cioè se esiste almeno una valutazione che la rende vera --- si chiama \textbf{problema SAT}, ed è uno dei problemi più studiati dell'informatica. Nonostante decenni di ricerca, non si conosce alcun metodo che, nel caso peggiore, eviti una crescita esponenziale del lavoro. Se esista un metodo il cui tempo cresca soltanto come una potenza di $n$ (per esempio $n^2$ o $n^3$) è il cuore del problema \textbf{P contro NP}, uno dei problemi aperti più importanti (e più remunerati: un milione di dollari a chi lo risolve) della matematica contemporanea.
+\end{approfondimento}
+
+\subsection*{Tautologie e contraddizioni}
+
+\begin{definizione}[Tautologia e contraddizione]
+Una formula $\alpha$ si dice
+\begin{itemize}
+  \item \emph{tautologia}, o \emph{valida}, se \textbf{ogni valutazione} è un modello di $\alpha$;
+  \item \emph{contraddizione}, o \emph{insoddisfacibile}, se \textbf{nessuna valutazione} è un modello di $\alpha$.
+\end{itemize}
+\end{definizione}
+
+\begin{esempio}
+Consideriamo le formule
+\[
+p \vee \neg p, \qquad p \to q, \qquad p \wedge \neg p
+\]
+e ne costruiamo la tavola di verità, omettendo le sottoformule intermedie.
+\begin{center}
+\begin{tabular}{cc|ccc}
+\toprule
+$p$ & $q$ & $p\vee\neg p$ & $p\to q$ & $p\wedge\neg p$\\
+\midrule
+0&0&1&1&0\\
+0&1&1&1&0\\
+1&0&1&0&0\\
+1&1&1&1&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+\medskip
+
+La colonna di $p\vee\neg p$ è tutta $1$: \textbf{ogni valutazione la soddisfa, dunque è una tautologia}, perché $p$ e $\neg p$ non possono essere entrambe false. La colonna di $p\wedge\neg p$ è tutta $0$: \textbf{nessuna valutazione la soddisfa}, \textbf{dunque è una contraddizione}, perché $p$ e $\neg p$ non possono essere entrambe vere. La colonna di $p\to q$ è invece mista: la formula è soddisfacibile (tre valutazioni su quattro la rendono vera) ma non è né una tautologia né una contraddizione.
+\end{esempio}
+
+\begin{osservazione}
+Le tre formule appena viste coprono i tre casi: $p \to q$ ha \emph{alcuni} modelli, $p \vee \neg p$ li ha \emph{tutti}, $p \wedge \neg p$ \emph{nessuno}. Ogni tautologia è quindi soddisfacibile, ma non viceversa: la maggior parte delle formule soddisfacibili, come $p \to q$, non è una tautologia.
+\end{osservazione}
+
+\begin{esercizio}[Tautologie, contraddizioni, soddisfacibilità]
+Per ciascuna delle formule seguenti, stabilisci se è soddisfacibile, se è una tautologia, se è una contraddizione. Ricorda che queste proprietà non sono mutualmente esclusive.
+\begin{enumerate}
+  \item $p \vee \neg p$
+  \item $p \wedge \neg p$
+  \item $p \to p$
+  \item $p \wedge q$
+  \item $\neg p \vee q$
+  \item $(p \wedge q) \to p$
+  \item $p \wedge (q \vee \neg q)$
+  \item $(p \vee q) \wedge (\neg p \wedge \neg q)$
+  \item $((p \to q) \wedge p) \to q$
+  \item $\neg(p \wedge q) \leftrightarrow (\neg p \vee \neg q)$
+  \item $(p \to q) \wedge (p \to \neg q) \wedge p$
+  \item $((p \to q) \wedge (q \to r)) \to (p \to r)$
+  \item $(p \vee (q \wedge r)) \leftrightarrow ((p \vee q) \wedge (p \vee r))$
+  \item $(p \leftrightarrow q) \leftrightarrow (\neg p \leftrightarrow \neg q)$
+\end{enumerate}
+\end{esercizio}
+
+\begin{esercizio}[Negazione e proprietà semantiche]
+Se $\alpha$ è una tautologia, cosa puoi dire di $\neg\alpha$? Se $\alpha$ è una contraddizione? E se $\alpha$ è soddisfacibile (ma non è una tautologia)?
+\end{esercizio}
+
+\section{Conseguenza semantica}
+
+Vogliamo ora formalizzare l'idea che una formula segua logicamente da altre: è il concetto su cui si fonda, più avanti, la nozione di dimostrazione.
+
+\begin{definizione}[Conseguenza semantica]\label{def:conseguenza-semantica}
+Supponiamo che $\Gamma$ sia un insieme di formule e $\alpha$ una formula. Diciamo che $\alpha$ è \emph{conseguenza semantica} di $\Gamma$, e scriviamo
+\[
+\Gamma \Modello \alpha,
+\]
+se ogni modello di $\Gamma$ è anche un modello di $\alpha$. Chiamiamo $\Gamma$ l'insieme delle \emph{premesse}, e $\alpha$ la \emph{conclusione}.
+\end{definizione}
+
+\graffito{Denotiamo con il simbolo $\varnothing$ l'insieme vuoto, ossia un insieme che non contiene nulla}
+
+Alcune convenzioni di scrittura. Se $\Gamma = \{\alpha_1, \dots, \alpha_n\}$ è finito, scriviamo spesso $\alpha_1, \dots, \alpha_n \Modello \alpha$ al posto di $\Gamma \Modello \alpha$. Se $\Gamma = \varnothing$, scriviamo semplicemente $\Modello \alpha$. Quando $\alpha$ non è conseguenza di $\Gamma$, scriviamo $\Gamma \nModello \alpha$.
+
+\begin{osservazione}
+Due casi limite meritano attenzione.
+\begin{itemize}
+  \item $\Modello \alpha$ (cioè $\varnothing \Modello \alpha$) equivale a dire che $\alpha$ è una tautologia. L'insieme vuoto di premesse è soddisfatto da ogni valutazione, quindi chiedere che ogni suo modello sia modello di $\alpha$ equivale a chiedere che \emph{ogni} valutazione lo sia.
+  \item $\alpha \Modello \bot$ equivale a dire che $\alpha$ è una contraddizione. Se $\alpha$ avesse un modello $v$, allora $v$ sarebbe anche modello di $\bot$, ma $\bot$ non ha mai modelli. Dunque $\alpha$ non può averne.
+\end{itemize}
+\end{osservazione}
+
+\begin{esempio}\label{es:conseguenza-esempio-1}
+Vogliamo stabilire se l'affermazione seguente è corretta.
+\[
+p\to q,\ q\to r \ \Modello\ p\to r
+\]
+Costruiamo una tavola di verità che includa sia le premesse sia la conclusione, e controlliamo se in ogni riga in cui entrambe le premesse sono vere lo è anche la conclusione.
+\begin{center}
+\begin{tabular}{ccc|ccc}
+\toprule
+$p$&$q$&$r$&$p\rightarrow q$&$q\rightarrow r$&$p\rightarrow r$\\
+\midrule
+\rowcolor{colorvero!15} 0&0&0&1&1&1\\
+\rowcolor{colorvero!15} 0&0&1&1&1&1\\
+0&1&0&1&0&1\\
+\rowcolor{colorvero!15} 0&1&1&1&1&1\\
+1&0&0&0&1&0\\
+1&0&1&0&1&1\\
+1&1&0&1&0&0\\
+\rowcolor{colorvero!15} 1&1&1&1&1&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+Le premesse sono vere entrambe solo nelle righe $1$, $2$, $4$ e $8$, e in tutte e quattro anche la conclusione è vera. Dunque l'affermazione di partenza è verificata.
+\end{esempio}
+
+\begin{esempio}\label{es:conseguenza-esempio-2}
+Vogliamo stabilire se l'affermazione seguente è corretta.
+\[
+p\to q\vee r,\ q\to p \ \Modello\ p\to r
+\]
+Costruiamo di nuovo una tavola di verità con le premesse e la conclusione.
+\begin{center}
+\begin{tabular}{ccc|ccc}
+\toprule
+$p$&$q$&$r$&$p\rightarrow q\vee r$&$q\rightarrow p$&$p\rightarrow r$\\
+\midrule
+0&0&0&1&1&1\\
+0&0&1&1&1&1\\
+0&1&0&1&0&1\\
+0&1&1&1&0&1\\
+1&0&0&0&1&0\\
+1&0&1&1&1&1\\
+\rowcolor{colorfalso!15} 1&1&0&1&1&0\\
+1&1&1&1&1&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+La riga $7$ ($110$) rende vere entrambe le premesse ma falsa la conclusione: basta questa singola riga per concludere che $p\to q\vee r,\ q\to p \nModello p\to r$.
+\end{esempio}
+
+\begin{proposizione}[Conseguenza e implicazione]\label{prop:conseguenza-implicazione}
+Per ogni $\alpha_1,\dots,\alpha_n$ e $\beta$,
+\[
+\alpha_1,\dots,\alpha_n \Modello \beta \qquad \text{se e solo se} \qquad \Modello (\alpha_1\wedge\dots\wedge\alpha_n)\to\beta.
+\]
+In altre parole: $\beta$ è conseguenza semantica delle premesse $\alpha_1,\dots,\alpha_n$ esattamente quando l'implicazione che ha per antecedente la congiunzione delle premesse, e per conseguente $\beta$, è una tautologia.
+\end{proposizione}
+
+\begin{approfondimento}
+Uno studente attento potrebbe notare che sembrano esserci due simboli diversi per dire sostanzialmente la stessa cosa: perché la logica introduce sia $\Modello$ che $\to$? Non complica solo le cose?
+
+Le due affermazioni, per quanto collegate da un ``se e solo se'', appartengono a livelli diversi. Il connettivo $\to$ è uno dei simboli disponibili per costruire formule (\Cref{def:formula_ben_formata}): $\alpha \to \beta$ è essa stessa una formula, scritta nel \emph{linguaggio oggetto}. Il simbolo di conseguenza semantica $\Modello$, invece, non compare fra quei simboli: $\Gamma \Modello \alpha$ non è una formula di PL, ma un'affermazione che facciamo \emph{su} delle formule, nel \emph{metalinguaggio}.
+
+Questa distinzione è, in generale, una questione filosofica profonda --- su cosa significhi che un linguaggio "parli" di un altro, e se sia sempre possibile tenerli separati --- che qui non approfondiamo. Ma ha anche una motivazione squisitamente logico-matematica: confondere i due livelli genera paradossi. Il logico Alfred Tarski lo mostrò studiando frasi come ``questa frase è falsa'': se è vera, allora è falsa; se è falsa, allora è vera --- in entrambi i casi si contraddice, perché la frase parla di sé stessa, mescolando linguaggio e metalinguaggio in un'unica lingua.
+
+Vale dunque la pena ricordare questa asimmetria: il metalinguaggio può descrivere il linguaggio oggetto, ma non il contrario. Per chi volesse approfondire il tema, si consiglia il seguente video: \href{https://www.youtube.com/watch?v=tmz3vORjI0Q}{Metalinguaggi: una frase e una barzelletta per capire cosa sono}.
+\end{approfondimento}
+
+\subsection*{Equivalenza logica}
+
+Dopo la conseguenza, il secondo concetto fondamentale in semantica è quello di \emph{equivalenza}.
+
+\begin{definizione}[Equivalenza logica]\label{def:equivalenza_logica}
+Due formule $\alpha$ e $\beta$ sono \emph{equivalenti} se hanno gli stessi modelli; in questo caso scriviamo
+\[
+\alpha \eqv \beta.
+\]
+\end{definizione}
+
+In pratica, $\alpha$ e $\beta$ sono equivalenti esattamente quando hanno la stessa colonna nella tavola di verità, ossia $v(\alpha) = v(\beta)$ per ogni valutazione $v$. Due formule equivalenti, per quanto \textbf{diverse dal punto di vista sintattico}, sono dunque \textbf{indistinguibili dal punto di vista semantico}: possiamo sempre sostituire una all'altra.
+
+\begin{esempio}
+Mostriamo che \[\neg(p \wedge q) \eqv \neg p \vee \neg q\]
+costruendo la tavola di verità di entrambe le formule.
+
+\begin{center}
+\begin{tabular}{cc|cc}
+\toprule
+$p$ & $q$ & $\neg(p\wedge q)$ & $\neg p \vee \neg q$\\
+\midrule
+0&0&1&1\\
+0&1&1&1\\
+1&0&1&1\\
+1&1&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Le due colonne coincidono riga per riga: le due formule assumono lo stesso valore di verità per ogni valutazione, dunque hanno gli stessi modelli. Quindi, per la \cref{def:equivalenza_logica}, sono equivalenti.
+\end{esempio}
+
+Come la conseguenza è associata all'implicazione, così l'equivalenza corrisponde alla biimplicazione.
+
+\begin{proposizione}[Equivalenza e biimplicazione]\label{prop:equivalenza-biimplicazione}
+Per ogni $\alpha$ e $\beta$,
+\[
+\alpha \eqv \beta \qquad \text{se e solo se} \qquad \Modello \alpha \leftrightarrow \beta.
+\]
+In altre parole: $\alpha$ e $\beta$ sono equivalenti esattamente quando la loro biimplicazione $\alpha \leftrightarrow \beta$ è una tautologia.
+\end{proposizione}
+
+\begin{teorema}[Equivalenza e conseguenza reciproca]\label{teo:equivalenza-conseguenza}
+Siano $\alpha$ e $\beta$ due formule. Allora
+\[
+\alpha \eqv \beta \qquad \text{se e solo se} \qquad \alpha \Modello \beta \ \text{ e } \ \beta \Modello \alpha.
+\]
+\end{teorema}
+
+\graffito{Nel metalinguaggio usiamo anche $\Leftrightarrow$, $\Rightarrow$ e $\Leftarrow$, soprattutto negli enunciati e nelle dimostrazioni.
+
+$A \Leftrightarrow B$ abbrevia 
+
+``$A$ se e solo se $B$''.
+
+$A \Rightarrow B$ abbrevia 
+
+``se $A$ allora $B$''.
+
+$A \Leftarrow B$ abbrevia 
+
+``se $B$ allora $A$''.
+
+Non vanno confusi con i connettivi $\leftrightarrow$ e $\to$, che appartengono invece al linguaggio oggetto.}
+
+\begin{dimostrazione}
+Il teorema afferma un ``se e solo se'', quindi contiene due implicazioni distinte da dimostrare separatamente: che l'equivalenza $\alpha \eqv \beta$ implichi la conseguenza reciproca ($\Rightarrow$), e che la conseguenza reciproca implichi a sua volta l'equivalenza ($\Leftarrow$). Dobbiamo dimostrare entrambe le direzioni.
+
+\medskip
+\noindent($\Rightarrow$) Supponiamo $\alpha \eqv \beta$, cioè che $\alpha$ e $\beta$ abbiano gli stessi modelli. Sia $v$ un modello di $\alpha$: poiché $\alpha$ e $\beta$ hanno gli stessi modelli, $v$ è anche un modello di $\beta$. Dunque ogni modello di $\alpha$ è un modello di $\beta$, cioè $\alpha \Modello \beta$. Lo stesso argomento, scambiando i ruoli di $\alpha$ e $\beta$, mostra che $\beta \Modello \alpha$.
+
+\medskip
+\noindent($\Leftarrow$) Supponiamo ora $\alpha \Modello \beta$ e $\beta \Modello \alpha$. Sia $v$ un modello di $\alpha$: da $\alpha \Modello \beta$ segue che $v$ è anche un modello di $\beta$. Viceversa, sia $v$ un modello di $\beta$: da $\beta \Modello \alpha$ segue che $v$ è anche un modello di $\alpha$. Dunque $\alpha$ e $\beta$ hanno esattamente gli stessi modelli, cioè $\alpha \eqv \beta$.
+\end{dimostrazione}
+
+\newpage
+\subsection*{Equivalenze notevoli}
+
+\begin{proposizione}[Equivalenze notevoli]\label{prop:equivalenze-notevoli}
+Le equivalenze seguenti valgono per ogni scelta delle formule $\alpha,\beta,\gamma$.
+\vspace{5pt}
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textsc{Nome} & \textsc{Equivalenza}\\
+\midrule
+\multirow{2}{*}{Associatività}
+  & $(\alpha\wedge\beta)\wedge\gamma\eqv\alpha\wedge(\beta\wedge\gamma)$\\[2pt]
+  & $(\alpha\vee\beta)\vee\gamma\eqv\alpha\vee(\beta\vee\gamma)$\\[8pt]
+\multirow{2}{*}{Commutatività}
+  & $\alpha\wedge\beta\eqv\beta\wedge\alpha$\\[2pt]
+  & $\alpha\vee\beta\eqv\beta\vee\alpha$\\[8pt]
+\multirow{2}{*}{Elemento neutro}
+  & $\alpha\wedge\top\eqv\alpha$\\[2pt]
+  & $\alpha\vee\bot\eqv\alpha$\\[8pt]
+\multirow{2}{*}{Idempotenza}
+  & $\alpha\wedge\alpha\eqv\alpha$\\[2pt]
+  & $\alpha\vee\alpha\eqv\alpha$\\[8pt]
+\multirow{2}{*}{Assorbimento}
+  & $\alpha\wedge(\alpha\vee\beta)\eqv\alpha$\\[2pt]
+  & $\alpha\vee(\alpha\wedge\beta)\eqv\alpha$\\[8pt]
+\multirow{2}{*}{Distributività}
+  & $\alpha\wedge(\beta\vee\gamma)\eqv(\alpha\wedge\beta)\vee(\alpha\wedge\gamma)$\\[2pt]
+  & $\alpha\vee(\beta\wedge\gamma)\eqv(\alpha\vee\beta)\wedge(\alpha\vee\gamma)$\\[8pt]
+\multirow{2}{*}{Dualità (De Morgan)}
+  & $\neg(\alpha\wedge\beta)\eqv\neg\alpha\vee\neg\beta$\\[2pt]
+  & $\neg(\alpha\vee\beta)\eqv\neg\alpha\wedge\neg\beta$\\[8pt]
+\multirow{2}{*}{Elemento assorbente}
+  & $\alpha\wedge\bot\eqv\bot$\\[2pt]
+  & $\alpha\vee\top\eqv\top$\\[8pt]
+\multirow{2}{*}{Complemento}
+  & $\alpha\wedge\neg\alpha\eqv\bot$\\[2pt]
+  & $\alpha\vee\neg\alpha\eqv\top$\\[8pt]
+Involuzione & $\neg\neg\alpha\eqv\alpha$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{proposizione}
+
+\begin{dimostrazione}
+Dimostriamo la prima legge di distributività: \[\alpha\wedge(\beta\vee\gamma) \eqv (\alpha\wedge\beta)\vee(\alpha\wedge\gamma).\]
+\begin{center}
+\begin{tabular}{ccc|cc}
+\toprule
+$\alpha$&$\beta$&$\gamma$&$\alpha\wedge(\beta\vee\gamma)$&$(\alpha\wedge\beta)\vee(\alpha\wedge\gamma)$\\
+\midrule
+0&0&0&0&0\\
+0&0&1&0&0\\
+0&1&0&0&0\\
+0&1&1&0&0\\
+1&0&0&0&0\\
+1&0&1&1&1\\
+1&1&0&1&1\\
+1&1&1&1&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+Le due colonne coincidono riga per riga, dunque le due formule hanno gli stessi modelli. La seconda legge di distributività, e tutte le altre equivalenze elencate, si dimostrano allo stesso modo.
+\end{dimostrazione}
+
+\begin{esercizio}[Equivalenze notevoli]
+Dimostra, costruendo la tavola di verità di entrambi i lati, le equivalenze della \Cref{prop:equivalenze-notevoli} non dimostrate sopra.
+\end{esercizio}
+
+
+\section{Regole di inferenza}
+\label{sec:regole-inferenza}
+
+Abbiamo visto, con la \Cref{prop:conseguenza-implicazione}, che stabilire la validità di
+\[\alpha_1,\dots,\alpha_n \Modello \beta\] 
+si riduce sempre a verificare che un'unica formula, ossia \[(\alpha_1\wedge\dots\wedge\alpha_n)\to\beta,\] sia una tautologia. In linea di principio, questo risolve il problema: basta costruire una tavola di verità. In pratica, però, abbiamo già visto quanto questo processo possa essere costoso computazionalmente. Per formule con poche variabili il metodo è perfettamente utilizzabile; per formule più grandi, con decine di variabili, diventa presto inutilizzabile.
+
+Uno scenario simile si presenta spesso in matematica. Si supponga di dover calcolare \[1001^2 - 999^2.\] Con la calcolatrice si dovrebbe elevare al quadrato due numeri di quattro cifre e poi sottrarli: $1001^2 = 1002001$, $999^2 = 998001$, e poi calcolare la differenza, ottenendo $4000$. 
+
+Se invece sappiamo semplificare l'espressione prima di calcolare, possiamo scrivere
+\graffito{Usiamo l'identità $x^2-y^2 = (x+y)(x-y)$. Perchè è vera?}
+\[
+1001^2 - 999^2 = (1001+999)(1001-999) = 2000 \times 2 = 4000,
+\]
+lo stesso risultato, ottenuto a mente, senza nemmeno bisogno della calcolatrice. Prima di lanciarsi nel calcolo, conviene sempre chiedersi se l'espressione si può semplificare. Semplificare tuttavia non è un'operazione libera: si applicano regole precise. La proprietà distributiva, ad esempio, permette di riscrivere $2x + 2y$ come $2(x+y)$ (o viceversa).
+
+Lo stesso vale in logica proposizionale: le \hyperref[prop:equivalenze-notevoli]{equivalenze notevoli} viste in precedenza sono esattamente regole di questo tipo. Alcune sono semplificazioni evidenti: l'idempotenza permette di riscrivere $\alpha \wedge \alpha$ come il solo $\alpha$, l'assorbimento riduce $\alpha \wedge (\alpha \vee \beta)$ al solo $\alpha$. Si noti che ogni equivalenza si può leggere in entrambe le direzioni: nulla vieta di trasformare la formula più semplice in quella più complessa.
+
+Esistono sistemi di deduzione pensati apposta per rendere questo processo sistematico, invece di affidarsi all'intuizione per capire quale equivalenza applicare. Ci concentreremo sulla \textbf{deduzione naturale}, introdotta dal logico Gerhard Gentzen, che organizza le regole in \emph{alberi di deduzione}.
+
+Questo ci permetterà di introdurre una nuova nozione di conseguenza, che chiameremo \emph{conseguenza sintattica} e indicheremo con $\Deduce$: 
+\graffito{Per ora usiamo il simbolo $\Deduce$ in modo intuitivo; lo definiamo con precisione nella \Cref{def:deduzione-sequenza}.}l'obiettivo è dimostrare che una formula è conseguenza di altre applicando una sequenza di regole, senza dover necessariamente calcolare il valore di verità in tutti i mondi possibili.
+
+\subsection*{Regole di inferenza}
+
+\begin{definizione}[Regola di inferenza]\label{def:regola-deduzione}
+Una \emph{regola di inferenza} è una scrittura
+\[
+\dfrac{\alpha_1 \quad \cdots \quad \alpha_n}{\beta},
+\]
+e si legge \emph{da $\alpha_1,\dots,\alpha_n$ segue $\beta$}.
+Le formule $\alpha_1,\dots,\alpha_n$ sono le \emph{premesse} e $\beta$ è la \emph{conclusione}. Possiamo sempre verificare la validità della regola mostrando che $\alpha_1,\dots,\alpha_n \Modello \beta$: per la \Cref{prop:conseguenza-implicazione}, equivale a chiedere che $(\alpha_1\wedge\dots\wedge\alpha_n)\to\beta$ sia una tautologia.
+\end{definizione}
+\graffito{Quando non c'è rischio di ambiguità, ci riferiremo alle regole di inferenza semplicemente come \emph{regole}.}
+
+Nella deduzione naturale ogni connettivo ha una coppia di regole complementari: una di \emph{introduzione},
+che spiega come costruire una formula con quel connettivo a partire dai suoi componenti, e una di
+\emph{eliminazione}, che spiega come, a partire da una formula con quel connettivo, ottenerne una più
+semplice.
+
+\parhead{Congiunzione, introduzione ($\wedge$I).}
+\[
+\dfrac{\alpha \qquad \beta}{\alpha\wedge\beta}
+\]
+
+\emph{Anna è bionda, Marco è biondo. Posso dedurre che Anna e Marco sono biondi.}
+
+\emph{Piove. Fa freddo. Posso dedurre che piove e fa freddo.}
+
+\parhead{Congiunzione, eliminazione ($\wedge$E).}
+\[
+\dfrac{\alpha\wedge\beta}{\alpha}
+\qquad\qquad
+\dfrac{\alpha\wedge\beta}{\beta}
+\]
+
+\emph{Anna e Marco sono biondi. Posso dedurre che Anna è bionda.}
+
+\emph{Piove e fa freddo. Posso dedurre che fa freddo.}
+
+\parhead{Doppia implicazione, introduzione ($\leftrightarrow$I).}
+\[
+\dfrac{\alpha\to\beta \qquad \beta\to\alpha}{\alpha\leftrightarrow\beta}
+\]
+
+\emph{Se un numero è pari, allora è divisibile per $2$; e se un numero è divisibile per $2$, allora è pari. Ma allora un numero è pari se e solo se è divisibile per $2$.}
+
+\emph{Se la luce è accesa, allora l'interruttore è abbassato; e se l'interruttore è abbassato, allora la luce è accesa. Ma allora la luce è accesa se e solo se l'interruttore è abbassato.}
+
+\parhead{Doppia implicazione, eliminazione ($\leftrightarrow$E).}
+\[
+\dfrac{\alpha\leftrightarrow\beta \qquad \alpha}{\beta}
+\qquad\qquad
+\dfrac{\alpha\leftrightarrow\beta \qquad \beta}{\alpha}
+\]
+
+\emph{Marco e Roberto hanno sempre la stessa maglietta. Marco oggi ha la maglietta rossa. Quindi anche Roberto avrà la maglietta rossa.}
+
+\emph{La porta si apre se e solo se si inserisce il codice corretto. La porta si è aperta. Quindi è stato inserito il codice corretto.}
+
+Le regole non si usano isolate: la conclusione di una regola può fare da premessa per la regola successiva, che ne produce un'altra, e così via. Possiamo quindi comporre una \emph{sequenza di regole}, in cui ogni passo usa come premesse le conclusioni già ottenute nei passi precedenti.
+
+\begin{esempio}[Una sequenza di due regole]\label{esempio:sequenza-regole-deduzione}
+Vogliamo dimostrare la validità di
+\[
+p,\ q,\ q\leftrightarrow r \ \Deduce\ p\wedge r.
+\]
+Procediamo:
+
+\begin{center}
+\begin{prooftree}
+\AxiomC{$q\leftrightarrow r$}
+\AxiomC{$q$}
+\rlabel{$\leftrightarrow$E}
+\BinaryInfC{$r$}
+\AxiomC{$p$}
+\rlabel{\andI}
+\BinaryInfC{$p\wedge r$}
+\end{prooftree}
+\end{center}
+Osservazioni:
+\begin{enumerate}
+  \item Di fianco a ogni frazione possiamo scrivere il simbolo della regola usata (qui $\leftrightarrow$E e $\wedge$I): non è obbligatorio, ma rende immediato seguire la deduzione passo per passo.
+  \item Non dobbiamo per forza usare tutte le premesse fin da subito: possiamo tenerle da parte e inserirle in un momento successivo, come abbiamo fatto qui con $p$.
+  \item Se partiamo da formule con certi connettivi e vogliamo arrivare a una formula con un altro connettivo, dovremo a un certo punto eliminare i connettivi delle premesse e introdurre quello della conclusione.
+\end{enumerate}
+\emph{Partendo dalle premesse, siamo arrivati a scrivere la conclusione: abbiamo così verificato la validità dell'enunciato.}
+\end{esempio}
+
+\begin{esercizio}
+Dimostra, con una tavola di verità, che l'enunciato dell'\cref{esempio:sequenza-regole-deduzione},
+\[
+p,\ q,\ q\leftrightarrow r \ \Modello\ p\wedge r,
+\]
+vale anche come conseguenza semantica.
+\end{esercizio}
+
+Il punto 3 vale in generale, come criterio-guida per scegliere quale regola applicare a ogni passo. Conviene chiedersi: \emph{cosa devo eliminare dalle premesse che ho? Cosa devo introdurre per arrivare alla conclusione?} Le regole di eliminazione scompongono le formule che già abbiamo in pezzi più semplici; le regole di introduzione ricompongono questi pezzi nella forma della formula che vogliamo ottenere. Una deduzione, nella maggior parte dei casi, procede così: prima si eliminano i connettivi principali delle premesse, poi si introducono quelli della conclusione.
+
+\begin{definizione}[Deduzione]\label{def:deduzione-sequenza}
+Siano $\Gamma$ un insieme di formule e $\beta$ una formula. Diciamo che $\beta$ \emph{si deduce da} $\Gamma$, e scriviamo
+\[
+\Gamma \Deduce \beta,
+\]
+se esiste una sequenza finita di regole che, partendo dalle formule di $\Gamma$, arriva a $\beta$. Una tale sequenza si chiama \emph{deduzione}, e per indicare che esiste usiamo la rappresentazione grafica
+\begin{center}
+\begin{prooftree}
+\AxiomC{$\Gamma$}
+\noLine
+\UnaryInfC{$\vdots$}
+\noLine
+\UnaryInfC{$\beta$}
+\end{prooftree}
+\end{center}
+\end{definizione}
+
+\begin{osservazione}
+L'albero costruito nell'\Cref{esempio:sequenza-regole-deduzione} si può comprimere nella notazione
+\begin{center}
+\begin{prooftree}
+\AxiomC{$\{p,\ q,\ q\leftrightarrow r\}$}
+\noLine
+\UnaryInfC{$\vdots$}
+\noLine
+\UnaryInfC{$p\wedge r$}
+\end{prooftree}
+\end{center}
+Questa rappresentazione compressa non sostituisce l'albero: l'albero mostra \emph{cosa} abbiamo fatto -- quali regole, in quale ordine, su quali formule -- mentre la notazione compressa dice solo \emph{che} lo abbiamo fatto. In altre parole, è la differenza fra \emph{vedere il procedimento} e \emph{sapere che esiste}.
+\end{osservazione}
+
+\subsection*{Lo scarico delle ipotesi}
+
+Consideriamo questo ragionamento:
+\begin{quote}
+\emph{La lampada del salotto è rotta: è stata Anna oppure Marco. La mamma segue una regola fissa: quando combina qualcosa Anna, mette in castigo entrambi; quando combina qualcosa Marco, mette in castigo entrambi. Quindi mette in castigo entrambi.}
+\end{quote}
+
+Il ragionamento è corretto. Il punto notevole è che \textit{per arrivare alla conclusione non serve sapere chi dei due sia stato}. Poiché i due casi portano allo stesso risultato, il risultato vale in ogni caso. 
+
+Vogliamo formalizzare questo ragionamento in una regola di deduzione. Indichiamo con $A$ la colpevolezza di Anna, con $B$ quella di Marco, con $C$ il castigo di entrambi. Una prima versione potrebbe essere:
+\begin{center}
+\begin{prooftree}
+\AxiomC{$A\vee B$}
+\AxiomC{$A$}
+\noLine
+\UnaryInfC{$\vdots$}
+\noLine
+\UnaryInfC{$C$}
+\AxiomC{$B$}
+\noLine
+\UnaryInfC{$\vdots$}
+\noLine
+\UnaryInfC{$C$}
+\TrinaryInfC{$C$}
+\end{prooftree}
+\end{center}
+C'è però un problema: scritta così, la regola ha fra le premesse $A\vee B$, ma anche $A$ e $B$ separatamente -- e noi non sappiamo quale delle due sia vera. Ci serve una tecnica nuova, lo \textbf{scarico delle ipotesi}: assumiamo temporaneamente $A$ e $B$, a patto di eliminarle dalle premesse una volta raggiunta la conclusione. È esattamente il ragionamento dell'esempio, dove per concludere ci basta sapere che il colpevole è uno dei due, senza sapere chi. Segnaliamo le ipotesi scaricate fra parentesi quadre:
+
+\parhead{Disgiunzione, eliminazione ($\vee$E).}
+\begin{center}
+\begin{prooftree}
+\AxiomC{$\alpha\vee\beta$}
+\AxiomC{$[\alpha]$}
+\noLine
+\UnaryInfC{$\vdots$}
+\noLine
+\UnaryInfC{$\gamma$}
+\AxiomC{$[\beta]$}
+\noLine
+\UnaryInfC{$\vdots$}
+\noLine
+\UnaryInfC{$\gamma$}
+\rlabel{$\vee$E}
+\TrinaryInfC{$\gamma$}
+\end{prooftree}
+\end{center}
+
+Lo scarico delle ipotesi è uno strumento fondamentale, ed è anche il primo vero scoglio della deduzione naturale. Padroneggiarlo richiede due cose distinte. La prima è capirne il significato logico: perché un'ipotesi assunta temporaneamente non compaia più fra le premesse, e perché questo non invalidi la deduzione. La seconda è di natura pratica: riconoscere quando conviene assumere un'ipotesi e, soprattutto, capire \emph{che cosa} va scaricato e \emph{a quale punto} della deduzione. Il primo livello si raggiunge rileggendo con attenzione; il secondo solo con l'esercizio, e serve farne molti prima che il meccanismo diventi naturale.
+
+Dotati di questo strumento, riportiamo tutte le altre regole di inferenza che compongono la deduzione naturale di Gentzen.
+
+\parhead{Disgiunzione, introduzione ($\vee$I).}
+\[
+\dfrac{\alpha}{\alpha\vee\beta}
+\qquad\qquad
+\dfrac{\beta}{\alpha\vee\beta}
+\]
+Se una formula vale, vale anche la sua disgiunzione con una qualunque altra: perché $\alpha\vee\beta$ sia vera basta che lo sia uno dei due disgiunti.
+
+\emph{Anna è bionda. Posso dedurre che Anna è bionda o Marco è biondo.}
+
+\emph{Nevica. Posso dedurre che piove o nevica.}
+
+\parhead{Falso, introduzione ($\bot$I).}
+\[
+\dfrac{\alpha \qquad \neg\alpha}{\bot}
+\]
+Se abbiamo sia una formula sia la sua negazione, siamo di fronte ad una contraddizione: otteniamo $\bot$.
+
+\emph{Anna è bionda. Anna non è bionda. Le due affermazioni non possono stare insieme: è una contraddizione.}
+
+\emph{Alle otto Marco era a casa. Alle otto Marco non era a casa. Di nuovo, una contraddizione.}
+
+\parhead{Falso, eliminazione ($\bot$E).}
+\[
+\dfrac{\bot}{\alpha}
+\]
+Dal falso segue qualunque formula. Se le premesse di una deduzione sono contraddittorie, da esse \textit{si può dedurre tutto}.
+
+\emph{Questa dispensa è facile. Quindi io sono Einstein.}
+
+\emph{Il treno è partito e il treno non è partito. Quindi la luna è fatta di formaggio.}
+
+\parhead{Vero, introduzione ($\top$I).}
+\[
+\dfrac{}{\top}
+\]
+Il simbolo $\top$ si può scrivere in qualunque punto di una deduzione, senza bisogno di premesse: è vero in ogni mondo possibile.
+
+\parhead{Negazione, introduzione ($\neg$I).}
+\begin{center}
+\begin{prooftree}
+\AxiomC{$[\alpha]$}
+\noLine
+\UnaryInfC{$\vdots$}
+\noLine
+\UnaryInfC{$\bot$}
+\rlabel{$\neg$I}
+\UnaryInfC{$\neg\alpha$}
+\end{prooftree}
+\end{center}
+Se assumendo $\alpha$ arriviamo a una contraddizione, $\alpha$ va rifiutata: scarichiamo l'ipotesi e concludiamo $\neg\alpha$.
+
+\emph{Supponiamo che Marco sia a casa. Allora la sua auto sarebbe in garage, ma non c'è. Quindi Marco non è a casa.}
+
+\emph{Supponiamo che Anna abbia vinto la gara. Ma la gara l'ha vinta Giulia. Quindi Anna non ha vinto.}
+
+\parhead{Negazione, eliminazione ($\neg$E).}
+\begin{center}
+\begin{prooftree}
+\AxiomC{$[\neg\alpha]$}
+\noLine
+\UnaryInfC{$\vdots$}
+\noLine
+\UnaryInfC{$\bot$}
+\rlabel{$\neg$E}
+\UnaryInfC{$\alpha$}
+\end{prooftree}
+\end{center}
+Simmetricamente, se assumendo $\neg\alpha$ arriviamo a una contraddizione, concludiamo $\alpha$. È il principio delle dimostrazioni \emph{per assurdo}: per dimostrare $\alpha$ si assume il contrario e si cerca una contraddizione.
+
+\emph{Supponiamo che Marco non abbia la chiave. Allora non potrebbe aprire la porta, ma l'ha aperta. Quindi Marco ha la chiave.}
+
+\emph{Supponiamo che il treno non sia passato. Allora ci sarebbe gente sul binario, ma il binario è vuoto. Quindi il treno è passato.}
+
+\parhead{Implicazione, introduzione ($\to$I).}
+\begin{center}
+\begin{prooftree}
+\AxiomC{$[\alpha]$}
+\noLine
+\UnaryInfC{$\vdots$}
+\noLine
+\UnaryInfC{$\beta$}
+\rlabel{$\to$I}
+\UnaryInfC{$\alpha\to\beta$}
+\end{prooftree}
+\end{center}
+Se assumendo $\alpha$ riusciamo a dedurre $\beta$, concludiamo $\alpha\to\beta$ scaricando $\alpha$. È il modo in cui si dimostra un'implicazione: si assume l'ipotesi e da questa si ricava la tesi.
+
+\emph{Supponiamo di essere a Roma. Allora siamo in Italia. Quindi: se siamo a Roma, siamo in Italia.}
+
+\emph{Supponiamo che oggi sia sabato. Allora domani è domenica. Quindi: se oggi è sabato, domani è domenica.}
+
+\parhead{Implicazione, eliminazione ($\to$E).}
+\graffito{Il nome completo è \emph{modus ponendo ponens}, ossia \emph{il modo che, ponendo, pone}: si afferma l'antecedente e questo afferma il conseguente. I nomi latini di queste regole risalgono alla logica scolastica medievale, che sistematizzò gli schemi di ragionamento già studiati dagli stoici.}
+\[
+\dfrac{\alpha \qquad \alpha\to\beta}{\beta}
+\]
+Da un'implicazione e dal suo antecedente si ottiene il conseguente.
+È la regola nota come \emph{modus ponens}, il modo più comune di far avanzare una dimostrazione.
+
+\emph{Se piove, la partita salta. Oggi piove, quindi la partita salta.}
+
+\emph{Se siamo a Roma, siamo in Italia. Siamo a Roma, quindi siamo in Italia.}
+
+Per compattezza, riportiamo tutte le regole in un'unica tabella.
+
+\noindent\makebox[\textwidth]{%
+\renewcommand{\arraystretch}{2.0}
+\setlength{\tabcolsep}{8pt}
+\arrayrulecolor{black!55}
+\begin{tabular}{r|c|c|c|c|c|c}
+\toprule
+\rowcolor{boxbg}
+& $\top,\ \bot$ & $\neg$ & $\wedge$ & $\vee$ & $\to$ & $\leftrightarrow$ \\
+\midrule
+\cellcolor{boxbg}\textbf{Introduzione} &
+$\dfrac{}{\top}$ \ $\dfrac{\alpha \ \ \neg\alpha}{\bot}$ &
+\pfc{\AXC{$[\alpha]$}\noLine\UIC{$\vdots$}\noLine\UIC{$\bot$}\UIC{$\neg\alpha$}\DisplayProof} &
+$\dfrac{\alpha \ \ \beta}{\alpha\wedge\beta}$ &
+$\dfrac{\alpha}{\alpha\vee\beta}$ \ $\dfrac{\beta}{\alpha\vee\beta}$ &
+\pfc{\AXC{$[\alpha]$}\noLine\UIC{$\vdots$}\noLine\UIC{$\beta$}\UIC{$\alpha\to\beta$}\DisplayProof} &
+$\dfrac{\alpha\to\beta \ \ \beta\to\alpha}{\alpha\leftrightarrow\beta}$ \\
+\midrule
+\cellcolor{boxbg}\textbf{Eliminazione} &
+$\dfrac{\bot}{\alpha}$ &
+\pfc{\AXC{$[\neg\alpha]$}\noLine\UIC{$\vdots$}\noLine\UIC{$\bot$}\UIC{$\alpha$}\DisplayProof} &
+$\dfrac{\alpha\wedge\beta}{\alpha}$ \ $\dfrac{\alpha\wedge\beta}{\beta}$ &
+\pfc{\AXC{$\alpha\vee\beta$}\AXC{$[\alpha]$}\noLine\UIC{$\vdots$}\noLine\UIC{$\gamma$}\AXC{$[\beta]$}\noLine\UIC{$\vdots$}\noLine\UIC{$\gamma$}\TIC{$\gamma$}\DisplayProof} &
+$\dfrac{\alpha \ \ \alpha\to\beta}{\beta}$ &
+$\dfrac{\alpha\leftrightarrow\beta \ \ \alpha}{\beta}$ \ $\dfrac{\alpha\leftrightarrow\beta \ \ \beta}{\alpha}$ \\
+\bottomrule
+\arrayrulecolor{black}
+\end{tabular}}
+
+\subsection*{Deduzione naturale - esercizi svolti}
+
+\begin{esercizio}
+Dimostriamo $p\wedge q \Deduce q\wedge p$.\\
+
+\textit{Quali connettivi \textbf{eliminare} dalle premesse?} 
+
+Il $\wedge$ della premessa, con $\wedge$E: ne ricaviamo sia $p$ sia $q$.\\
+
+\textit{Quali connettivi \textbf{introdurre}?} 
+
+Il $\wedge$ della conclusione, con \andI, mettendo i congiunti nell'ordine richiesto.\\
+
+\begin{center}
+\begin{prooftree}
+\AxiomC{$p\wedge q$}
+\rlabel{$\wedge$E}
+\UnaryInfC{$q$}
+\AxiomC{$p\wedge q$}
+\rlabel{$\wedge$E}
+\UnaryInfC{$p$}
+\rlabel{\andI}
+\BinaryInfC{$q\wedge p$}
+\end{prooftree}
+\end{center}
+\bigskip
+La premessa compare due volte fra le foglie: \textbf{una premessa si può usare tutte le volte che serve.}
+\end{esercizio}
+
+\begin{esercizio}
+Dimostriamo $p\wedge q \Deduce p\vee r$.\\
+
+\textit{Quali connettivi \textbf{eliminare} dalle premesse?} 
+
+Il $\wedge$, con $\wedge$E, per ottenere $p$.\\
+
+\textit{Quali connettivi \textbf{introdurre}?} 
+
+Il $\vee$ della conclusione, con $\vee$I.\\
+
+\textit{Da dove viene $r$?} 
+
+Da nessuna parte, e non serve: $\vee$I permette di aggiungere come secondo disgiunto una formula \textbf{qualunque}. Per la verità della disgiunzione basta che sia vero $p$.\\
+
+\begin{center}
+\begin{prooftree}
+\AxiomC{$p\wedge q$}
+\rlabel{$\wedge$E}
+\UnaryInfC{$p$}
+\rlabel{$\vee$I}
+\UnaryInfC{$p\vee r$}
+\end{prooftree}
+\end{center}
+\bigskip
+La formula $q$ non viene mai usata: \textbf{una deduzione non è tenuta a sfruttare tutto ciò che le premesse contengono}.
+\end{esercizio}
+
+\begin{esercizio}
+Dimostriamo $p,\ q,\ (p\wedge q)\to r \Deduce r$.\\
+
+\textit{Quali connettivi \textbf{eliminare} dalle premesse?} 
+
+Il $\to$ della terza premessa, con $\to$E.\\
+
+\textit{Cosa ci serve per applicare $\to$E?} 
+
+L'antecedente, \textbf{esattamente com'è scritto}: $p\wedge q$. Avere $p$ e $q$ separati non basta, perché $\to$E non guarda dentro l'antecedente. Prima costruiamo $p\wedge q$ con \andI, poi applichiamo $\to$E.\\
+
+\begin{center}
+\begin{prooftree}
+\AxiomC{$p$}
+\AxiomC{$q$}
+\rlabel{\andI}
+\BinaryInfC{$p\wedge q$}
+\AxiomC{$(p\wedge q)\to r$}
+\rlabel{$\to$E}
+\BinaryInfC{$r$}
+\end{prooftree}
+\end{center}
+\bigskip
+Qui un'introduzione precede un'eliminazione: a volte, per smontare una premessa, bisogna prima costruire il pezzo che la regola richiede.
+\end{esercizio}
+
+\begin{esercizio}
+Dimostriamo $p\wedge q,\ p\to r,\ q\to s \Deduce r\wedge s$.\\
+
+Per costruire una deduzione spesso conviene partire dalla conclusione e procedere \emph{all'indietro}: quale regola la produce? Di cosa ho bisogno per applicarla? Si ripete la domanda sui nuovi obiettivi, fino ad arrivare alle premesse.\\
+
+In questo caso nessuna introduzione è possibile finché non abbiamo $r$ e $s$: prima scomponiamo tutte le premesse, e solo alla fine ricomponiamo.\\
+
+\begin{center}
+\begin{prooftree}
+\AxiomC{$p\wedge q$}
+\rlabel{$\wedge$E}
+\UnaryInfC{$p$}
+\AxiomC{$p\to r$}
+\rlabel{$\to$E}
+\BinaryInfC{$r$}
+\AxiomC{$p\wedge q$}
+\rlabel{$\wedge$E}
+\UnaryInfC{$q$}
+\AxiomC{$q\to s$}
+\rlabel{$\to$E}
+\BinaryInfC{$s$}
+\rlabel{\andI}
+\BinaryInfC{$r\wedge s$}
+\end{prooftree}
+\end{center}
+\bigskip
+
+Il risultato è spesso un albero come questo: \textbf{le eliminazioni in alto}, che scompongono le premesse, e \textbf{le introduzioni in basso}, che costruiscono la conclusione. \emph{Smontare, e poi rimontare}.
+\end{esercizio}
+
+\begin{esercizio}
+Dimostriamo $p\wedge\neg q,\ p\to q \Deduce r$.\\
+
+\textit{Quali connettivi \textbf{introdurre}?} 
+
+Nessuno: la conclusione $r$ è atomica.\\
+
+\textit{Come otteniamo $r$?} 
+
+La formula $r$ non compare in nessuna premessa, quindi nessuna eliminazione può produrla. L'unica regola che produce una formula qualunque è $\bot$E: ci serve $\bot$, cioè una contraddizione fra le premesse.\\
+
+\textit{Dove sta la contraddizione?} 
+
+Con $\wedge$E otteniamo $\neg q$ dalla prima premessa; con $\wedge$E e $\to$E otteniamo $q$. Le due insieme danno $\bot$ con $\bot$I.\\
+
+\begin{center}
+\begin{prooftree}
+\AxiomC{$p\wedge\neg q$}
+\rlabel{$\wedge$E}
+\UnaryInfC{$\neg q$}
+\AxiomC{$p\wedge\neg q$}
+\rlabel{$\wedge$E}
+\UnaryInfC{$p$}
+\AxiomC{$p\to q$}
+\rlabel{$\to$E}
+\BinaryInfC{$q$}
+\rlabel{$\bot$I}
+\BinaryInfC{$\bot$}
+\rlabel{$\bot$E}
+\UnaryInfC{$r$}
+\end{prooftree}
+\end{center}
+\bigskip
+Al posto di $r$ avremmo potuto dedurre qualunque formula: \textbf{da premesse contraddittorie si deduce tutto.}
+\end{esercizio}
+
+\parhead{Come impostare uno scarico.}
+La decisione di usare uno scarico si prende presto, già quando osserviamo i connettivi della conclusione.
+
+Se la conclusione è un'implicazione $\alpha\to\beta$, e non la troviamo già pronta dentro una premessa, quasi sempre conviene usare $\to$I: è \textbf{la strada naturale}. Anche la formula da assumere è già decisa, perché la regola scarica il suo antecedente, e solo quello. Assumiamo quindi $\alpha$, intera, e puntiamo a $\beta$.
+
+Lo stesso vale per $\vee$E. Se dobbiamo sfruttare una premessa $\alpha\vee\beta$, le ipotesi da assumere sono i due disgiunti: $\alpha$ in un ramo, $\beta$ nell'altro. In entrambi i rami dobbiamo arrivare alla stessa conclusione.
+
+Gli scarichi legati alla negazione sono i più difficili da vedere, ma seguono la stessa logica: sappiamo dove vogliamo arrivare, e quasi sempre \textbf{assumiamo l'opposto}. Per ottenere $\neg\alpha$ assumiamo $\alpha$ e cerchiamo $\bot$, con $\neg$I. Per ottenere $\alpha$ quando nessun'altra strada funziona assumiamo $\neg\alpha$ e cerchiamo $\bot$, con $\neg$E. Se la negazione si applica a una formula composta, come in $\neg(p\wedge q)$, assumiamo la formula \emph{intera}, $p\wedge q$, senza spezzarla nei suoi pezzi.
+
+\begin{esercizio}
+Dimostriamo $p \Deduce q\to(p\wedge q)$.\\
+
+\textit{Quali connettivi \textbf{eliminare} dalle premesse?} 
+
+Nessuno: la premessa $p$ è già atomica.\\
+
+\textit{Quali connettivi \textbf{introdurre}?} 
+
+Un $\to$ e un $\wedge$.\\
+
+\textit{Quale dei due per primo?} 
+
+Il più interno nella conclusione, cioè $\wedge$: costruiamo prima $p\wedge q$, e solo alla fine l'implicazione.\\
+
+\textit{Cosa ci manca per applicare $\wedge$I?} 
+
+La formula $q$, che non abbiamo fra le premesse: la assumiamo, e la scaricheremo con $\to$I.\\
+
+\begin{center}
+\begin{prooftree}
+\AxiomC{$p$}
+\AxiomC{$[q]$}
+\rlabel{\andI}
+\BinaryInfC{$p\wedge q$}
+\rlabel{$\to$I}
+\UnaryInfC{$q\to(p\wedge q)$}
+\end{prooftree}
+\end{center}
+\end{esercizio}
+
+\begin{esercizio}
+Dimostriamo $p\to q,\ \neg q \Deduce \neg p$, regola nota come \emph{modus tollens}.\\
+
+\textit{Quali connettivi \textbf{eliminare} dalle premesse?} 
+
+Il $\to$ della prima premessa, con $\to$E. Ci servirebbe però $p$, che non abbiamo.\\
+
+\textit{Quali connettivi \textbf{introdurre}?} 
+
+Il $\neg$ della conclusione, con $\neg$I: assumiamo $p$ e cerchiamo una contraddizione. L'ipotesi assunta è proprio la formula che mancava per $\to$E.\\
+
+\textit{Dove sta la contraddizione?} 
+
+Da $p$ e dalla prima premessa otteniamo $q$; insieme a $\neg q$ questo dà $\bot$.\\
+
+\begin{center}
+\begin{prooftree}
+\AxiomC{$\neg q$}
+\AxiomC{$[p]^1$}
+\AxiomC{$p\to q$}
+\rlabel{$\to$E}
+\BinaryInfC{$q$}
+\rlabel{$\bot$I}
+\BinaryInfC{$\bot$}
+\rlabel{$\neg$I$^1$}
+\UnaryInfC{$\neg p$}
+\end{prooftree}
+\end{center}
+\end{esercizio}
+
+\begin{esercizio}
+Dimostriamo $p\to(q\to r) \Deduce (p\wedge q)\to r$.\\
+
+\textit{Quali connettivi \textbf{eliminare} dalle premesse?} 
+
+I due $\to$ della premessa, uno dopo l'altro con $\to$E.\\
+
+\textit{Quali connettivi \textbf{introdurre}?} 
+
+Il $\to$ della conclusione, con $\to$I. Il $\wedge$, invece, \textbf{non va introdotto}.\\
+
+\textit{Perché no?} 
+
+\emph{Le regole con scarico hanno una forma rigida:} non si scarica ciò che si vuole, ma esattamente ciò che la regola prevede. Se vogliamo introdurre un'implicazione, \textbf{l'unica mossa possibile è assumere il suo antecedente}, perché non esiste altro modo di costruirla. Qui l'antecedente è $p\wedge q$, e lo assumiamo intero.\\
+
+\textit{Cosa ci serve per applicare la premessa?} 
+
+Prima $p$, per ottenere $q\to r$; poi $q$, per ottenere $r$. Entrambe si ricavano dall'ipotesi assunta $p\wedge q$ con $\wedge$E.\\
+
+\begin{center}
+\begin{prooftree}
+\AxiomC{$[p\wedge q]^1$}
+\rlabel{$\wedge$E}
+\UnaryInfC{$p$}
+\AxiomC{$p\to(q\to r)$}
+\rlabel{$\to$E}
+\BinaryInfC{$q\to r$}
+\AxiomC{$[p\wedge q]^1$}
+\rlabel{$\wedge$E}
+\UnaryInfC{$q$}
+\rlabel{$\to$E}
+\BinaryInfC{$r$}
+\rlabel{$\to$I$^1$}
+\UnaryInfC{$(p\wedge q)\to r$}
+\end{prooftree}
+\end{center}
+\bigskip
+L'ipotesi $p\wedge q$ compare due volte fra le foglie, ma è una sola ipotesi, assunta una volta e usata in due punti: lo stesso apice $1$ segnala che entrambe le occorrenze vengono scaricate dalla stessa applicazione di $\to$I. Tutte le occorrenze vengono scaricate insieme.
+\end{esercizio}
+
+\begin{esercizio}
+Dimostriamo $\neg\beta\to\neg\alpha \Deduce \alpha\to\beta$, regola nota come \emph{contrapposizione}.\\
+
+\textit{Quali connettivi \textbf{eliminare} dalle premesse?} 
+
+Il $\to$ della premessa, con $\to$E.\\
+
+\textit{Quali connettivi \textbf{introdurre}?} 
+
+Il $\to$ della conclusione, con $\to$I: assumiamo $\alpha$ e puntiamo a $\beta$.\\
+
+\textit{Come otteniamo $\beta$?} 
+
+$\beta$ non si ricava eliminando un connettivo: l'unica premessa ci dà, al più, $\neg\alpha$. Procediamo per assurdo con $\neg$E: assumiamo $\neg\beta$ e cerchiamo una contraddizione.\\
+
+\textit{Dove sta la contraddizione?} 
+
+Da $\neg\beta$ e dalla premessa otteniamo $\neg\alpha$; insieme ad $\alpha$, che avevamo già assunto, questo dà $\bot$.\\
+
+\begin{center}
+\begin{prooftree}
+\AxiomC{$[\neg\beta]^1$}
+\AxiomC{$\neg\beta\to\neg\alpha$}
+\rlabel{$\to$E}
+\BinaryInfC{$\neg\alpha$}
+\AxiomC{$[\alpha]^2$}
+\rlabel{$\bot$I}
+\BinaryInfC{$\bot$}
+\rlabel{$\neg$E$^1$}
+\UnaryInfC{$\beta$}
+\rlabel{$\to$I$^2$}
+\UnaryInfC{$\alpha\to\beta$}
+\end{prooftree}
+\end{center}
+
+Qui gli scarichi sono due e avvengono in momenti diversi. Per tenerli distinti numeriamo ogni ipotesi scaricata e riportiamo lo stesso numero sulla regola che la scarica: $[\neg\beta]^1$ con $\neg$E$^1$, $[\alpha]^2$ con $\to$I$^2$. Gli apici non hanno significato logico e non sono obbligatori, ma con più scarichi sono indispensabili per non perdere il filo.
+\end{esercizio}
+
+\subsection*{Regole derivate}
+
+Alcune deduzioni ricorrono così spesso che conviene dargli un nome. Non sono regole nuove: ognuna si ottiene componendo le regole di base, e per questo si dicono \emph{derivate}. Non sono mai necessarie, ma possono essere usate come scorciatoie.
+
+\graffito{Il \emph{modus ponens} (\emph{il modo che pone}) non compare qui perché lo conosciamo già: è la regola $\to$E.}
+
+\parhead{Modus [tollendo] tollens.}
+\[
+\dfrac{\alpha\to\beta \qquad \neg\beta}{\neg\alpha}
+\]
+\emph{modo che toglie con l'aver tolto}: si nega il conseguente e si ottiene la negazione dell'antecedente. Se $\alpha$ porta a $\beta$, e $\beta$ è falsa, allora $\alpha$ è falsa.
+
+\parhead{Modus tollendo ponens.}
+\[
+\dfrac{\alpha\vee\beta \qquad \neg\alpha}{\beta}
+\qquad\qquad
+\dfrac{\alpha\vee\beta \qquad \neg\beta}{\alpha}
+\]
+\emph{Il modo che, togliendo, pone}: si toglie un disgiunto e questo pone l'altro. È noto anche come \emph{sillogismo disgiuntivo}, perché una delle premesse è una disgiunzione.
+
+\emph{È zuppa o pan bagnato. Se non è zuppa è pan bagnato.}
+
+\parhead{Sillogismo ipotetico.}
+\[
+\dfrac{\alpha\to\beta \qquad \beta\to\gamma}{\alpha\to\gamma}
+\]
+Le implicazioni si concatenano: se $\alpha$ porta a $\beta$ e $\beta$ porta a $\gamma$, allora $\alpha$ porta a $\gamma$.
+
+\parhead{Doppia negazione.}
+\[
+\dfrac{\neg\neg\alpha}{\alpha}
+\]
+Negare due volte equivale ad affermare.
+
+\begin{esercizio}[Regole derivate]
+Dimostra ciascuna delle regole derivate appena viste usando soltanto le regole di base della deduzione naturale. Per ognuna, chiediti prima quali connettivi eliminare, quali introdurre, e se serve assumere un'ipotesi da scaricare.
+\end{esercizio}
+
+\section{Correttezza e completezza}
+\label{sec:correttezza-completezza}
+
+Abbiamo ora due strumenti distinti per stabilire che una formula segue da altre.
+
+Il primo è \emph{semantico}: $\Gamma \Modello \beta$ significa che in ogni mondo possibile in cui valgono le premesse vale anche la conclusione. Per verificarlo costruiamo una tavola di verità e controlliamo tutte le righe. È un metodo che guarda i \emph{significati}.
+
+Il secondo è \emph{sintattico}: $\Gamma \Deduce \beta$ significa che esiste un albero di deduzione che dalle premesse arriva alla conclusione. Per verificarlo applichiamo le regole, senza mai chiederci se le formule siano vere o false. È un metodo che guarda soltanto le \emph{forme}.
+
+I due metodi sono indipendenti l'uno dall'altro: nulla, finora, ci garantisce che diano le stesse risposte. E questo dovrebbe preoccuparci, perché due domande restano aperte.
+
+\parhead{Le deduzioni possono sbagliare?} Potrebbe esistere una deduzione formalmente impeccabile --- ogni passo giustificato da una regola --- che però parte da premesse vere e arriva a una conclusione falsa? Se fosse possibile, il nostro sistema di regole sarebbe inutilizzabile: potremmo ``dimostrare'' cose false.
+
+\parhead{Esistono verità indimostrabili?} Potrebbe esistere una conseguenza semantica $\Gamma \Modello \beta$ --- vera in ogni mondo possibile in cui valgono le premesse --- per la quale nessun albero di deduzione esiste? Se fosse possibile, il sistema non sarebbe sbagliato, ma \emph{incompleto}: ci sarebbero verità fuori dalla sua portata.
+
+Le due domande sono ben distinte, e la loro risposta non è affatto ovvia. La prima riguarda la \emph{correttezza} del sistema, la seconda la sua \emph{completezza}. Per la logica proposizionale la risposta è la migliore possibile: le deduzioni sono sempre corrette, e ogni conseguenza semantica è deducibile.
+\graffito{Dimostriamo il teorema per \emph{induzione}: verifichiamo la tesi sugli alberi più piccoli possibili, e mostriamo poi che ogni regola la trasmette dalle premesse alla conclusione. Come in una fila di tessere del domino, questo basta a coprire alberi di qualunque altezza.}
+\begin{teorema}[Correttezza]\label{teo:correttezza}
+Per ogni insieme di formule $\Gamma$ e ogni formula $\beta$,
+\[
+\Gamma \Deduce \beta \quad \Longrightarrow \quad \Gamma \Modello \beta.
+\]
+\end{teorema}
+
+\begin{dimostrazione}
+L'idea è che \textbf{ogni singola regola preserva la verità}: se le sue premesse sono vere in un mondo possibile, lo è anche la sua conclusione. Se questo vale per ogni regola, allora vale per un albero intero, per quante regole contenga. La dimostrazione completa, per induzione sul numero di regole applicate, è nella \cref{app:dim-proposizionale}.
+\end{dimostrazione}
+
+\begin{teorema}[Completezza]\label{teo:completezza}
+Per ogni insieme di formule $\Gamma$ e ogni formula $\beta$,
+\[
+\Gamma \Modello \beta \quad \Longrightarrow \quad \Gamma \Deduce \beta.
+\]
+\end{teorema}
+
+Non dimostriamo questo teorema: servirebbe costruire un mondo possibile a partire dalla sola informazione che un certo albero di deduzione non esiste, e per farlo occorrono strumenti insiemistici che non abbiamo ancora.
+
+Preso insieme alla correttezza, il teorema dice che $\Deduce$ e $\Modello$ sono lo stesso rapporto:
+\[
+\Gamma \Deduce \beta \quad \Longleftrightarrow \quad \Gamma \Modello \beta.
+\]
+Nessuna deduzione mente. Nessuna verità sfugge alle regole. Possiamo quindi scegliere ogni volta il metodo più comodo.
+
+\parhead{Un po' di storia.} La completezza della logica proposizionale fu dimostrata da Emil Post nel 1921, in un periodo in cui questi risultati avevano un'importanza che andava oltre la logica. Proprio in quegli anni David Hilbert stava formulando un programma di ricerca ambizioso: ridurre tutta la matematica a un sistema di regole formali, e dimostrare che quel sistema è coerente --- non porta a contraddizioni --- e completo --- dimostra tutto ciò che è vero. Il teorema di Post sembrava un incoraggiamento, anche se riguarda una cosa diversa: dice che le \emph{regole della logica} bastano a dedurre ogni conseguenza semantica, non che gli \emph{assiomi} di una teoria matematica bastino a dimostrare ogni verità. Come vedremo nel prossimo capitolo, la differenza è decisiva, e il programma di Hilbert andò incontro a limiti insuperabili.
+
+\section{Esercizi}
+\label{sec:esercizi-logica-prop}
+
+\begin{esercizio}[Traduzione in formule]
+Traduci in formule di PL i seguenti enunciati, isolando le proposizioni atomiche e introducendo una variabile per ciascuna. Negli ultimi esercizi si tratta di argomentazioni: traduci separatamente ciascuna premessa e la conclusione.
+\begin{enumerate}
+  \item Piove e fa freddo.
+  \item Non è vero che Anna è in ritardo.
+  \item Se studio, supero l'esame.
+  \item Un numero è pari se e solo se è divisibile per $2$.
+  \item Se piove e non ho l'ombrello, mi bagno.
+  \item Non è vero che Anna e Marco sono entrambi colpevoli.
+  \item Marco viene alla festa solo se ci viene anche Anna. Ma Anna non ci viene, dunque non ci viene nemmeno Marco.
+  \item Se il server è sovraccarico, il sito rallenta e gli utenti abbandonano il carrello. Se gli utenti abbandonano il carrello, le vendite calano. Il server è sovraccarico. Dunque le vendite calano.
+  \item O la biblioteca resta aperta il sabato, oppure gli studenti studiano a casa. Se la biblioteca resta aperta il sabato, il comune deve pagare gli straordinari. Il comune paga gli straordinari solo se il bilancio è in attivo. Il bilancio non è in attivo. Dunque gli studenti studiano a casa.
+  \item Se il farmaco viene autorizzato senza ulteriori test, allora o i tempi di cura si accorciano, o si corre un rischio sanitario. Se i tempi di cura si accorciano, l'epidemia rallenta. Se si corre un rischio sanitario, la fiducia nelle istituzioni diminuisce e le vaccinazioni calano. Il farmaco viene autorizzato senza ulteriori test. Dunque o l'epidemia rallenta, o le vaccinazioni calano.
+  \item Se Bianchi non era in casa quella sera, allora o mente o il portiere si sbaglia. Se il portiere non si sbaglia, allora Bianchi non era in casa quella sera e la porta era già forzata prima di mezzanotte. Se la porta era forzata prima di mezzanotte, allora Bianchi mente. Dunque Bianchi mente.
+  \item Se si costruiscono rifugi atomici, altri paesi si sentiranno in pericolo e il nostro popolo sentirà un falso senso di sicurezza. Se altri paesi si sentiranno in pericolo, potranno scatenare una guerra preventiva. Se il nostro popolo sentirà un falso senso di sicurezza, si impegnerà di meno per il mantenimento della pace. Se non si costruiscono rifugi atomici, si corre il rischio di enormi perdite in caso di guerra. Perciò o gli altri paesi iniziano una guerra preventiva e il nostro popolo si impegna di meno per il mantenimento della pace, oppure corriamo il rischio di perdite terribili in caso di guerra.
+  \item O prendiamo in seria considerazione il riciclaggio, oppure saremo seppelliti dai rifiuti. Se inceneriamo i rifiuti soltanto quando la nostra salute è minacciata, allora non prendiamo il riciclaggio in seria considerazione. Se le nostre discariche si stanno saturando, allora, se inceneriamo i rifiuti, produrremo ceneri tossiche. Se produciamo ceneri tossiche, la nostra salute è minacciata. Le nostre discariche si stanno saturando. Dunque saremo seppelliti dai rifiuti.
+\end{enumerate}
+\end{esercizio}
+
+\begin{esercizio}[Alberi di formazione]
+Per ciascuna delle seguenti successioni di simboli, costruisci l'albero di formazione per stabilire se è una formula ben formata; se non lo è, indica dove la costruzione si blocca.
+\begin{enumerate}
+  \item $\neg p$
+  \item $p\wedge q$
+  \item $p\wedge\vee q$
+  \item $\neg\neg p\to q$
+  \item $p\to q\vee r$
+  \item $(p\leftrightarrow q)\wedge\neg r$
+  \item $p\vee q\to\neg r\wedge$
+  \item $((p\to q)\wedge(q\to r))\to(p\to s)$
+  \item $\neg(p\vee(q\wedge(r\to\neg s)))\leftrightarrow\top$
+  \item $(p\leftrightarrow\neg(q\wedge r))\to\neg(s\vee\neg(p\wedge\bot))$
+\end{enumerate}
+\end{esercizio}
+
+\begin{esercizio}[Soddisfacibilità, tautologie, contraddizioni]
+Per ciascuna delle seguenti formule, stabilisci con una tavola di verità se è soddisfacibile, se è una tautologia, se è una contraddizione.
+\begin{enumerate}
+  \item $p\vee\neg p$
+  \item $p\wedge\neg p$
+  \item $p\to p$
+  \item $\bot\to p$
+  \item $\neg(p\to\neg p)$
+  \item $(p\to\neg p)\leftrightarrow\neg p$
+  \item $(\neg p\vee q)\leftrightarrow(q\to p)$
+  \item $(p\to(q\to r))\leftrightarrow(p\wedge q\to r)$
+  \item $p\to((q\to r)\to((p\to q)\to(p\to r)))$
+  \item $((p\to q)\to p)\to p$
+\end{enumerate}
+\end{esercizio}
+
+\begin{esercizio}[Equivalenza logica]
+Stabilisci, costruendo le tavole di verità, se le formule di ciascuna coppia sono logicamente equivalenti.
+\begin{enumerate}
+  \item $\neg(p\wedge q)$, \qquad $\neg p\vee\neg q$
+  \item $p\to q$, \qquad $\neg q\to\neg p$
+  \item $p\to q$, \qquad $\neg p\vee q$
+  \item $\neg(p\to q)$, \qquad $p\wedge\neg q$
+  \item $p\leftrightarrow q$, \qquad $(p\wedge q)\vee(\neg p\wedge\neg q)$
+\end{enumerate}
+\end{esercizio}
+
+\begin{esercizio}[Equivalenze notevoli per via sintattica]
+Dimostra le equivalenze della \Cref{prop:equivalenze-notevoli} per via sintattica, ognuna sia da destra verso sinistra che viceversa. Per quelle che coinvolgono $\top$ ti servirà la regola $\top$I.
+\end{esercizio}
+
+\begin{esercizio}[Deduzione naturale]
+Dimostra i seguenti enunciati costruendo un albero di deduzione.
+\begin{enumerate}
+  \item $p\wedge(q\wedge r) \Deduce (p\wedge q)\wedge r$ \hfill \textit{senza scarico}
+  \item $p,\ p\to q \Deduce p\wedge q$ \hfill \textit{senza scarico}
+  \item $p,\ p\to q,\ q\to r \Deduce r$ \hfill \textit{senza scarico}
+  \item $p\wedge(p\to q) \Deduce q\vee r$ \hfill \textit{senza scarico}
+  \item $p,\ q\to r,\ p\to q \Deduce p\wedge r$ \hfill \textit{senza scarico}
+  \item $p\to(q\to r),\ p,\ q \Deduce r$ \hfill \textit{senza scarico}
+  \item $p,\ (p\vee q)\to r \Deduce r$ \hfill \textit{senza scarico}
+  \item $p\wedge q,\ (p\vee r)\to s \Deduce s\wedge q$ \hfill \textit{senza scarico}
+  \item $p,\ \neg p \Deduce q$ \hfill \textit{senza scarico}
+  \item $p,\ q,\ p\to\neg q \Deduce r\wedge s$ \hfill \textit{senza scarico}
+  \item $p\to q,\ q\to r \Deduce p\to r$ \hfill \textit{con scarico}
+  \item $p\wedge q\to r \Deduce p\to(q\to r)$ \hfill \textit{con scarico}
+  \item $p\to q \Deduce (p\wedge r)\to(q\wedge r)$ \hfill \textit{con scarico}
+  \item $p\to(q\to r) \Deduce q\to(p\to r)$ \hfill \textit{con scarico}
+  \item $\neg(p\vee q) \Deduce \neg p$ \hfill \textit{con scarico}
+  \item $p\to q \Deduce \neg q\to\neg p$ \hfill \textit{con scarico}
+  \item $\Deduce p\to\neg\neg p$ \hfill \textit{con scarico}
+  \item $p\vee q \Deduce q\vee p$ \hfill \textit{con scarico}
+  \item $p\to r,\ q\to r \Deduce (p\vee q)\to r$ \hfill \textit{con scarico}
+  \item $p\vee q,\ \neg p \Deduce q$ \hfill \textit{con scarico}
+  \item $\neg p\wedge\neg q \Deduce \neg(p\vee q)$ \hfill \textit{con scarico}
+  \item $\Deduce (p\to q)\wedge(p\to\neg q)\to\neg p$ \hfill \textit{con scarico}
+  \item $\Deduce p\vee\neg p$ \hfill \textit{con scarico}
+  \item $\neg(p\wedge q) \Deduce \neg p\vee\neg q$ \hfill \textit{con scarico}
+\end{enumerate}
+\end{esercizio}

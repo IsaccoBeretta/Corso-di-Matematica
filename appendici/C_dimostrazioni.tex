@@ -1,0 +1,332 @@
+% ============================================================
+%  Appendice C -- Dimostrazioni ulteriori
+%  Le dimostrazioni più lunghe o più tecniche dei capitoli.
+%  Nel testo resta l'idea, qui i dettagli.
+% ============================================================
+\chapter{Dimostrazioni ulteriori}
+\label{app:dimostrazioni}
+
+Questa appendice raccoglie le dimostrazioni più lunghe o più tecniche dei capitoli. Nel testo ne resta l'idea; qui si trovano tutti i passaggi. Ogni dimostrazione è preceduta dal suo enunciato.
+
+% ============================================================
+\section{Dimostrazioni del capitolo~\ref{cap:logica-proposizionale}}
+\label{app:dim-proposizionale}
+% ============================================================
+
+\subsection*{\texorpdfstring{\Cref{teo:correttezza} (Correttezza)}{Teorema (Correttezza)}}
+
+\begin{quote}\itshape
+Per ogni insieme di formule $\Gamma$ e ogni formula $\beta$,
+\[
+\Gamma \Deduce \beta \quad \Longrightarrow \quad \Gamma \Modello \beta.
+\]
+\end{quote}
+
+\begin{dimostrazione}
+L'idea è che \textbf{ogni singola regola preserva la verità}: se le sue premesse sono vere in un mondo possibile, lo è anche la sua conclusione. Se questo vale per ogni regola, allora vale per un albero intero, per quante regole contenga.
+
+Procediamo per induzione sul numero di regole applicate nella deduzione, e mostriamo che \emph{per ogni} insieme di premesse $\Gamma$ e \emph{per ogni} modello $v$ di $\Gamma$ si ha $v(\beta) = 1$. Il ``per ogni $\Gamma$'' è essenziale: nelle regole con scarico applicheremo l'ipotesi induttiva a un insieme di premesse più grande di $\Gamma$.
+
+\medskip
+\noindent\emph{Caso base.} La deduzione non applica alcuna regola: l'albero è la sola formula $\beta$, che deve allora essere una premessa, $\beta \in \Gamma$. Poiché $v$ è un modello di $\Gamma$, si ha $v(\beta) = 1$.
+
+\medskip
+\noindent\emph{Passo induttivo.} La deduzione applica almeno una regola. Consideriamo l'\textbf{ultima} regola applicata, quella che produce $\beta$: i suoi rami sono deduzioni più corte, per le quali possiamo assumere la tesi. Distinguiamo secondo la regola.
+
+\medskip
+\noindent$\wedge$I. La conclusione è $\beta = \alpha_1\wedge\alpha_2$, ottenuta da due deduzioni più corte di $\alpha_1$ e $\alpha_2$. Per ipotesi induttiva $v(\alpha_1) = v(\alpha_2) = 1$, dunque $v(\alpha_1\wedge\alpha_2) = 1$ per il \Cref{teo:estensione-valutazione}.
+
+\medskip
+\noindent$\to$E. La conclusione è $\beta$, ottenuta da deduzioni più corte di $\alpha$ e $\alpha\to\beta$. Per ipotesi induttiva $v(\alpha) = 1$ e $v(\alpha\to\beta) = 1$. Se fosse $v(\beta) = 0$, avremmo $v(\alpha\to\beta) = 0$: dunque $v(\beta) = 1$.
+
+\medskip
+\noindent$\to$I. La conclusione è $\beta = \alpha_1\to\alpha_2$, ottenuta da una deduzione più corta di $\alpha_2$ che ha fra le premesse anche l'ipotesi scaricata $\alpha_1$. Qui l'ipotesi induttiva riguarda l'insieme $\Gamma\cup\{\alpha_1\}$, non $\Gamma$: distinguiamo due casi.
+\begin{itemize}
+  \item Se $v(\alpha_1) = 0$, allora $v(\alpha_1\to\alpha_2) = 1$ qualunque sia $v(\alpha_2)$, e non c'è altro da verificare.
+  \item Se $v(\alpha_1) = 1$, allora $v$ è un modello di $\Gamma\cup\{\alpha_1\}$, e l'ipotesi induttiva dà $v(\alpha_2) = 1$; dunque $v(\alpha_1\to\alpha_2) = 1$.
+\end{itemize}
+In entrambi i casi $v(\beta) = 1$.
+
+\medskip
+\noindent Le regole rimanenti si trattano allo stesso modo: quelle senza scarico con una verifica diretta sulla tavola di verità del connettivo ($\top$I è immediata, perché $v(\top)=1$), quelle con scarico ($\neg$I, $\neg$E, $\vee$E) distinguendo i casi sul valore dell'ipotesi assunta, come per $\to$I.
+\end{dimostrazione}
+
+\begin{osservazione}
+Il punto delicato della dimostrazione sono le regole con scarico. Nelle altre l'ipotesi induttiva si applica direttamente; qui il ramo su cui vogliamo applicarla ha una premessa in più --- l'ipotesi assunta --- che non appartiene a $\Gamma$. Il caso $v(\alpha_1)=0$ serve esattamente a coprire i mondi possibili in cui quell'ipotesi è falsa, e in cui quindi non possiamo dire nulla sul ramo: nel caso di $\to$I, è la convenzione sul valore dell'implicazione con antecedente falso a salvarci.
+\end{osservazione}
+
+
+% ============================================================
+\section{Dimostrazioni del capitolo~\ref{cap:naturali}}
+\label{app:dim-naturali}
+% ============================================================
+
+\subsection*{\texorpdfstring{\Cref{teo:proprieta-naturali} (Proprietà di somma e prodotto)}{Teorema (Proprietà di somma e prodotto)}}
+
+\begin{quote}\itshape
+Le proprietà della tabella del \cref{teo:proprieta-naturali} valgono per ogni scelta di $x,y,z\in\mathbb{N}$.
+\end{quote}
+
+\begin{dimostrazione}
+Dimostriamo prima la commutatività e l’associatività della somma, poi la distributività. Procedendo, potremo usare in ciascuna dimostrazione le proprietà stabilite nelle precedenti.
+
+Procediamo per induzione: verifichiamo il caso $0$
+(\emph{base}) e mostriamo che, se la proprietà vale per
+un numero, vale anche per il suo successore (\emph{passo}).
+Abbreviamo con I.I. l'\emph{ipotesi induttiva}.
+Il metodo è trattato estesamente
+nell'Appendice~\ref{app:tecniche_di_dimostrazione}.
+
+\begin{description}[style=nextline,leftmargin=1.5em,itemsep=10pt]
+
+\item[Commutatività della somma]
+
+Servono due identità ausiliarie, entrambe per induzione su $y$.
+
+La prima è $0+y=y$:
+\[
+0+0=0,\qquad
+0+s(y)=s(0+y)\overset{\text{I.I.}}{=}s(y).
+\]
+
+La seconda è $s(x)+y=s(x+y)$:
+\[
+s(x)+0=s(x)=s(x+0),
+\]
+\[
+s(x)+s(y)
+=s(s(x)+y)
+\overset{\text{I.I.}}{=}s(s(x+y))
+=s(x+s(y)).
+\]
+
+Ora dimostriamo $x+y=y+x$ per induzione su $y$.
+
+\emph{Base:}
+\[
+x+0=x=0+x.
+\]
+
+\emph{Passo:}
+\[
+x+s(y)
+=s(x+y)
+\overset{\text{I.I.}}{=}s(y+x)
+=s(y)+x.
+\]
+
+\item[Associatività della somma]
+Per induzione su $z$.
+
+\emph{Base:}
+\[
+(x+y)+0=x+y=x+(y+0).
+\]
+
+\emph{Passo:}
+\[
+(x+y)+s(z)
+=s((x+y)+z)
+\overset{\text{I.I.}}{=}s(x+(y+z))
+=x+(y+s(z)).
+\]
+
+\item[Elementi neutri e assorbenti]
+$x+0=x$ e $x\cdot 0=0$ sono gli assiomi S1 e M1.
+Inoltre, poiché $1=s(0)$,
+\[
+x\cdot 1=x\cdot 0+x=0+x=x.
+\]
+
+\item[Distributività]
+Per induzione su $z$.
+
+\emph{Base:}
+\[
+x\cdot(y+0)=x\cdot y=x\cdot y+x\cdot 0.
+\]
+
+\emph{Passo:}
+\begin{align*}
+x\cdot(y+s(z))
+&=x\cdot s(y+z)\\
+&=x\cdot(y+z)+x\\
+&\overset{\text{I.I.}}{=}(x\cdot y+x\cdot z)+x\\
+&=x\cdot y+(x\cdot z+x)\\
+&=x\cdot y+x\cdot s(z).
+\end{align*}
+La penultima uguaglianza usa l'associatività della somma,
+già dimostrata.  Omettiamo le dimostrazioni della commutatività e
+dell'associatività del prodotto: si ottengono con ragionamenti per induzione analoghi.
+
+\end{description}
+\end{dimostrazione}
+
+
+\subsection*{\texorpdfstring{\Cref{prop:ordine-totale} (totalità)}{Proposizione (totalità)}}
+
+\begin{quote}\itshape
+$\le$ è una relazione d'ordine totale su $\mathbb{N}$.
+\end{quote}
+
+\begin{dimostrazione}
+Dimostriamo per induzione su $x$ che, per ogni $y$, vale $x\le y$ oppure $y\le x$.
+
+\emph{Base.} $0+y=y$, quindi $0\le y$.
+
+\emph{Passo.} Supponiamo la tesi vera per $x$, e sia $y\in\mathbb{N}$. Per ipotesi induttiva vale $y\le x$ oppure $x\le y$. Nel secondo caso $x+n=y$, e per il \cref{lem:predecessore} si ha $n=0$ oppure $n=s(m)$. Ci sono quindi tre casi.
+\begin{itemize}
+  \item $y+m=x$. Allora $y+s(m)=s(y+m)=s(x)$, quindi $y\le s(x)$.
+  \item $x+0=y$. Allora $y=x$ e $y+1=s(x)$, quindi $y\le s(x)$.
+  \item $x+s(m)=y$. Allora $y=x+(1+m)=(x+1)+m=s(x)+m$, quindi $s(x)\le y$.
+\end{itemize}
+In ogni caso $s(x)\le y$ oppure $y\le s(x)$.
+\end{dimostrazione}
+
+
+% ============================================================
+\section{Dimostrazioni del capitolo~\ref{cap:interi}}
+\label{app:dim-interi}
+% ============================================================
+
+\subsection*{\texorpdfstring{\Cref{prop:cardinalita-sottoinsieme} (La parte è più piccola del tutto (insiemi finiti))}{Proposizione (La parte è più piccola del tutto (insiemi finiti))}}
+
+\begin{quote}\itshape
+Se $A$ ha cardinalità finita e $B\subset A$, allora $|B|<|A|$.
+\end{quote}
+
+\begin{dimostrazione}
+Per induzione sulla cardinalità di $A$.
+Se $|A|=0$, non ci sono sottoinsiemi propri.
+
+Supponiamo che la tesi valga per gli insiemi di cardinalità $n$,
+e sia $|A|=n+1$. Poiché $B\subset A$, scegliamo
+$a\in A\setminus B$. Numeriamo gli elementi di $A$ mettendo
+$a$ per ultimo: togliendolo, resta un insieme $C$ di cardinalità $n$
+che contiene $B$.
+
+Se $B=C$, allora $|B|=n$; altrimenti, per ipotesi induttiva,
+$B$ ha cardinalità finita e $|B|<n$.
+In entrambi i casi $|B|<n+1=|A|$.
+\end{dimostrazione}
+
+
+\subsection*{\texorpdfstring{\Cref{cor:zk-numerabile}}{Corollario}}
+
+\begin{quote}\itshape
+Per ogni $k\ge 1$, $|\mathbb{Z}^k|=\aleph_0$.
+\end{quote}
+
+\begin{dimostrazione}
+Per induzione su $k$. Per $k=1$ è il \cref{teo:naturali-interi}. Supponiamo $|\mathbb{Z}^k|=\aleph_0$, e scriviamo $\mathbb{Z}^{k+1}=\mathbb{Z}^k\times\mathbb{Z}$. Per ipotesi esiste una biiezione
+\[
+g:\mathbb{Z}^k\to\mathbb{Z},
+\]
+che a ogni elemento di $\mathbb{Z}^k$ associa un intero:
+\[
+u\in\mathbb{Z}^k\;\longmapsto\;g(u)\in\mathbb{Z}.
+\]
+Usandola sulla prima componente, ogni elemento di $\mathbb{Z}^k\times\mathbb{Z}$ diventa una coppia di interi:
+\[
+(u,x)\;\longmapsto\;\bigl(g(u),\,x\bigr)\in\mathbb{Z}\times\mathbb{Z}.
+\]
+Questa funzione è biiettiva, perché $g$ lo è. Le coppie di interi si mettono in fila con la spirale. Seguendo la spirale, quindi, mettiamo in fila anche gli elementi di $\mathbb{Z}^{k+1}$: $|\mathbb{Z}^{k+1}|=\aleph_0$.
+\end{dimostrazione}
+
+
+% ============================================================
+\section{Dimostrazioni del capitolo~\ref{cap:razionali}}
+\label{app:dim-razionali}
+% ============================================================
+
+\subsection*{\texorpdfstring{\Cref{prop:razionali-periodo-nove} (Il periodo 9)}{Proposizione (Il periodo 9)}}
+
+\begin{quote}\itshape
+La procedura non produce mai una rappresentazione con periodo $9$. Una scrittura con periodo $9$ ha la stessa frazione generatrice di una scrittura finita. In particolare
+\[
+G\bigl(0{,}\overline9\bigr)=1.
+\]
+\end{quote}
+
+\begin{dimostrazione}
+Supponiamo che nella rappresentazione di $x$, dopo la cifra $c_k$, vengano solo cifre $9$, e che $c_k$ sia l'ultima cifra diversa da $9$. Confrontiamo $x$ con il decimale $y$ che si ottiene aumentando di $1$ la cifra $c_k$ e cancellando i $9$:
+\begin{align*}
+D(x)&=c_0{,}c_1\ldots c_{k-1}\,c_k\,999\ldots\\
+y&=c_0{,}c_1\ldots c_{k-1}\,(c_k+1)
+\end{align*}
+Cioè $y=x^{(k)}+\frac1{10^k}$, e per la \cref{prop:razionali-troncamento} $x<y$.
+
+I troncamenti successivi aggiungono solo cifre $9$, e ognuno sta sotto $y$ di una quantità dieci volte più piccola del precedente:
+\[
+x^{(k+1)}=y-\frac1{10^{k+1}},
+\qquad
+x^{(k+2)}=y-\frac1{10^{k+2}},
+\qquad\ldots\qquad
+x^{(n)}=y-\frac1{10^n}.
+\]
+
+Poiché $x<y$, la distanza $d=y-x$ è un razionale positivo. Scegliamo $n>k$ così grande che
+\[
+\frac1{10^n}<d.
+\]
+Un tale $n$ esiste: se $d=\frac pq$ con $p,q>0$, basta che $10^n$ sia maggiore di $q$, perché allora $\frac1{10^n}<\frac1q\le\frac pq$. Per questo $n$
+\[
+x^{(n)}=y-\frac1{10^n}>y-d=x.
+\]
+Il troncamento $x^{(n)}$ supera $x$, mentre per la \cref{prop:razionali-troncamento} nessun troncamento supera $x$. È impossibile.
+
+Per la seconda parte basta il calcolo già visto: $G\bigl(0{,}\overline9\bigr)=\frac99=1=G\bigl(1{,}\overline0\bigr)$.
+\end{dimostrazione}
+
+
+\subsection*{\texorpdfstring{\Cref{teo:razionali-decimali} (Razionali e rappresentazioni periodiche)}{Teorema (Razionali e rappresentazioni periodiche)}}
+
+\begin{quote}\itshape
+La funzione $D$ è una corrispondenza biunivoca fra i razionali non negativi e le rappresentazioni decimali periodiche con periodo diverso da $9$, e la sua inversa è $G$:
+\begin{align*}
+G\bigl(D(x)\bigr)&=x&&\text{per ogni razionale }x\ge0,\\
+D\bigl(G(d)\bigr)&=d&&\text{per ogni rappresentazione }d\text{ con periodo diverso da }9.
+\end{align*}
+\end{quote}
+
+\begin{dimostrazione}
+\begin{description}[style=nextline,leftmargin=1.5em,itemsep=10pt]
+  \item[$D$ va nelle scritture giuste] Per il \cref{teo:razionali-periodico} e la \cref{prop:razionali-periodo-nove}, per ogni razionale $x\ge0$ la rappresentazione $D(x)$ è periodica, con periodo diverso da $9$.
+
+  \item[Prima uguaglianza] $G\bigl(D(x)\bigr)=x$ è il \cref{teo:razionali-generatrice}. In particolare razionali diversi hanno rappresentazioni diverse.
+
+  \item[Leggere le cifre] Per la seconda uguaglianza ci serve un'osservazione. Sia $z\ge0$ un razionale, scritto come frazione con denominatore $b$, e supponiamo che per un certo $k$
+  \[
+  10^k\cdot z=N+t,
+  \qquad\text{con $N$ naturale e }0\le t<1.
+  \]
+  Per la \cref{prop:razionali-troncamento} vale anche $10^k\cdot z=10^k\cdot z^{(k)}+\frac{r_k}b$, con $10^k\cdot z^{(k)}$ naturale e $0\le\frac{r_k}b<1$. Per l'unicità della parte intera (\cref{prop:razionali-parte-intera}) le due scritture coincidono:
+  \[
+  10^k\cdot z^{(k)}=N,
+  \qquad\qquad
+  \frac{r_k}b=t.
+  \]
+  Quindi le cifre di $z$ fino alla $k$-esima sono quelle di $N$. Dopo di esse resta da scrivere $t$, e la procedura prosegue con le cifre di $t$, perché ogni passo dipende soltanto da ciò che resta da scrivere.
+
+  \item[Il periodo] Sia $d=c_0{,}\antiper{a_1\ldots a_h}\per{\overline{p_1\ldots p_m}}$ con periodo diverso da $9$. Chiamiamo $P$ l'intero che si scrive $\per{p_1\ldots p_m}$, e poniamo
+  \[
+  y=\frac{P}{10^m-1}.
+  \]
+  \textbf{Qui serve che il periodo non sia $9$}: le cifre $p_1,\ldots,p_m$ non sono tutte $9$, quindi $P<10^m-1$, e $0\le y<1$. Inoltre
+  \[
+  10^m\cdot y=\frac{P\cdot10^m}{10^m-1}=\frac{P\cdot(10^m-1)+P}{10^m-1}=P+y.
+  \]
+  Per l'osservazione con $k=m$, le prime $m$ cifre di $y$ sono $\per{p_1\ldots p_m}$, e dopo di esse resta da scrivere di nuovo $y$. Le cifre si ripetono, quindi $D(y)=0{,}\per{\overline{p_1\ldots p_m}}$.
+
+  \item[Tutto il numero] Sia $g=G(d)$, e siano $A$ e $B$ gli interi della \cref{def:razionali-generatrice}. Poiché $B$ si ottiene da $A$ aggiungendo in fondo le cifre del periodo, $B=A\cdot10^m+P$, e quindi
+  \[
+  10^h\cdot g=\frac{B-A}{10^m-1}=\frac{A\cdot(10^m-1)+P}{10^m-1}=A+y.
+  \]
+  Per l'osservazione con $k=h$, le cifre di $g$ fino alla $h$-esima sono quelle di $A$, cioè $c_0{,}\antiper{a_1\ldots a_h}$. Dopo di esse resta da scrivere $y$, le cui cifre sono il periodo ripetuto. Quindi
+  \[
+  D\bigl(G(d)\bigr)=D(g)=c_0{,}\antiper{a_1\ldots a_h}\per{\overline{p_1\ldots p_m}}=d.
+  \]
+\end{description}
+\end{dimostrazione}
+
+

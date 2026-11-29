@@ -1,0 +1,944 @@
+\Egg{$=\{\emptyset,\{\emptyset\},\{\emptyset,\{\emptyset\}\}\}$}
+\chapter{Teoria degli insiemi}
+\label{cap:insiemi}
+
+% ============================================================
+\section{Teoria naive e paradossi}
+\label{sec:insiemi-naive}
+% ============================================================
+
+Nel capitolo precedente abbiamo usato gli insiemi senza mai definirli. Il dominio di una struttura è un
+insieme, una relazione è un insieme di coppie, una segnatura è una terna di insiemi di simboli. Era una
+scelta obbligata, perché senza quelle parole la semantica non si può formulare; ma era anche un debito, ed è
+venuto il momento di saldarlo.
+
+\subsection*{La teoria naive}
+
+L'idea di insieme che abbiamo usato finora, e che usa chiunque faccia matematica, è quella di Georg Cantor,
+che fra il 1874 e il 1897 la trasformò da nozione intuitiva in una teoria vera e propria. Un insieme è una
+collezione di oggetti, detti \textbf{elementi}; 
+scriviamo
+\[
+x \in A
+\]
+per dire che $x$ \textbf{appartiene} ad $A$, o che è un elemento di $A$, e
+\[
+x \notin A,
+\]
+abbreviazione di $\neg(x \in A)$, per dire che non gli appartiene.
+
+\begin{principio}[Estensionalità]
+Due insiemi sono uguali se e solo se hanno gli stessi elementi:
+\[
+A = B \iff \forall x\,(x \in A \leftrightarrow x \in B).
+\]
+\end{principio}
+
+Nient'altro conta: non l'ordine in cui elenchiamo gli elementi, non quante volte li ripetiamo, non il modo in cui li abbiamo descritti.
+
+L'estensionalità chiede che ogni elemento di $A$ stia in $B$ \emph{e} viceversa. Se chiediamo solo la prima
+metà otteniamo una relazione più debole.
+
+\begin{definizione}
+Un insieme $A$ è \emph{sottoinsieme} di un insieme $B$, o \emph{è contenuto} in $B$, se ogni elemento di $A$
+appartiene a $B$; scriviamo
+\[
+A\subseteq B \iff \forall x\,(x\in A \to x\in B).
+\]
+\end{definizione}
+
+\begin{esempio}
+$\{1,2\}\subseteq\{1,2,3\}$, perché $1$ e $2$ appartengono entrambi a $\{1,2,3\}$. Invece
+$\{1,4\}\not\subseteq\{1,2,3\}$, perché $4\notin\{1,2,3\}$.
+\end{esempio}
+\begin{proposizione}\label{prop:doppia-inclusione}
+Due insiemi $A$ e $B$ sono uguali se e solo se ciascuno è contenuto nell'altro:
+\[
+A=B \iff A\subseteq B \land B\subseteq A.
+\]
+\end{proposizione}
+
+\begin{dimostrazione}
+\begin{align*}
+A=B &\iff \forall x\,(x\in A\leftrightarrow x\in B)\\
+    &\iff \forall x\,\bigl((x\in A\to x\in B)\land(x\in B\to x\in A)\bigr)\\
+    &\iff \forall x\,(x\in A\to x\in B)\land\forall x\,(x\in B\to x\in A)\\
+    &\iff A\subseteq B\land B\subseteq A.
+\end{align*}
+\end{dimostrazione}
+
+Estensionalità e inclusione dicono come confrontare due insiemi, ma non quali insiemi esistano. La risposta
+più semplice è che ogni proprietà determini un insieme, quello degli oggetti che la possiedono.
+
+\begin{principio}[Comprensione]
+Per ogni formula $\alpha(x)$ esiste l'insieme
+\[
+\{x : \alpha(x)\}
+\]
+i cui elementi sono tutti e soli gli oggetti che rendono vera $\alpha$.
+\end{principio}
+
+La teoria che assume questo principio si chiama \textbf{naive} (in italiano \textit{ingenua}), perché lo
+accetta senza discuterlo, come una cosa ovvia. Alla fine dell'Ottocento la teoria degli insiemi stava
+diventando il terreno comune su cui appoggiare tutta la matematica.
+
+\begin{esempio}
+\[
+P = \{x : \relazione{Pari}(x)\}
+\]
+L'insieme dei numeri pari.
+\[
+B = \{x : \relazione{Umano}(x) \land \relazione{Biondo}(x)\}
+\]
+L'insieme delle persone bionde. La proprietà può essere composta con i connettivi, come una formula
+qualsiasi.
+\[
+Q = \{x : \relazione{Quadrilatero}(x) \land \relazione{LatiUguali}(x)\}
+\]
+L'insieme dei rombi. Lo stesso insieme si può descrivere con proprietà diverse: $\{x : \relazione{Rombo}(x)\}$
+è lo stesso insieme, perché ha gli stessi elementi.
+\end{esempio}
+
+\subsection*{Definizione estensiva e intensiva di insieme}
+
+Un insieme si può descrivere in due modi.
+\begin{itemize}
+  \item In forma \textbf{estensiva}, elencandone gli elementi fra parentesi graffe:
+  \[
+  \{0,2,4,6,8\}.
+  \]
+  \item In forma \textbf{intensiva}, indicando una proprietà che hanno tutti e soli i suoi elementi:
+  \[
+  \{x : \relazione{Pari}(x)\land x<10\}.
+  \]
+\end{itemize}
+Per estensionalità le due scritture indicano lo stesso insieme, perché hanno gli stessi elementi. La forma
+estensiva richiede di conoscere gli elementi uno per uno; la forma intensiva si può usare anche quando sono
+infiniti, come in $\{x : \relazione{Pari}(x)\}$.
+
+\subsection*{Insiemi di insiemi}
+
+Nulla, nel principio di comprensione, limita la natura degli elementi: \textit{un insieme può avere come
+elementi altri insiemi}.
+
+\begin{esempio}
+In un computer, una cartella contiene file e altre cartelle. E ciascuna di quelle cartelle contiene a sua
+volta file e cartelle, senza che nulla imponga a quale profondità fermarsi.
+\end{esempio}
+
+Lo stesso vale per gli insiemi: si può formare l'insieme degli insiemi di numeri, o l'insieme di tutti gli
+insiemi finiti, e poi ricominciare da capo trattando questi come oggetti fra gli altri.
+
+Un insieme può dunque comparire a sinistra di $\in$, non solo a destra, e ha senso chiedersi, di due insiemi
+qualsiasi, se il primo appartenga al secondo. Nulla vieta allora di porre la domanda nel caso in cui i due
+insiemi coincidano, e chiedersi \textit{se un insieme appartenga a sé stesso}.
+
+\begin{esempio}[Insiemi che appartengono a sé stessi]
+Quasi sempre un insieme non appartiene a sé stesso: l'insieme dei numeri pari non è un numero pari, l'insieme
+delle classi di una scuola non è una classe. Ci sono però eccezioni.
+
+L'insieme $U$ di tutti gli insiemi è un insieme, quindi soddisfa la proprietà che lo definisce:
+\[
+U \in U.
+\]
+
+L'insieme $N$ di tutti gli oggetti che non sono numeri non è un numero, dunque è uno di quegli oggetti:
+\[
+N \in N.
+\]
+\end{esempio}
+
+\subsection*{Il paradosso di Russell}
+
+Nel 1901 Bertrand Russell osservò che la domanda appena posta, applicata al principio di comprensione,
+porta a una contraddizione.
+
+Consideriamo l'insieme degli insiemi che non appartengono a sé stessi:
+\[
+R = \{x : x \notin x\}
+\]
+La proprietà è lecita e la scrittura è quella di tutti gli altri insiemi visti finora. Chiediamoci se $R$
+appartiene a sé stesso.
+\begin{itemize}
+  \item Se $R \in R$, allora $R$ soddisfa la proprietà che definisce $R$, cioè $R \notin R$.
+  \item Se $R \notin R$, allora $R$ soddisfa la proprietà che definisce $R$, e quindi $R \in R$.
+\end{itemize}
+Entrambe le risposte si contraddicono, e non ce ne sono altre: per il principio di bivalenza, $R \in R$ è
+vera o falsa. La teoria naive è dunque incoerente, e in una teoria incoerente si dimostra qualunque cosa.
+
+\begin{osservazione}[Il paradosso del barbiere]
+Il paradosso non dipende dall'infinito né da proprietà esotiche: la stessa contraddizione si costruisce in
+linguaggio naturale. In un villaggio il barbiere rade tutti e soli gli uomini che non si radono da sé. Chi
+rade il barbiere?
+\begin{itemize}
+  \item Se il barbiere si rade da sé, allora non rientra fra quelli che lui rade, dunque non si rade da sé.
+  \item Se il barbiere non si rade da sé, allora rientra fra quelli che lui rade, dunque si rade da sé.
+\end{itemize}
+Il ragionamento è lo stesso di prima, con ``radere'' al posto di $\in$. C'è però una differenza: nessuno si
+sente costretto ad ammettere che un barbiere del genere esista, e la conclusione naturale è che \emph{un
+barbiere così non può esistere}. Vedremo fra poco che, con gli assiomi giusti, la stessa sorte tocca a $R$.
+\end{osservazione}
+
+\subsection*{La separazione}
+
+La contraddizione nasce dal principio di comprensione: una proprietà, da sola, basta a generare un insieme.
+La soluzione consiste nel rinunciare a questo e nel permettere soltanto di \textbf{selezionare elementi da
+un insieme già dato}.
+
+\begin{principio}[Separazione]
+Per ogni insieme $A$ e ogni formula $\alpha(x)$ esiste l'insieme
+\[
+\{x \in A : \alpha(x)\}
+\]
+degli elementi di $A$ che soddisfano $\alpha$. In simboli:
+\[
+\forall A\,\exists B\,\forall x\,\bigl(x\in B \leftrightarrow (x\in A \land \alpha(x))\bigr).
+\]
+\end{principio}
+
+La condizione $x \in A$ è essenziale: la proprietà non crea un insieme dal nulla, ma ritaglia un
+sottoinsieme di un insieme esistente.
+
+\subsection*{La teoria di Zermelo--Fraenkel}
+
+La separazione è uno degli assiomi della teoria di \textbf{Zermelo--Fraenkel} (ZF), formulata da Ernst
+Zermelo nel 1908 e completata da Abraham Fraenkel e Thoralf Skolem nel 1922. Invece di dire che cosa sia un
+insieme, ZF elenca le proprietà che gli insiemi devono avere, scritte come formule della logica del
+prim'ordine.
+
+Il linguaggio della teoria degli insiemi è il linguaggio del prim'ordine generato dalla segnatura
+\[
+S = \{\in\}.
+\]
+
+\begin{definizione}[Assiomi di ZF]
+La teoria \emph{ZF} è formata dagli assiomi seguenti.
+\begin{description}[style=nextline,leftmargin=1.5em,itemsep=10pt]
+  \item[Estensionalità] $\forall x\,\forall y\,\bigl(\forall z\,(z\in x\leftrightarrow z\in y)\to x=y\bigr)$\\
+  Due insiemi con gli stessi elementi sono uguali.
+  \item[Insieme vuoto ($\emptyset$)] $\exists x\,\forall y\,(y\notin x)$\\
+  Esiste un insieme privo di elementi.
+  \item[Parti] $\forall x\,\exists y\,\forall z\,(z\in y\leftrightarrow z\subseteq x)$\\
+  I sottoinsiemi di un insieme formano un insieme.
+  \item[Separazione] $\forall x\,\exists y\,\forall z\,\bigl(z\in y\leftrightarrow (z\in x\land\alpha(z))\bigr)$\\
+  Gli elementi di un insieme che soddisfano $\alpha$ formano un insieme.
+  \item[Sostituzione] $\forall x\,\exists y\,\forall z\,\bigl(z\in y\leftrightarrow\exists w\,(w\in x\land z=f(w))\bigr)$\\
+  Se $f$ è una funzione, le immagini $f(w)$ degli elementi di un insieme formano un insieme.
+  \item[Unione] $\forall x\,\exists y\,\forall z\,\bigl(z\in y\leftrightarrow\exists w\,(w\in x\land z\in w)\bigr)$\\
+  Gli elementi degli elementi di un insieme formano un insieme.
+  \item[Regolarità] $\forall x\,\bigl(x\neq\emptyset\to\exists y\,(y\in x\land\forall z\,(z\in y\to z\notin x))\bigr)$\\
+  Ogni insieme non vuoto $x$ ha un elemento $y$ che non ha elementi in comune con $x$.
+  \item[Infinito] $\exists x\,\bigl(\emptyset\in x\land\forall y\,(y\in x\to y\cup\{y\}\in x)\bigr)$\\
+  Esiste un insieme che contiene $\emptyset$, $\{\emptyset\}$, $\{\emptyset,\{\emptyset\}\}$, e così via.
+\end{description}
+\end{definizione}
+
+Separazione e sostituzione sono \emph{schemi}: valgono per ogni formula $\alpha$ e per ogni funzione $f$.
+
+La teoria ZF può essere estesa con l'\textbf{assioma della scelta}, che afferma che, data una famiglia di
+insiemi non vuoti, esiste una funzione che associa a ciascuno di essi un suo elemento. Si ottiene così la
+teoria \textbf{ZFC} (Zermelo--Fraenkel con \textit{Choice}, scelta), su cui si fonda quasi tutta la matematica contemporanea. L'assioma garantisce che la scelta si possa fare senza dire come farla, e per questo è stato a lungo discusso. In questo corso non svilupperemo la teoria ZF in modo sistematico, perché la sua trattazione completa va
+oltre i nostri scopi. La useremo invece in modo naturale, di volta in volta, per ciò che ci serve.
+
+\subsection*{Il paradosso diventa un teorema}
+
+Con la separazione al posto della comprensione, il ragionamento di Russell non produce più
+un'incoerenza: diventa la dimostrazione di un teorema.
+
+\begin{teorema}\label{teo:no-universale}
+Non esiste l'insieme di tutti gli insiemi.
+\end{teorema}
+\begin{dimostrazione}
+Supponiamo per assurdo che esista l'insieme di tutti gli insiemi, e chiamiamolo $U$. Per separazione esiste
+l'insieme degli elementi di $U$ che non appartengono a sé stessi:
+\[
+R = \{x \in U : x \notin x\}
+\]
+Sostituendo $R$ al posto dell'oggetto generico otteniamo
+\[
+R \in R \leftrightarrow (R \in U \land R \notin R).
+\]
+Poiché $U$ contiene tutti gli insiemi, vale $R\in U$. La congiunzione $R\in U\land R\notin R$ equivale quindi
+a $R\notin R$, e la formula diventa
+\[
+R\in R \leftrightarrow R\notin R,
+\]
+cioè $p\leftrightarrow\neg p$, che è chiaramente falsa. L'ipotesi che $U$ esista è dunque assurda, e $U$ non esiste.
+\end{dimostrazione}
+
+\begin{proposizione}
+Nessun insieme appartiene a sé stesso.
+\end{proposizione}
+
+Segue dall'assioma di regolarità; omettiamo la dimostrazione.
+
+\begin{osservazione}[Convenzione]
+D'ora in poi ogni insieme definito da una proprietà si intende ritagliato da un insieme di partenza, detto
+\textbf{insieme ambiente}. Quando l'insieme ambiente $X$ è chiaro dal contesto lo lasciamo implicito, e scriviamo
+$\{x : \alpha(x)\}$ al posto di $\{x \in X : \alpha(x)\}$.
+\end{osservazione}
+
+% ============================================================
+\section{Conseguenze di ZF}
+\label{sec:conseguenze-zf}
+% ============================================================
+
+Gli assiomi di ZF garantiscono l'esistenza di alcuni insiemi e permettono di costruirne di nuovi a partire
+da insiemi già dati. In questa sezione introduciamo quelli che useremo più spesso, indicando per ciascuno
+l'assioma da cui proviene.
+
+\subsection*{Insieme vuoto}
+
+L'assioma dell'insieme vuoto garantisce che esista un insieme privo di elementi.
+
+\begin{definizione}
+L'\emph{insieme vuoto}, indicato con $\emptyset$, è l'insieme privo di elementi (per estensionalità ce n'è uno solo, perché due insiemi vuoti hanno gli stessi elementi):
+\[
+\forall x\,(x\notin\emptyset).
+\]
+\end{definizione}
+
+\begin{esempio}
+L'insieme $\{x : \relazione{Pari}(x)\land\relazione{Dispari}(x)\}$ è vuoto, perché nessun numero è
+contemporaneamente pari e dispari.
+
+Invece $\{\emptyset\}$ non è vuoto: ha un elemento, l'insieme vuoto. Quindi $\emptyset\neq\{\emptyset\}$.\\
+
+\begin{minipage}[c]{0.56\linewidth}
+Le \emph{matrioske} sono bambole russe di legno, cave e apribili, di grandezze diverse, fatte per essere
+inserite l'una dentro l'altra. La matrioska più piccola corrisponde a $\emptyset$. Se la chiudiamo dentro una
+matrioska più grande, quest'ultima non è vuota: contiene la matrioska piccola, ed è l'insieme $\{\emptyset\}$.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.4\linewidth}
+\centering
+\includegraphics[width=\linewidth]{img/Matryoshka.png}
+\end{minipage}
+\end{esempio}
+
+\begin{proposizione}
+L'insieme vuoto è sottoinsieme di ogni insieme: $\emptyset\subseteq A$.
+\end{proposizione}
+
+\begin{dimostrazione}
+Per ogni $x$ l'implicazione $x \in \emptyset \to x \in A$ ha antecedente falso, quindi è vera.
+\end{dimostrazione}
+
+\subsection*{Insieme delle parti}
+
+L'assioma delle parti garantisce che i sottoinsiemi di un insieme formino a loro volta un insieme.
+
+\begin{definizione}
+L'\emph{insieme delle parti} di $A$ è l'insieme dei suoi sottoinsiemi:
+\[
+\mathcal P(A)=\{B:B\subseteq A\}.
+\]
+\end{definizione}
+
+\begin{esempio}
+Se $A=\{1,2\}$, allora
+\[
+\mathcal P(A)=\bigl\{\emptyset,\ \{1\},\ \{2\},\ \{1,2\}\bigr\}.
+\]
+
+L'insieme delle parti si può applicare di nuovo al risultato. Per esempio, se prendiamo l'insieme vuoto come
+insieme di partenza:
+\begin{align*}
+\mathcal P(\emptyset) &= \{\emptyset\},\\
+\mathcal P(\mathcal P(\emptyset)) &= \bigl\{\emptyset,\ \{\emptyset\}\bigr\},\\
+\mathcal P(\mathcal P(\mathcal P(\emptyset))) &= \bigl\{\emptyset,\ \{\emptyset\},\ \{\{\emptyset\}\},\
+\{\emptyset,\{\emptyset\}\}\bigr\}.
+\end{align*}
+\end{esempio}
+
+\begin{proposizione}
+Se $A$ ha $n$ elementi, $\mathcal P(A)$ ne ha $2^n$.
+\end{proposizione}
+
+\begin{dimostrazione}
+Un sottoinsieme di $A$ è determinato decidendo, per ciascuno degli $n$ elementi, se includerlo o no. Ogni
+decisione ha due esiti ed è indipendente dalle altre, quindi i sottoinsiemi sono
+$2 \cdot 2 \cdots 2 = 2^n$.
+\end{dimostrazione}
+
+\subsection*{Un insieme infinito}
+
+Gli altri assiomi, partendo da insiemi finiti, producono soltanto insiemi finiti. L'assioma dell'infinito
+garantisce invece l'esistenza di un insieme con infiniti elementi.
+
+\begin{definizione}\label{def:insieme_induttivo}
+Un insieme $A$ è \emph{induttivo} se contiene $\emptyset$ e, con ogni suo elemento $y$, anche
+$y\cup\{y\}$, cioè l'insieme che ha per elementi gli elementi di $y$ e $y$ stesso:
+\[
+\emptyset\in A \land \forall y\,(y\in A\to y\cup\{y\}\in A).
+\]
+\end{definizione}
+
+L'assioma dell'infinito afferma che esiste un insieme induttivo.
+
+\begin{esempio}
+Un insieme induttivo contiene
+\[
+\emptyset,\quad \{\emptyset\},\quad \{\emptyset,\{\emptyset\}\},\quad
+\bigl\{\emptyset,\{\emptyset\},\{\emptyset,\{\emptyset\}\}\bigr\},\ \dots
+\]
+Questi insiemi sono tutti distinti: ognuno ha un elemento in più del precedente.
+\end{esempio}
+
+\begin{proposizione}
+Esiste un numero infinito di insiemi.
+\end{proposizione}
+
+\begin{dimostrazione}
+Gli insiemi $\emptyset$, $\{\emptyset\}$, $\{\emptyset,\{\emptyset\}\}$, \dots\ sono tutti distinti e sono in numero infinito. Gli insiemi esistenti comprendono almeno questi, quindi sono in numero infinito.
+\end{dimostrazione}
+
+\subsection*{Operazioni insiemistiche}
+
+L'assioma di unione, applicato all'insieme $\{A,B\}$ (che si ricava dagli altri assiomi), garantisce l'esistenza dell'unione di due insiemi: $A\cup B$ è l'insieme degli elementi degli elementi di $\{A,B\}$. Intersezione, differenza e complemento si ottengono invece per separazione, selezionando elementi da un insieme già dato.
+
+\begin{definizione}
+Dati due insiemi $A$ e $B$:
+\begin{itemize}
+  \item l'\emph{unione} è $A\cup B\coloneqq\{x : x\in A\lor x\in B\}$;
+  \item l'\emph{intersezione} è $A\cap B\coloneqq\{x : x\in A\land x\in B\}$;
+  \item la \emph{differenza} è $A\diff B\coloneqq\{x : x\in A\land x\notin B\}$;
+  \item se $A \subseteq \Uno$, dove $\Uno$ è un insieme ambiente fissato, il \emph{complemento} di $A$ rispetto a $\Uno$ è \[A^c\coloneqq\{x : x\in \Uno\land x\notin A\};\]
+  \item $A$ e $B$ sono \emph{disgiunti} se $A \cap B = \emptyset$.
+\end{itemize}
+\end{definizione}
+
+\begin{esempio}
+Siano $\Uno=\{0,1,\dots,9\}$, $A=\{0,1,2,3\}$ e $B=\{0,2,4,6\}$. Allora
+\[
+A\cup B=\{0,1,2,3,4,6\},\qquad A\cap B=\{0,2\},\qquad A\diff B=\{1,3\},
+\]
+\[
+A^c=\{4,5,6,7,8,9\}.
+\]
+Gli insiemi $\{1,3\}$ e $\{4,6\}$ sono disgiunti.
+\end{esempio}
+
+Il complemento ha senso solo rispetto a un insieme ambiente: per il \cref{teo:no-universale} non esiste un
+complemento assoluto.
+
+\section{Algebra degli insiemi}
+\label{sec:insiemi-algebra}
+
+Per il \cref{teo:no-universale} non esiste un insieme di tutti gli insiemi. In molti casi però è utile
+fissare un insieme che contenga tutti gli oggetti di cui ci stiamo occupando: è l'insieme ambiente della
+convenzione introdotta dopo il teorema, che chiamiamo \textbf{universo} e indichiamo con $\Uno$. La sua
+esistenza va giustificata di volta in volta con gli assiomi. Una volta fissato, le operazioni sui suoi
+sottoinsiemi producono ancora sottoinsiemi di $\Uno$, e possiamo eseguirle senza giustificare ogni volta
+l'esistenza del risultato.
+
+\begin{proposizione}[Algebra degli insiemi]\label{prop:algebra-insiemi}
+Le uguaglianze seguenti valgono per ogni scelta degli insiemi $A,B,C\subseteq\Uno$.
+\vspace{5pt}
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textsc{Nome} & \textsc{Uguaglianza}\\
+\midrule
+\multirow{2}{*}{Associatività}
+  & $(A\cap B)\cap C=A\cap(B\cap C)$\\[2pt]
+  & $(A\cup B)\cup C=A\cup(B\cup C)$\\[8pt]
+\multirow{2}{*}{Commutatività}
+  & $A\cap B=B\cap A$\\[2pt]
+  & $A\cup B=B\cup A$\\[8pt]
+\multirow{2}{*}{Elemento neutro}
+  & $A\cap\Uno=A$\\[2pt]
+  & $A\cup\emptyset=A$\\[8pt]
+\multirow{2}{*}{Idempotenza}
+  & $A\cap A=A$\\[2pt]
+  & $A\cup A=A$\\[8pt]
+\multirow{2}{*}{Assorbimento}
+  & $A\cap(A\cup B)=A$\\[2pt]
+  & $A\cup(A\cap B)=A$\\[8pt]
+\multirow{2}{*}{Distributività}
+  & $A\cap(B\cup C)=(A\cap B)\cup(A\cap C)$\\[2pt]
+  & $A\cup(B\cap C)=(A\cup B)\cap(A\cup C)$\\[8pt]
+\multirow{2}{*}{Dualità (De Morgan)}
+  & $(A\cap B)^c=A^c\cup B^c$\\[2pt]
+  & $(A\cup B)^c=A^c\cap B^c$\\[8pt]
+\multirow{2}{*}{Elemento assorbente}
+  & $A\cap\emptyset=\emptyset$\\[2pt]
+  & $A\cup\Uno=\Uno$\\[8pt]
+\multirow{2}{*}{Complemento}
+  & $A\cap A^c=\emptyset$\\[2pt]
+  & $A\cup A^c=\Uno$\\[8pt]
+Involuzione & $(A^c)^c=A$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{proposizione}
+
+\begin{dimostrazione}
+Dimostriamo l'involuzione. Per ogni $x\in\Uno$:
+\begin{align*}
+x \in (A^c)^c
+&\iff \neg(x \in A^c)\\
+&\iff \neg\neg(x \in A)\\
+&\iff x \in A.
+\end{align*}
+I primi due passaggi applicano la definizione di complemento, il terzo è l'involuzione proposizionale. Per
+estensionalità $(A^c)^c=A$. Le altre uguaglianze si dimostrano allo stesso modo.
+\end{dimostrazione}
+
+\begin{osservazione}
+La \cref{prop:algebra-insiemi} è la \cref{prop:equivalenze-notevoli} riscritta per gli insiemi. Il motivo
+sta nelle definizioni delle operazioni: per ogni $x\in\Uno$
+\begin{align*}
+x\in A\mathbin{\textcolor{colorfalso}{\bm{\cap}}}B &\iff x\in A\mathbin{\textcolor{colorfalso}{\bm{\land}}}x\in B\\
+x\in A\mathbin{\textcolor{colorfalso}{\bm{\cup}}}B &\iff x\in A\mathbin{\textcolor{colorfalso}{\bm{\lor}}}x\in B\\
+x\in A^{\textcolor{colorfalso}{\bm{c}}} &\iff \textcolor{colorfalso}{\bm{\neg}}(x\in A)
+\end{align*}
+Anche le costanti logiche hanno un corrispettivo: la formula $x\in\Uno$ è sempre vera, quindi $\Uno$ svolge
+il ruolo di $\top$; la formula $x\in\emptyset$ è sempre falsa, quindi $\emptyset$ svolge il ruolo di $\bot$.
+
+Ogni uguaglianza fra insiemi si ottiene così dalla corrispondente equivalenza proposizionale, sostituendo
+$\land$, $\lor$, $\neg$, $\top$, $\bot$ con $\cap$, $\cup$, ${}^c$, $\Uno$, $\emptyset$, e segue
+dall'estensionalità.
+\end{osservazione}
+
+\subsection*{Bonus: i modelli dell'algebra di Boole}
+
+La somiglianza fra la \cref{prop:algebra-insiemi} e la \cref{prop:equivalenze-notevoli} non è un caso. Sono
+due modelli della stessa teoria (\cref{def:teoria}).
+
+\begin{definizione}[Algebra di Boole]\label{def:algebra_di_boole}
+L'\emph{algebra di Boole} è la teoria con segnatura $\{+,\cdot,\overline{\phantom{a}},0,1\}$ i cui assiomi
+sono le uguaglianze seguenti, precedute da $\forall$ su tutte le variabili: per esempio, la prima è
+$\forall a\,\forall b\,(a+b=b+a)$.
+\vspace{5pt}
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textsc{Nome} & \textsc{Assioma}\\
+\midrule
+\multirow{2}{*}{Commutatività}
+  & $a+b=b+a$\\[2pt]
+  & $a\cdot b=b\cdot a$\\[8pt]
+\multirow{2}{*}{Distributività}
+  & $a\cdot(b+c)=a\cdot b+a\cdot c$\\[2pt]
+  & $a+b\cdot c=(a+b)\cdot(a+c)$\\[8pt]
+\multirow{2}{*}{Elemento neutro}
+  & $a+0=a$\\[2pt]
+  & $a\cdot1=a$\\[8pt]
+\multirow{2}{*}{Complemento}
+  & $a+\overline{a}=1$\\[2pt]
+  & $a\cdot\overline{a}=0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{definizione}
+
+Le altre uguaglianze delle tabelle sono \textbf{teoremi} della teoria, cioè formule che si deducono dagli \textbf{assiomi}, e per la correttezza (\cref{teo:fol-correttezza}) valgono in ogni suo modello. \textbf{Di modelli ne
+conosciamo almeno tre}: \graffito{A rigore, gli elementi del modello delle formule non sono le singole formule ma le \emph{classi} di formule equivalenti: in un modello il simbolo $=$ deve indicare l'identità, quindi due formule equivalenti come $p$ e $p\land p$ vanno considerate lo stesso oggetto.}
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+\textsc{Bit} & \textsc{Formule} & \textsc{Insiemi}\\
+\midrule
+$\{0,1\}$                  & formule di PL\textsuperscript{*} & $\mathcal P(\Uno)$\\
+$+$                        & $\lor$        & $\cup$\\
+$\cdot$                    & $\land$       & $\cap$\\
+$\overline{\phantom{a}}$   & $\neg$        & ${}^c$\\
+$0$                        & $\bot$        & $\emptyset$\\
+$1$                        & $\top$        & $\Uno$\\
+$=$                        & $\eqv$        & $=$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Un \textbf{bit} è una cifra che può valere solo $0$ o $1$: i computer rappresentano ogni informazione con
+sequenze di bit, e i loro circuiti li combinano con le operazioni della tabella. Logica, circuiti e insiemi
+sono ambiti molto diversi, eppure condividono esattamente la stessa struttura: chi dimostra un teorema
+dell'algebra di Boole lo dimostra per tutti e tre in una volta.
+
+\subsection*{I diagrammi di Venn}
+
+Un \textbf{diagramma di Venn} rappresenta gli insiemi con figure nel piano: l'universo $\Uno$ è un
+rettangolo, i suoi sottoinsiemi sono cerchi disegnati al suo interno, e gli elementi di un insieme sono i
+punti del cerchio corrispondente. Il risultato di un'operazione si indica colorando la zona che occupa.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+  \begin{scope}
+    \fill[venn,opacity=.2] (0,0) circle (1) (1.2,0) circle (1);
+    \VennDue{$A\cup B$};
+  \end{scope}
+  \begin{scope}[xshift=5cm]
+    \begin{scope}\clip (0,0) circle (1); \fill[venn,opacity=.2] (1.2,0) circle (1);\end{scope}
+    \VennDue{$A\cap B$};
+  \end{scope}
+  \begin{scope}[xshift=10cm]
+    \fill[venn,opacity=.2] (0,0) circle (1);
+    \fill[white] (1.2,0) circle (1);
+    \VennDue{$A\diff B$};
+  \end{scope}
+  \begin{scope}[xshift=15cm]
+    \fill[venn,opacity=.2,even odd rule] (-1.5,-1.4) rectangle (2.7,1.4) (0.6,0) circle (1);
+    \draw (-1.5,-1.4) rectangle (2.7,1.4);
+    \draw (0.6,0) circle (1);
+    \node at (0.6,0) {$A$};
+    \node at (0.6,-1.9) {$A^c$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+I diagrammi permettono di \emph{vedere} le uguaglianze della \cref{prop:algebra-insiemi}: si costruiscono i
+due membri passo per passo e si controlla che si arrivi alla stessa zona.
+
+\begin{esempio}[Legge di De Morgan]
+Verifichiamo $(A\cup B)^c=A^c\cap B^c$.
+
+\parhead{Primo membro.} Coloriamo $A\cup B$; il complemento è tutto ciò che resta fuori.
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+  \begin{scope}
+    \fill[venn,opacity=.2] (0,0) circle (1) (1.2,0) circle (1);
+    \VennDue{$A\cup B$};
+  \end{scope}
+  \draw[->] (3.2,0) -- (4.3,0);
+  \begin{scope}[xshift=6.3cm]
+    \fill[venn,opacity=.2] (-1.5,-1.4) rectangle (2.7,1.4);
+    \fill[white] (0,0) circle (1) (1.2,0) circle (1);
+    \VennDue{$(A\cup B)^c$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\parhead{Secondo membro.} Coloriamo prima $A^c$ e poi $B^c$: dove si sovrappongono il colore si scurisce, e la zona più scura è l'intersezione.
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+  \begin{scope}
+    \fill[venn,opacity=.08,even odd rule] (-1.5,-1.4) rectangle (2.7,1.4) (0,0) circle (1);
+    \fill[venn,opacity=.04,even odd rule] (-1.5,-1.4) rectangle (2.7,1.4) (1.2,0) circle (1);
+    % terzo strato: solo la zona colorata due volte
+    \begin{scope}[even odd rule]
+      \clip (-1.5,-1.4) rectangle (2.7,1.4) (0,0) circle (1);
+      \fill[venn,opacity=.2] (-1.5,-1.4) rectangle (2.7,1.4) (1.2,0) circle (1);
+    \end{scope}
+    \VennDue{$A^c$ e $B^c$};
+  \end{scope}
+  \draw[->] (3.2,0) -- (4.3,0);
+  \begin{scope}[xshift=6.3cm]
+    \fill[venn,opacity=.3] (-1.5,-1.4) rectangle (2.7,1.4);
+    \fill[white] (0,0) circle (1) (1.2,0) circle (1);
+    \VennDue{$A^c\cap B^c$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+I due membri occupano la stessa zona, quindi l'uguaglianza è verificata.
+\end{esempio}
+
+Quando un insieme ha pochi elementi, li disegniamo come punti dentro il cerchio, ciascuno con il proprio
+nome accanto. Per esempio, l'insieme $A=\{1,2,a,b\}$:
+
+\begin{center}
+\begin{tikzpicture}
+  \Insieme{A}{(0,0)}{A}{1,2,a,b}
+\end{tikzpicture}
+\end{center}
+
+\begin{approfondimento}
+Un diagramma di Venn con $n$ insiemi deve avere una zona per ogni combinazione di ``dentro'' e ``fuori'' da
+ciascun insieme. Scegliere una zona significa scegliere in quali degli $n$ insiemi stare, cioè un
+sottoinsieme di $\{A_1,\dots,A_n\}$: per la proposizione sull'insieme delle parti le zone sono quindi $2^n$,
+compresa quella esterna a tutti i cerchi.\\
+
+Con i cerchi questo è possibile fino a tre insiemi, cioè $8$ zone. Con quattro cerchi non ci si riesce mai, comunque li si disponga: due circonferenze si incontrano al più in due punti, e da questo si ricava che quattro cerchi dividono il piano in al più $14$ zone, due in meno delle $16$ necessarie. Per andare oltre
+bisogna usare altre forme. John Venn, che introdusse questi diagrammi nel 1880, propose già quattro ellissi; oggi si conoscono costruzioni per ogni numero di insiemi, e diagrammi simmetrici di grande eleganza, come quello con cinque ellissi uguali disposte a stella.
+
+Per chi volesse approfondire:
+\href{https://www.youtube.com/watch?v=oD8CHrSXFRY}{\texttt{youtube.com/watch?v=oD8CHrSXFRY}}.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \foreach \c [count=\i from 0] in {carrotorange,zomp,saffron,imperialred,lapislazuli}
+    \fill[\c!55, fill opacity=0.45, shift={(83+72*\i:1.2)}, rotate=93+72*\i]
+      (0,0) ellipse (3 and 1.25);
+  \foreach \i in {0,...,4}
+    \draw[black, line width=0.6pt, shift={(83+72*\i:1.2)}, rotate=93+72*\i]
+      (0,0) ellipse (3 and 1.25);
+\end{tikzpicture}
+\end{center}
+\end{approfondimento}
+
+% ============================================================
+\section{Esercizi}
+% ============================================================
+
+% ------------------------------------------------------------
+\subsection*{Calcolo}
+% ------------------------------------------------------------
+
+Negli esercizi di questa sezione l'insieme ambiente è $\Uno=\{0,1,\dots,9\}$,
+\[
+A=\{1,2,3,4,5\},\qquad B=\{4,5,6,7\},\qquad C=\{1,3,5,7,9\}.
+\]
+
+\begin{esercizio}
+Calcola $A\cup B$, $A\cap B$, $A\diff B$, $B\diff A$, $A^c$ e $B^c$.
+\end{esercizio}
+
+\begin{esercizio}
+Calcola $A\cap B\cap C$, $(A\cup B)\cap C$, $(A\cap C)\cup(B\cap C)$ e $(A\cup B)^c$. Quali di questi
+insiemi coincidono? Riconosci l'uguaglianza dell'algebra degli insiemi che lo spiega.
+\end{esercizio}
+
+\begin{esercizio}
+Stabilisci se le affermazioni seguenti sono vere:
+\[
+4\in A\cap B,\qquad \{4\}\in A\cap B,\qquad \{4\}\subseteq A\cap B,\qquad
+\emptyset\subseteq C.
+\]
+\end{esercizio}
+
+\begin{esercizio}
+Scrivi $\mathcal P(\{1,2,3\})$. Quanti elementi ha? Quali dei suoi elementi contengono il numero $1$?
+\end{esercizio}
+
+% ------------------------------------------------------------
+\subsection*{Identità utili}
+% ------------------------------------------------------------
+
+\begin{esercizio}\label{es:identita-utili}
+Dimostra le seguenti identità, valide per ogni coppia di insiemi $A$ e $B$. Ci serviranno negli esercizi
+successivi.
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+  \item $A=(A\cap B)\cup(A\diff B)$;
+  \item $(A\cap B)\cap(A\diff B)=\emptyset$;
+  \item $A\diff B=(A\cup B)\diff B$;
+  \item $A\diff B=A\diff(A\cap B)$;
+  \item $A\cup B=A\cup(B\diff A)$.
+\end{enumerate}
+\emph{Suggerimento:} per ciascuna, scrivi che cosa significa $x\in$ primo membro e $x\in$ secondo membro, e
+confronta le due condizioni. Disegnare prima i due membri con un diagramma di Venn aiuta molto a capire perché l'uguaglianza vale.
+\end{esercizio}
+
+\begin{esercizio}
+Prima di dimostrarle, convinciti che le identità dell'\cref{es:identita-utili} sono vere: verificale una per
+una con $A=\{1,2,3,4,5\}$ e $B=\{4,5,6,7\}$, calcolando separatamente i due membri.
+\end{esercizio}
+
+% ------------------------------------------------------------
+\subsection*{Dimostra o confuta}
+% ------------------------------------------------------------
+
+\begin{esercizio}
+Dimostra che, se $A\subseteq B$, allora $A\cap C\subseteq B\cap C$ per ogni insieme $C$.
+
+\emph{Suggerimento:} prendi un $x\in A\cap C$ e mostra che $x\in B\cap C$.
+\end{esercizio}
+
+\begin{esercizio}\label{es:diff-commuta}
+Trova due insiemi $A$ e $B$ per cui $A\diff B\neq B\diff A$. Esistono insiemi per cui $A\diff B=B\diff A$?
+Caratterizzali.
+
+\emph{Suggerimento:} $A\diff B$ è contenuto in $A$, $B\diff A$ è contenuto in $B$, e i due insiemi non
+hanno elementi in comune. Che cosa succede se sono uguali?
+\end{esercizio}
+
+\begin{esercizio}\label{es:cancellazione}
+È vero che $A\cup B=A\cup C$ implica $B=C$? Dimostralo o trova un controesempio. Che cosa cambia se, oltre
+a $A\cup B=A\cup C$, vale anche $A\cap B=A\cap C$?
+
+\emph{Suggerimento:} per la seconda domanda, scrivi $B$ e $C$ usando le identità (a) e (c)
+dell'\cref{es:identita-utili}.
+\end{esercizio}
+
+\begin{esercizio}\label{es:diff-associativa}
+La differenza non è associativa.
+\begin{enumerate}[label=(\alph*),itemsep=2pt]
+  \item Trova tre insiemi $A$, $B$, $C$ per cui \[(A\diff B)\diff C\neq A\diff(B\diff C).\]
+  \item Scrivi le condizioni che un elemento $x\in A$ deve soddisfare per appartenere a ciascuno dei due
+  insiemi, e deduci che $(A\diff B)\diff C\subseteq A\diff(B\diff C)$ vale sempre.
+  \item Dimostra che l'uguaglianza vale se e solo se $A\cap C=\emptyset$.
+\end{enumerate}
+\emph{Suggerimento:} nel punto (c), chiediti per quali $x\in A$ le due condizioni del punto (b) danno
+risposte diverse.
+\end{esercizio}
+
+\begin{esercizio}\label{es:parti}
+Dimostra che $\mathcal P(A\cap B)=\mathcal P(A)\cap\mathcal P(B)$. Vale anche
+$\mathcal P(A\cup B)=\mathcal P(A)\cup\mathcal P(B)$? Spiega da dove nasce la differenza fra i due casi.
+
+\emph{Suggerimento:} prova con $A=\{1\}$ e $B=\{2\}$, e chiediti se $\{1,2\}$ appartiene ai due membri.
+\end{esercizio}
+
+% ------------------------------------------------------------
+\subsection*{Caratterizzazioni equivalenti}
+% ------------------------------------------------------------
+
+\begin{esercizio}
+Sia $\Uno=\{0,1,\dots,5\}$, $A=\{1,2\}$ e $B=\{1,2,3\}$. Calcola $A\diff B$, $A\cap B^c$, $A^c$ e $B^c$.
+Verifica che $A\diff B=A\cap B^c$ e che $B^c\subseteq A^c$.
+\end{esercizio}
+
+\begin{esercizio}
+Siano $A,B\subseteq\Uno$. Dimostra che $A\diff B=A\cap B^c$.
+\end{esercizio}
+
+\begin{esercizio}
+Siano $A,B\subseteq\Uno$. Dimostra che $A\subseteq B$ se e solo se $B^c\subseteq A^c$. A quale legge
+logica corrisponde?
+\end{esercizio}
+
+\begin{esercizio}\label{es:ciclo}
+Dimostra che le tre affermazioni seguenti sono equivalenti:
+\[
+\text{(i) } A\subseteq B,\qquad \text{(ii) } A\cap B=A,\qquad \text{(iii) } A\cup B=B.
+\]
+\emph{Suggerimento:} basta dimostrare tre implicazioni, (i)$\Rightarrow$(ii), (ii)$\Rightarrow$(iii) e
+(iii)$\Rightarrow$(i). Per ciascuna usa la doppia inclusione.
+\end{esercizio}
+
+% ------------------------------------------------------------
+\subsection*{La differenza simmetrica}
+% ------------------------------------------------------------
+
+La \emph{differenza simmetrica} di due insiemi è
+\[
+A\triangle B\coloneqq(A\diff B)\cup(B\diff A),
+\]
+cioè l'insieme degli elementi che stanno in uno solo dei due.
+
+\begin{esercizio}
+Siano $A=\{1,2,3,4\}$ e $B=\{3,4,5\}$. Calcola $A\triangle B$ e colora la zona corrispondente in un
+diagramma di Venn con due insiemi.
+\end{esercizio}
+
+\begin{esercizio}
+Con $A=\{1,2,3\}$, $B=\{2,3,4\}$ e $C=\{3,4,5\}$ calcola $(A\triangle B)\triangle C$ e
+$A\triangle(B\triangle C)$. Che cosa osservi?
+\end{esercizio}
+
+\begin{esercizio}
+Dimostra che $x\in A\triangle B$ se e solo se vale $(x\in A\lor x\in B)\land\neg(x\in A\land x\in B)$.
+A quale connettivo del linguaggio naturale corrisponde questa formula? E a quale porta logica, in
+informatica?
+\end{esercizio}
+
+\begin{esercizio}
+Dimostra che per ogni $A$ e $B$:
+\[
+A\triangle B=B\triangle A,\qquad A\triangle\emptyset=A,\qquad A\triangle A=\emptyset.
+\]
+Che ruolo hanno $\emptyset$ e $A$ stesso rispetto all'operazione $\triangle$?
+\end{esercizio}
+
+\begin{esercizio}\label{es:simm-associativa}
+Dimostra che la differenza simmetrica è associativa: $(A\triangle B)\triangle C=A\triangle(B\triangle C)$.
+
+\emph{Suggerimento:} usa l'esercizio sul connettivo. Un elemento sta in $A\triangle B$ se sta in uno solo
+dei due insiemi; costruisci la tavola di verità con le tre colonne $x\in A$, $x\in B$, $x\in C$.
+\end{esercizio}
+
+\begin{esercizio}\label{es:equazione-simm}
+Dati due insiemi $A$ e $B$, trova tutti gli insiemi $X$ tali che $A\triangle X=B$.
+
+\emph{Suggerimento:} applica ``$A\triangle$'' a entrambi i membri e usa l'associatività e le proprietà di
+$\emptyset$ e di $A\triangle A$.
+\end{esercizio}
+
+% ------------------------------------------------------------
+\subsection*{Venn al contrario}
+% ------------------------------------------------------------
+
+\begin{esercizio}
+Scrivi un'espressione, con le operazioni insiemistiche, che descrive la zona colorata.
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+  \begin{scope}\clip (0,0) circle (1); \clip (1.1,0) circle (1); \fill[venn,opacity=.3] (0.55,-0.95) circle (1);\end{scope}
+  \VennTre{};
+\end{tikzpicture}
+\end{center}
+\end{esercizio}
+
+\begin{esercizio}\label{es:venn-b}
+Scrivi un'espressione che descrive la zona colorata. Poi trovane una che usi il minor numero possibile di
+operazioni.
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+  \begin{scope}\clip (0,0) circle (1);
+    \fill[venn,opacity=.3,even odd rule] (1.1,0) circle (1) (0.55,-0.95) circle (1);
+  \end{scope}
+  \VennTre{};
+\end{tikzpicture}
+\end{center}
+\emph{Suggerimento:} la zona sta tutta dentro $A$. Che cosa resta, fuori da $A$, se la ``ritagli'' via?
+\end{esercizio}
+
+\begin{esercizio}\label{es:venn-c}
+La zona colorata contiene gli elementi che stanno in uno solo dei tre insiemi, oppure in tutti e tre.
+Descrivila con un'espressione che usa soltanto l'operazione $\triangle$.
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+  \fill[venn,opacity=.3,even odd rule] (0,0) circle (1) (1.1,0) circle (1) (0.55,-0.95) circle (1);
+  \VennTre{};
+\end{tikzpicture}
+\end{center}
+\end{esercizio}
+
+% ------------------------------------------------------------
+\subsection*{Soluzioni degli esercizi più impegnativi}
+% ------------------------------------------------------------
+
+\parhead{\Cref{es:diff-commuta}.} Con $A=\{1\}$ e $B=\{2\}$ si ha $A\diff B=\{1\}\neq\{2\}=B\diff A$.
+Supponiamo ora $A\diff B=B\diff A$. Un elemento di questo insieme starebbe sia in $A\diff B$, quindi non in
+$B$, sia in $B\diff A$, quindi in $B$: impossibile. Dunque $A\diff B=B\diff A=\emptyset$, cioè ogni
+elemento di $A$ sta in $B$ e ogni elemento di $B$ sta in $A$. Per doppia inclusione $A=B$. Viceversa, se
+$A=B$ entrambi i membri sono vuoti. L'uguaglianza vale quindi se e solo se $A=B$.
+
+\parhead{\Cref{es:cancellazione}.} La prima implicazione è falsa: con $A=\{1,2\}$, $B=\{1\}$ e $C=\{2\}$
+vale $A\cup B=A\cup C=\{1,2\}$, ma $B\neq C$. Se invece valgono entrambe le uguaglianze, per le identità (a)
+e (c) dell'\cref{es:identita-utili}
+\[
+B=(A\cap B)\cup\bigl((A\cup B)\diff A\bigr),\qquad C=(A\cap C)\cup\bigl((A\cup C)\diff A\bigr).
+\]
+Per ipotesi $A\cap B=A\cap C$ e $A\cup B=A\cup C$, quindi i due secondi membri coincidono e $B=C$.
+
+\parhead{\Cref{es:diff-associativa}.} (a) Con $A=C=\{1\}$ e $B=\emptyset$ si ha $(A\diff B)\diff C=\emptyset$,
+mentre $A\diff(B\diff C)=\{1\}$. (b) Per $x\in A$:
+\begin{align*}
+x\in(A\diff B)\diff C &\iff x\notin B\land x\notin C,\\
+x\in A\diff(B\diff C) &\iff \neg(x\in B\land x\notin C) \iff x\notin B\lor x\in C.
+\end{align*}
+La prima condizione implica la seconda, quindi vale l'inclusione. (c) Le due condizioni differiscono
+esattamente quando $x\in C$: in quel caso la prima è falsa e la seconda è vera. Quindi i due insiemi sono
+uguali se e solo se nessun elemento di $A$ sta in $C$, cioè $A\cap C=\emptyset$.
+
+\parhead{\Cref{es:parti}.} Un insieme $X$ appartiene a $\mathcal P(A\cap B)$ se e solo se $X\subseteq A\cap B$,
+cioè se e solo se $X\subseteq A$ e $X\subseteq B$, cioè $X\in\mathcal P(A)\cap\mathcal P(B)$. Per l'unione
+vale solo l'inclusione $\mathcal P(A)\cup\mathcal P(B)\subseteq\mathcal P(A\cup B)$: con $A=\{1\}$ e
+$B=\{2\}$, l'insieme $\{1,2\}$ sta in $\mathcal P(A\cup B)$ ma non in $\mathcal P(A)\cup\mathcal P(B)$. La
+differenza nasce dal fatto che ``$X\subseteq A$ e $X\subseteq B$'' equivale a $X\subseteq A\cap B$, mentre
+``$X\subseteq A$ oppure $X\subseteq B$'' è più forte di $X\subseteq A\cup B$: un sottoinsieme dell'unione
+può prendere elementi da entrambi.
+
+\parhead{\Cref{es:ciclo}.} (i)$\Rightarrow$(ii): sempre $A\cap B\subseteq A$; se $x\in A$, per (i) anche
+$x\in B$, quindi $x\in A\cap B$. (ii)$\Rightarrow$(iii): sempre $B\subseteq A\cup B$; se $x\in A\cup B$ e
+$x\in A$, allora $x\in A\cap B$ per (ii), quindi $x\in B$. (iii)$\Rightarrow$(i): se $x\in A$, allora
+$x\in A\cup B=B$.
+
+\parhead{\Cref{es:simm-associativa}.} Un elemento sta in $A\triangle B$ se e solo se sta in esattamente uno
+dei due insiemi, cioè se il numero di insiemi che lo contengono è dispari. Applicando questa regola due
+volte, $x$ sta in $(A\triangle B)\triangle C$ se e solo se sta in un numero dispari fra $A$, $B$ e $C$, cioè
+in uno solo o in tutti e tre. Lo stesso vale per $A\triangle(B\triangle C)$, quindi i due insiemi coincidono.
+
+\parhead{\Cref{es:equazione-simm}.} Se $A\triangle X=B$, applicando $A\triangle$ a entrambi i membri:
+\begin{align*}
+A\triangle(A\triangle X)=A\triangle B
+&\quad\Rightarrow\quad (A\triangle A)\triangle X=A\triangle B\\
+&\quad\Rightarrow\quad \emptyset\triangle X=A\triangle B\\
+&\quad\Rightarrow\quad X=A\triangle B.
+\end{align*}
+Viceversa $X=A\triangle B$ è una soluzione, perché $A\triangle(A\triangle B)=B$. La soluzione esiste ed è
+unica.
+
+\parhead{\Cref{es:venn-b}.} Una prima espressione è $\bigl((A\cap B)\diff C\bigr)\cup\bigl((A\cap C)\diff B\bigr)$.
+La zona è la parte di $A$ che sta in uno solo fra $B$ e $C$, quindi la più breve è $A\cap(B\triangle C)$.
+
+\parhead{\Cref{es:venn-c}.} Per quanto visto nella soluzione dell'\cref{es:simm-associativa}, la zona è
+$A\triangle B\triangle C$; grazie all'associatività le parentesi si possono omettere.

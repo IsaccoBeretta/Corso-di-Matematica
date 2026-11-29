@@ -1,0 +1,1084 @@
+% ============================================================
+%  Capitolo 2 -- Logica del prim'ordine
+%  Macro \relazione{} e \funzione{} sul solo nome del simbolo:
+%  gli argomenti stanno fuori e non ne ereditano lo stile.
+%  Costanti in \mathit, variabili in corsivo matematico.
+%  Nessuna anticipazione della semantica.
+% ============================================================
+\Egg{$\neg\exists y\,(y=3)\to\neg\exists x\,(x=2)$}
+\chapter{Logica del prim'ordine}
+\label{cap:fol}
+
+\section{I simboli del nuovo linguaggio}
+\label{sec:fol-simboli}
+
+In logica proposizionale le formule atomiche sono simboli senza struttura: una variabile proposizionale sta
+per un'intera affermazione, e l'unica cosa che possiamo farne è combinarla con altre tramite i connettivi.
+
+La logica del prim'ordine non sostituisce questo apparato, lo estende. I connettivi restano quelli del Capitolo~\ref{cap:logica-proposizionale}, ma le formule atomiche acquistano una struttura
+interna: parlano di oggetti di un dominio, delle proprietà che questi hanno e delle relazioni in cui stanno.
+A questo si aggiunge un tipo di simbolo che in logica proposizionale non ha alcun corrispettivo, il
+quantificatore, che permette di affermare qualcosa di tutti gli oggetti del dominio, o di almeno uno di essi,
+senza nominarli. Il risultato è un linguaggio strettamente più espressivo: tutto ciò che si scriveva in logica proposizionale si continua a scrivere, e in più si esprimono affermazioni che in quel linguaggio non erano esprimibili affatto.
+
+Introduciamo i nuovi simboli uno alla volta su un \textbf{mondo di esempio}, scelto in modo che il significato di ogni simbolo sia immediato: le persone, le loro caratteristiche e i legami di parentela fra loro.
+
+\subsection*{Il dominio e le costanti}
+\label{ssec:fol-costanti}
+
+Fissiamo l'insieme degli oggetti di cui parleremo, detto \textbf{dominio}: \textbf{tutti gli esseri umani
+mai esistiti}. È un insieme enorme (più di cento miliardi di elementi) ma \emph{finito}.
+
+Una \textbf{costante} è un simbolo che nomina un elemento del dominio, cioè una persona precisa. Scriviamo le
+costanti in minuscolo:
+\[
+\{\, \mathit{alice},\ \mathit{bruno},\ \mathit{carlo},\ \mathit{diana},\ \mathit{enrico},\
+\mathit{franca},\ \mathit{giulia},\ \dots \,\}
+\]
+
+\subsection*{L'uguaglianza}
+\label{ssec:fol-uguaglianza}
+
+Messo fra due costanti, il simbolo $=$ \textbf{produce una formula}. È vera
+quando le due costanti nominano la stessa persona. 
+
+\begin{esempio}
+$\mathit{alice} = \mathit{alice}$ \hfill \textbf{vera}
+
+$\mathit{alice} = \mathit{bruno}$ \hfill \textbf{falsa}
+\end{esempio}
+
+\subsection*{Le proprietà}
+\label{ssec:fol-proprieta}
+
+Una \textbf{proprietà o relazione} si applica a un certo numero di costanti e produce una formula: vera se quelle persone
+stanno effettivamente nella relazione indicata, falsa altrimenti. Il numero di costanti a cui una proprietà si applica è fissato una volta per tutte insieme al simbolo. Nel mondo delle persone useremo proprietà \textbf{unarie}, che si applicano a una costante, e
+\textbf{binarie}, che si applicano a due. Le scriviamo con l'iniziale maiuscola:
+\begin{gather*}
+\relazione{Biondo},\quad \relazione{Sveglio},\quad \relazione{Genitore},\quad \relazione{Studente},\quad
+\relazione{Italiano} \\
+\relazione{Padre\_di},\quad \relazione{Madre\_di},\quad \relazione{Sorella\_di}
+\end{gather*}
+Nelle proprietà binarie l'ordine delle costanti conta: scambiarle dà una formula diversa.
+
+\begin{esempio}
+$\relazione{Genitore}(\mathit{carlo})$ \hfill traduzione: \textit{carlo è genitore}
+
+$\relazione{Sveglio}(\mathit{diana})$ \hfill traduzione: \textit{diana è sveglia}
+
+$\relazione{Padre\_di}(\mathit{carlo}, \mathit{alice})$ \hfill traduzione: \textit{carlo è il padre di alice}
+
+$\relazione{Padre\_di}(\mathit{alice}, \mathit{carlo})$ \hfill traduzione: \textit{alice è il padre di carlo}
+
+$\relazione{Sorella\_di}(\mathit{alice}, \mathit{bruno})$ \hfill traduzione: \textit{alice è sorella di bruno}
+\end{esempio}
+
+\subsection*{Le funzioni}
+\label{ssec:fol-funzioni}
+Una \textbf{funzione} non produce una formula, ma un'espressione che nomina una persona, esattamente
+come una costante. Chiamiamo \textbf{termine} ogni espressione di questo tipo: le costanti sono termini,
+e applicando una funzione a un termine si ottiene un nuovo termine. Un termine può stare ovunque possa
+stare una costante.
+\[
+\funzione{il\_padre\_di}(\mathit{alice}) \;\longmapsto\; \mathit{carlo}
+\qquad\qquad
+\funzione{la\_madre\_di}(\mathit{bruno}) \;\longmapsto\; \mathit{diana}
+\]
+
+\begin{esempio}
+$\relazione{Sveglio}(\funzione{il\_padre\_di}(\mathit{alice}))$ \\
+traduzione: \textit{il padre di alice è sveglio}, cioè, \textit{carlo è sveglio}
+
+\medskip
+
+$\relazione{Studente}(\funzione{il\_padre\_di}(\mathit{bruno}))$ \\
+traduzione: \textit{il padre di bruno è uno studente}
+
+\medskip
+
+$\funzione{il\_padre\_di}(\mathit{alice}) = \funzione{il\_padre\_di}(\mathit{bruno})$ \\
+traduzione: \textit{alice e bruno hanno lo stesso padre}
+\end{esempio}
+
+\subsection*{Le variabili}
+\label{ssec:fol-variabili}
+
+Le \textbf{variabili} $x, y, z, \dots$ sono simboli che stanno al posto di una costante senza nominare
+nessuno in particolare: lasciano il posto libero. Una formula in cui compare una variabile è detta
+\textbf{aperta} e non è né vera né falsa, perché non dice di chi si stia parlando.
+
+\begin{esempio}
+$\relazione{Biondo}(x)$ \\
+traduzione: \textit{$x$ è biondo}
+
+\medskip
+
+$\relazione{Padre\_di}(x, \mathit{alice})$ \\
+traduzione: \textit{$x$ è il padre di alice}
+\end{esempio}
+
+Una variabile può essere \textbf{saturata} in qualsiasi momento, sostituendola con una costante: la formula diventa
+\textbf{chiusa} e assume un valore di verità. Anche una variabile è un \textbf{termine}: $\funzione{il\_padre\_di}(x)$ è un termine che non nomina nessuno
+finché $x$ non viene saturata.
+
+\begin{esempio}
+Saturiamo le variabili dell'esempio precedente:
+
+\medskip
+
+$\relazione{Biondo}(\mathit{alice})$ \\
+traduzione: \textit{alice è bionda}
+
+\medskip
+
+$\relazione{Padre\_di}(\mathit{carlo}, \mathit{alice})$ \\
+traduzione: \textit{carlo è il padre di alice}
+\end{esempio}
+
+\subsection*{I quantificatori}
+\label{ssec:fol-quantificatori}
+
+I \textbf{quantificatori} chiudono una formula aperta senza sostituire la variabile con una costante: dicono
+per quante persone del dominio la formula è vera.
+\[
+\forall x\, \alpha(x)
+\]
+si legge ``per ogni $x$, $\alpha(x)$'': è vera se $\alpha$ vale per \emph{ogni} persona del dominio.
+\[
+\exists x\, \alpha(x)
+\]
+si legge ``esiste un $x$ tale che $\alpha(x)$'': è vera se $\alpha$ vale per \emph{almeno una} persona del dominio.
+
+\begin{esempio}
+$\forall x\, \relazione{Italiano}(x)$ \\
+traduzione: \textit{tutte le persone sono italiane}
+
+\medskip
+
+$\exists x\, \relazione{Italiano}(x)$ \\
+traduzione: \textit{esiste una persona italiana}
+
+\medskip
+
+$\exists x\, \relazione{Padre\_di}(x, \mathit{alice})$ \\
+traduzione: \textit{esiste una persona che è padre di alice}
+\end{esempio}
+
+\section{Esempi di frasi}
+\label{sec:fol-frasi}
+
+Segue una sequenza di formule scritte in questo linguaggio, dalla più semplice alla più complessa, ciascuna
+con la sua traduzione in italiano. Prima di studiare il linguaggio conviene imparare a capirlo: chi vuole
+padroneggiare la logica del prim'ordine deve assicurarsi, a questo punto, di saper tradurre queste formule
+per conto proprio, coprendo la traduzione e ricostruendola.
+
+\begin{esempio}
+\begin{enumerate}
+  \item $\mathit{carlo} = \mathit{carlo}$ \\
+        \textit{carlo è carlo}
+  \item $\mathit{alice} = \mathit{diana}$ \\
+        \textit{alice e diana sono la stessa persona}
+  \item $\relazione{Sveglio}(\mathit{alice})$ \\
+        \textit{alice è sveglia}
+  \item $\relazione{Padre\_di}(\mathit{carlo}, \mathit{alice})$ \\
+        \textit{carlo è il padre di alice}
+  \item $\relazione{Studente}(\funzione{il\_padre\_di}(\mathit{bruno}))$ \\
+        \textit{il padre di bruno è uno studente}
+  \item $\funzione{il\_padre\_di}(\mathit{alice}) = \funzione{il\_padre\_di}(\mathit{bruno})$ \\
+        \textit{alice e bruno hanno lo stesso padre}
+  \item $\relazione{Studente}(\mathit{alice}) \land \relazione{Biondo}(\mathit{alice})$ \\
+        \textit{alice è una studentessa ed è bionda}
+  \item $\exists x\, \relazione{Padre\_di}(x, \mathit{alice})$ \\
+        \textit{qualcuno è il padre di alice}
+  \item $\forall x\, \relazione{Sveglio}(x)$ \\
+        \textit{tutti sono svegli}
+  \item $\forall x\, (\relazione{Studente}(x) \to \relazione{Sveglio}(x))$ \\
+        \textit{ogni studente è sveglio}
+  \item $\exists x\, (\relazione{Studente}(x) \land \neg \relazione{Biondo}(x))$ \\
+        \textit{esiste uno studente che non è biondo}
+  \item $\forall x\, \big(\exists y\, \relazione{Madre\_di}(x, y) \to \relazione{Genitore}(x)\big)$ \\
+        \textit{chi è madre di qualcuno è genitore}
+  \item $\forall x\, \exists y\, \relazione{Madre\_di}(y, x)$ \\
+        \textit{ogni persona ha una madre}
+  \item $\forall x\, \exists y\, \exists z\, \big(\relazione{Padre\_di}(z, x) \land
+        \relazione{Padre\_di}(y, z)\big)$ \\
+        \textit{ogni persona ha un nonno paterno}
+  \item $\forall x\, \exists y\, \relazione{Padre\_di}(y, \funzione{il\_padre\_di}(x))$ \\
+        \textit{ogni persona ha un nonno paterno (versione alternativa)}
+\end{enumerate}
+\end{esempio}
+
+\begin{osservazione}
+In logica del prim'ordine si assume che ogni funzione sia \textbf{totale}: $f(x)$ è sempre ben definita, qualunque sia
+$x$. Il termine $\funzione{il\_padre\_di}(x)$ deve dunque riferirsi a qualcuno per ogni persona $x$ del
+dominio. L'assunzione sembra innocua, ma spesso non lo è affatto. \textit{Per esempio, assumendo vera la Genesi, chi è il padre di Adamo?}
+\end{osservazione}
+
+Altrettanto importante è il processo inverso: partire da una frase in linguaggio naturale e scriverne la
+formulazione nel linguaggio del prim'ordine. È qui che emergono le difficoltà vere, perché il linguaggio
+naturale lascia implicite molte informazioni che la formula deve rendere esplicite.
+
+\begin{esercizio}
+Traduci in logica del prim'ordine le seguenti frasi, usando le costanti $\mathit{alice}$, $\mathit{bruno}$,
+$\mathit{carlo}$, $\mathit{diana}$, il simbolo $=$ e i simboli seguenti.
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Relazioni unarie & $\relazione{Biondo}$, $\relazione{Sveglio}$, $\relazione{Studente}$, $\relazione{Genitore}$ \\
+Relazioni binarie & $\relazione{Padre\_di}$, $\relazione{Madre\_di}$, $\relazione{Sorella\_di}$ \\
+Funzioni & $\funzione{il\_padre\_di}$, $\funzione{la\_madre\_di}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{enumerate}
+  \item \textit{diana è la madre di bruno}
+  \item \textit{il padre di alice non è biondo}
+  \item \textit{alice ha una sorella bionda}
+  \item \textit{il nonno paterno di alice è biondo}
+  \item \textit{ogni studente ha almeno un genitore sveglio}
+  \item \textit{chi ha un figlio studente non è uno studente}
+\end{enumerate}
+\end{esercizio}
+
+\section{Altri mondi}
+\label{sec:fol-mondi}
+
+Il mondo delle persone è solo uno dei mondi possibili: lo stesso linguaggio, con gli stessi connettivi e gli
+stessi quantificatori, parla anche di oggetti di natura completamente diversa.
+
+I due giochi seguenti presentano due nuovi mondi. In entrambi, per ogni formula proposta occorre:
+\begin{enumerate}
+  \item tradurla in linguaggio naturale;
+  \item confrontarne il significato con il mondo, osservandolo direttamente;
+  \item stabilire se è vera o falsa;
+  \item difendere la propria risposta contro l'avversario: chi sostiene un $\exists$ deve esibire un
+        \textbf{testimone}, chi attacca un $\forall$ deve trovare un \textbf{controesempio}.
+\end{enumerate}
+
+Ogni gioco ha due modalità. \textbf{Esplora} permette di scrivere formule a piacere e di indagarne il valore di verità. Nel mondo dei blocchi si può anche modificare il mondo, mantenendo almeno un blocco. Nel mondo dei numeri il controllo riguarda soltanto un insieme finito di valori: un testimone o un controesempio verificato può decidere una formula. \textbf{Gioca} propone trenta livelli di difficoltà crescente e due modi di affrontarli: in \textbf{Allenamento} i livelli sono liberi, i tentativi illimitati e i suggerimenti sempre disponibili; in \textbf{Corsa} si procede fino al primo errore, con tre suggerimenti complessivi e con l'ordine degli esercizi mescolato all'interno di ogni gruppo di tre. Se la classifica online è attiva, all'inizio della Corsa si sceglie un nome o uno pseudonimo e alla fine si registra il risultato.
+
+\begin{mondo}{Il mondo dei blocchi}{https://isaccoberetta.github.io/Corso-di-Matematica-per-il-biennio/mondo-logico.html}
+Il dominio è un insieme di blocchi su una scacchiera, ciascuno con una forma, un colore e una dimensione.
+Il mondo è finito e interamente visibile: ogni formula si verifica guardando il disegno. Attenzione,
+però: cambiando la disposizione dei blocchi, la stessa formula può cambiare valore di verità.
+\end{mondo}
+
+\begin{mondo}{Il mondo dei numeri}{https://isaccoberetta.github.io/Corso-di-Matematica-per-il-biennio/numeri.html}
+Il dominio è l'insieme $\mathbb{N}$ dei numeri naturali. Attenzione: i numeri naturali sono infiniti, e il
+disegno ne mostra solo l'inizio. Osservare non basta più: per stabilire il valore di verità di una formula
+occorre ragionare.
+\end{mondo}
+
+\subsection*{Che cosa è cambiato}
+\label{ssec:fol-confronto}
+
+Variabili, connettivi, quantificatori e il simbolo $=$ sono gli stessi nei tre mondi e hanno sempre lo stesso
+significato. Cambiano invece il dominio e i simboli che parlano dei suoi oggetti: costanti, relazioni e
+funzioni.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{l *{3}{>{\centering\arraybackslash}X}}
+\toprule
+          & \textbf{Persone} & \textbf{Blocchi} & \textbf{Numeri} \\
+\midrule
+Dominio   & esseri umani & blocchi & $\mathbb{N}$ \\
+\arrayrulecolor{black!20}\midrule\arrayrulecolor{black}
+Costanti  & $\mathit{alice},\ \mathit{bruno},\ \dots$ & $a,\ b,\ \dots$ & $0,\ 1$ \\
+\arrayrulecolor{black!20}\midrule\arrayrulecolor{black}
+Relazioni & \makecell{$\relazione{Biondo}$ \\ $\relazione{Sveglio}$ \\$\relazione{Padre\_di}$ \\ $\dots$}
+          & \makecell{$\relazione{Quadrato}$ \\ $\relazione{ASinistraDi}$ \\ $\relazione{InMezzo}$ \\ $\dots$}
+          & \makecell{$<$ \\ $\relazione{Pari}$\\ $\relazione{Primo}$ \\ $\dots$} \\
+\arrayrulecolor{black!20}\midrule\arrayrulecolor{black}
+Funzioni  & \makecell{$\funzione{il\_padre\_di}$ \\ $\funzione{la\_madre\_di}$}
+          & nessuna
+          & \makecell{$+$ \\ $\cdot$} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\paragraph{Arietà.} Una relazione può avere più di due argomenti: la relazione $\relazione{InMezzo}$ ne lega
+tre. Anche una funzione può averne più di uno: $+$ e $\cdot$ ne hanno due. Scrivere $x + y$ invece di
+$+(x, y)$ è solo un'abitudine di notazione.
+
+\paragraph{Simboli assenti, simboli superflui.} Il mondo dei blocchi non ha funzioni: un linguaggio può
+farne a meno. Nel mondo dei numeri, al contrario, molti simboli si possono eliminare. Le sole costanti
+necessarie sono $0$ e $1$, perché $3$ abbrevia $1 + 1 + 1$.
+
+\paragraph{Un dominio infinito.} I blocchi sono pochi, le persone moltissime ma in numero finito, i numeri
+naturali infiniti. Nei primi due mondi il valore di verità di una formula chiusa si stabilisce, almeno in
+linea di principio, controllando gli oggetti uno a uno. In $\mathbb{N}$ questo non basta: nessun numero di
+controlli stabilisce che $\forall x\, \exists y\, (x < y)$ è vera. Serve un \textit{argomento valido} per ogni $x$.
+
+\paragraph{Stessi simboli, mondi diversi.} Due mondi possono differire in due modi. Possono usare simboli
+diversi: $\relazione{Quadrato}(\mathit{alice})$ non ha senso nel mondo delle persone, perché lì il simbolo
+$\relazione{Quadrato}$ non esiste. Oppure possono usare gli stessi simboli e contenere oggetti diversi. Nel
+mondo dei blocchi, se tutti i quadrati sono rossi, la formula $\forall x\,(\relazione{Quadrato}(x) \to
+\relazione{Rosso}(x))$ è vera; basta aggiungere un quadrato blu perché diventi falsa, senza cambiare alcun
+simbolo.
+
+\section{Il linguaggio del prim'ordine}
+\label{sec:fol-linguaggio}
+
+Questa sezione descrive il linguaggio prescindendo da qualsiasi mondo: i simboli non hanno ancora un significato, e le regole stabiliscono soltanto quali sequenze di simboli sono espressioni ben formate.
+
+\subsection*{Costanti}
+
+Una \textbf{costante} è un simbolo destinato a nominare un singolo oggetto; quale oggetto, dipende dal
+mondo. Ogni linguaggio ha il proprio insieme di costanti:
+\[
+\mathcal{C} = \{a, b, c, \dots\} \qquad \text{\small{\textit{costanti del linguaggio}}}
+\]
+
+\subsection*{Variabili}
+
+Le \textbf{variabili} sono simboli che tengono il posto di un oggetto senza nominarne uno in particolare.
+A differenza delle costanti, sono le stesse in ogni linguaggio del prim'ordine:
+\[
+\mathcal{V} = \{x, y, z, \dots\} \qquad \text{\small{\textit{variabili del linguaggio}}}
+\]
+
+\subsection*{Funzioni}
+
+Un \textbf{simbolo di funzione} si applica a un numero fissato di argomenti, detto \textbf{arietà}, e
+produce una nuova espressione che nomina un oggetto. Indichiamo i simboli di funzione con $f, g, h, \dots$
+Ogni linguaggio ha il proprio insieme di simboli di funzione:
+\[
+\mathcal{F} = \{f, g, h, \dots\} \qquad \text{\small{\textit{simboli di funzione del linguaggio}}}
+\]
+
+Consideriamo per esempio due simboli di funzione $f$ e $g$, il primo di arietà $1$ e il secondo di arietà $2$. Un simbolo di funzione si applica, per ora, a costanti e variabili, purché in numero pari alla sua arietà:
+$f(x)$, $f(a)$, $g(x, y)$, $g(a, x)$.
+
+\subsection*{Termini}
+
+I \textbf{termini} sono le espressioni che nominano un oggetto. Si costruiscono secondo la seguente
+definizione ricorsiva.
+
+\begin{definizione}[Termine]
+I \textbf{termini} sono le espressioni costruite con le regole seguenti:
+\begin{enumerate}
+  \item ogni costante è un termine;
+  \item ogni variabile è un termine;
+  \item se $f$ è un simbolo di funzione di arietà $n$ e $t_1, \dots, t_n$ sono termini, allora
+        $f(t_1, \dots, t_n)$ è un termine.
+\end{enumerate}
+Nient'altro è un termine.
+\end{definizione}
+
+\begin{esempio}
+Sono termini $a$, $x$, $f(a)$ e $g(x, f(a))$: $f(a)$ si ottiene con la regola~3 da $a$, e $g(x, f(a))$
+ancora con la regola~3 da $x$ e $f(a)$.
+\end{esempio}
+
+\textbf{Un termine, da solo, non è una formula}: indica un oggetto, ma non afferma nulla su di esso. Allo stesso modo, nel linguaggio naturale, ``carlo'' o ``il padre di alice'' nominano una persona, ma non sono frasi di
+senso compiuto.
+
+\subsection*{Uguaglianza}
+
+Il simbolo $=$ è presente in ogni linguaggio del prim'ordine, come le variabili. Posto fra due termini
+$t$ e $s$, produce l'espressione $t = s$, che afferma che i due termini nominano lo stesso oggetto. A
+differenza di un termine, $t = s$ \textbf{è una formula}: un'espressione che, una volta fissato il mondo,
+\textbf{può essere vera o falsa}.
+
+\begin{esempio}
+Supponiamo che $a$ e $b$ nominino oggetti diversi.
+
+$a = a$ \hfill \textit{vera}
+
+$a = b$ \hfill \textit{falsa}
+\end{esempio}
+
+\subsection*{Relazioni}
+
+Un \textbf{simbolo di relazione} si applica a un numero fissato di \textbf{termini}, anche questo detto
+\textbf{arietà}, e \textbf{produce una formula}. Indichiamo i simboli di relazione con $P, Q, R, \dots$ 
+
+Ogni linguaggio ha il proprio insieme di simboli di relazione:
+\[
+\mathcal{R} = \{P, Q, R, \dots\} \qquad \text{\small{\textit{simboli di relazione del linguaggio}}}
+\]
+
+Consideriamo per esempio due simboli di relazione $P$ e $R$, il primo di arietà $1$ e il secondo di arietà
+$2$. Si applicano a termini qualsiasi, purché in numero pari alla loro arietà:
+$P(a)$, $P(f(x))$, $R(a, x)$, $R(g(x, y), b)$.
+
+\begin{osservazione}[La differenza tra le funzioni e le relazioni]
+Funzioni e relazioni si applicano entrambe a termini, ma producono espressioni di natura diversa. \textbf{Una
+funzione produce un termine}, che nomina un oggetto: $f(a)$ è ``qualcosa''. \textbf{Una relazione produce una
+formula}, che afferma qualcosa: $P(a)$ dice che $a$ ha la proprietà $P$.
+\end{osservazione}
+
+\subsection*{Formule atomiche}
+
+Uguaglianza e relazioni producono le formule più semplici del linguaggio, quelle che non contengono né connettivi né quantificatori.
+
+\begin{definizione}[Formula atomica]
+Le \textbf{formule atomiche} sono definite dalle regole seguenti.
+\begin{enumerate}
+  \item Se $t$ e $s$ sono termini, allora $t = s$ è una formula atomica.
+  \item Se $R$ è un simbolo di relazione di arietà $n$ e $t_1,\dots,t_n$ sono termini, allora
+  $R(t_1,\dots,t_n)$ è una formula atomica.
+\end{enumerate}
+Nient'altro è una formula atomica.
+\end{definizione}
+
+\begin{esempio}
+\[
+P(f(x))
+\]
+È una formula atomica, perché $f(x)$ è un termine.
+\[
+f(x) = b
+\]
+È una formula atomica, perché $f(x)$ e $b$ sono termini.
+\[
+P(x) = a
+\]
+Non è una formula, perché $P(x)$ non è un termine, ma una formula.
+\end{esempio}
+
+Le formule atomiche hanno qui \textbf{lo stesso ruolo che le variabili proposizionali avevano in PL}: sono i mattoni da cui, con connettivi e quantificatori, si costruiscono tutte le altre formule più complesse.
+
+\subsection*{Quantificatori}
+
+I \textbf{quantificatori} sono due simboli, comuni a ogni linguaggio del prim'ordine:
+\[
+\forall \quad \text{\small{\textit{per ogni}}} \qquad\qquad \exists \quad \text{\small{\textit{esiste}}}
+\]
+Un quantificatore si scrive sempre seguito da una variabile e poi da una formula. Scriviamo $\alpha(x)$
+per indicare una formula in cui compare la variabile $x$: \graffito{Attenzione: le lettere greche $\alpha, \beta, \gamma$ indicano formule, da non confondere con
+$a, b, c$, che sono costanti.}
+
+$\forall x\, \alpha(x)$ si legge \textit{``per ogni
+$x$, $\alpha(x)$''}, 
+
+$\exists x\, \alpha(x)$ si legge \textit{``esiste un $x$ tale che $\alpha(x)$''}.%
+
+\subsection*{Formule}
+
+Formule atomiche, connettivi e quantificatori permettono ora di definire tutte le formule del linguaggio.
+
+\begin{definizione}[Formula]
+Le \textbf{formule} sono le espressioni costruite con le regole seguenti:
+\begin{enumerate}
+  \item ogni formula atomica è una formula;
+  \item se $\alpha$ e $\beta$ sono formule, allora sono formule $\neg\alpha$, $(\alpha \land \beta)$,
+        $(\alpha \lor \beta)$, $(\alpha \to \beta)$, $(\alpha \leftrightarrow \beta)$;
+  \item se $\alpha(x)$ è una formula e $x$ è una variabile, allora sono formule $\forall x\, \alpha(x)$
+        e $\exists x\, \alpha(x)$.
+\end{enumerate}
+Nient'altro è una formula.
+\end{definizione}
+
+La regola~2 è la stessa della definizione di formula della logica proposizionale
+(\cref{def:formula_ben_formata}): ciò che cambia sono i mattoni di partenza, che qui sono le formule atomiche, e
+la regola~3, che non ha alcun corrispettivo in logica proposizionale.
+
+\begin{osservazione}
+Un quantificatore si scrive sempre seguito da una \emph{variabile}, mai da una costante: $\forall a\, P(a)$
+non è una formula. Una costante nomina un oggetto preciso, e non ha senso dire ``per ogni $a$'' quando
+$a$ è già fissato. Il quantificatore ha bisogno di un posto libero da far variare, ed è proprio questo il
+ruolo delle variabili.
+\end{osservazione}
+
+\begin{esempio}
+Costruiamo passo per passo la formula $\forall x\, (P(x) \to \exists y\, R(x, y))$:
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Passo & Formula & Regola \\
+\midrule
+1 & $R(x, y)$ & 1 (formula atomica) \\
+2 & $\exists y\, R(x, y)$ & 3, dal passo 1 \\
+3 & $P(x)$ & 1 (formula atomica) \\
+4 & $P(x) \to \exists y\, R(x, y)$ & 2, dai passi 3 e 2 \\
+5 & $\forall x\, (P(x) \to \exists y\, R(x, y))$ & 3, dal passo 4 \\
+\bottomrule
+\end{tabular}
+\end{center}
+La stessa costruzione si rappresenta con l'albero di formazione: ogni nodo è ottenuto dai suoi figli con
+una delle regole, e le foglie sono formule atomiche.
+\begin{center}
+\begin{forest}
+  for tree={math content, l sep=14pt, s sep=18pt}
+  [{\forall x\, (P(x) \to \exists y\, R(x, y))}
+    [{P(x) \to \exists y\, R(x, y)}
+      [{P(x)}]
+      [{\exists y\, R(x, y)}
+        [{R(x, y)}]
+      ]
+    ]
+  ]
+\end{forest}
+\end{center}
+\end{esempio}
+
+Valgono le convenzioni sulle parentesi della logica proposizionale, con una regola in più: un quantificatore
+si applica soltanto alla formula più breve possibile alla sua destra. Per questo le due formule
+\[
+\forall x\, P(x) \to P(a) \qquad\qquad \forall x\, (P(x) \to P(a))
+\]
+sono diverse: nella prima il quantificatore si applica soltanto a $P(x)$, e la formula si legge
+$(\forall x\, P(x)) \to P(a)$; nella seconda si applica all'intera implicazione.
+
+\subsection*{Variabili libere e legate}
+
+Un'\textbf{occorrenza} di una variabile $x$ (cioè un punto della formula in cui $x$ compare) è \textbf{legata} se si trova all'interno della formula a cui si applica un $\forall x$
+o un $\exists x$: nell'albero di formazione, se si trova sotto un nodo che inizia con $\forall x$ o con
+$\exists x$. Altrimenti è \textbf{libera}. La stessa variabile può avere occorrenze di entrambi i tipi: in $P(x)\land\forall x\,Q(x)$ la prima $x$ è libera, la seconda legata. Una variabile è libera in una formula se ne ha almeno un'occorrenza libera. Una formula senza variabili libere è \textbf{chiusa}, o
+\textbf{enunciato}; altrimenti è \textbf{aperta}.
+
+\begin{esempio}
+\begin{itemize}
+  \item In $\exists y\, R(x, y)$ la variabile $y$ è legata e $x$ è libera: la formula è aperta.
+  \item In $\forall x\, \exists y\, R(x, y)$ entrambe sono legate: la formula è chiusa.
+  \item In $\forall x\, (P(x) \to \exists y\, R(x, y))$, la formula dell'albero precedente, $x$ si trova
+        sotto il nodo $\forall x$ e $y$ sotto il nodo $\exists y$: entrambe sono legate e la formula è
+        chiusa.
+\end{itemize}
+\end{esempio}
+
+\begin{osservazione}
+Nella \Cref{sec:fol-simboli}, prima di incontrare i quantificatori, avevamo detto che una formula è aperta
+quando vi compare una variabile. Ora quella descrizione va corretta: $\forall x\, P(x)$ contiene la variabile
+$x$, eppure è chiusa, perché $x$ è legata. Quello che conta non è la presenza di una variabile, ma la presenza
+di una variabile \emph{libera}: è esattamente ciò che un quantificatore toglie.
+\end{osservazione}
+
+\begin{esercizio}[Formule ben formate e albero di formazione]
+Si considerino le costanti $a, b$, le funzioni $f$ di arietà $1$ e $g$ di arietà $2$, le relazioni $P$ di
+arietà $1$ e $R$ di arietà $2$. \\
+
+Per ciascuna delle seguenti successioni di simboli, stabilisci se si tratta di una formula ben formata. Per
+le formule atomiche verifica che ogni funzione e ogni relazione abbia il numero corretto di argomenti, e
+che questi siano termini;\\
+
+per le altre costruisci l'albero di formazione, che termina nelle formule
+atomiche. Se la successione non è una formula, indica dove la costruzione si blocca. 
+\begin{enumerate}
+  \item $P(a) \to R(a, b)$
+  \item $\neg P(x) \land R(x, a)$
+  \item $\forall x\, P(x) \to P(a)$
+  \item $\exists y\, R(x, y)$
+  \item $\forall x\, (P(x) \lor P(a, x))$
+  \item $\forall x\, \exists y\, R(x, f(y))$
+  \item $\exists x\, R(x, y) \land P(b)$
+  \item $\forall a\, P(a) \to P(b)$
+  \item $\forall x\, (P(x) \to \exists y\, R(x, g(y, a)))$
+  \item $\exists x\, (P(f(x)) \land f(x))$
+  \item $\forall x\, \exists y\, (g(x, y) = a \land \neg P(y))$
+  \item $\exists x\, (P(f(x)) \lor R(x, z)) \to \forall y\, P(g(y, y))$
+\end{enumerate}
+\end{esercizio}
+
+\section{Strutture}
+\label{sec:fol-strutture}
+
+Le costanti, i simboli di funzione e i simboli di relazione sono le uniche parti del linguaggio che
+cambiano da un mondo all'altro; insieme formano la segnatura.
+
+\begin{definizione}[Segnatura]
+Una \textbf{segnatura} $S$ è data da:
+\begin{enumerate}
+  \item un insieme $\mathcal{C}$ di costanti;
+  \item un insieme $\mathcal{F}$ di simboli di funzione, ciascuno con la propria arietà;
+  \item un insieme $\mathcal{R}$ di simboli di relazione, ciascuno con la propria arietà.
+\end{enumerate}
+\end{definizione}
+
+Variabili, $=$, connettivi e quantificatori non fanno parte della segnatura: sono comuni a ogni
+linguaggio. Le tre colonne della tabella della Sezione~\ref{ssec:fol-confronto} sono tre segnature.
+
+\begin{definizione}[Struttura]
+Sia $S = (\mathcal{C}, \mathcal{F}, \mathcal{R})$ una segnatura. Una \textbf{$S$-struttura} $\mathcal{M}$ è
+data da un insieme non vuoto $D$, il \textbf{dominio}, e da un significato per ogni simbolo della segnatura $S$,
+nessuno escluso:
+\begin{enumerate}
+  \item ogni costante di $\mathcal{C}$ nomina un elemento di $D$;
+  \item ogni simbolo di funzione di $\mathcal{F}$ dà un risultato in $D$ su ogni scelta di argomenti in $D$,
+        in numero pari alla sua arietà;
+  \item ogni simbolo di relazione di $\mathcal{R}$ vale fra certe scelte di elementi di $D$, in numero pari
+        alla sua arietà.
+\end{enumerate}
+\end{definizione}
+
+In breve, una struttura dice quali oggetti esistono e come si comportano su di essi costanti, funzioni e
+relazioni.
+
+\begin{esempio}[L'orologio]
+Sia $S$ la segnatura con le costanti $a, b$, le funzioni $f$ di arietà $1$ e $g$ di arietà $2$, le
+relazioni $P$ di arietà $1$ e $R$ di arietà $2$. Una $S$-struttura $\mathcal{M}$ è:
+\begin{itemize}
+  \item dominio: le ore del quadrante, $D = \{1, 2, \dots, 12\}$;
+  \item costanti: $a$ è $12$, \quad $b$ è $1$;
+  \item funzioni: $f(x)$ è l'ora successiva a $x$, quindi $f(3) = 4$ e $f(12) = 1$; \\
+        $g(x, y)$ è l'ora che si raggiunge partendo da $x$ e avanzando di $y$ ore, quindi $g(3, 4) = 7$ e
+        $g(9, 5) = 2$;
+  \item relazioni: $P(x)$ vale se $x$ è pari, cioè per $2, 4, \dots, 12$; \\
+        $R(x, y)$ vale se $y$ è l'ora successiva a $x$, cioè se $y = f(x)$.
+\end{itemize}
+\end{esempio}
+
+\begin{osservazione}
+In una struttura le costanti si possono scegliere liberamente, ma di solito si scelgono elementi che hanno
+un ruolo speciale rispetto alle funzioni. Nell'orologio:
+\begin{itemize}
+  \item $a$ è $12$, l'\textbf{elemento neutro} di $g$: avanzare di $12$ ore riporta al punto di partenza,
+        quindi $g(x, 12) = x$ per ogni $x$. È il ruolo che lo $0$ ha nella somma ordinaria.
+  \item $b$ è $1$, il \textbf{passo} dell'orologio: avanzare di un'ora significa passare all'ora
+        successiva, quindi $g(x, 1) = f(x)$ per ogni $x$.
+\end{itemize}
+\end{osservazione}
+
+I mondi della Sezione~\ref{sec:fol-mondi} sono strutture, ciascuna per la propria segnatura. \textbf{Due
+disposizioni diverse dei blocchi sono due strutture diverse per la stessa segnatura}: i simboli sono gli
+stessi, ma cambia fra quali blocchi valgono le relazioni, e, se si aggiungono o tolgono blocchi, anche il
+dominio.
+
+\section{Semantica}
+\label{sec:fol-semantica}
+
+Finora ci siamo occupati di due cose separate: il linguaggio, che stabilisce quali espressioni sono ben
+formate, e le strutture, che stabiliscono quali oggetti esistono e come si comportano. La
+\textbf{semantica} le collega: dice quando una formula è vera e quando è falsa in una struttura.
+
+\textbf{In logica proposizionale la verità} di una formula \textbf{dipendeva dalla valutazione} delle sue variabili proposizionali;
+\textbf{nella logica del prim'ordine dipende dalla struttura}.
+
+\subsection*{Verità in una struttura}
+
+Fissata una struttura $\mathcal{M}$, ogni formula chiusa è vera o falsa:
+\begin{itemize}
+  \item $t = s$ è vera se $t$ e $s$ indicano lo stesso elemento del dominio; $R(t_1, \dots, t_n)$ è vera
+        se la relazione $R$ vale fra gli elementi indicati da $t_1, \dots, t_n$;
+  \item i connettivi si comportano come in logica proposizionale;
+  \item $\forall x\, \alpha(x)$ è vera se $\alpha(x)$ vale per \emph{ogni} elemento del dominio;
+  \item $\exists x\, \alpha(x)$ è vera se $\alpha(x)$ vale per \emph{almeno un} elemento del dominio.
+\end{itemize}
+Da qui in avanti, salvo avviso contrario, le formule si intendono chiuse.
+
+\subsection*{Modelli}
+
+\begin{definizione}[Modello - logica del prim'ordine]\label{def:modello_fol}
+Una struttura $\mathcal{M}$ è un \emph{modello} di una formula $\alpha$ se
+\[
+\alpha \text{ è vera in } \mathcal{M};
+\]
+in questo caso scriviamo $\mathcal{M} \Modello \alpha$, che si legge ``$\mathcal{M}$ soddisfa $\alpha$''.
+
+Più in generale, una struttura $\mathcal{M}$ è un modello di un insieme di formule $\Gamma$, e
+scriviamo $\mathcal{M} \Modello \Gamma$, se $\mathcal{M}$ è un modello di \textbf{ogni formula} di
+$\Gamma$.
+\end{definizione}
+
+\begin{osservazione}
+Conviene confrontare con molta attenzione questa definizione con quella della logica proposizionale
+(\cref{def:modello_pl}). La forma è identica: stesse parole, stesso simbolo $\Modello$, stessa estensione agli insiemi di formule. Cambia invece ciò che sta a sinistra di $\Modello$, e con esso quasi tutto il resto:
+\begin{itemize}
+  \item in logica proposizionale un modello è una \emph{valutazione}, cioè una scelta di $0$ o $1$ per ciascuna variabile proposizionale; qui è una \emph{struttura}, cioè un dominio di oggetti con il comportamento di costanti, funzioni e relazioni. La parola \emph{modello} assume così un significato molto più preciso;
+  \item le valutazioni di una formula sono in numero finito, e una tavola di verità le esamina tutte; le strutture sono infinite, e il loro dominio può essere infinito a sua volta, come quello di $\mathbb{N}$: non esiste una tavola che le esamini tutte.
+\end{itemize}
+\end{osservazione}
+
+
+Immaginiamo un matematico che ci dica: ``sto cercando una struttura in cui siano vere queste formule, ma
+per ora non ne ho trovata nessuna; sapresti consigliarmene qualcuna?''. Ci sta chiedendo un
+\textbf{modello} del suo insieme di formule. È possibile, anzi molto probabile, che le strutture adatte
+siano più d'una.
+
+Supponiamo che le sue formule siano queste, scritte prima in linguaggio naturale:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{c X l}
+\toprule
+ & \textbf{Linguaggio naturale} & \textbf{Formula} \\
+\midrule
+1 & aggiungere $a$ non cambia nulla & $\forall x\, g(x, a) = x$ \\
+\arrayrulecolor{black!20}\midrule\arrayrulecolor{black}
+2 & aggiungere $b$ equivale a passare al successivo & $\forall x\, g(x, b) = f(x)$ \\
+\arrayrulecolor{black!20}\midrule\arrayrulecolor{black}
+3 & l'ordine degli addendi non conta & $\forall x\, \forall y\, g(x, y) = g(y, x)$ \\
+\arrayrulecolor{black!20}\midrule\arrayrulecolor{black}
+4 & dopo un pari viene un dispari & $\forall x\, (P(x) \to \neg P(f(x)))$ \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Una prima risposta è l'orologio: avanzare di $12$ ore riporta al punto di partenza, avanzare di un'ora
+porta all'ora successiva, avanzare di $x$ ore e poi di $y$ equivale ad avanzare prima di $y$ e poi di $x$, e
+dopo ogni ora pari viene un'ora dispari, anche dopo il $12$, che è seguito dall'$1$. L'orologio è quindi un
+modello delle quattro formule.
+
+Una seconda risposta sono i numeri naturali.
+
+\begin{esempio}[I numeri naturali]
+\begin{itemize}
+  \item dominio: $D = \mathbb{N} = \{0, 1, 2, \dots\}$;
+  \item costanti: $a$ è $0$, \quad $b$ è $1$;
+  \item funzioni: $f(x)$ è $x + 1$; \quad $g(x, y)$ è $x + y$;
+  \item relazioni: $P(x)$ vale se $x$ è pari; \quad $R(x, y)$ vale se $y = x + 1$.
+\end{itemize}
+\end{esempio}
+
+Anche qui le quattro formule sono vere: sono le proprietà note della somma e dei numeri pari. Il matematico
+ha quindi almeno due modelli fra cui scegliere.
+
+Un insieme di formule usato in questo modo, per descrivere le strutture a cui si è interessati, si chiama un
+insieme di \textbf{assiomi}. Gli assiomi \emph{non dicono quale struttura} stiamo considerando: \emph{dicono quali proprietà deve avere}, e ogni struttura che le soddisfa è un loro modello. L'orologio e $\mathbb{N}$ sono strutture molto diverse fra loro, eppure soddisfano entrambe le quattro richieste.
+
+\begin{definizione}[Teoria e assiomi]\label{def:teoria}
+Un insieme $\Gamma$ di formule chiuse si dice una \textbf{teoria}, e le formule che lo compongono si dicono
+i suoi \textbf{assiomi}. Una struttura $\mathcal{M}$ è un \textbf{modello} della teoria se soddisfa tutti i
+suoi assiomi:
+\[
+\mathcal{M} \Modello \gamma \quad \text{per ogni } \gamma \in \Gamma
+\]
+\end{definizione}
+
+Supponiamo ora che aggiunga una quinta richiesta:
+\[
+\exists x\, f(x) = a \qquad \text{\small{\textit{$a$ è il successivo di qualcosa}}}
+\]
+Nell'orologio è vera: $12$ è il successivo di $11$. In $\mathbb{N}$ è falsa: nessun numero naturale ha $0$
+come successivo. L'orologio resta un modello, $\mathbb{N}$ no.
+
+\begin{osservazione}
+Un insieme di formule può avere molti modelli, uno solo o nessuno: $\{P(a), \neg P(a)\}$ non ha modelli,
+perché nessuna struttura soddisfa una formula e la sua negazione. Ogni richiesta aggiunta può solo ridurre
+i modelli, mai aumentarli.
+\end{osservazione}
+
+
+\begin{esercizio}[Strutture e modelli]
+Sia $S$ la segnatura dell'orologio: costanti $a,b$, funzioni $f$ di arietà $1$ e $g$ di arietà $2$, relazioni $P$ di arietà $1$ e $R$ di arietà $2$. Consideriamo la struttura $\mathcal{M}_5$, un orologio con cinque ore:
+\begin{itemize}
+  \item dominio: $D=\{1,2,3,4,5\}$;
+  \item costanti: $a$ è $5$, \quad $b$ è $1$;
+  \item funzioni: $f(x)$ è l'ora successiva a $x$, quindi $f(5)=1$; \quad $g(x,y)$ è l'ora che si raggiunge partendo da $x$ e avanzando di $y$ ore;
+  \item relazioni: $P(x)$ vale se $x$ è pari; \quad $R(x,y)$ vale se $y=f(x)$.
+\end{itemize}
+\begin{enumerate}[label=(\alph*)]
+  \item Calcola $f(f(4))$, $g(3,4)$ e $g(a,b)$.
+  \item Stabilisci quali delle quattro formule della tabella di questa sezione sono vere in $\mathcal{M}_5$. Poi considera la formula $\forall x\,(\neg P(x)\to P(f(x)))$, ``dopo un dispari viene un pari'': è vera in $\mathcal{M}_5$? E nell'orologio a dodici ore? Quando è falsa, indica un elemento del dominio che la rende falsa.
+  \item $\mathcal{M}_5$ è un modello della quinta richiesta, $\exists x\, f(x)=a$?
+  \item Stabilisci se queste formule sono vere in $\mathcal{M}_5$, nell'orologio a dodici ore e in $\mathbb{N}$:
+  \begin{align*}
+  \forall x\,\exists y\,R(x,y),\\
+  \exists y\,\forall x\,R(x,y),\\
+  \forall x\,\bigl(P(x)\to P(f(f(x)))\bigr).
+\end{align*}
+  \item Scrivi una formula chiusa che contenga il simbolo $g$ e che sia vera in $\mathbb{N}$ e falsa nell'orologio a dodici ore.
+\end{enumerate}
+\end{esercizio}
+
+\section{Validità, soddisfacibilità, conseguenza logica}
+\label{sec:fol-validita}
+
+Le definizioni sono le stesse della logica proposizionale, con le strutture al posto delle valutazioni.
+
+\begin{definizione}[Soddisfacibilità e validità - FOL]
+Una formula $\alpha$ si dice:
+\begin{itemize}
+  \item \emph{soddisfacibile} se ha \textbf{almeno un modello};
+  \item \emph{insoddisfacibile} se non ha \textbf{nessun modello};
+  \item \emph{valida} se \textbf{ogni struttura è un suo modello}; in questo caso scriviamo $\Modello \alpha$.
+\end{itemize}
+Un insieme di formule $\Gamma$ si dice soddisfacibile se ha almeno un modello.
+\end{definizione}
+
+\begin{esempio}
+$\exists x\, P(x)$ è soddisfacibile ma non valida: è vera nelle strutture in cui $P$ vale per almeno un
+elemento, falsa nelle altre. $P(a) \land \neg P(a)$ è insoddisfacibile. $\forall x\, P(x) \to P(a)$ è
+valida: se $P$ vale per ogni elemento del dominio, vale anche per quello indicato da $a$.
+\end{esempio}
+
+\begin{definizione}[Conseguenza semantica - FOL]\label{def:fol-conseguenza-semantica}
+Supponiamo che $\Gamma$ sia un insieme di formule e $\alpha$ una formula. Diciamo che
+$\alpha$ è \emph{conseguenza semantica} di $\Gamma$, e scriviamo
+\[
+\Gamma \Modello \alpha,
+\]
+se ogni struttura che è modello di $\Gamma$ è anche un modello di $\alpha$.
+\end{definizione}
+
+\begin{esempio}
+$\{\forall x\, (P(x) \to Q(x)),\ P(a)\} \Modello Q(a)$: in ogni struttura in cui le due premesse sono vere,
+l'elemento indicato da $a$ ha la proprietà $P$, quindi anche la proprietà $Q$.
+\end{esempio}
+
+\begin{definizione}[Equivalenza logica - FOL]\label{def:fol-equivalenza-logica}
+Due formule $\alpha$ e $\beta$ sono \emph{equivalenti} se hanno gli stessi modelli, cioè se sono vere
+esattamente nelle stesse strutture; in questo caso scriviamo
+\[
+\alpha \eqv \beta.
+\]
+\end{definizione}
+
+\begin{proposizione}[Negazione dei quantificatori]
+\label{prop:negazione-quantificatori}
+Per ogni formula $\alpha(x)$:
+\[
+\neg\forall x\,\alpha(x)\eqv\exists x\,\neg\alpha(x),
+\qquad\qquad
+\neg\exists x\,\alpha(x)\eqv\forall x\,\neg\alpha(x).
+\]
+\end{proposizione}
+
+La prima si legge: \emph{non è vero che tutti sono $\alpha$} equivale a \emph{esiste qualcuno che
+non è $\alpha$}. La seconda: \emph{non esiste qualcuno che è $\alpha$} equivale a \emph{tutti sono
+non-$\alpha$}, cioè \emph{nessuno è $\alpha$}.
+
+\begin{osservazione}
+Attenzione all'italiano: ``tutti non sono biondi'' è ambiguo. Può voler dire che nessuno è biondo,
+$\forall x\,\neg\relazione{Biondo}(x)$, oppure che non tutti lo sono,
+$\neg\forall x\,\relazione{Biondo}(x)$. Le formule non hanno questa ambiguità.
+\end{osservazione}
+
+\begin{esempio}
+Neghiamo \emph{tutti gli studenti sono svegli}, cioè
+$\forall x\,(\relazione{Studente}(x)\to\relazione{Sveglio}(x))$. Per la
+\cref{prop:negazione-quantificatori} la negazione è
+$\exists x\,\neg(\relazione{Studente}(x)\to\relazione{Sveglio}(x))$, e poiché
+$\neg(p\to q)\eqv p\land\neg q$ diventa
+\[
+\exists x\,\bigl(\relazione{Studente}(x)\land\neg\relazione{Sveglio}(x)\bigr):
+\]
+\emph{esiste qualcuno che è uno studente e non è sveglio}. Per smentire un \emph{tutti} basta un
+controesempio.
+\end{esempio}
+
+\begin{esercizio}[Negare]
+Scrivi la negazione di ciascuna formula, portando la $\neg$ il più possibile all'interno, e
+traducila in italiano.
+\begin{enumerate}
+  \item $\forall x\,\relazione{Italiano}(x)$
+  \item $\exists x\,(\relazione{Studente}(x)\land\relazione{Biondo}(x))$
+  \item $\forall x\,\exists y\,\relazione{Madre\_di}(y,x)$
+  \item $\exists y\,\forall x\,(x<y)$
+\end{enumerate}
+\end{esercizio}
+
+\begin{osservazione}
+Validità, conseguenza ed equivalenza riguardano \emph{tutte} le strutture, esattamente come in logica
+proposizionale riguardavano tutte le valutazioni. La differenza è che le valutazioni di una formula erano in
+numero finito, e la tavola di verità le controllava una per una: un procedimento meccanico, che arrivava
+sempre a una risposta. Le strutture, invece, sono infinite, e nessuna tabella può elencarle.
+\end{osservazione}
+
+\begin{proposizione}[Indecidibilità della logica del prim'ordine]\label{prop:fol-indecidibilita}
+Non esiste alcun procedimento meccanico che, data una qualsiasi formula del prim'ordine, stabilisca in un
+numero finito di passi se essa sia valida oppure no.
+\end{proposizione}
+
+\begin{osservazione}
+Non si tratta soltanto di non avere più la tavola di verità. Un metodo automatico può benissimo funzionare
+su moltissime formule, e rispondere correttamente su ciascuna di esse; quello che nessun metodo può garantire
+è di riuscirci \emph{sempre}. Comunque lo si costruisca, esisteranno formule su cui andrà avanti indefinitamente, senza mai arrivare a una risposta.
+
+Scrivere $\alpha \Modello \beta$ significa dunque affermare qualcosa di vero in tutte le strutture, senza che
+esista un calcolo che, in ogni caso, stabilisca se l'affermazione è vera o falsa (vedremo nella \cref{sec:fol-limiti} che il problema riguarda soprattutto le affermazioni false). \textit{La via che in logica proposizionale ci portava sempre
+a destinazione, qui è perduta}.
+\end{osservazione}
+
+\begin{esercizio}[Verità in diversi sistemi numerici]
+Consideriamo i numeri naturali $\mathbb{N}$, i numeri interi $\mathbb{Z}$ e i numeri razionali $\mathbb{Q}$,
+cioè le frazioni. In tutti e tre usiamo le costanti $0$, $1$, le funzioni $+$ e $\cdot$ e la relazione $<$,
+con il loro significato abituale: da una struttura all'altra cambia soltanto il dominio.\\
+
+Per ciascuna delle formule seguenti, stabilisci in quali dei tre sistemi è vera e in quali è falsa. È vera in
+tutti e tre? È falsa in tutti e tre? Giustifica ogni risposta con un ragionamento intuitivo.
+\begin{enumerate}
+  \item $\forall x\, (x = x)$
+  \item $\forall x\, (x + 0 = x)$
+  \item $\exists x\, (x < 0)$
+  \item $\forall x\, \forall y\, (x + y = y + x)$
+  \item $\exists x\, \neg (x = x)$
+  \item $\forall x\, \exists y\, (y + y = x)$
+  \item $\forall x\, \forall y\, (x < y \lor \neg (x < y))$
+  \item $\exists x\, \exists y\, (x \cdot y = 1 \land \neg (x = 1))$
+  \item $\forall x\, (x < 1 \to x = 0)$
+  \item $\exists x\, (x < x \land \neg (x < x))$
+\end{enumerate}
+Soluzioni:
+\begin{enumerate}
+  \item \emph{Vera in tutti e tre.} Ogni numero è uguale a sé stesso.
+  \item \emph{Vera in tutti e tre.} Sommare $0$ a un numero non lo cambia, sia esso naturale, intero o
+        razionale.
+  \item \emph{Falsa in $\mathbb{N}$; vera in $\mathbb{Z}$ e $\mathbb{Q}$.} Nessun naturale è minore di
+        $0$, ma $-1$ lo è.
+  \item \emph{Vera in tutti e tre.} È la proprietà commutativa della somma, che vale in tutti e tre i
+        sistemi.
+  \item \emph{Falsa in tutti e tre.} Dovrebbe esistere un numero diverso da sé stesso, il che è
+        impossibile.
+  \item \emph{Falsa in $\mathbb{N}$ e $\mathbb{Z}$; vera in $\mathbb{Q}$.} Ogni numero ha una metà solo fra
+        le frazioni: nei naturali e negli interi, $1$ non è la somma di un numero con sé stesso.
+  \item \emph{Vera in tutti e tre.} La formula ha la forma $\alpha \lor \neg\alpha$: è vera per la sola
+        logica proposizionale, qualunque siano $x$ e $y$.
+  \item \emph{Falsa in $\mathbb{N}$; vera in $\mathbb{Z}$ e $\mathbb{Q}$.} Nei naturali l'unico modo di
+        ottenere $1$ come prodotto è $1 \cdot 1$; negli interi $(-1) \cdot (-1) = 1$, nei razionali
+        $2 \cdot \tfrac{1}{2} = 1$.
+  \item \emph{Vera in $\mathbb{N}$; falsa in $\mathbb{Z}$ e $\mathbb{Q}$.} L'unico naturale minore di $1$ è
+        $0$; ma $-1$ e $\tfrac{1}{2}$ sono minori di $1$ e diversi da $0$.
+  \item \emph{Falsa in tutti e tre.} La formula all'interno del quantificatore ha la forma
+        $\alpha \land \neg\alpha$: è falsa per la sola logica proposizionale, qualunque sia $x$.
+\end{enumerate}
+\end{esercizio}
+
+\section{Conseguenza sintattica}
+\label{sec:fol-deduzione}
+
+In logica proposizionale la conseguenza semantica si poteva sempre verificare con una tavola di verità, e
+le regole di inferenza erano una scorciatoia. \textbf{Nella logica del prim'ordine la tavola non esiste più}: le
+strutture sono infinite. Le regole diventano quindi lo strumento principale per stabilire che una formula
+segue da altre.
+
+La deduzione naturale si estende anche alla logica del prim'ordine. Tutte le regole della
+\Cref{sec:regole-inferenza} restano valide, e se ne aggiungono sei: una di introduzione e una di
+eliminazione per ciascun quantificatore e per l'uguaglianza. Le idee sono quelle che usiamo ogni giorno:
+da \emph{tutti sono mortali} segue \emph{Socrate è mortale}, e da \emph{Socrate è mortale} segue
+\emph{esiste qualcuno che è mortale}. Usarle correttamente, però, richiede di tenere traccia con molta cura
+dei nomi che si introducono durante una dimostrazione, e questo va oltre il programma del liceo. Chi vuole
+approfondire trova le regole, esempi ed esercizi svolti nell'Appendice~\ref{app:deduzione-fol}.
+
+\subsection*{Le regole non mentono}
+
+Nel capitolo precedente avevamo due strumenti per stabilire che una formula segue da altre, uno semantico e
+uno sintattico, e il \Cref{teo:correttezza} e il \Cref{teo:completezza} garantivano che dessero sempre le
+stesse risposte. La stessa domanda si pone ora, e la risposta è di nuovo la migliore possibile.
+
+\begin{teorema}[Correttezza - FOL]\label{teo:fol-correttezza}
+Per ogni insieme di formule $\Gamma$ e ogni formula $\beta$,
+\[
+\Gamma \Deduce \beta \quad \Longrightarrow \quad \Gamma \Modello \beta.
+\]
+\end{teorema}
+
+Vale anche l'implicazione inversa, la completezza: ogni conseguenza semantica si può dedurre con le regole.
+È un risultato di Kurt Gödel del 1929, molto più difficile da dimostrare, di cui parliamo nella sezione
+conclusiva.
+
+\section{Bonus: i confini della logica}
+\label{sec:fol-limiti}
+
+\subsection*{1929: la logica funziona}
+
+Cominciamo dalla notizia buona, che riguarda proprio le regole di deduzione annunciate in questo capitolo. Kurt Gödel,
+ventitreenne, dimostrò nella sua tesi di dottorato che quelle regole bastano a dedurre ogni conseguenza
+semantica. Ogni formula vera in tutti i modelli delle premesse si può quindi ottenere con un albero di deduzione.
+
+\begin{teorema}[Completezza, Gödel 1929]
+Una formula è conseguenza semantica di un insieme di premesse se e solo se può essere dedotta da esse con le regole di inferenza. Per ogni insieme di formule $\Gamma$ e ogni formula $\beta$:
+\[
+\Gamma \Modello \beta \quad \Longleftrightarrow \quad \Gamma \Deduce \beta
+\]
+\end{teorema}
+
+È un risultato notevole: a sinistra c'è una proprietà che riguarda infinite strutture, impossibili da
+esaminare una per una; a destra una derivazione, un oggetto finito, scritto su un foglio. Il teorema dice che
+le due cose coincidono sempre. Tutto ciò che è vero in ogni struttura è dimostrabile, e viceversa.
+
+\subsection*{Le tre domande di Hilbert}
+
+Il teorema del 1929 riguarda però soltanto la \emph{logica}, cioè le regole con cui si ragiona, e lascia
+intatta una domanda molto più grande: quelle regole, applicate agli assiomi della matematica, bastano a
+dimostrare tutto ciò \textbf{che è vero in una specifica struttura}, come quella dei numeri naturali?
+
+A porla era stato David Hilbert, il matematico più autorevole della sua epoca. Nei decenni precedenti la
+matematica aveva attraversato una crisi profonda: la teoria degli insiemi, su cui tutto il resto si andava
+appoggiando, si era rivelata capace di generare contraddizioni, e nessuno poteva garantire che altre non
+fossero in agguato altrove. Hilbert propose allora una via d'uscita radicale. Si riscriva ogni teoria
+matematica come un sistema formale: un linguaggio preciso, un elenco di assiomi, un insieme di regole di
+deduzione. Fatto questo, le dimostrazioni diventano oggetti finiti, fatti di simboli, e si possono studiare
+come si studia un qualunque oggetto matematico. Sono esattamente gli strumenti costruiti in questo capitolo.
+
+Nel 1928, al Congresso Internazionale dei Matematici di Bologna, Hilbert formulò il programma in tre domande
+precise.
+
+\begin{enumerate}
+\item Si può dimostrare, con mezzi elementari e sicuri, che gli assiomi della matematica sono \textbf{coerenti}, cioè non portano a contraddizioni?
+\item Sono \textbf{completi}, cioè permettono di dimostrare tutto ciò che è vero?
+\item Esiste una procedura \textbf{meccanica} che, data una qualunque affermazione, stabilisca se è dimostrabile?
+\end{enumerate}
+
+Hilbert si aspettava tre risposte affermative, e il teorema del 1929 sembrava un buon inizio. Nel giro di
+sette anni arrivarono invece le risposte vere, e non ne fu salvata nessuna delle tre. La più sorprendente
+venne da chi quel buon inizio lo aveva firmato: lo stesso Gödel che aveva dimostrato la completezza della
+logica fu colui che dimostrò i limiti degli assiomi.
+
+\subsection*{1931: l'aritmetica è incompleta}
+
+Le prime due domande ebbero risposta negativa, dallo stesso Gödel, due anni dopo. L'equivoco da evitare è
+proprio il nome: ``completezza'' nel teorema del 1929 e ``incompletezza'' in quello del 1931 riguardano cose
+diverse. Il primo parla delle \emph{regole della logica}, il secondo degli \emph{assiomi} di una teoria.
+
+\begin{teorema}[Incompletezza, Gödel 1931]
+Sia $\Gamma$ una teoria coerente che descrive i numeri naturali, abbastanza ricca da parlare di somma e prodotto, e i cui assiomi si possano elencare meccanicamente. Allora esiste un enunciato $\sigma$ vero nei numeri naturali che non si può dedurre dagli assiomi di $\Gamma$:
+\[
+\mathbb{N} \Modello \Gamma, \qquad \mathbb{N} \Modello \sigma, \qquad\text{ma}\qquad
+\Gamma \not\Deduce \sigma
+\]
+\end{teorema}
+
+Aggiungere l'enunciato mancante agli assiomi non serve: il teorema si applica di nuovo e ne produce un altro.
+Non esiste quindi alcun elenco di assiomi che catturi tutte le verità dell'aritmetica \textbf{elencabile meccanicamente}.
+
+Il nocciolo della dimostrazione è un'idea sorprendente. Gödel trovò il modo di far parlare l'aritmetica di se
+stessa, codificando formule e dimostrazioni come numeri, e costruì così un enunciato che, letto attraverso
+quella codifica, afferma: \emph{questo enunciato non è dimostrabile}. Supponiamo che la teoria dimostri
+soltanto enunciati veri. Se l'enunciato fosse dimostrabile, ciò che afferma sarebbe falso, e la teoria
+avrebbe dimostrato una falsità; quindi non è dimostrabile. Ma è esattamente ciò che l'enunciato afferma di
+sé: dunque è vero.
+
+Lo stesso lavoro contiene un secondo teorema, che chiude anche la prima domanda. Fra gli enunciati che una
+teoria non riesce a dimostrare c'è, infatti, proprio quello che ne afferma la coerenza: nessuna teoria
+abbastanza ricca può dimostrare di non contraddirsi, a meno di contraddirsi davvero. Hilbert chiedeva una
+dimostrazione di coerenza condotta con mezzi elementari e sicuri; il secondo teorema di incompletezza mostra
+che una dimostrazione del genere non esiste.
+
+\begin{teorema}[Secondo teorema di incompletezza, Gödel 1931]
+Una teoria coerente, abbastanza ricca da parlare di somma e prodotto e i cui assiomi si possano elencare
+meccanicamente, non può dimostrare la propria coerenza.
+\end{teorema}
+
+Pochi anni dopo Alfred Tarski mostrò che il fenomeno è ancora più profondo: dentro l'aritmetica non si può
+nemmeno \emph{definire} che cosa significhi ``essere vero'' per gli enunciati dell'aritmetica stessa. La
+verità sfugge al linguaggio che dovrebbe esprimerla.
+
+\subsection*{1936: non tutto è calcolabile}
+
+Restava la terza domanda, il cosiddetto \emph{problema della decisione}. La risposta la conosciamo già: è la
+\Cref{prop:fol-indecidibilita}, enunciata senza commento nella \Cref{sec:fol-validita}. Vale però la pena capire da dove viene, perché qui va fatta una distinzione sottile, che è il punto più interessante della
+vicenda.
+
+Per il teorema di completezza, se una formula è valida una derivazione esiste. Basta allora elencare tutte le
+derivazioni possibili, in ordine di lunghezza: se la formula è valida, prima o poi la si incontra. Il problema
+è il caso opposto. Se la formula non è valida, la ricerca continua all'infinito, e in nessun momento è
+possibile distinguere ``la derivazione non esiste'' da ``non l'ho ancora trovata''. Abbiamo quindi una
+procedura che riconosce le formule valide, ma nessuna che riconosca le altre.
+
+Alonzo Church e Alan Turing, indipendentemente e nello stesso anno, dimostrarono che questa non è una
+mancanza di ingegno.
+
+\begin{teorema}[Church, Turing 1936]
+Non esiste alcuna procedura meccanica che, data una qualunque formula della logica del prim'ordine,
+stabilisca sempre, in un numero finito di passi, se essa sia valida oppure no.
+\end{teorema}
+
+Per dimostrare un enunciato del genere bisogna però sapere con precisione che cosa sia una ``procedura
+meccanica'': non si può dire che nessuna esiste senza averle definite tutte. Turing rispose inventando una
+macchina immaginaria, con un nastro infinito e un insieme finito di istruzioni, e sostenne che qualunque
+calcolo eseguibile da un essere umano con carta e penna è eseguibile da quella macchina.
+
+\subsection*{Che cosa ne è rimasto}
+
+Il programma di Hilbert fallì su tutti e tre i fronti, ma il fallimento fu fecondo. La matematica non ne uscì
+indebolita: ne uscì con una mappa dei propri confini, che prima nessuno sapeva esistessero. E le regole della
+logica, quelle sì, ne uscirono intatte: il teorema del 1929 resta in piedi, ed è il motivo per cui le
+regole di deduzione si possono usare con fiducia.
+
+E da quella mappa nacque qualcosa di imprevisto. La macchina di Turing, inventata per dimostrare un teorema
+di logica, è il modello matematico di ciò che oggi chiamiamo calcolatore: ogni computer è, in sostanza, una
+sua realizzazione fisica. L'informatica nasce così, da una domanda sui limiti della dimostrazione
+matematica, qualche anno prima che esistesse il primo calcolatore.

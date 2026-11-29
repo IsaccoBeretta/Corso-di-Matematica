@@ -1,0 +1,421 @@
+% ============================================================
+%  setup.tex
+%  Struttura comune della dispensa: pacchetti, stile, colori e
+%  ambienti. Stile classicthesis (A. Miede) su classe KOMA-Script
+%  scrbook.
+%  Viene caricato da main.tex con \input{setup}.
+%  I comandi legati ai singoli argomenti stanno in macro.tex.
+%
+%  Indice
+%   1. Codifica e lingua
+%   2. Stile di pagina (classicthesis)
+%   3. Pacchetti
+%   4. Impostazioni generali
+%   5. Colori
+%   6. Titoli e note a margine
+%   7. Ambienti e box
+%      7.1 Enunciati numerati
+%      7.2 Esempi e osservazioni
+%      7.3 Dimostrazioni
+%      7.4 Box didattici
+%   8. Comandi generali
+% ============================================================
+
+
+% ============================================================
+%  1. CODIFICA E LINGUA
+% ============================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[italian]{babel}
+
+
+% ============================================================
+%  2. STILE DI PAGINA (classicthesis)
+%  Opzioni scelte:
+%   - eulerchapternumbers: numeri di capitolo in stile Euler
+%   - linedheaders: linee sopra/sotto ai titoli di capitolo
+%   - floatperchapter: numerazione di figure/tabelle per capitolo
+%   - beramono (default true): font monospace per eventuale codice
+%   - palatino (default true): testo in Palatino/Pagella
+%  NON usiamo lo stile "arsclassica" (variante con look diverso
+%  per titoli/toc): se in futuro vogliamo provarlo basta aggiungere
+%  l'opzione style=arsclassica.
+% ============================================================
+\PassOptionsToPackage{nobottomtitles*}{titlesec}
+\usepackage[eulerchapternumbers,linedheaders,floatperchapter,
+            beramono,pdfspacing,dottedtoc]{classicthesis}
+\usepackage{parskip}
+
+% L'header di classicthesis nasce molto vicino al bordo pagina:
+% lo abbassiamo leggermente.
+\addtolength{\topmargin}{1cm}
+% Allarghiamo leggermente il margine riservato ai \graffito
+\setlength{\marginparwidth}{9em}
+
+
+% ============================================================
+%  3. PACCHETTI
+%  booktabs, xcolor e hyperref sono già caricati da classicthesis.
+% ============================================================
+
+% --- Matematica ---
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{bm}
+\usepackage{stmaryrd}
+
+% --- Liste e tabelle ---
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{makecell}
+\usepackage{colortbl}
+\usepackage{tabularx}
+\usepackage{array}     % per l'allineamento b{...} nelle tabelle di alberi
+
+% --- Grafica e alberi ---
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{forest}
+\usetikzlibrary{backgrounds}
+\usetikzlibrary{calc}
+\usetikzlibrary{patterns}
+
+% --- Box colorati (enunciati, note didattiche) ---
+\usepackage[most,theorems]{tcolorbox}
+\usepackage{mdframed}
+\tcbuselibrary{breakable}
+
+% --- Riferimenti incrociati "intelligenti" (Definizione 1.2, ecc.) ---
+% Va caricato dopo hyperref, che classicthesis carica gia' da solo.
+\usepackage[capitalize,noabbrev]{cleveref}
+\usepackage{caption}
+
+% --- Logica e varie ---
+\usepackage{bussproofs}
+\usepackage{qrcode}
+
+% Note a piè di pagina sempre in fondo alla pagina
+\usepackage[bottom]{footmisc}
+
+% Spazio extra nell'indice prima di ogni capitolo
+\usepackage{etoolbox}
+\pretocmd{\chapter}{\addtocontents{toc}{\protect\addvspace{8pt}}}{}{}
+
+
+% ============================================================
+%  4. IMPOSTAZIONI GENERALI
+% ============================================================
+
+% --- Numerazione delle equazioni per capitolo ---
+\numberwithin{equation}{chapter}
+
+% --- Collegamenti ipertestuali ---
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  citecolor=blue!55!black,
+  urlcolor=blue!55!black
+}
+
+% Numeri di pagina dell'indice in lapislazuli (solo nell'indice)
+\pretocmd{\tableofcontents}{\begingroup\hypersetup{linkcolor=lapislazuli}}{}{}
+\apptocmd{\tableofcontents}{\endgroup}{}{}
+
+% --- Elenchi ---
+\setlist[enumerate]{leftmargin=*,labelsep=0.6em,itemsep=2pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=4pt}
+
+% --- Nomi cleveref per i contatori standard di LaTeX ---
+\crefname{equation}{equazione}{equazioni}
+\Crefname{equation}{Equazione}{Equazioni}
+\crefname{section}{sezione}{sezioni}
+\Crefname{section}{Sezione}{Sezioni}
+\crefname{chapter}{capitolo}{capitoli}
+\Crefname{chapter}{Capitolo}{Capitoli}
+
+
+% ============================================================
+%  5. COLORI
+% ============================================================
+
+% --- Palette (coolors.co: f94144-f3722c-f8961e-f9844a-f9c74f-
+%              90be6d-43aa8b-4d908e-577590-277da1) ---
+\definecolor{imperialred}{HTML}{F94144}
+\definecolor{orangecrayola}{HTML}{F3722C}
+\definecolor{carrotorange}{HTML}{F8961E}
+\definecolor{coral}{HTML}{F9844A}
+\definecolor{saffron}{HTML}{F9C74F}
+\definecolor{pistachio}{HTML}{90BE6D}
+\definecolor{zomp}{HTML}{43AA8B}
+\definecolor{darkcyan}{HTML}{4D908E}
+\definecolor{paynesgray}{HTML}{577590}
+\definecolor{lapislazuli}{HTML}{277DA1}
+
+% --- Colori di struttura (titoli di sezione) ---
+\definecolor{inchiostro}{HTML}{2B3440}       % testo dei titoli
+\colorlet{accento}{lapislazuli!80!black}      % numeri di sezione
+\colorlet{filo}{paynesgray!45}                % filetti neutri
+
+% --- Box degli enunciati ---
+\colorlet{boxbg}{gray!12}             % sfondo dei box (usato anche nelle tabelle)
+\colorlet{defbar}{lapislazuli}        % Definizione
+\colorlet{propbar}{zomp}              % Proposizione/Lemma/Corollario
+\colorlet{thmbar}{saffron}            % Teorema
+\colorlet{principiobar}{carrotorange} % Principio
+\colorlet{exbar}{coral}               % Esercizio
+\colorlet{esbg}{lapislazuli}          % Esempio (etichetta e riga)
+\colorlet{ossbg}{orangecrayola}          % Osservazione (etichetta e riga)
+
+% --- Valori di verità ---
+\colorlet{colorvero}{lapislazuli}     % formule vere
+\colorlet{colorfalso}{imperialred}    % formule false
+
+% --- Diagrammi di Venn ---
+\colorlet{venn}{lapislazuli}          % colore unico, usato con trasparenza
+
+% --- Scacchiera (esempio del prodotto cartesiano) ---
+\definecolor{scacchiChiaro}{HTML}{F0D9B5}
+\definecolor{scacchiScuro}{HTML}{B58863}
+
+
+% ============================================================
+%  6. TITOLI E NOTE A MARGINE
+%  Sovrascrivono lo stile di classicthesis.
+% ============================================================
+
+% ------------------------------------------------------------
+%  Apertura dei capitoli: grande numero in Euler e, sotto, l'insieme
+%  che quel numero "e'" nella costruzione di von Neumann
+%  (3 = {0, 1, 2}). Nelle appendici, numerate con lettere,
+%  l'insieme non compare.
+% ------------------------------------------------------------
+\colorlet{numcap}{lapislazuli}
+\newcommand{\VonNeumann}{%
+  \ifnum\value{chapter}<5
+    \{\foreach \k [count=\j] in {0,...,\numexpr\value{chapter}-1\relax}{\ifnum\j>1,\,\fi\k}\}%
+  \else
+    \{0,\,1,\,\dots,\,\the\numexpr\value{chapter}-1\relax\}%
+  \fi}
+% Riga sotto il numero ("easter egg"). Si sceglie a mano scrivendo,
+% subito prima di \chapter{...}:
+%     \Egg{$=\{0,1,2\}$}        formula (fra $...$)
+%     \Egg{testo qualsiasi}     testo
+% Senza \Egg compare l'insieme di von Neumann (nelle appendici nulla).
+% Il valore vale per un solo capitolo e poi si azzera.
+\newcommand{\EggCapitolo}{}
+\newcommand{\Egg}[1]{\gdef\EggCapitolo{#1}}
+\newif\ifEggDefault \EggDefaulttrue
+\appto\appendix{\EggDefaultfalse}
+\newcommand{\RigaVonNeumann}{%
+  \ifdefempty{\EggCapitolo}
+    {\ifEggDefault\\[2pt]{\color{numcap!70}\large$=\VonNeumann$}\fi}
+    {\\[2pt]{\color{numcap!70}\large\EggCapitolo}}}
+\titleformat{\chapter}[display]{\relax}
+  {\raggedleft{\color{numcap}\usefont{U}{eur}{m}{n}\fontsize{88}{80}\selectfont\thechapter}\RigaVonNeumann}{0pt}
+  {\titlerule\vspace*{.9\baselineskip}\raggedright\spacedallcaps}
+  [\normalsize\vspace*{.8\baselineskip}\titlerule\gdef\EggCapitolo{}]
+% Capitoli senza numero (Introduzione, Premessa): titolo fra due filetti
+\titleformat{name=\chapter,numberless}[display]{\relax}{}{0pt}
+  {\titlerule\vspace*{.9\baselineskip}\raggedright\spacedallcaps}
+  [\normalsize\vspace*{.8\baselineskip}\titlerule]
+
+% ------------------------------------------------------------
+%  Note a margine: corsivo piccolo con un trattino di colore sopra
+% ------------------------------------------------------------
+\DeclareRobustCommand{\graffito}[1]{\oldmarginpar{\raggedright\footnotesize\itshape
+  \color{inchiostro!85}{\color{accento}\rule[0.4ex]{1.4em}{0.4pt}}\par\smallskip\hspace{0pt}#1}}
+
+% ------------------------------------------------------------
+%  Pagina di parte: "parte" in maiuscolo spaziato, grande numero
+%  romano in Euler, titolo in maiuscolo spaziato e un fregio sotto.
+% ------------------------------------------------------------
+\colorlet{numparte}{lapislazuli}
+% Fregio: il Venn a cinque ellissi del frontespizio, in miniatura
+\newcommand{\FregioParte}{%
+  \begin{tikzpicture}[baseline]
+    \draw[inchiostro, line width=0.5pt] (-3.2,0) -- (-0.35,0) (0.35,0) -- (3.2,0);
+    \draw[inchiostro, line width=0.6pt] (0,0.16) -- (0.16,0) -- (0,-0.16) -- (-0.16,0) -- cycle;
+    \fill[inchiostro] (0,0) circle (0.045);
+  \end{tikzpicture}}
+\titleformat{\part}[display]{\centering\normalfont}
+  {\thispagestyle{empty}%
+   {\color{numparte!75}\Large\spacedallcaps{Parte}}\\[6pt]
+   {\color{numparte}\usefont{U}{eur}{m}{n}\fontsize{130}{130}\selectfont\Roman{part}}}
+  {1.6\baselineskip}
+{\color{CTtitle}\Large\linespread{1.3}\selectfont\spacedallcaps}
+  [\vspace{1.0\baselineskip}\FregioParte]
+% ------------------------------------------------------------
+%  Titoli di sezione
+% ------------------------------------------------------------
+\renewcommand{\bottomtitlespace}{0.15\textheight}
+\titleformat{\section}
+  {\normalfont\Large\color{inchiostro}}{\textcolor{accento}{\thesection}}{0.9em}{}
+  [\vspace{-0.2\baselineskip}{\color{filo}\titlerule[0.3pt]}]
+
+
+% ============================================================
+%  7. AMBIENTI E BOX
+% ============================================================
+
+% ------------------------------------------------------------
+%  7.1 Enunciati numerati
+%  Ogni tipo di enunciato ha il proprio contatore, numerato per
+%  capitolo: Definizione 1.1, Definizione 1.2, Teorema 1.1, ecc.
+%  \NewEnunciato definisce in una riga sola un nuovo ambiente
+%  numerato, con box colorato a barra laterale e nome cleveref.
+% ------------------------------------------------------------
+
+% ------------------------------------------------------------
+%  Misure comuni a tutti i box: stesso spessore dei filetti e
+%  stessi margini interni, perche' le forme restino coerenti.
+% ------------------------------------------------------------
+\newlength{\spessore}\setlength{\spessore}{3pt}   % filetti spessi (fasce, cornici, squadrette)
+\newlength{\squadretta}\setlength{\squadretta}{18pt} % lunghezza dei lati delle squadrette
+
+% Forme dei box:
+%   angoli : squadrette in alto a sinistra e in basso a destra, fondo tenue
+%   fascia : fascia verticale a sinistra, fondo tenue dello stesso colore
+%   cornice: cornice completa, fondo bianco
+\tcbset{
+  forma base/.style={breakable, enhanced, sharp corners,
+    left=10pt, right=10pt, top=7pt, bottom=7pt,
+    before skip=12pt, after skip=12pt},
+  forma angoli/.style={forma base, colback=#1!5, frame hidden,
+    overlay unbroken={%
+      \draw[#1, line width=\spessore, line cap=rect]
+        ([yshift=-\squadretta]frame.north west) -- (frame.north west) -- ([xshift=\squadretta]frame.north west);
+      \draw[#1, line width=\spessore, line cap=rect]
+        ([yshift=\squadretta]frame.south east) -- (frame.south east) -- ([xshift=-\squadretta]frame.south east);},
+    overlay first={%
+      \draw[#1, line width=\spessore, line cap=rect]
+        ([yshift=-\squadretta]frame.north west) -- (frame.north west) -- ([xshift=\squadretta]frame.north west);},
+    overlay last={%
+      \draw[#1, line width=\spessore, line cap=rect]
+        ([yshift=\squadretta]frame.south east) -- (frame.south east) -- ([xshift=-\squadretta]frame.south east);}},
+  forma fascia/.style={forma base, colback=#1!5, colframe=#1,
+    boxrule=0pt, leftrule=\spessore},
+  forma cornice/.style={forma base, colback=white, colframe=#1,
+    boxrule=\spessore},
+}
+
+% \NewEnunciato[stile]{ambiente}{Nome singolare}{Nome plurale}{colore}{forma}
+% stile: plain (corpo in corsivo, default) oppure definition (corpo in tondo)
+% forma: angoli, fascia oppure cornice (vedi sopra)
+\newcommand{\NewEnunciato}[6][plain]{%
+  \theoremstyle{#1}%
+  \newtheorem{#2}{#3}[chapter]%
+  \tcolorboxenvironment{#2}{forma #6=#5}%
+  \crefname{#2}{\MakeLowercase{#3}}{\MakeLowercase{#4}}%
+  \Crefname{#2}{#3}{#4}%
+}
+
+% "definition": corpo in tondo -- necessario perche' il testo di
+% queste due sfrutta molto \emph{} per i termini tecnici, e \emph
+% dentro un corpo gia' corsivo (stile "plain") lo ribalterebbe in
+% tondo anziche' evidenziarlo.
+\NewEnunciato[definition]{definizione}{Definizione}{Definizioni}{defbar}{angoli}
+\NewEnunciato[definition]{esercizio}{Esercizio}{Esercizi}{exbar}{fascia}
+
+% "plain": corpo in corsivo, adatto a enunciati piu' simbolici
+\NewEnunciato{teorema}{Teorema}{Teoremi}{thmbar}{angoli}
+\NewEnunciato{proposizione}{Proposizione}{Proposizioni}{propbar}{angoli}
+\NewEnunciato{lemma}{Lemma}{Lemmi}{propbar}{angoli}
+\NewEnunciato{corollario}{Corollario}{Corollari}{propbar}{angoli}
+\NewEnunciato{principio}{Principio}{Principi}{principiobar}{fascia}
+
+% ------------------------------------------------------------
+%  7.2 Esempi e osservazioni
+%  Niente box, perche' troppo frequenti: etichetta colorata a
+%  margine e riga verticale dello stesso colore, che segna dove
+%  il blocco finisce. Corpo in tondo.
+%  \NuovoBloccoLaterale{ambiente}{Nome}{Nome plurale}{colore}
+%  definisce un ambiente numerato per capitolo, con titolo
+%  facoltativo: \begin{esempio}[Titolo] ... \end{esempio}
+% ------------------------------------------------------------
+\newcommand{\NuovoBloccoLaterale}[4]{%
+  \newcounter{#1}[chapter]%
+  \expandafter\renewcommand\csname the#1\endcsname{\thechapter.\arabic{#1}}%
+  \crefname{#1}{\MakeLowercase{#2}}{\MakeLowercase{#3}}%
+  \Crefname{#1}{#2}{#3}%
+  \mdfdefinestyle{#1style}{
+    linecolor=#4, linewidth=1.2pt,
+    leftline=true, rightline=false, topline=false, bottomline=false,
+    innerleftmargin=8pt, innerrightmargin=0pt,
+    innertopmargin=0pt, innerbottommargin=0pt,
+    skipabove=0pt, skipbelow=0pt,
+    needspace=2\baselineskip}%
+  \newenvironment{#1}[1][]{%
+    \refstepcounter{#1}\par\bigskip
+    \begin{list}{}{%
+       \setlength{\leftmargin}{0pt}\setlength{\rightmargin}{0pt}%
+       \setlength{\labelwidth}{2.3cm}\setlength{\labelsep}{0.3cm}%
+       \setlength{\itemindent}{0pt}\setlength{\listparindent}{0pt}%
+       \setlength{\topsep}{0pt}\setlength{\parsep}{4pt}}%
+    \item[{\makebox[0pt][r]{\colorbox{#4}{\textcolor{white}{\sffamily\footnotesize #2~\csname the#1\endcsname}}}}]%
+    \begin{mdframed}[style=#1style]%
+    \ifx\\##1\\\else\textbf{##1.}\ \fi\ignorespaces
+  }{%
+    \end{mdframed}%
+    \end{list}\medskip}}
+
+\NuovoBloccoLaterale{esempio}{Esempio}{Esempi}{esbg}
+\NuovoBloccoLaterale{osservazione}{Osservazione}{Osservazioni}{ossbg}
+
+% ------------------------------------------------------------
+%  7.3 Dimostrazioni (non numerate)
+% ------------------------------------------------------------
+\newenvironment{dimostrazione}{%
+  \par\medskip\noindent\textit{Dimostrazione.}\quad\ignorespaces
+}{%
+  \hfill$\square$\par\medskip}
+
+% ------------------------------------------------------------
+%  7.4 Box didattici
+% ------------------------------------------------------------
+
+% Nota per il docente: commenti di natura metodologica/pedagogica,
+% NON destinati a essere letti dagli studenti.
+\newtcolorbox{notadocente}{
+  colback=yellow!8, colframe=yellow!60!black,
+  boxrule=0.6pt, arc=1mm,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,
+  fonttitle=\bfseries, title={Nota per il docente}
+}
+
+% Box di approfondimento facoltativo per lo studente (contenuti
+% extra, non essenziali al percorso principale)
+\newtcolorbox{approfondimento}[1][]{
+  forma base, parbox=false, colback=lapislazuli!5, frame hidden,
+  borderline north={0.6pt}{0pt}{lapislazuli}, borderline south={0.6pt}{0pt}{lapislazuli},
+  before upper={{\color{lapislazuli}$\diamond$\enspace\scshape approfondimento}%
+    \if\relax\detokenize{#1}\relax\else\enspace{\itshape #1}\fi
+    \par}
+}
+
+% Domanda aperta (pagine di domande senza risposta nel testo):
+% \begin{domanda}{titolo} ... \end{domanda}, numerata in tutto il documento
+\newcounter{domanda}
+\newtcolorbox{domanda}[1]{enhanced, breakable, frame hidden, arc=3pt,
+  interior style={left color=red!14, right color=orange!6},
+  left=12pt, right=12pt, top=8pt, bottom=8pt,
+  before upper={\refstepcounter{domanda}{\bfseries Domanda \thedomanda\enspace$\cdot$\enspace #1}\par\smallskip}}
+\crefname{domanda}{domanda}{domande}
+\Crefname{domanda}{Domanda}{Domande}
+
+% Suggerimento sotto una domanda: \utile{proprietà o risultati utili}
+\newcommand{\utile}[1]{\par\vspace{2pt}{\small\color{black!55}\emph{Può essere utile: #1}}\par\medskip}
+
+
+% ============================================================
+%  8. COMANDI GENERALI
+% ============================================================
+
+% --- Titoletto di paragrafo ---
+\newcommand{\parhead}[1]{\par\medskip\noindent
+  {\color{accento}\rule[0.4ex]{0.9em}{0.4pt}}\enspace{\scshape\color{inchiostro}#1}\enspace\ignorespaces}
+
+% --- Marcatore per parti ancora da scrivere/completare ---
+\newcommand{\TODO}[1]{\textcolor{red}{\textbf{[DA COMPLETARE: #1]}}}

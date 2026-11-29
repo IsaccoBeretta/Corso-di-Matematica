@@ -1,0 +1,304 @@
+\appendix
+
+% ============================================================
+\chapter{Tecniche di dimostrazione}
+\label{app:tecniche_di_dimostrazione}
+% ============================================================
+
+Questa appendice raccoglie gli schemi di dimostrazione usati nella dispensa. Ogni schema ha una struttura fissa: si riconosce la forma dell'enunciato, si sceglie lo schema adatto e se ne completano i passi, nell'ordine.
+
+% ============================================================
+\section{Dimostrazione per induzione}
+\label{sec:induzione}
+% ============================================================
+
+L'induzione serve a dimostrare che una proprietà vale per \emph{tutti} gli elementi di un insieme infinito, senza controllarli uno per uno. Funziona per una classe precisa di insiemi: quelli costruiti a partire da pochi elementi applicando ripetutamente delle regole.
+
+\subsection*{Insiemi induttivi}
+
+Nella teoria degli insiemi abbiamo chiamato \emph{induttivo} un insieme che contiene $\emptyset$ e, con ogni suo elemento $y$, anche il successore $s(y)$ (\cref{def:insieme_induttivo}). La stessa idea funziona con un punto di partenza qualsiasi e con modi qualsiasi di passare da un elemento al successivo.
+
+\begin{definizione}[Insieme induttivo]
+\label{def:insieme_induttivo_generale}
+Siano dati un insieme $B$ di \emph{elementi di base} e un insieme $R$ di \emph{regole di costruzione}; ogni regola associa a uno o più elementi un nuovo elemento. Un insieme è \emph{induttivo} rispetto a $B$ e $R$ se:
+\begin{itemize}
+  \item contiene ogni elemento di $B$;
+  \item è chiuso rispetto alle regole: applicando una regola di $R$ a suoi elementi si ottiene ancora un suo elemento.
+\end{itemize}
+\end{definizione}
+
+Le regole di costruzione hanno il ruolo che in $\mathbb{N}$ ha il successore: dicono come passare da elementi già costruiti a un elemento nuovo. Una regola, però, può partire da più elementi, e le regole possono essere più di una. Con $B=\{\emptyset\}$ e $R=\{s\}$ si ritrova la \cref{def:insieme_induttivo}.
+
+Come per i numeri naturali, un insieme induttivo può contenere anche elementi estranei, che non si ottengono dalla base con le regole. Per questo ci concentriamo sempre sul \emph{più piccolo} insieme induttivo: l'intersezione di tutti gli insiemi induttivi rispetto a $B$ e $R$, come nella \cref{def:naturali}.
+
+\begin{definizione}[Insieme generato]
+\label{def:insieme_generato}
+L'insieme \emph{generato} da $B$ mediante $R$ è il più piccolo insieme induttivo rispetto a $B$ e $R$. I suoi elementi sono gli elementi di base, quelli che si ottengono da essi applicando un numero finito di volte le regole, e nient'altro.
+\end{definizione}
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textsc{Insieme generato} & \textsc{Elementi di base} & \textsc{Regole di costruzione}\\
+\midrule
+Numeri naturali & $0$ & $n\mapsto s(n)$\\[2pt]
+Naturali da $k$ in poi & $k$ & $n\mapsto s(n)$\\[2pt]
+Formule della logica & variabili & $\alpha\mapsto\lnot\alpha$\\
+proposizionale & proposizionali & $(\alpha,\beta)\mapsto(\alpha\land\beta)$, $(\alpha\lor\beta)$,\\
+ & & \phantom{$(\alpha,\beta)\mapsto{}$}$(\alpha\to\beta)$, $(\alpha\leftrightarrow\beta)$\\[2pt]
+Termini della logica & costanti, & $(t_1,\dots,t_k)\mapsto f(t_1,\dots,t_k)$,\\
+del prim'ordine & variabili & per ogni simbolo di funzione\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Il principio di induzione}
+
+\begin{teorema}[Principio di induzione]
+\label{teo:induzione}
+Sia $X$ l'insieme generato da $B$ mediante $R$, e sia $\alpha(x)$ una proprietà. Supponiamo che:
+\begin{description}[style=nextline,leftmargin=1.5em,itemsep=6pt]
+  \item[Base] $\alpha(b)$ vale per ogni elemento di base $b\in B$;
+  \item[Passo induttivo] per ogni regola, se $\alpha$ vale per gli elementi da cui la regola parte, allora $\alpha$ vale anche per l'elemento che la regola produce.
+\end{description}
+Allora $\alpha(x)$ vale per ogni $x\in X$.
+\end{teorema}
+
+\begin{dimostrazione}
+Sia $A$ l'insieme degli elementi di $X$ per cui vale $\alpha$. La base dice che $A$ contiene $B$; il passo induttivo dice che $A$ è chiuso rispetto alle regole. Quindi $A$ è induttivo. Poiché $X$ è il più piccolo insieme induttivo, $X\subseteq A$: $\alpha$ vale per ogni elemento di $X$.
+\end{dimostrazione}
+
+Per $\mathbb{N}$ il principio coincide con l'assioma P5 (\cref{def:peano}), e la dimostrazione è la stessa della \cref{prop:naturali-peano}.
+
+L'immagine abituale è una fila infinita di tessere del domino. La base fa cadere le prime tessere; il passo induttivo garantisce che ogni tessera che cade fa cadere quelle successive. Cadono tutte.
+
+\subsection*{La procedura}
+
+Una dimostrazione per induzione si scrive sempre nello stesso modo.
+\begin{enumerate}[itemsep=6pt]
+  \item \textbf{Riconoscere l'insieme.} Si stabilisce su quale insieme si lavora e come è generato: quali sono gli elementi di base e quali le regole di costruzione.
+  \item \textbf{Scrivere la proprietà.} Si scrive esplicitamente la proprietà $\alpha(x)$ da dimostrare.
+  \item \textbf{Base.} Si dimostra $\alpha(b)$ per \emph{ogni} elemento di base.
+  \item \textbf{Passo induttivo.} Per \emph{ogni} regola, si suppone che $\alpha$ valga per gli elementi da cui la regola parte: è l'\emph{ipotesi induttiva}. Poi si dimostra $\alpha$ per l'elemento prodotto dalla regola, usando l'ipotesi induttiva.
+  \item \textbf{Conclusione.} Si conclude che $\alpha(x)$ vale per ogni $x$ dell'insieme.
+\end{enumerate}
+
+L'ipotesi induttiva non è ciò che si vuole dimostrare. È un'ipotesi sugli elementi già costruiti, e serve solo a dimostrare la proprietà dell'elemento nuovo. Se nel passo induttivo non la si usa mai, probabilmente la dimostrazione non ha bisogno dell'induzione, oppure contiene un errore.
+
+\subsection*{Induzione sui numeri naturali}
+
+In $\mathbb{N}$ c'è un solo elemento di base, $0$, e una sola regola, il successore. Lo schema diventa:
+\begin{description}[style=nextline,leftmargin=1.5em,itemsep=6pt]
+  \item[Base] si dimostra $\alpha(0)$;
+  \item[Passo induttivo] si fissa un $n$ qualsiasi, si suppone $\alpha(n)$ e si dimostra $\alpha(s(n))$, cioè $\alpha(n+1)$.
+\end{description}
+
+\begin{esempio}
+\label{es:induzione-zero}
+Per ogni $n\in\mathbb{N}$ vale $0+n=n$.
+\begin{description}[style=nextline,leftmargin=1.5em,itemsep=6pt]
+  \item[Insieme] $\mathbb{N}$: base $0$, regola $s$.
+  \item[Proprietà] $\alpha(n)$: $0+n=n$.
+  \item[Base] $0+0=0$, per S1.
+  \item[Passo induttivo] Ipotesi induttiva: $0+n=n$. Allora
+  \begin{alignat*}{2}
+  0+s(n) &= s(0+n) &\qquad& \text{(S2)}\\
+         &= s(n)   && \text{(ipotesi induttiva)}
+  \end{alignat*}
+  \item[Conclusione] $0+n=n$ per ogni $n\in\mathbb{N}$.
+\end{description}
+\end{esempio}
+
+\begin{esempio}
+\label{es:induzione-pari}
+Ogni numero naturale è pari o dispari: per ogni $n\in\mathbb{N}$ esiste $k\in\mathbb{N}$ tale che $n=2k$ oppure $n=2k+1$.
+\begin{description}[style=nextline,leftmargin=1.5em,itemsep=6pt]
+  \item[Insieme] $\mathbb{N}$: base $0$, regola $s$.
+  \item[Proprietà] $\alpha(n)$: $\exists k\,(n=2k\lor n=2k+1)$.
+  \item[Base] $0=2\cdot 0$: basta prendere $k=0$.
+  \item[Passo induttivo] Ipotesi induttiva: $n=2k$ oppure $n=2k+1$, per un certo $k$. Distinguiamo i due casi.
+  \begin{itemize}
+    \item Se $n=2k$, allora $n+1=2k+1$: vale $\alpha(n+1)$, con lo stesso $k$.
+    \item Se $n=2k+1$, allora $n+1=2k+2=2(k+1)$: vale $\alpha(n+1)$, con $k+1$ al posto di $k$.
+  \end{itemize}
+  \item[Conclusione] Ogni numero naturale è pari o dispari.
+\end{description}
+\end{esempio}
+
+\parhead{Partire da un numero diverso da $0$.} Se una proprietà vale solo da un certo numero $k$ in poi, si lavora sull'insieme $\{n\in\mathbb{N}\mid n\ge k\}$, generato da $k$ mediante il successore. La base diventa $\alpha(k)$; il passo induttivo resta uguale, ma si dimostra solo per $n\ge k$.
+
+\subsection*{Induzione sulle formule}
+
+Le formule della logica proposizionale sono generate dalle variabili proposizionali mediante i connettivi. Una proprietà vale per tutte le formule se vale per le variabili e si conserva applicando ogni connettivo.
+
+\begin{esempio}
+\label{es:induzione-formule}
+In ogni formula della logica proposizionale, scritta con tutte le parentesi, le parentesi aperte sono tante quante quelle chiuse.
+\begin{description}[style=nextline,leftmargin=1.5em,itemsep=6pt]
+  \item[Insieme] Le formule: base le variabili proposizionali, regole i connettivi.
+  \item[Proprietà] $\alpha(\gamma)$: in $\gamma$ il numero di parentesi aperte è uguale al numero di parentesi chiuse.
+  \item[Base] Una variabile proposizionale non contiene parentesi: $0$ aperte e $0$ chiuse.
+  \item[Passo induttivo] Ci sono due tipi di regole.
+  \begin{itemize}
+    \item \emph{Negazione.} Ipotesi induttiva: $\alpha(\beta)$. La formula $\lnot\beta$ ha le stesse parentesi di $\beta$, quindi vale $\alpha(\lnot\beta)$.
+    \item \emph{Connettivi binari.} Ipotesi induttiva: $\alpha(\beta)$ e $\alpha(\delta)$. Siano $a$ le parentesi aperte di $\beta$ e $d$ quelle di $\delta$; per ipotesi induttiva le chiuse sono anch'esse $a$ e $d$. La formula $(\beta\land\delta)$ ha $a+d+1$ parentesi aperte e $a+d+1$ chiuse. Lo stesso vale per $\lor$, $\to$, $\leftrightarrow$.
+  \end{itemize}
+  \item[Conclusione] Ogni formula ha tante parentesi aperte quante chiuse.
+\end{description}
+\end{esempio}
+
+\subsection*{Un errore tipico: dimenticare la base}
+
+Base e passo induttivo sono entrambi necessari. Consideriamo la proprietà $\alpha(n)$: $n=n+1$, falsa per ogni $n$.
+\begin{description}[style=nextline,leftmargin=1.5em,itemsep=6pt]
+  \item[Passo induttivo] Se $n=n+1$, sommando $1$ a entrambi i membri si ottiene $n+1=(n+1)+1$, cioè $\alpha(n+1)$. Il passo è corretto.
+  \item[Base] $0=1$ è falsa.
+\end{description}
+Il passo induttivo da solo non dimostra nulla: garantisce che ogni tessera che cade fa cadere la successiva, ma non che ne cada almeno una.
+
+\subsection*{Induzione forte}
+
+Nel passo induttivo ordinario si usa la proprietà dell'elemento \emph{immediatamente} precedente. A volte per dimostrare $\alpha(n)$ serve sapere che $\alpha$ vale per un numero più piccolo, ma non per forza per $n-1$. In questo caso si usa l'\emph{induzione forte}, in cui l'ipotesi induttiva riguarda \emph{tutti} i numeri più piccoli.
+
+\begin{description}[style=nextline,leftmargin=1.5em,itemsep=6pt]
+  \item[Passo induttivo forte] Si fissa un $n$ qualsiasi, si suppone che $\alpha(m)$ valga per ogni $m<n$ e si dimostra $\alpha(n)$.
+  \item[Conclusione] $\alpha(n)$ vale per ogni $n\in\mathbb{N}$.
+\end{description}
+
+Non c'è una base separata: per $n=0$ non esistono numeri più piccoli, quindi l'ipotesi non dice nulla e $\alpha(0)$ va dimostrata direttamente. Allo stesso modo, i numeri per cui l'ipotesi non basta vanno trattati a parte, come nell'esempio seguente.
+
+\parhead{Perché funziona.} Se $\alpha$ fosse falsa per qualche numero, ci sarebbe un \emph{più piccolo} numero $n$ per cui è falsa. Allora $\alpha$ varrebbe per ogni $m<n$, e per il passo induttivo forte varrebbe anche $\alpha(n)$: contraddizione. È una dimostrazione per assurdo (\cref{sec:assurdo}). Usa un fatto di $\mathbb{N}$: ogni sottoinsieme non vuoto di $\mathbb{N}$ ha un elemento minimo.
+
+\begin{esempio}
+\label{es:induzione-forte}
+Ogni importo intero di almeno $8$ euro si paga esattamente con monete da $3$ e da $5$ euro: per ogni $n\ge 8$ esistono $a,b\in\mathbb{N}$ tali che $n=3a+5b$.
+\begin{description}[style=nextline,leftmargin=1.5em,itemsep=6pt]
+  \item[Proprietà] $\alpha(n)$: $\exists a\,\exists b\,(n=3a+5b)$, per $n\ge 8$.
+  \item[Casi iniziali] $8=3+5$, \quad $9=3+3+3$, \quad $10=5+5$.
+  \item[Passo induttivo forte] Sia $n\ge 11$, e supponiamo $\alpha(m)$ per ogni $m$ con $8\le m<n$. Il numero $n-3$ è almeno $8$ e minore di $n$, quindi per ipotesi induttiva $n-3=3a+5b$. Allora $n=3(a+1)+5b$.
+  \item[Conclusione] Ogni importo di almeno $8$ euro si paga con monete da $3$ e da $5$.
+\end{description}
+L'ipotesi induttiva si applica a $n-3$, non a $n-1$: l'induzione ordinaria non basterebbe. Servono tre casi iniziali, perché il passo funziona solo quando $n-3\ge 8$.
+\end{esempio}
+
+L'induzione forte non richiede che gli elementi siano numeri. Basta un \emph{ordine} sull'insieme in cui ogni sottoinsieme non vuoto ha un elemento minimo: un insieme con questa proprietà si dice \emph{ben ordinato}. Le formule, per esempio, si ordinano per numero di connettivi, e una proprietà si può dimostrare per induzione forte su questo numero.
+
+% ============================================================
+\section{Dimostrazione per assurdo}
+\label{sec:assurdo}
+% ============================================================
+
+La dimostrazione per assurdo serve a dimostrare una formula $\alpha$ in modo indiretto: si suppone che $\alpha$ sia falsa e si mostra che questa supposizione porta a una contraddizione.
+
+\subsection*{Il principio}
+
+Una \emph{contraddizione} è una formula del tipo $\beta\land\lnot\beta$: è falsa in ogni valutazione. La dimostrazione per assurdo si basa sul fatto che la formula
+\[
+\bigl(\lnot\alpha\to(\beta\land\lnot\beta)\bigr)\to\alpha
+\]
+è una tautologia. Se $\alpha$ è vera, la formula è vera perché il conseguente è vero. Se $\alpha$ è falsa, $\lnot\alpha$ è vera e $\beta\land\lnot\beta$ è falsa: l'antecedente $\lnot\alpha\to(\beta\land\lnot\beta)$ è falso, e la formula è di nuovo vera.
+
+In altre parole: se da $\lnot\alpha$ si deduce una contraddizione, $\lnot\alpha$ non può essere vera, quindi vale $\alpha$.
+
+\subsection*{La procedura}
+
+\begin{enumerate}[itemsep=6pt]
+  \item \textbf{Scrivere la tesi.} Si scrive esplicitamente la formula $\alpha$ da dimostrare.
+  \item \textbf{Negare la tesi.} Si scrive $\lnot\alpha$ nella forma più esplicita possibile, applicando le leggi di De Morgan e le regole di negazione dei quantificatori: la negazione di ``per ogni $x$ vale $\beta$'' è ``esiste $x$ per cui non vale $\beta$'', e viceversa.
+  \item \textbf{Ipotesi assurda.} Si suppone vera $\lnot\alpha$.
+  \item \textbf{Dedurre.} Da $\lnot\alpha$, insieme agli assiomi e ai risultati già dimostrati, si deducono nuove formule.
+  \item \textbf{Trovare la contraddizione.} Si arriva a una formula $\beta$ e alla sua negazione $\lnot\beta$. Spesso $\beta$ è un assioma o un risultato già noto, e la deduzione produce $\lnot\beta$.
+  \item \textbf{Conclusione.} $\lnot\alpha$ è falsa, quindi vale $\alpha$.
+\end{enumerate}
+
+Il passo più delicato è il secondo: se la negazione è scritta male, la contraddizione che si trova non dimostra $\alpha$.
+
+\begin{esempio}
+\label{es:assurdo-massimo}
+Non esiste un numero naturale più grande di tutti gli altri.
+\begin{description}[style=nextline,leftmargin=1.5em,itemsep=6pt]
+  \item[Tesi] $\lnot\exists m\,\forall x\,(x\le m)$.
+  \item[Ipotesi assurda] $\exists m\,\forall x\,(x\le m)$: esiste $m$ tale che $x\le m$ per ogni $x\in\mathbb{N}$.
+  \item[Deduzione] In particolare $s(m)\le m$, cioè $s(m)+k=m$ per qualche $k$:
+  \begin{alignat*}{2}
+  s(m)+k=m &\;\Rightarrow\; m+(1+k)=m+0 &\qquad& \text{(S1 e proprietà della somma)}\\
+           &\;\Rightarrow\; 1+k=0       && \eqref{eq:canc-somma}\\
+           &\;\Rightarrow\; s(k)=0      && \text{(S2)}
+  \end{alignat*}
+  \item[Contraddizione] Per P3, $s(k)\neq 0$.
+  \item[Conclusione] Non esiste un numero naturale più grande di tutti gli altri.
+\end{description}
+\end{esempio}
+
+\begin{esempio}
+\label{es:assurdo-successore}
+Ogni numero naturale diverso da $0$ è il successore di un numero naturale.
+\begin{description}[style=nextline,leftmargin=1.5em,itemsep=6pt]
+  \item[Tesi] $\forall n\,\bigl(n\neq 0\to\exists m\,(n=s(m))\bigr)$.
+  \item[Ipotesi assurda] Esiste $n\neq 0$ che non è il successore di alcun numero.
+  \item[Deduzione] Sia $A=\mathbb{N}\setminus\{n\}$, l'insieme dei naturali diversi da $n$.
+  \begin{itemize}
+    \item $0\in A$, perché $n\neq 0$.
+    \item Se $x\in A$, allora $s(x)\in A$: infatti $s(x)\neq n$, perché $n$ non è un successore.
+  \end{itemize}
+  Per P5, $A=\mathbb{N}$.
+  \item[Contraddizione] $n\in\mathbb{N}$, ma $n\notin A$.
+  \item[Conclusione] Ogni numero naturale diverso da $0$ è un successore.
+\end{description}
+\end{esempio}
+
+\subsection*{Un caso particolare: la contronominale}
+
+Per dimostrare un'implicazione $\alpha\to\beta$ si può dimostrare la sua \emph{contronominale} $\lnot\beta\to\lnot\alpha$: le due formule sono logicamente equivalenti. Si suppone che la conclusione sia falsa e si dimostra che anche l'ipotesi è falsa.
+
+\begin{esempio}
+\label{es:contronominale}
+Per ogni $x,y\in\mathbb{N}$, se $x\neq y$ allora $s(x)\neq s(y)$. La contronominale è
+\[
+s(x)=s(y)\to x=y,
+\]
+che è l'assioma P4.
+\end{esempio}
+
+La differenza con l'assurdo è nella conclusione a cui si arriva. Nella contronominale si arriva a $\lnot\alpha$, la negazione dell'ipotesi. Nell'assurdo si arriva a una contraddizione qualsiasi, anche lontana dall'enunciato.
+
+\subsection*{Un errore tipico: la contraddizione apparente}
+
+Una contraddizione deve essere tra due formule dimostrate o assunte. Arrivare a una formula che \emph{sembra} strana, o che contraddice ciò che ci si aspettava, non basta: bisogna indicare esattamente quale formula già nota viene negata.
+
+
+% ============================================================
+\section{Esercizi}
+\label{sec:tecniche-esercizi}
+% ============================================================
+
+\begin{esercizio}[Induzione]
+Dimostra per induzione, seguendo lo schema dell'\cref{es:induzione-zero}: base, passo induttivo, conclusione.
+\begin{enumerate}[label=(\alph*),itemsep=4pt]
+  \item Per ogni $n\in\mathbb{N}$: $0+1+2+\cdots+n=\dfrac{n\cdot(n+1)}2$.
+  \item Per ogni $n\in\mathbb{N}$: $1+3+5+\cdots+(2n+1)=(n+1)^2$.
+  \item Per ogni $n\in\mathbb{N}$: $n<2^n$.
+  \item Per ogni $n\in\mathbb{N}$: $n^2+n$ è pari.
+  \item In ogni formula della logica proposizionale, scritta con tutte le parentesi, il numero di parentesi aperte è uguale al numero di connettivi binari $\wedge$, $\vee$, $\to$, $\leftrightarrow$. \emph{Suggerimento}: induzione sulle formule, come nell'\cref{es:induzione-formule}.
+\end{enumerate}
+\end{esercizio}
+
+\begin{esercizio}[Dov'è l'errore?]
+``Dimostriamo'' che tutti i gatti hanno lo stesso colore, per induzione sul numero $n$ di gatti di un gruppo.
+\begin{description}[style=nextline,leftmargin=1.5em,itemsep=6pt]
+  \item[Base] In un gruppo con un solo gatto, tutti i gatti hanno lo stesso colore.
+  \item[Passo induttivo] Supponiamo che in ogni gruppo di $n$ gatti tutti abbiano lo stesso colore, e prendiamo un gruppo di $n+1$ gatti. Togliendo il primo restano $n$ gatti, tutti dello stesso colore; togliendo l'ultimo restano altri $n$ gatti, tutti dello stesso colore. I due gruppi hanno dei gatti in comune, quindi tutti gli $n+1$ gatti hanno lo stesso colore.
+\end{description}
+La conclusione è falsa, quindi la dimostrazione contiene un errore. Per quale valore di $n$ il passo induttivo non funziona?
+\end{esercizio}
+
+\begin{esercizio}[Assurdo e contronominale]
+\leavevmode
+\begin{enumerate}[label=(\alph*),itemsep=4pt]
+  \item Dimostra con la contronominale: per ogni $n\in\mathbb{N}$, se $n^2$ è pari allora $n$ è pari.
+  \item Dimostra per assurdo che non esiste un numero pari più grande di tutti gli altri.
+  \item Dimostra per assurdo che, se $x+y$ è dispari, allora $x$ e $y$ non sono entrambi pari né entrambi dispari.
+  \item Scrivi la contronominale di ciascuna frase, e stabilisci se la frase è vera: ``se $n$ è multiplo di $6$, allora $n$ è multiplo di $3$''; ``se $n$ è multiplo di $3$, allora $n$ è multiplo di $6$''.
+  \item Uno studente scrive: ``Supponiamo per assurdo che $\sqrt2$ sia razionale. Ma questo è strano, perché le sue cifre non si ripetono mai. Quindi $\sqrt2$ è irrazionale.'' Perché non è una dimostrazione per assurdo corretta?
+\end{enumerate}
+\end{esercizio}

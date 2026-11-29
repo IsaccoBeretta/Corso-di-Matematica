@@ -1,0 +1,1572 @@
+\Egg{$=[(7,1)]=[(14,2)]$}
+\chapter{Numeri razionali}
+\label{cap:razionali}
+ 
+Con gli interi la sottrazione è diventata un'operazione: l'equazione $x+z=y$ ha sempre una soluzione. In questo capitolo facciamo lo stesso per la divisione. Costruiamo un insieme che estende $\mathbb{Z}$, in cui l'equazione $x\cdot z=y$ ha una soluzione per ogni $x\neq0$, e in cui somma e prodotto si comportano sugli interi come prima. La strada è la stessa degli interi: coppie, una relazione di equivalenza, l'insieme quoziente.
+ 
+% ============================================================
+\section{La costruzione dei numeri razionali}
+\label{sec:razionali-costruzione}
+% ============================================================
+ 
+In $\mathbb{Z}$ la divisione non è un'operazione chiusa: l'equazione
+\[
+b\cdot z=a
+\]
+nell'incognita $z$ ha soluzione solo se $b\mid a$. Per esempio $12:(-3)=-4$, perché $(-3)\cdot(-4)=12$, mentre $1:3$ non esiste: nessun intero $z$ verifica $3\cdot z=1$. Inoltre, delle due divisioni $6:3$ e $3:6$ esiste solo la prima: come per la differenza, \textbf{conta l'ordine} in cui sono scritti i due numeri.
+ 
+\subsection*{Perché escludiamo lo zero}
+ 
+Con la sottrazione avevamo chiesto che $x+z=y$ avesse soluzione per ogni $x$ e $y$. Con la divisione chiediamo meno: $b\cdot z=a$ deve avere soluzione solo per $b\neq0$. Con $b=0$ ci sono due casi, e nessuno dei due va bene:
+\begin{itemize}
+  \item se $a\neq0$, nessun $z$ verifica $0\cdot z=a$, perché $0\cdot z=0$;
+  \item se $a=0$, ogni $z$ verifica $0\cdot z=0$: la soluzione esiste, ma non è unica, e $0:0$ non indicherebbe nessun numero in particolare.
+\end{itemize}
+Si potrebbe pensare di superare anche questo limite costruendo un insieme più grande, come abbiamo fatto con $3-7$. Non è possibile: fra le proprietà che vogliamo conservare c'è che lo zero sia \emph{assorbente} per il prodotto, cioè $0\cdot z=0$ per ogni $z$. Allora l'equazione $0\cdot z=a$ con $a\neq0$ non può avere soluzione in nessuna estensione. Nel passaggio dagli interi ai razionali la divisione diventa quindi un'operazione \textbf{con un'eccezione}.
+ 
+\subsection*{Le coppie}
+ 
+Come per gli interi, partiamo da coppie in cui conta l'ordine. Ora le componenti sono interi, e la seconda non può essere zero:
+\[
+F\coloneqq\mathbb{Z}\times\bigl(\mathbb{Z}\setminus\{0\}\bigr)=\{(a,b): a,b\in\mathbb{Z},\ b\neq0\}.
+\]
+La coppia $(a,b)$ è pensata per rappresentare il quoziente $a:b$, cioè la soluzione di $b\cdot z=a$, anche quando in $\mathbb{Z}$ questa soluzione non esiste.
+ 
+Anche qui la rappresentazione non è unica. Se $z$ è soluzione di $b\cdot z=a$, moltiplicando entrambi i membri per un intero $k\neq0$ si ottiene $(kb)\cdot z=ka$: la stessa $z$ risolve anche l'equazione della coppia $(ka,kb)$. Per esempio
+\[
+(1,2),\qquad (2,4),\qquad (3,6),\qquad (-1,-2)
+\]
+devono rappresentare lo stesso numero, la soluzione di $2\cdot z=1$.
+ 
+\subsection*{Quando due coppie rappresentano lo stesso numero}
+ 
+Per gli interi avevamo dichiarato equivalenti due coppie quando una si ottiene dall'altra sommando a entrambe le componenti lo stesso naturale. La strada analoga sarebbe dichiararle equivalenti quando una si ottiene dall'altra moltiplicando entrambe le componenti per lo stesso intero non nullo. Questa volta però la strada non funziona.
+ 
+\begin{osservazione}
+\label{oss:razionali-multipli}
+Le coppie $(2,4)$ e $(3,6)$ si ottengono entrambe da $(1,2)$, moltiplicando per $2$ e per $3$. Nessuna delle due, però, si ottiene dall'altra: servirebbe un intero $k$ con $2k=3$ oppure con $3k=2$. La relazione ``una coppia è multipla dell'altra'' non è quindi transitiva, e non è una relazione di equivalenza.
+ 
+Per gli interi il problema non si poneva, perché $\le$ è totale: fra due coppie sulla stessa diagonale una si raggiunge sempre dall'altra. Per il prodotto il ruolo di $\le$ è della divisibilità, che non è totale: $2\nmid3$ e $3\nmid2$.
+\end{osservazione}
+ 
+Cerchiamo allora una condizione che dica direttamente quando due coppie rappresentano lo stesso numero. Supponiamo per un momento che $(a,b)$ e $(c,d)$ rappresentino lo stesso $z$, cioè
+\[
+b\cdot z=a\qquad\text{e}\qquad d\cdot z=c.
+\]
+Moltiplichiamo la prima uguaglianza per $d$ e la seconda per $b$. I primi membri diventano entrambi $bd\cdot z$, quindi sono uguali anche i secondi:
+\[
+a\cdot d=c\cdot b.
+\]
+In questa condizione $z$ non compare più: \textbf{usa soltanto il prodotto fra interi}, che conosciamo già, e non la divisione che stiamo costruendo. Per questo ha senso per ogni coppia, anche quando la soluzione $z$ non esiste. È la regola del prodotto ``in croce''.
+ 
+\begin{definizione}[La relazione $\simm$]
+\label{def:razionali-equivalenza}
+Per ogni $(a,b),(c,d)\in F$ poniamo
+\[
+(a,b)\simm(c,d)\quad:\Longleftrightarrow\quad a\cdot d=c\cdot b.
+\]
+\end{definizione}
+ 
+\begin{esempio}
+Sono equivalenti $(1,2)$ e $(-1,-2)$, perché $1\cdot(-2)=(-1)\cdot 2$, e anche $(2,4)$ e $(3,6)$, perché $2\cdot6=3\cdot4$: la nuova relazione supera il problema dell'\cref{oss:razionali-multipli}. Non sono equivalenti $(1,2)$ e $(2,3)$, perché $1\cdot3\neq2\cdot2$.
+\end{esempio}
+ 
+La definizione contiene il caso da cui eravamo partiti.
+ 
+\begin{proposizione}[Proprietà invariantiva]
+\label{prop:razionali-invariantiva}
+Per ogni $(a,b)\in F$ e ogni $k\in\mathbb{Z}$ con $k\neq0$:
+\[
+(a,b)\simm(ka,kb).
+\]
+\end{proposizione}
+ 
+\begin{dimostrazione}
+$a\cdot(kb)=(ka)\cdot b$, per l'associatività e la commutatività del prodotto.
+\end{dimostrazione}
+ 
+La condizione $k\neq0$ non si può togliere: $(0,0)$ non appartiene a $F$.
+ 
+\begin{proposizione}[$\simm$ è una relazione di equivalenza]
+\label{prop:razionali-equivalenza}
+La relazione $\simm$ è riflessiva, simmetrica e transitiva su $F$.
+\end{proposizione}
+ 
+\begin{dimostrazione}
+\begin{description}[style=nextline,leftmargin=1.5em,itemsep=8pt]
+  \item[Riflessiva] $ab=ab$, quindi $(a,b)\simm(a,b)$.
+  \item[Simmetrica] Sia $(a,b)\simm(c,d)$, cioè $a\cdot d=c\cdot b$. Vogliamo $(c,d)\simm(a,b)$: per la \cref{def:razionali-equivalenza}, applicata alle coppie in quest'ordine, significa $c\cdot b=a\cdot d$. È la stessa uguaglianza letta da destra a sinistra, quindi vale.
+  \item[Transitiva] Siano $(a,b)\simm(c,d)$ e $(c,d)\simm(e,f)$: vogliamo ottenere $af=eb$. Per definizione
+  \[
+  ad=cb\qquad\text{e}\qquad cf=ed.
+  \]
+  Queste uguaglianze contengono anche $c$ e $d$, che nella tesi non compaiono. Moltiplichiamo la prima per $f$ e la seconda per $b$:
+  \[
+  adf=cbf=edb.
+  \]
+  Riordinando i fattori, $(af)\cdot d=(eb)\cdot d$. Poiché $d\neq0$, per la \eqref{eq:interi-canc-prodotto} possiamo cancellare $d$ e ottenere $af=eb$.
+\end{description}
+\end{dimostrazione}
+ 
+\begin{osservazione}
+\label{oss:razionali-zero}
+Nella transitività lo zero va escluso una seconda volta, per un motivo diverso: qui serve a cancellare $d$. Se ammettessimo le coppie con seconda componente nulla, la coppia $(0,0)$ sarebbe equivalente a tutte, perché $a\cdot0=0\cdot b$. Allora
+\[
+(1,2)\simm(0,0)\qquad\text{e}\qquad(0,0)\simm(2,3),\qquad\text{ma}\qquad(1,2)\not\simm(2,3),
+\]
+e la transitività cadrebbe.
+\end{osservazione}
+ 
+\subsection*{Dalle coppie alle classi}
+ 
+\begin{definizione}[Insieme dei numeri razionali]
+\label{def:razionali}
+L'insieme dei \emph{numeri razionali} è l'insieme quoziente
+\[
+\mathbb{Q}\coloneqq F/{\simm}.
+\]
+Un \emph{numero razionale} è una classe di equivalenza $[(a,b)]$.
+\end{definizione}
+ 
+Un numero razionale, quindi, non è una coppia: è l'insieme di tutte le coppie equivalenti. Per la \cref{prop:razionali-invariantiva} ogni razionale ha infiniti rappresentanti. Come per gli interi, fra questi ce n'è uno più semplice degli altri: quello che si ottiene \emph{semplificando} finché si può.
+ 
+Due interi non nulli $a$ e $b$ sono \emph{coprimi} se $\mathrm{MCD}(a,b)=1$, come per i naturali: per la \cref{def:interi-mcd-mcm} il segno non conta. Il caso dello zero va trattato a parte, perché il MCD è definito solo per numeri diversi da $0$.
+ 
+\begin{proposizione}[Rappresentante canonico]
+\label{prop:razionali-rappresentante}
+Ogni razionale diverso da $[(0,1)]$ contiene una e una sola coppia $(a,b)$ tale che
+\[
+b>0\qquad\text{e}\qquad\mathrm{MCD}(a,b)=1.
+\]
+Questa coppia si chiama \emph{rappresentante canonico} del razionale, o \emph{frazione ridotta ai minimi termini}.
+ 
+Il rappresentante canonico di $[(0,1)]$ è $(0,1)$.
+\end{proposizione}
+ 
+\begin{dimostrazione}
+\begin{description}[style=nextline,leftmargin=1.5em,itemsep=8pt]
+  \item[Esistenza] Sia $a\neq0$ e sia $m=\mathrm{MCD}(a,b)$. Scrivendo $a=ma'$ e $b=mb'$, per la \cref{prop:razionali-invariantiva}
+  \[
+  (a,b)\simm(a',b'),
+  \]
+  e $a'$, $b'$ sono coprimi, perché abbiamo tolto tutti i fattori primi comuni. Se $b'<0$, si passa a $(-a',-b')$.
+  \item[Unicità] Siano $(a,b)$ e $(c,d)$ rappresentanti canonici equivalenti:
+  \[
+  ad=cb.
+  \]
+  Allora $b$ divide $ad$ ed è coprimo con $a$, quindi divide $d$ (\cref{teo:interi-fattorizzazione}). Allo stesso modo $d\mid b$. Essendo positivi, $b=d$, e cancellando $b$ si ottiene $a=c$.
+\end{description}
+\end{dimostrazione}
+ 
+\begin{esempio}
+Cerchiamo il rappresentante canonico di $[(-12,-18)]$. Il massimo comune divisore delle componenti è
+\[
+\mathrm{MCD}(-12,-18)=6.
+\]
+Dividiamo entrambe le componenti per $6$, poi cambiamo segno:
+\[
+(-12,-18)\simm(-2,-3)\simm(2,3).
+\]
+\end{esempio}
+ 
+Come per gli interi, due razionali sono uguali se e solo se hanno lo stesso rappresentante canonico.
+ 
+\subsection*{La scrittura come frazioni}
+ 
+Scrivere ogni volta classi di coppie è scomodo. Da qui in poi usiamo la notazione che conosciamo dalle scuole medie.
+ 
+\begin{definizione}[Frazione]
+\label{def:frazione}
+Per ogni $(a,b)\in F$ poniamo
+\[
+\frac ab\coloneqq[(a,b)].
+\]
+L'intero $a$ si chiama \emph{numeratore}, l'intero $b$ \emph{denominatore}.
+\end{definizione}
+ 
+Due frazioni indicano lo stesso razionale quando le coppie sono equivalenti. I risultati di questa sezione, riscritti con la nuova notazione, diventano regole familiari:
+\begin{itemize}
+  \item la \cref{def:razionali-equivalenza} è il \textbf{prodotto in croce}:
+  \[
+  \frac ab=\frac cd\quad\Longleftrightarrow\quad ad=cb;
+  \]
+  \item la \cref{prop:razionali-invariantiva} è la \textbf{proprietà invariantiva}: per ogni $k\neq0$
+  \[
+  \frac ab=\frac{ka}{kb};
+  \]
+  \item il rappresentante canonico è la \textbf{frazione ridotta ai minimi termini}:
+  \[
+  \frac{-12}{-18}=\frac23.
+  \]
+\end{itemize}
+\textbf{Attenzione}: una frazione è un nome, il numero razionale è la classe. Le frazioni $\frac23$ e $\frac46$ sono scritte in modo diverso, ma indicano lo stesso numero.
+
+Se il rappresentante canonico ha denominatore $1$, cioè è $(n,1)$, scriviamo semplicemente $n$. Succede esattamente quando il denominatore divide il numeratore: se $a=bn$, per la proprietà invariantiva $\frac ab=\frac{bn}{b\cdot1}=\frac n1$. Per esempio
+\[
+\frac{10}{2}=\frac51=5,\qquad \frac{-12}{3}=\frac{-4}{1}=-4.
+\]
+ 
+\begin{esempio}[Le classi come rette]
+\label{es:razionali-classi-rette}
+Disegniamo le coppie come punti di una griglia. Questa volta mettiamo il \textbf{denominatore sull'asse orizzontale} e il \textbf{numeratore su quello verticale}: la coppia $(a,b)$ è il punto di ascissa $b$ e ordinata $a$. La griglia si estende in tutti e quattro i quadranti, ma ne togliamo l'asse verticale, dove $b=0$.
+ 
+Per definizione, $(a,b)\simm(c,d)$ significa $ad=cb$, cioè che i due punti sono \textbf{allineati con l'origine}. Ogni classe è quindi formata dai punti della griglia che stanno su una stessa retta passante per l'origine. L'origine non appartiene a nessuna classe.
+ 
+ 
+\begin{center}
+\resizebox{0.98\linewidth}{!}{%
+\begin{tikzpicture}
+\ratDisco{1}
+\end{tikzpicture}}
+\end{center}
+ 
+Su ogni retta i punti cerchiati sono i rappresentanti canonici (\cref{prop:razionali-rappresentante}): fra i punti della propria retta con $b>0$, sono i più vicini all'origine. Il cerchio delimita soltanto la porzione di griglia disegnata, perché le classi proseguono senza fine. Per gli interi le classi erano rette parallele inclinate di $45^\circ$; qui sono rette che passano tutte per l'origine.
+ 
+Con questa scelta degli assi ogni retta ha un significato preciso. Lungo la retta della classe $\frac ab$, il numeratore è sempre proporzionale al denominatore, con lo stesso rapporto: è il grafico della \textbf{proporzionalità diretta}
+\[
+y=\frac ab\,x.
+\]
+Il numero $\frac ab$ misura la \emph{pendenza} della retta, cioè di quanto sale quando ci si sposta di $1$ verso destra. Il numero razionale è proprio questa pendenza: frazioni equivalenti danno la stessa retta, frazioni più grandi danno rette più ripide. In geometria analitica la pendenza si chiamerà \emph{coefficiente angolare}.
+ 
+Anche l'esclusione dello zero ha un significato geometrico. Le coppie con $b=0$ starebbero sull'asse verticale, e una retta verticale non ha pendenza: spostandosi lungo di essa non ci si muove mai verso destra.
+ 
+Ora tracciamo la retta verticale $b=1$. Ogni classe ha un punto su questa retta, e classi diverse hanno punti diversi:
+\begin{itemize}
+  \item la retta di una classe non è verticale, quindi incontra $b=1$ in un solo punto, all'altezza $\frac ab$;
+  \item due rette della figura passano entrambe per l'origine. Se si incontrassero anche su $b=1$, avrebbero in comune due punti distinti, e per due punti distinti passa una e una sola retta: sarebbero la stessa retta, cioè la stessa classe.
+\end{itemize}
+Possiamo quindi rappresentare ogni classe con un punto della retta $b=1$.
+ 
+\begin{center}
+\resizebox{0.98\linewidth}{!}{%
+\begin{tikzpicture}
+\ratDisco{0}
+\draw[black!80,line width=1pt] (1,{-\ratRaggio-.1}) -- (1,{\ratRaggio+.1}) node[above] {$b=1$};
+\ratDirezioni{%
+  \draw[ratColore,fill=white,line width=.7pt] (1,{\ra/\rb}) circle (2pt);
+}
+\pgfresetboundingbox
+\path[use as bounding box] (-8.3,-7.6) rectangle (8.3,7.9);
+\end{tikzpicture}}
+\end{center}
+ 
+A ogni classe $\frac ab$ associamo quindi un punto della retta $b=1$: quello in cui la incontra la retta della classe, cioè il punto di ordinata $\frac ab$. Non vale il viceversa: sulla retta $b=1$ ci sono punti che non corrispondono a nessuna classe, come vedremo con i numeri reali. Alla frazione $\frac n1$ corrisponde il punto di ordinata $n$: si comporterà come l'intero $n$, e la chiameremo semplicemente $n$. Che sia un nome legittimo lo mostreranno le operazioni e l'immersione degli interi.
+ 
+Per comodità ruotiamo la retta $b=1$ di $90^\circ$ in senso orario, in modo che diventi orizzontale e che i numeri crescano verso destra, come sulla retta degli interi. La rotazione non cambia nulla: serve soltanto a leggere la figura nel modo consueto. È la \emph{retta dei razionali}.
+ 
+\begin{center}
+\resizebox{0.98\linewidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[black!70] (-6.5,0) -- (6.5,0);
+\node[right] at (6.6,0) {$\mathbb{Q}$};
+\ratDirezioni{%
+  \fill[ratColore] ({\ra/\rb},0) circle (1.8pt);
+  \pgfmathtruncatemacro{\ratMostra}{(\rb==1)||((abs(\ra)==1)&&(\rb==2))||((abs(\ra)==5)&&(\rb==3))}%
+  \ifnum\ratMostra=1
+    \pgfmathsetmacro{\ratLivello}{-.35-.5*(\rb>1)}%
+    \draw[ratColore,thin] ({\ra/\rb},-.06) -- ({\ra/\rb},\ratLivello);
+    \node[below,text=ratColore,font=\small] at ({\ra/\rb},\ratLivello) {$\ratEtichetta$};
+  \fi
+}
+\pgfresetboundingbox
+\path[use as bounding box] (-8.3,-1.5) rectangle (8.3,.8);
+\end{tikzpicture}}
+\end{center}
+ 
+C'è una differenza rispetto agli interi. Là ogni classe incontrava gli assi in un punto della griglia, il suo rappresentante canonico. Qui la classe di $(a,b)$ contiene una coppia $(n,1)$ solo se $a=bn$, cioè se $b\mid a$. La retta di $\frac12$, per esempio, incontra $b=1$ all'altezza $\frac12$, a metà fra i punti delle coppie $(0,1)$ e $(1,1)$, dove non c'è alcuna coppia di interi. \textbf{Il punto sulla retta $b=1$ non è un rappresentante della classe}: è soltanto il posto in cui la disegniamo.
+\end{esempio}
+ 
+\begin{osservazione}
+\label{oss:razionali-addensamento}
+Nella figura i punti sembrano più fitti vicino allo $0$. Non è una proprietà dei razionali, ma del disegno: abbiamo preso solo le coppie nel cerchio di raggio $7$. Una frazione lontana da $0$, come $\frac{11}{2}$, richiede un numeratore grande, e quindi nel cerchio ammette pochi denominatori. Allargando il cerchio compaiono sempre nuove frazioni, e in \emph{ogni} intervallo della retta, per quanto piccolo e per quanto lontano da $0$, finiscono per comparirne infinite. Nessun disegno finito può mostrare tutti i razionali: ne mostra soltanto una parte, e la scelta della parte decide l'aspetto della figura.
+\end{osservazione}
+
+ 
+\begin{esercizio}[Coppie equivalenti]
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item Stabilisci quali coppie sono equivalenti: $(3,4)$ e $(9,12)$; $(2,-5)$ e $(-4,10)$; $(6,8)$ e $(8,6)$.
+\item Trova il rappresentante canonico di $[(18,-24)]$, di $[(-35,-49)]$ e di $[(0,7)]$.
+\item Scrivi tre coppie della classe di $(2,3)$ con la prima componente negativa.
+\item Nella griglia dell'\cref{es:razionali-classi-rette}, il punto di ascissa $6$ e ordinata $-4$ a quale classe appartiene? Qual è la pendenza della sua retta?
+\end{enumerate}
+\end{esercizio}
+ 
+\begin{esercizio}[Perché il prodotto in croce]
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item Per gli interi due coppie erano equivalenti quando $a+d=c+b$. Trova due coppie che rappresentano lo stesso quoziente ma che questa regola non dichiara equivalenti.
+\item Dimostra che, se $(a,b)\simm(c,d)$ e $b+d\neq0$, allora $(a,b)\simm(a+c,\,b+d)$.
+\item Disegna sulla griglia le coppie $(1,2)$, $(2,4)$ e $(3,6)$, e controlla che il punto $(3,6)$ si ottiene ``sommando'' gli altri due come nel punto (b).
+\end{enumerate}
+\end{esercizio}
+ 
+% ============================================================
+\section{Le operazioni e l'estensione degli interi}
+\label{sec:razionali-operazioni}
+% ============================================================
+ 
+\subsection*{Somma e prodotto}
+
+\begin{definizione}[Somma e prodotto nei razionali]
+\label{def:razionali-somma}
+\label{def:razionali-prodotto}
+Per ogni $\frac ab,\frac cd\in\mathbb{Q}$:
+\[
+\frac ab+\frac cd\coloneqq\frac{ad+cb}{bd},
+\qquad\qquad
+\frac ab\cdot\frac cd\coloneqq\frac{ac}{bd}.
+\]
+\end{definizione}
+\graffito{I simboli $+$ e $\cdot$ indicano a sinistra le operazioni fra razionali che stiamo definendo, a destra quelle fra interi.}
+
+Le due frazioni a destra appartengono davvero a $\mathbb{Q}$: poiché $b\neq0$ e $d\neq0$, per la \eqref{eq:interi-annullamento} anche
+\[
+bd\neq0.
+\]
+È la prima volta che l'esclusione dello zero dal denominatore lavora per noi: senza di essa, la somma di due frazioni potrebbe non essere una frazione.
+
+Perché proprio queste formule? Vogliamo che sulle frazioni con denominatore $1$, che si comporteranno come gli interi, somma e prodotto diano il risultato che conosciamo già. Ed è così:
+\[
+\frac a1+\frac c1=\frac{a\cdot1+c\cdot1}{1\cdot1}=\frac{a+c}{1},
+\qquad\qquad
+\frac a1\cdot\frac c1=\frac{ac}{1\cdot1}=\frac{ac}{1}.
+\]
+
+\begin{osservazione}
+\label{oss:razionali-somma-spontanea}
+Per il prodotto si moltiplicano numeratori e denominatori fra loro. Verrebbe spontaneo fare lo stesso con la somma, sommando numeratori e denominatori:
+\[
+\frac ab\oplus\frac cd=\frac{a+c}{b+d}.
+\]
+Questa scelta però non va bene già sugli interi. Per esempio
+\[
+\frac41\oplus\frac61=\frac{4+6}{1+1}=\frac{10}{2}=5,
+\]
+mentre $4+6=10$. In generale $\frac a1\oplus\frac c1=\frac{a+c}{2}$: non la somma dei due interi, ma la sua metà.
+\end{osservazione}
+ 
+\subsection*{Il risultato non dipende dalla frazione scelta}
+ 
+Un razionale si scrive con infinite frazioni diverse, e le formule usano numeratore e denominatore di una di esse. Prima di usarle dobbiamo controllare che \textbf{frazioni equivalenti diano risultati equivalenti}.
+ 
+\begin{esempio}
+Calcoliamo $\frac12+\frac13$ in due modi, scrivendo $\frac12$ anche come $\frac24$:
+\[
+\frac12+\frac13=\frac{1\cdot3+1\cdot2}{2\cdot3}=\frac56,
+\qquad\qquad
+\frac24+\frac13=\frac{2\cdot3+1\cdot4}{4\cdot3}=\frac{10}{12}.
+\]
+Le frazioni ottenute sono diverse, ma equivalenti: $5\cdot12=10\cdot6$. Il razionale è lo stesso.
+\end{esempio}
+ 
+Non è un fatto scontato: dipende da come abbiamo scelto le formule.
+ 
+\begin{proposizione}[Somma e prodotto non dipendono dalle frazioni scelte]
+\label{prop:razionali-buona-definizione}
+Se $\frac ab=\frac{a'}{b'}$, allora
+\[
+\frac ab+\frac cd=\frac{a'}{b'}+\frac cd
+\qquad\text{e}\qquad
+\frac ab\cdot\frac cd=\frac{a'}{b'}\cdot\frac cd.
+\]
+Lo stesso vale cambiando la seconda frazione.
+\end{proposizione}
+ 
+\begin{dimostrazione}
+Due frazioni equivalenti hanno lo stesso rappresentante canonico $(a,b)$, e ciascuna si ottiene da questo moltiplicando numeratore e denominatore per un intero non nullo, come nella dimostrazione della \cref{prop:razionali-rappresentante}. Basta quindi verificare che, sostituendo $\frac ab$ con $\frac{\textcolor{lapislazuli}{k}a}{\textcolor{lapislazuli}{k}b}$, il risultato non cambia.
+\begin{description}[style=nextline,leftmargin=1.5em,itemsep=8pt]
+  \item[Somma] Raccogliendo $\textcolor{lapislazuli}{k}$ e usando la proprietà invariantiva,
+  \[
+  \frac{\textcolor{lapislazuli}{k}a}{\textcolor{lapislazuli}{k}b}+\frac cd
+  =\frac{\textcolor{lapislazuli}{k}ad+c\textcolor{lapislazuli}{k}b}{\textcolor{lapislazuli}{k}bd}
+  =\frac{\textcolor{lapislazuli}{k}(ad+cb)}{\textcolor{lapislazuli}{k}(bd)}
+  =\frac{ad+cb}{bd}
+  =\frac ab+\frac cd.
+  \]
+  \item[Prodotto] Allo stesso modo,
+  \[
+  \frac{\textcolor{lapislazuli}{k}a}{\textcolor{lapislazuli}{k}b}\cdot\frac cd
+  =\frac{\textcolor{lapislazuli}{k}ac}{\textcolor{lapislazuli}{k}bd}
+  =\frac{ac}{bd}
+  =\frac ab\cdot\frac cd.
+  \]
+\end{description}
+Per la seconda frazione il ragionamento è lo stesso, perché le formule non cambiano scambiando le due frazioni.
+\end{dimostrazione}
+ 
+\subsection*{Ritrovare i numeri interi}
+ 
+Gli elementi di $\mathbb{Q}$ sono classi di coppie di interi, non interi: $\mathbb{Z}\not\subseteq\mathbb{Q}$. Come $\mathbb{Z}$ conteneva una copia di $\mathbb{N}$, così $\mathbb{Q}$ contiene una copia di $\mathbb{Z}$, formata dalle frazioni con denominatore $1$.
+ 
+\begin{definizione}[Immersione degli interi nei razionali]
+\label{def:razionali-immersione}
+L'\emph{immersione} di $\mathbb{Z}$ in $\mathbb{Q}$ è la funzione
+\[
+\imm:\mathbb{Z}\to\mathbb{Q},\qquad \imm(n)\coloneqq\frac n1.
+\]
+\end{definizione}
+ 
+\begin{proposizione}[L'immersione è iniettiva e conserva le operazioni]
+\label{prop:razionali-immersione}
+Per ogni $n,m\in\mathbb{Z}$:
+\begin{enumerate}
+  \item se $\imm(n)=\imm(m)$, allora $n=m$;
+  \item $\imm(n+m)=\imm(n)+\imm(m)$;
+  \item $\imm(n\cdot m)=\imm(n)\cdot\imm(m)$.
+\end{enumerate}
+\end{proposizione}
+ 
+\begin{dimostrazione}
+\begin{enumerate}
+  \item Se $\frac n1=\frac m1$, moltiplicando in croce $n\cdot1=m\cdot1$, cioè $n=m$.
+  \item $\dfrac n1+\dfrac m1=\dfrac{n\cdot1+m\cdot1}{1\cdot1}=\dfrac{n+m}{1}$.
+  \item $\dfrac n1\cdot\dfrac m1=\dfrac{nm}{1\cdot1}=\dfrac{nm}{1}$.
+\end{enumerate}
+\end{dimostrazione}
+ 
+L'immersione è iniettiva e conserva somma e prodotto. Identifichiamo quindi ogni intero $n$ con il razionale $\frac n1$ e scriviamo $\mathbb{Z}\subseteq\mathbb{Q}$. In particolare
+\[
+0=\frac01=\frac0b,\qquad 1=\frac11=\frac bb\qquad\text{per ogni } b\neq0.
+\]
+ 
+Con le due immersioni, $\mathbb{N}\to\mathbb{Z}$ e $\mathbb{Z}\to\mathbb{Q}$, identifichiamo ogni naturale e ogni intero con la sua copia in $\mathbb{Q}$, e scriviamo
+\[
+\mathbb{N}\subseteq\mathbb{Z}\subseteq\mathbb{Q}.
+\]
+\textbf{Non sono inclusioni fra insiemi in senso letterale}: $\mathbb{Q}$ contiene \textit{una copia} di $\mathbb{Z}$, che a sua volta contiene \textit{una copia} di $\mathbb{N}$. Poiché le immersioni conservano somma e prodotto, sulle copie i calcoli danno gli stessi risultati di prima, e \textbf{possiamo non distinguerle dagli originali}.
+
+\subsection*{L'inverso}
+
+Il nostro obiettivo è risolvere, per ogni $x\neq0$, l'equazione
+\[
+x\cdot z=y.
+\]
+Basta saperla risolvere nel caso particolare $y=1$. Se infatti $u$ è una soluzione di
+\[
+x\cdot u=1,
+\]
+allora $z=u\cdot y$ risolve l'equazione generale:
+\[
+x\cdot(u\cdot y)=(x\cdot u)\cdot y=1\cdot y=y.
+\]
+Ci concentriamo quindi sull'equazione $x\cdot u=1$. Negli interi ha soluzione solo per $x=1$ e $x=-1$; in $\mathbb{Q}$, come vedremo, ce l'ha per ogni $x\neq0$.
+
+\begin{definizione}[Inverso di un razionale]
+\label{def:razionali-inverso}
+Sia $x\in\mathbb{Q}$. Un razionale $u$ si dice \emph{inverso} o \emph{reciproco} di $x$ se
+\[
+x\cdot u=1.
+\]
+\end{definizione}
+
+\begin{proposizione}[Esistenza e unicità dell'inverso]
+\label{prop:razionali-inverso}
+Ogni $x=\frac ab\in\mathbb{Q}$ con $x\neq0$ ha uno e un solo inverso, che indichiamo con $x^{-1}$:
+\[
+\Bigl(\frac ab\Bigr)^{-1}=\frac ba.
+\]
+\end{proposizione}
+
+\begin{dimostrazione}
+Poiché $x\neq0$, si ha $a\neq0$, quindi $\frac ba$ è una frazione.
+\begin{description}[style=nextline,leftmargin=1.5em,itemsep=8pt]
+  \item[Esistenza] $\frac ba$ è un inverso di $x$:
+  \[
+  \frac ab\cdot\frac ba=\frac{ab}{ba}=1.
+  \]
+  \item[Unicità] Sia $\frac{b'}{a'}$ un inverso di $x$:
+  \[
+  \frac ab\cdot\frac{b'}{a'}=\frac{ab'}{ba'}=\frac11.
+  \]
+  Moltiplicando in croce, $ab'=ba'$, cioè $b'a=ba'$. Per il prodotto in croce questo significa proprio $\frac{b'}{a'}=\frac ba$.
+\end{description}
+\end{dimostrazione}
+
+Lo zero non ha inverso: $0\cdot z=0\neq1$ per ogni $z$. È l'eccezione prevista all'inizio del capitolo.
+
+\subsection*{Le proprietà delle operazioni}
+
+\begin{osservazione}
+\label{oss:razionali-opposto}
+Negli interi ogni numero ha un opposto (\cref{prop:opposto}). In $\mathbb{Q}$ ci sono però numeri nuovi, e non è scontato che anche loro ne abbiano uno. Dalla definizione di somma si verifica che è così: l'opposto di $\frac ab$ esiste, è unico ed è
+\[
+-\frac ab=\frac{-a}{b},
+\qquad\text{perché}\qquad
+\frac ab+\frac{-a}{b}=\frac{ab+(-a)b}{bb}=\frac{0}{bb}=0.
+\]
+\end{osservazione}
+
+\begin{teorema}[Proprietà di somma e prodotto nei razionali]
+\label{teo:proprieta-razionali}
+Le proprietà seguenti valgono per ogni scelta di $x,y,z\in\mathbb{Q}$.
+\vspace{5pt}
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textsc{Nome} & \textsc{Proprietà}\\
+\midrule
+\multirow{2}{*}{Associatività}
+  & $(x+y)+z=x+(y+z)$\\[2pt]
+  & $(x\cdot y)\cdot z=x\cdot(y\cdot z)$\\[8pt]
+\multirow{2}{*}{Commutatività}
+  & $x+y=y+x$\\[2pt]
+  & $x\cdot y=y\cdot x$\\[8pt]
+\multirow{2}{*}{Elemento neutro}
+  & $x+0=x$\\[2pt]
+  & $x\cdot 1=x$\\[8pt]
+\multirow{2}{*}{Elemento inverso}
+  & $x+(-x)=0$\\[2pt]
+  & \textcolor{colorvero}{$x\cdot x^{-1}=1$ \quad se $x\neq0$}\\[8pt]
+\multirow{2}{*}{Elemento assorbente}
+  & \textcolor{colorfalso}{$\times$}\\[2pt]
+  & $x\cdot 0=0$\\[8pt]
+\multirow{2}{*}{Distributività}
+  & \textcolor{colorfalso}{$\times$}\\[2pt]
+  & $x\cdot(y+z)=x\cdot y+x\cdot z$\\[8pt]
+\bottomrule
+\end{tabular}
+\end{center}
+\end{teorema}
+
+\begin{dimostrazione}
+L'opposto è l'\cref{oss:razionali-opposto}, l'inverso la \cref{prop:razionali-inverso}. Le altre proprietà si riducono alle proprietà di $\mathbb{Z}$, applicate a numeratori e denominatori. Vediamo per esempio la commutatività della somma:
+\[
+\frac ab+\frac cd=\frac{ad+cb}{bd}=\frac{cb+ad}{db}=\frac cd+\frac ab.
+\]
+Le altre si dimostrano allo stesso modo, con calcoli a volte più lunghi.
+\end{dimostrazione}
+
+\begin{osservazione}
+La tabella è quella del \cref{teo:proprieta-interi}, con una casella in più, in blu: in $\mathbb{Q}$ ogni elemento diverso da zero ha un inverso rispetto al prodotto. È la proprietà che mancava in $\mathbb{Z}$, e la ragione per cui abbiamo costruito i razionali. Un insieme con due operazioni che hanno tutte le proprietà della tabella si chiama \emph{campo}: $\mathbb{Q}$ è il primo campo che incontriamo.
+\end{osservazione}
+
+ 
+\begin{esercizio}[Calcolare con le definizioni]
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item Calcola con la \cref{def:razionali-somma}: $\frac23+\frac54$,\quad $\frac76\cdot\frac9{14}$,\quad $-\frac38+\frac5{12}$.
+\item Calcola $\frac12+\frac13$ scrivendo le due frazioni come $\frac36$ e $\frac4{12}$, e controlla che il risultato è equivalente a $\frac56$.
+\item Verifica la distributività su $\frac12\cdot\bigl(\frac13+\frac14\bigr)$.
+\item Trova l'opposto e l'inverso di $-\frac57$ e di $4$.
+\end{enumerate}
+\end{esercizio}
+ 
+\begin{esercizio}[La somma sbagliata]
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item Con la somma $\oplus$ dell'\cref{oss:razionali-somma-spontanea}, calcola $\frac12\oplus\frac13$ e $\frac24\oplus\frac13$.
+\item I due risultati sono equivalenti? Che cosa dice questo di $\oplus$, rispetto alla \cref{prop:razionali-buona-definizione}?
+\end{enumerate}
+\end{esercizio}
+ 
+\begin{esercizio}[Equazioni]
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item Esiste un razionale $x$ tale che $x+x=1$? E un intero?
+\item Quanti razionali $x$ verificano $x\cdot x=1$? E $x\cdot x=\frac49$?
+\item Spiega perché l'equazione $0\cdot x=1$ non ha soluzione in $\mathbb{Q}$, usando solo le proprietà della tabella.
+\end{enumerate}
+\end{esercizio}
+
+% ============================================================
+\section{Il quoziente}
+\label{sec:razionali-quoziente}
+% ============================================================
+
+\subsection*{La divisione diventa un'operazione}
+
+In $\mathbb{Z}$ il quoziente $y:x$ esiste solo se $x\mid y$. In $\mathbb{Q}$ ogni numero diverso da zero ha un inverso, e possiamo definirlo sempre, tranne quando il divisore è zero.
+
+\begin{definizione}[Quoziente nei razionali]
+\label{def:razionali-quoziente}
+Per ogni $x,y\in\mathbb{Q}$ con $x\neq0$:
+\[
+y:x\coloneqq y\cdot x^{-1}.
+\]
+\end{definizione}
+
+\subsection*{La frazione è un quoziente}
+
+Finora $\frac ab$ era soltanto un nome per la classe $[(a,b)]$. Ora possiamo mostrare che indica proprio ciò che la coppia doveva rappresentare: il quoziente di $a$ per $b$.
+
+\begin{proposizione}[Frazione e quoziente]
+\label{prop:frazione-quoziente}
+Per ogni $a,b\in\mathbb{Z}$ con $b\neq0$:
+\[
+\frac ab=a:b.
+\]
+\end{proposizione}
+
+\begin{dimostrazione}
+Per la \cref{prop:razionali-inverso}, l'inverso di $b=\frac b1$ è $\frac1b$. Allora
+\[
+a:b=\frac a1\cdot\frac1b=\frac{a\cdot1}{1\cdot b}=\frac ab.
+\]
+\end{dimostrazione}
+
+In particolare, se $b\mid a$, il quoziente in $\mathbb{Q}$ coincide con quello in $\mathbb{Z}$: per esempio $10:2=\frac{10}{2}=5$. La nuova operazione estende quindi la vecchia.
+
+Da qui in poi la linea di frazione e i due punti sono due scritture della stessa operazione, e usiamo la linea di frazione anche fra razionali:
+\[
+\frac yx\coloneqq y:x\qquad\text{per ogni } x,y\in\mathbb{Q},\ x\neq0.
+\]
+
+\begin{esempio}
+Una frazione di frazioni si semplifica moltiplicando il numeratore per l'inverso del denominatore:
+\[
+\frac{\;\dfrac23\;}{\;\dfrac45\;}=\frac23\cdot\Bigl(\frac45\Bigr)^{-1}=\frac23\cdot\frac54=\frac{10}{12}=\frac56.
+\]
+Allo stesso modo, con un intero al numeratore:
+\[
+\frac{\;3\;}{\;\dfrac34\;}=3\cdot\frac43=\frac{12}{3}=4.
+\]
+\end{esempio}
+
+\subsection*{Potenze con esponente intero}
+ 
+In $\mathbb{Q}$ le potenze con esponente naturale si definiscono come in $\mathbb{N}$ (\cref{def:potenza}): $x^0=1$ e $x^{n+1}=x^n\cdot x$. Con l'inverso possiamo dare senso anche agli esponenti negativi. Se vogliamo che valga ancora $x^{m+n}=x^m\cdot x^n$, deve essere
+\[
+x^{n}\cdot x^{-n}=x^0=1,
+\]
+cioè $x^{-n}$ deve essere l'inverso di $x^n$. Poiché $x^n\cdot(x^{-1})^n=(x\cdot x^{-1})^n=1$, l'inverso di $x^n$ è $(x^{-1})^n$.
+ 
+\begin{definizione}[Potenza con esponente negativo]
+\label{def:razionali-potenza-negativa}
+Per ogni $x\in\mathbb{Q}$ con $x\neq0$ e ogni $n\in\mathbb{N}$:
+\[
+x^{-n}\coloneqq\bigl(x^{-1}\bigr)^n.
+\]
+\end{definizione}
+ 
+\begin{esempio}
+\[
+2^{-3}=\Bigl(\frac12\Bigr)^3=\frac18,
+\qquad
+\Bigl(\frac23\Bigr)^{-2}=\Bigl(\frac32\Bigr)^2=\frac94,
+\qquad
+10^{-4}=\frac1{10^4}=\frac1{10000}.
+\]
+\end{esempio}
+ 
+\begin{proposizione}[Proprietà delle potenze con esponente intero]
+\label{prop:razionali-potenze}
+Per ogni $x,y\in\mathbb{Q}$ diversi da $0$ e ogni $m,n\in\mathbb{Z}$:
+\begin{align*}
+x^{m+n}&=x^m\cdot x^n\\
+x^m:x^n&=x^{m-n}\\
+(x\cdot y)^n&=x^n\cdot y^n\\
+(x^m)^n&=x^{m\cdot n}
+\end{align*}
+\end{proposizione}
+
+\begin{dimostrazione}
+Si riconducono alla \cref{prop:potenze}, distinguendo i casi secondo il segno degli esponenti.
+\end{dimostrazione}
+
+ 
+\begin{esercizio}[Quozienti]
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item Calcola $\frac23:\frac49$,\quad $5:\frac{10}3$,\quad $\bigl(-\frac34\bigr):\frac98$.
+\item Semplifica la frazione di frazioni
+\[
+\frac{\;\dfrac12+\dfrac13\;}{\;\dfrac12-\dfrac13\;}.
+\]
+\item Il quoziente è associativo? Confronta $(8:4):2$ e $8:(4:2)$.
+\end{enumerate}
+\end{esercizio}
+ 
+\begin{esercizio}[Potenze con esponente intero]
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item Calcola $3^{-2}$,\quad $\bigl(\frac25\bigr)^{-3}$,\quad $\bigl(-\frac12\bigr)^{-4}$,\quad $10^{-3}$.
+\item Scrivi come un'unica potenza: $2^5\cdot2^{-8}$,\quad $\bigl(3^{-2}\bigr)^{3}$,\quad $5^{4}:5^{7}$.
+\item Perché $0^{-1}$ non ha senso?
+\item Mostra che $x^{-n}=\frac1{x^n}$ per ogni $x\neq0$ e ogni $n\in\mathbb{N}$.
+\end{enumerate}
+\end{esercizio}
+% ============================================================
+\section{Ordine e densità}
+\label{sec:razionali-ordine}
+% ============================================================
+
+L'ordine e il valore assoluto si riconducono agli interi. Ci fermiamo sui punti nuovi: come si confrontano due frazioni, e la densità, che distingue $\mathbb{Q}$ da $\mathbb{Z}$.
+
+\subsection*{Estendere l'ordine degli interi}
+
+\begin{definizione}[Ordine nei razionali]
+\label{def:razionali-ordine}
+Sia $x=\frac ab\in\mathbb{Q}$, con $b>0$. Diciamo che $x$ è
+\begin{itemize}
+  \item \emph{positivo}, e scriviamo $x>0$, se $a>0$;
+  \item \emph{negativo}, e scriviamo $x<0$, se $a<0$;
+  \item \emph{non negativo}, e scriviamo $x\ge0$, se $a\ge0$;
+  \item \emph{non positivo}, e scriviamo $x\le0$, se $a\le0$.
+\end{itemize}
+Per ogni $x,y\in\mathbb{Q}$ poniamo
+\[
+x\le y \;:\Longleftrightarrow\; x-y\le0.
+\]
+Scriviamo $x<y$ se $x\le y$ e $x\neq y$.
+\end{definizione}
+
+Il segno non dipende dalla frazione scelta: se $\frac ab=\frac cd$ con $b,d>0$, allora $ad=cb$, e poiché $b$ e $d$ sono positivi, $a$ e $c$ hanno lo stesso segno.
+
+La definizione chiede un denominatore positivo, ma non è una restrizione: \textbf{il segno meno si può sempre spostare al numeratore}. Per la proprietà invariantiva con $k=-1$,
+\[
+\frac ab=\frac{-a}{-b}.
+\]
+Per esempio $\frac{2}{-3}=\frac{-2}{3}$, che è negativo. Prima di applicare la definizione, quindi, si sposta il meno sopra.
+
+In pratica due frazioni si confrontano con il prodotto in croce.
+
+\begin{proposizione}[Confronto fra frazioni]
+\label{prop:razionali-confronto}
+Per ogni $\frac ab,\frac cd\in\mathbb{Q}$ con $b,d>0$:
+\[
+\frac ab\le\frac cd\quad\Longleftrightarrow\quad ad\le cb.
+\]
+\end{proposizione}
+
+\begin{dimostrazione}
+La differenza è
+\[
+\frac ab-\frac cd=\frac{ad-cb}{bd},
+\qquad\text{con } bd>0.
+\]
+Il denominatore è positivo, quindi per la \cref{def:razionali-ordine}
+\[
+\frac ab\le\frac cd
+\quad\Longleftrightarrow\quad ad-cb\le0
+\quad\Longleftrightarrow\quad ad\le cb.
+\]
+\end{dimostrazione}
+
+\begin{esempio}
+$\frac23<\frac34$, perché $2\cdot4<3\cdot3$. Per confrontare $\frac{2}{-3}$ con $\frac34$, spostiamo prima il meno sopra: $\frac{2}{-3}=\frac{-2}{3}$, e $\frac{-2}{3}<\frac34$, perché $-2\cdot4<3\cdot3$.
+\end{esempio}
+
+Spostare il meno è necessario: con $\frac{2}{-3}$ e $\frac34$ il prodotto in croce darebbe $2\cdot4\le3\cdot(-3)$, cioè $8\le-9$, che è falso, anche se $\frac{2}{-3}$ è negativo e quindi minore di $\frac34$.
+
+Con la \cref{prop:razionali-confronto} tutto si riduce agli interi. Sulle frazioni $\frac n1$ ritroviamo l'ordine di $\mathbb{Z}$, perché $\frac n1\le\frac m1$ significa $n\le m$. Come negli interi, $\le$ è una relazione d'ordine totale, ed è compatibile con le operazioni: valgono le regole della \cref{prop:interi-ordine-operazioni}, con dimostrazioni molto simili. A queste si aggiunge una regola per l'inverso.
+
+\begin{proposizione}[Ordine e inverso]
+\label{prop:razionali-ordine-inverso}
+Per ogni $x,y\in\mathbb{Q}$ positivi:
+\[
+x\le y\quad\Longrightarrow\quad x^{-1}\ge y^{-1}.
+\]
+\end{proposizione}
+
+\begin{dimostrazione}
+Se $x=\frac ab$ con $a,b>0$, allora $x^{-1}=\frac ba$ è ancora positivo; lo stesso vale per $y^{-1}$. Moltiplichiamo $x\le y$ per $x^{-1}y^{-1}$, che è positivo: si ottiene $y^{-1}\le x^{-1}$.
+\end{dimostrazione}
+
+In altre parole, fra numeri positivi \textbf{l'inverso rovescia il verso delle disuguaglianze}, come fa l'opposto per tutti i numeri: da $2<3$ si ottiene $\frac12>\frac13$, così come $-2>-3$.
+
+Il valore assoluto si definisce come negli interi: $\lvert x\rvert=x$ se $x\ge0$ e $\lvert x\rvert=-x$ se $x<0$. Sulle frazioni
+\[
+\Bigl\lvert\frac ab\Bigr\rvert=\frac{\lvert a\rvert}{\lvert b\rvert},
+\]
+e valgono le proprietà della \cref{prop:valore-assoluto}.
+
+\subsection*{La densità}
+
+Negli interi ogni numero ha un successivo: fra $n$ e $n+1$ non c'è nessun intero. Nei razionali non è più così.
+
+\begin{proposizione}[Densità dei razionali]
+\label{prop:razionali-densita}
+Per ogni $x,y\in\mathbb{Q}$ con $x<y$ esiste $z\in\mathbb{Q}$ tale che
+\[
+x<z<y.
+\]
+\end{proposizione}
+
+\begin{dimostrazione}
+Sommando a $x<y$ prima $x$ e poi $y$ si ottiene
+\[
+2x<x+y<2y.
+\]
+Dividendo tutti e tre i termini per $2$, che è positivo,
+\[
+x<\frac{x+y}{2}<y.
+\]
+Basta quindi prendere come $z$ la media di $x$ e $y$, cioè $z=\frac{x+y}{2}$.
+\end{dimostrazione}
+
+Applicando la proposizione più volte, \textbf{tra $x$ e $y$ si trovano infiniti} numeri razionali: ripetendo la procedura se ne trovano quanti si vuole.
+
+\subsection*{Densi, ma numerabili}
+
+La densità fa pensare che i razionali siano molti più degli interi: fra due interi consecutivi non c'è niente, fra due razionali ce ne sono infiniti. Eppure si possono mettere in fila.
+
+\begin{proposizione}[I razionali sono numerabili]
+\label{prop:razionali-numerabili}
+\[
+|\mathbb{Q}|=\aleph_0.
+\]
+\end{proposizione}
+
+\begin{dimostrazione}
+Per la \cref{prop:razionali-rappresentante}, ogni razionale ha un unico rappresentante canonico $(a,b)$, che è un punto di $\mathbb{Z}^2$: sono i punti cerchiati dell'\cref{es:razionali-classi-rette}. Percorriamo la spirale che mette in fila $\mathbb{Z}^2$ (\cref{cor:zk-numerabile}) e teniamo soltanto i rappresentanti canonici, saltando tutti gli altri punti. Ogni razionale compare nella fila una e una sola volta, quando la spirale passa per il suo rappresentante canonico.
+\end{dimostrazione}
+
+\textbf{Densità e cardinalità sono cose diverse}: la densità riguarda come i razionali sono disposti sulla retta, la cardinalità quanti sono.
+
+\subsection*{La parte intera}
+ 
+\begin{definizione}[Parte intera]
+\label{def:razionali-parte-intera}
+Sia $x=\frac ab$ con $b>0$. La \emph{parte intera} $\lfloor x\rfloor$ di $x$ è il quoziente della divisione con resto di $a$ per $b$ (\cref{teo:interi-divisione-resto}).
+\end{definizione}
+ 
+\begin{proposizione}
+\label{prop:razionali-parte-intera}
+Per ogni $x\in\mathbb{Q}$, $\lfloor x\rfloor$ è l'unico intero tale che
+\[
+\lfloor x\rfloor\le x<\lfloor x\rfloor+1.
+\]
+\end{proposizione}
+ 
+\begin{dimostrazione}
+Da $a=bq+r$ con $0\le r<b$ si ottiene $\frac ab=q+\frac rb$, con $0\le\frac rb<1$, quindi $q\le x<q+1$.
+
+L'unicità è immediata: i tratti fra un intero $n$, incluso, e il successivo $n+1$, escluso, non si sovrappongono, quindi $x$ sta in uno solo di essi.
+\end{dimostrazione}
+ 
+\begin{esempio}
+La parte intera non dipende dalla frazione scelta per scrivere $x$:
+\[
+\Bigl\lfloor\frac72\Bigr\rfloor=\Bigl\lfloor\frac{14}4\Bigr\rfloor=3,
+\qquad\qquad
+\Bigl\lfloor-\frac{10}3\Bigr\rfloor=\Bigl\lfloor-\frac{20}6\Bigr\rfloor=-4.
+\]
+\end{esempio}
+
+ 
+\begin{esercizio}[Confrontare frazioni]
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item Ordina dal più piccolo al più grande: $\frac34$,\quad $\frac57$,\quad $\frac23$,\quad $-\frac12$,\quad $-\frac35$.
+\item Confronta $\frac2{-5}$ e $-\frac38$.
+\item Dimostra che, se $0<x<y$, allora $x^2<y^2$.
+\end{enumerate}
+\end{esercizio}
+ 
+\begin{esercizio}[Densità]
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item Trova un razionale compreso fra $\frac37$ e $\frac49$. Poi trovane altri due.
+\item Qual è il più piccolo razionale positivo? Spiega perché la domanda non ha risposta.
+\item Fra $0$ e $\frac1{1000}$ ci sono infiniti razionali? Scrivine cinque.
+\end{enumerate}
+\end{esercizio}
+ 
+\begin{esercizio}[Parte intera]
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item Calcola $\bigl\lfloor\frac{17}5\bigr\rfloor$,\quad $\bigl\lfloor-\frac{17}5\bigr\rfloor$,\quad $\bigl\lfloor-\frac13\bigr\rfloor$,\quad $\lfloor7\rfloor$.
+\item Vero o falso: $\lfloor-x\rfloor=-\lfloor x\rfloor$ per ogni $x\in\mathbb{Q}$? Se è falso, trova un controesempio.
+\item Per quali $x$ vale $\lfloor x\rfloor=x$?
+\end{enumerate}
+\end{esercizio}
+% ============================================================
+\section{La rappresentazione decimale}
+\label{sec:razionali-decimali}
+% ============================================================
+
+\subsection*{I numeri con la virgola}
+
+Nella scrittura $375$ ogni cifra vale dieci volte quella alla sua destra: $3$ centinaia, $7$ decine, $5$ unità. I numeri con la virgola proseguono la stessa regola oltre le unità. La virgola segna dove finiscono le unità, e ogni posto alla sua destra vale un decimo di quello precedente: \emph{decimi}, \emph{centesimi}, \emph{millesimi}, e così via. Così
+\[
+3{,}75
+\]
+indica $3$ unità, $7$ decimi e $5$ centesimi. Per ora consideriamo solo numeri con un numero finito di cifre dopo la virgola, e non negativi.
+
+\subsection*{Dalla virgola alla frazione}
+
+Un numero con la virgola si scrive come frazione in due modi.
+
+Il primo è spostare la virgola. Moltiplicare per $10$ sposta la virgola di un posto a destra, quindi $3{,}75\cdot100=375$, cioè
+\[
+3{,}75=\frac{375}{100}.
+\]
+Al denominatore c'è $1$ seguito da tanti zeri quante sono le cifre dopo la virgola.
+
+Il secondo è leggere le cifre una per una. Spezzando il numeratore in centinaia, decine e unità, la frazione si spezza in unità, decimi e centesimi:
+\[
+\frac{375}{100}=\frac{300+70+5}{100}=3+\frac7{10}+\frac5{100}.
+\]
+Ogni addendo corrisponde a una cifra, e il denominatore dice il posto della cifra. È la \emph{scrittura posizionale} del numero.
+
+Le due scritture indicano \textbf{lo stesso numero razionale}: la prima lo scrive con una sola frazione, la seconda come somma di frazioni. Si passa dall'una all'altra riducendo allo stesso denominatore, o spezzando il numeratore.
+
+\begin{definizione}[Numero decimale finito]
+\label{def:razionali-decimale-finito}
+Per ogni $c_0\in\mathbb{N}$ e ogni scelta di cifre $c_1,\ldots,c_k\in\{0,1,\ldots,9\}$ poniamo
+\[
+c_0{,}c_1c_2\ldots c_k\coloneqq c_0+\frac{c_1}{10}+\frac{c_2}{10^2}+\cdots+\frac{c_k}{10^k}.
+\]
+\end{definizione}
+
+Il numero $c_0$ è la parte intera di $c_0{,}c_1c_2\ldots c_k$ (\cref{def:razionali-parte-intera}): la somma delle frazioni dopo $c_0$ è minore di $1$, perché vale al massimo $0{,}9\ldots9$.
+
+\begin{esempio}
+\begin{align*}
+12{,}305&=\frac{12305}{1000}=12+\frac3{10}+\frac0{100}+\frac5{1000},\\[4pt]
+0{,}04&=\frac4{100}=0+\frac0{10}+\frac4{100}.
+\end{align*}
+\end{esempio}
+
+\begin{definizione}[Rappresentazione decimale finita]
+\label{def:razionali-rappresentazione-finita}
+Un razionale $x\ge0$ ha \emph{rappresentazione decimale finita} se esistono $c_0\in\mathbb{N}$ e cifre $c_1,\ldots,c_k$ tali che
+\[
+x=c_0{,}c_1c_2\ldots c_k.
+\]
+La scrittura $c_0{,}c_1c_2\ldots c_k$ si chiama \emph{rappresentazione decimale} di $x$.
+\end{definizione}
+
+Gli zeri in fondo non cambiano il numero, perché aggiungono addendi nulli: $0{,}5=0{,}50=0{,}500$. Come rappresentazione decimale si prende la scrittura senza zeri finali.
+
+\subsection*{Dalla frazione alla virgola}
+
+Come si fa il procedimento inverso? Se il denominatore è una potenza di $10$, basta leggere le due scritture al contrario:
+\[
+\frac{4071}{1000}=4+\frac0{10}+\frac7{100}+\frac1{1000}=4{,}071,
+\qquad\qquad
+\frac7{100}=0{,}07.
+\]
+
+Se il denominatore non è una potenza di $10$, possiamo provare a farlo diventare una potenza di $10$ con la proprietà invariantiva.
+
+\begin{esempio}
+\begin{align*}
+\frac34&=\frac{3\cdot25}{4\cdot25}=\frac{75}{100}=0{,}75,\\[6pt]
+\frac78&=\frac{7\cdot125}{8\cdot125}=\frac{875}{1000}=0{,}875,\\[6pt]
+\frac9{50}&=\frac{9\cdot2}{50\cdot2}=\frac{18}{100}=0{,}18.
+\end{align*}
+\end{esempio}
+
+Quando funziona? Le potenze di $10$ hanno solo i fattori primi $2$ e $5$:
+\[
+10^k=2^k\cdot5^k.
+\]
+Se il denominatore ha solo i fattori $2$ e $5$, basta aggiungere quelli che mancano per pareggiarli. Per esempio $40=2^3\cdot5$: mancano due fattori $5$, quindi
+\[
+\frac7{40}=\frac{7\cdot5^2}{40\cdot5^2}=\frac{175}{1000}=0{,}175.
+\]
+Se invece nella fattorizzazione del denominatore \textbf{compare un qualsiasi altro numero primo, non c'è niente da fare}. Moltiplicando il denominatore per un intero, quel primo resta nella fattorizzazione del risultato, che quindi non si scrive mai con i soli fattori $2$ e $5$. Per l'unicità della fattorizzazione, il risultato non è mai una potenza di $10$.
+
+\begin{proposizione}[Quando la rappresentazione decimale è finita]
+\label{prop:razionali-finito}
+Sia $\frac ab$ il rappresentante canonico di un razionale non negativo (\cref{prop:razionali-rappresentante}). Allora $\frac ab$ ha rappresentazione decimale finita se e solo se $b$ non ha fattori primi diversi da $2$ e $5$.
+\end{proposizione}
+
+\begin{dimostrazione}
+Se $b=2^i5^j$, si moltiplicano numeratore e denominatore per i fattori $2$ o $5$ che mancano per arrivare a $10^k$, con $k$ il più grande fra $i$ e $j$.
+
+Viceversa, se $\frac ab=\frac m{10^k}$, allora $a\cdot10^k=m\cdot b$. Quindi $b$ divide $a\cdot10^k$ ed è coprimo con $a$, perciò divide $10^k$ (\cref{teo:interi-fattorizzazione}), e ha solo i fattori $2$ e $5$.
+\end{dimostrazione}
+
+\textbf{Attenzione}: la frazione va prima ridotta. $\frac{21}{35}$ ha il fattore $7$ al denominatore, ma $\frac{21}{35}=\frac35=0{,}6$.
+
+\begin{corollario}
+\label{cor:razionali-non-finito}
+Sia $\frac ab$ il rappresentante canonico di un razionale non negativo. Se $b$ ha fattori primi diversi da $2$ e da $5$, la rappresentazione decimale di $\frac ab$ non può essere finita.
+\end{corollario}
+
+I denominatori fatti soltanto di $2$ e di $5$ sono rarissimi fra tutti i denominatori possibili: \textbf{la maggior parte delle frazioni non ha rappresentazione decimale finita}.
+
+ 
+\begin{esercizio}[Rappresentazioni finite]
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item Scrivi in forma posizionale e come frazione ridotta: $0{,}125$,\quad $2{,}04$,\quad $0{,}0075$.
+\item Stabilisci, senza fare divisioni, quali frazioni hanno rappresentazione decimale finita: $\frac7{40}$,\quad $\frac5{12}$,\quad $\frac{21}{35}$,\quad $\frac9{14}$,\quad $\frac{33}{60}$.
+\item Per quelle con rappresentazione finita, porta il denominatore a una potenza di $10$ e scrivi il numero con la virgola.
+\item Qual è la più piccola potenza di $10$ divisibile per $80$? Quante cifre dopo la virgola ha $\frac1{80}$?
+\end{enumerate}
+\end{esercizio}
+ 
+
+\subsection*{Le cifre una alla volta}
+
+Le cifre di un razionale si possono trovare anche una alla volta, senza cercare una potenza di $10$ al denominatore. Si calcola la parte intera; poi si prende il resto, lo si moltiplica per $10$ e se ne calcola la parte intera, che è la cifra successiva; e così via.
+
+\begin{esempio}
+\label{es:razionali-cifre-tre-quarti}
+Per $\frac34$:
+\begin{align*}
+3:4&=\mathbf0\quad\text{resto }3\\
+30:4&=\mathbf7\quad\text{resto }2\\
+20:4&=\mathbf5\quad\text{resto }0
+\end{align*}
+Il resto è $0$ e ci fermiamo: $\frac34=0{,}75$.
+\end{esempio}
+
+Perché funziona? Dopo la parte intera resta da scrivere $\frac34$, che è minore di $1$. Moltiplicato per $10$ diventa $\frac{30}4=7+\frac24$: la parte intera $7$ dice quanti decimi ci sono, e resta da scrivere $\frac24$. Moltiplicato per $10$, $\frac24$ diventa $\frac{20}4=5$: cinque centesimi, e non resta niente. Quindi
+\[
+\frac34=0+\frac7{10}+\frac5{100}=0{,}75.
+\]
+
+\begin{esempio}
+Per $\frac78$:
+\begin{align*}
+7:8&=\mathbf0\quad\text{resto }7\\
+70:8&=\mathbf8\quad\text{resto }6\\
+60:8&=\mathbf7\quad\text{resto }4\\
+40:8&=\mathbf5\quad\text{resto }0
+\end{align*}
+quindi $\frac78=0{,}875$.
+\end{esempio}
+
+Ogni cifra è minore di $10$: il resto è minore del divisore, quindi dieci volte il resto è minore di dieci volte il divisore.
+
+\subsection*{Una frazione che non si ferma}
+
+Proviamo con $\frac13$, che per il \cref{cor:razionali-non-finito} non ha rappresentazione decimale finita.
+\begin{align*}
+1:3&=\mathbf0\quad\text{resto }1\\
+10:3&=\mathbf3\quad\text{resto }1\\
+10:3&=\mathbf3\quad\text{resto }1\\
+10:3&=\mathbf3\quad\text{resto }1
+\end{align*}
+Ogni passo dipende soltanto dal resto del passo precedente: il resto, moltiplicato per $10$, è il numero da dividere per $3$. Dopo il primo passo il resto è $1$, quindi il secondo passo è di nuovo $10:3$. Questo dà ancora resto $1$, quindi anche il terzo passo è $10:3$, e così via. La procedura \textbf{non si ferma mai}, e produce sempre la cifra $3$.
+
+\subsection*{I troncamenti}
+
+Che cosa sono, allora, le cifre che la procedura produce? Fermandoci dopo una, due, tre cifre otteniamo i decimali finiti
+\[
+0{,}3,\qquad 0{,}33,\qquad 0{,}333.
+\]
+Nessuno di questi è $\frac13$, che non ha rappresentazione decimale finita.
+
+Sono però sempre più vicini a $\frac13$. Moltiplicandoli per $3$ si ottiene
+\[
+0{,}9,\qquad 0{,}99,\qquad 0{,}999,
+\]
+numeri sempre più vicini a $3\cdot\frac13=1$, ma tutti minori di $1$. Ogni nuova cifra porta il decimale più vicino a $\frac13$, sempre restando un po' più piccolo.
+
+\begin{definizione}[Troncamento]
+\label{def:razionali-troncamento}
+Siano $c_0,c_1,c_2,\ldots$ le cifre che la procedura produce per un razionale $x\ge0$. Il \emph{troncamento $k$-esimo} di $x$ è il decimale finito
+\[
+x^{(k)}\coloneqq c_0{,}c_1c_2\ldots c_k.
+\]
+\end{definizione}
+
+Per $\frac13$: $x^{(1)}=0{,}3$, $x^{(2)}=0{,}33$, $x^{(3)}=0{,}333$.
+
+\begin{proposizione}[Errore dei troncamenti]
+\label{prop:razionali-troncamento}
+Sia $x=\frac ab\ge0$, e sia $r_k$ il resto dopo la $k$-esima cifra. Allora
+\[
+x=x^{(k)}+\frac{r_k}{b\cdot10^k},
+\qquad\text{quindi}\qquad
+x^{(k)}\le x<x^{(k)}+\frac1{10^k}.
+\]
+\end{proposizione}
+
+\begin{dimostrazione}
+Per induzione su $k$.
+\begin{description}[style=nextline,leftmargin=1.5em,itemsep=8pt]
+  \item[Base] Il primo passo $a:b=c_0$ resto $r_0$ significa $a=b\cdot c_0+r_0$. Dividendo per $b$ si ottiene $x=c_0+\frac{r_0}b$, cioè l'uguaglianza per $k=0$.
+  \item[Passo] Il passo $10\,r_k:b=c_{k+1}$ resto $r_{k+1}$ significa $10\,r_k=b\cdot c_{k+1}+r_{k+1}$. Dividendo per $b\cdot10^{k+1}$:
+  \[
+  \frac{r_k}{b\cdot10^k}=\frac{c_{k+1}}{10^{k+1}}+\frac{r_{k+1}}{b\cdot10^{k+1}}.
+  \]
+  Per ipotesi induttiva
+  \[
+  x=x^{(k)}+\frac{r_k}{b\cdot10^k}.
+  \]
+  Sostituendo l'uguaglianza appena ottenuta,
+  \[
+  x=x^{(k)}+\frac{c_{k+1}}{10^{k+1}}+\frac{r_{k+1}}{b\cdot10^{k+1}}.
+  \]
+  I primi due addendi sono il troncamento successivo:
+  \[
+  x^{(k)}+\frac{c_{k+1}}{10^{k+1}}=c_0{,}c_1\ldots c_k+\frac{c_{k+1}}{10^{k+1}}=c_0{,}c_1\ldots c_kc_{k+1}=x^{(k+1)}.
+  \]
+  Quindi
+  \[
+  x=x^{(k+1)}+\frac{r_{k+1}}{b\cdot10^{k+1}},
+  \]
+  che è l'uguaglianza per $k+1$.
+\end{description}
+Infine $0\le r_k<b$, quindi $0\le\frac{r_k}{b\cdot10^k}<\frac1{10^k}$, e si ottengono le disuguaglianze.
+\end{dimostrazione}
+
+La procedura non ha bisogno di fermarsi: per ogni $k$ produce la cifra $c_k$ e il troncamento $x^{(k)}$. I troncamenti formano quindi un elenco senza fine
+\[
+x^{(0)},\ x^{(1)},\ x^{(2)},\ \ldots
+\]
+in cui ogni termine è più preciso del precedente. Un elenco di questo tipo, cioè una funzione che a ogni $k\in\mathbb{N}$ associa un numero, si chiama \emph{successione}.
+
+\begin{definizione}[Rappresentazione decimale]
+\label{def:razionali-rappresentazione}
+Sia $x\ge0$ un razionale, e siano $c_0,c_1,c_2,\ldots$ le cifre che la procedura produce per $x$. La \emph{rappresentazione decimale} di $x$ è la scrittura
+\[
+c_0{,}c_1c_2c_3\ldots
+\]
+che contiene tutte queste cifre. La indichiamo con $D(x)$.
+\end{definizione}
+
+Per esempio
+\[
+D\Bigl(\frac13\Bigr)=0{,}333\ldots
+\]
+La rappresentazione decimale è una scrittura, non un numero: $D$ associa a ogni razionale una sequenza infinita di cifre. Che cosa queste cifre dicano di $x$ lo dice la \cref{prop:razionali-troncamento}: fermandosi a qualunque cifra $k$, si ottiene un decimale finito che differisce da $x$ meno di $\frac1{10^k}$.
+
+Se la procedura si ferma, cioè il resto diventa $0$, tutte le cifre successive sono $0$, e si ritrova la rappresentazione decimale finita della \cref{def:razionali-rappresentazione-finita}: $D\bigl(\frac34\bigr)=0{,}75000\ldots$, e infatti $\frac34=0{,}75$.
+
+% ============================================================
+\section{I decimali periodici}
+\label{sec:razionali-periodici}
+% ============================================================
+
+Nella rappresentazione di $\frac13$ si ripete una sola cifra. In generale si ripete un blocco di cifre, che può anche non partire subito dopo la virgola. In questa sezione vediamo perché succede sempre, e come si torna dalla scrittura con la virgola alla frazione.
+
+\subsection*{Il periodo}
+
+Per capire quando e perché le cifre si ripetono, conviene guardare i resti.
+
+Disegniamo i resti possibili di una divisione come punti allineati. I resti della divisione per $b$ sono minori di $b$: i punti sono $0,1,\ldots,b-1$, \textbf{tanti quanto il divisore}. Da ogni resto $r$ tracciamo una freccia verso il resto successivo, cioè il resto della divisione di $10\,r$ per $b$. Il quoziente non serve per il disegno: conta solo il resto.
+
+Ogni colore indica un giro, insieme ai punti che finiscono in quel giro. I punti pieni sono quelli toccati dall'esempio.
+
+
+\begin{esempio}
+\label{es:razionali-resti-cinque}
+Per $\frac25$:
+\begin{align*}
+2:5&=\mathbf0\quad\text{resto }2\\
+20:5&=\mathbf4\quad\text{resto }0
+\end{align*}
+quindi $\frac25=0{,}4$. I resti della divisione per $5$ sono cinque punti. Ogni resto va subito in $0$, perché $10\,r$ è sempre multiplo di $5$:
+\begin{center}
+\begin{tikzpicture}[x=1cm]
+\node[toccato] (n0) at (0,0) {$0$};
+\node[resto] (n1) at (1,0) {$1$};
+\node[toccato] (n2) at (2,0) {$2$};
+\foreach \r in {3,4} \node[resto] (n\r) at (\r,0) {$\r$};
+\draw[giro=giroZero] (n0) to[anello] (n0);
+\foreach \r in {1,...,4}{\draw[giro=giroZero] (n\r) to[bend left=50] (n0);}
+\end{tikzpicture}
+\end{center}
+Ogni frazione con denominatore $5$ ha al massimo una cifra dopo la virgola.
+\end{esempio}
+
+\begin{esempio}
+\label{es:razionali-resti-otto}
+Per $\frac78$:
+\begin{align*}
+7:8&=\mathbf0\quad\text{resto }7\\
+70:8&=\mathbf8\quad\text{resto }6\\
+60:8&=\mathbf7\quad\text{resto }4\\
+40:8&=\mathbf5\quad\text{resto }0
+\end{align*}
+quindi $\frac78=0{,}875$. Il percorso dei resti è $7\to6\to4\to0$. Le altre frecce si trovano con lo stesso conto, partendo dagli altri resti: per esempio $10:8=1$ resto $2$, quindi la freccia va da $1$ a $2$; $50:8=6$ resto $2$, quindi la freccia va da $5$ a $2$.
+\begin{center}
+\begin{tikzpicture}[x=1cm]
+\foreach \r in {1,2,3,5} \node[resto] (n\r) at (\r,0) {$\r$};
+\foreach \r in {0,4,6,7} \node[toccato] (n\r) at (\r,0) {$\r$};
+\draw[giro=giroZero] (n0) to[anello] (n0);
+\foreach \r/\s in {1/2,2/4,3/6,4/0,5/2,6/4,7/6}{\draw[giro=giroZero] (n\r) to[bend left=40] (n\s);}
+\end{tikzpicture}
+\end{center}
+Tutti i percorsi finiscono in $0$, ma alcuni ci arrivano in più passi: le frazioni con denominatore $8$ hanno al massimo tre cifre dopo la virgola.
+\end{esempio}
+
+\begin{esercizio}[Svolto]
+\label{es:razionali-resti-tre}
+Calcola la rappresentazione decimale di $\frac33$, $\frac13$ e $\frac23$, e disegna il diagramma dei resti della divisione per $3$.
+
+\smallskip
+\emph{Soluzione.}
+\[
+\begin{array}{r@{}l@{\enspace\enspace}r@{}l@{\enspace\enspace}r@{}l}
+\color{giroZero}3:3&\color{giroZero}{}=\mathbf1\ \text{ resto }0
+  & \color{giroA}1:3&\color{giroA}{}=\mathbf0\ \text{ resto }1
+  & \color{giroB}2:3&\color{giroB}{}=\mathbf0\ \text{ resto }2\\[2pt]
+ & & \color{giroA}10:3&\color{giroA}{}=\mathbf3\ \text{ resto }1
+  & \color{giroB}20:3&\color{giroB}{}=\mathbf6\ \text{ resto }2\\[14pt]
+\color{giroZero}D\Bigl(\dfrac33\Bigr)&\color{giroZero}{}=1{,}000\ldots
+  & \color{giroA}D\Bigl(\dfrac13\Bigr)&\color{giroA}{}=0{,}333\ldots
+  & \color{giroB}D\Bigl(\dfrac23\Bigr)&\color{giroB}{}=0{,}666\ldots
+\end{array}
+\]
+Ogni resto torna subito e va in se stesso: ci sono tre giri di un solo punto.
+\begin{center}
+\begin{tikzpicture}[x=1cm]
+\node[toccato] (n0) at (0,0) {$0$};
+\node[toccato=giroA] (n1) at (1,0) {$1$};
+\node[toccato=giroB] (n2) at (2,0) {$2$};
+\draw[giro=giroZero] (n0) to[anello] (n0);
+\draw[giro=giroA] (n1) to[anello] (n1);
+\draw[giro=giroB] (n2) to[anello] (n2);
+\end{tikzpicture}
+\end{center}
+\end{esercizio}
+
+\begin{esempio}
+\label{es:razionali-cinque-undicesimi}
+Per $\frac5{11}$:
+\begin{align*}
+5:11&=\mathbf0\quad\text{resto }5\\
+50:11&=\mathbf4\quad\text{resto }6\\
+60:11&=\mathbf5\quad\text{resto }5
+\end{align*}
+Il resto è tornato $5$, come dopo il primo passo. Da qui i passi si ripetono uguali, e con loro le cifre:
+\[
+D\Bigl(\frac5{11}\Bigr)=0{,}454545\ldots
+\]
+Nella divisione per $11$ ogni resto $r\neq0$ va in $11-r$, e i giri hanno due punti:
+\begin{center}
+\begin{tikzpicture}[x=0.95cm]
+\node[resto] (n0) at (0,0) {$0$};
+\draw[giro=giroZero] (n0) to[anello] (n0);
+\foreach \r/\s/\c in {1/10/giroA,2/9/giroB,3/8/giroC,4/7/giroD}{
+  \node[resto=\c] (n\r) at (\r,0) {$\r$};
+  \node[resto=\c] (n\s) at (\s,0) {$\s$};
+}
+\node[toccato=giroE] (n5) at (5,0) {$5$};
+\node[toccato=giroE] (n6) at (6,0) {$6$};
+\foreach \r/\s/\c in {1/10/giroA,2/9/giroB,3/8/giroC,4/7/giroD,5/6/giroE}{
+  \draw[giro=\c] (n\r) to[bend left=40] (n\s);
+  \draw[giro=\c] (n\s) to[bend left=40] (n\r);
+}
+\end{tikzpicture}
+\end{center}
+\end{esempio}
+
+\begin{esercizio}[Svolto]
+\label{es:razionali-resti-sette}
+Calcola la rappresentazione decimale di $\frac17$ e disegna il diagramma dei resti della divisione per $7$.
+
+\smallskip
+\emph{Soluzione.}
+\begin{align*}
+1:7&=\mathbf0\quad\text{resto }1 & 60:7&=\mathbf8\quad\text{resto }4\\
+10:7&=\mathbf1\quad\text{resto }3 & 40:7&=\mathbf5\quad\text{resto }5\\
+30:7&=\mathbf4\quad\text{resto }2 & 50:7&=\mathbf7\quad\text{resto }1\\
+20:7&=\mathbf2\quad\text{resto }6
+\end{align*}
+Il resto $1$ torna dopo sei cifre, quindi $D\bigl(\frac17\bigr)=0{,}142857\,142857\ldots$ Il percorso tocca tutti i resti diversi da $0$, che stanno in un unico giro:
+\begin{center}
+\begin{tikzpicture}[x=1cm]
+\node[resto] (n0) at (0,0) {$0$};
+\foreach \r in {1,...,6} \node[toccato=giroA] (n\r) at (\r,0) {$\r$};
+\draw[giro=giroZero] (n0) to[anello] (n0);
+\foreach \r/\s in {1/3,2/6,4/5,3/2,6/4,5/1}{\draw[giro=giroA] (n\r) to[bend left=45] (n\s);}
+\end{tikzpicture}
+\end{center}
+\end{esercizio}
+
+\begin{esempio}
+\label{es:razionali-sette-dodicesimi}
+Per $\frac7{12}$:
+\begin{align*}
+7:12&=\mathbf0\quad\text{resto }7\\
+70:12&=\mathbf5\quad\text{resto }10\\
+100:12&=\mathbf8\quad\text{resto }4\\
+40:12&=\mathbf3\quad\text{resto }4
+\end{align*}
+Il resto $4$ si ripete subito, quindi da qui in poi la cifra è sempre $3$:
+\[
+D\Bigl(\frac7{12}\Bigr)=0{,}58333\ldots
+\]
+Qui \textbf{il giro non contiene il punto di partenza}: da $7$ si passa a $10$ e poi a $4$, che va in se stesso. I primi passi non si ripetono più, e producono le cifre $5$ e $8$, che compaiono una volta sola.
+\begin{center}
+\begin{tikzpicture}[x=0.9cm]
+\node[resto] (n0) at (0,0) {$0$};
+\foreach \r in {3,6,9} \node[resto] (n\r) at (\r,0) {$\r$};
+\foreach \r in {1} \node[resto=giroA] (n\r) at (\r,0) {$\r$};
+\foreach \r in {4,7,10} \node[toccato=giroA] (n\r) at (\r,0) {$\r$};
+\foreach \r in {2,5,8,11} \node[resto=giroB] (n\r) at (\r,0) {$\r$};
+\draw[giro=giroZero] (n0) to[anello] (n0);
+\draw[giro=giroA] (n4) to[anello] (n4);
+\draw[giro=giroB] (n8) to[anello] (n8);
+\foreach \r/\s/\c in {3/6/giroZero,6/0/giroZero,9/6/giroZero,
+                      1/10/giroA,7/10/giroA,10/4/giroA,
+                      2/8/giroB,5/2/giroB,11/2/giroB}{
+  \draw[giro=\c] (n\r) to[bend left=35] (n\s);
+}
+\end{tikzpicture}
+\end{center}
+\end{esempio}
+
+Il passo dipende soltanto dal resto, quindi \textbf{da ogni punto parte una sola freccia}. Seguendo le frecce a partire da un punto succede una di due cose:
+\begin{itemize}
+  \item si arriva in $0$: da lì la procedura produce solo cifre $0$, e la rappresentazione è finita;
+  \item si arriva in un giro: da lì si ripercorre lo stesso giro, all'infinito.
+\end{itemize}
+Non ci sono altre possibilità, perché i punti sono finiti.
+
+\begin{esercizio}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item Disegna i diagrammi dei resti della divisione per $4$, per $6$ e per $9$.
+\item Calcola la rappresentazione decimale di $\frac34$, $\frac56$ e $\frac49$, e segna il percorso dei resti sui diagrammi del punto (a).
+\item Spiega perché nel diagramma della divisione per $4$ tutti i percorsi finiscono in $0$.
+\item Disegna il diagramma dei resti della divisione per $13$. Quanti giri ci sono, oltre a quello di $0$? Quanti punti ha ciascuno?
+\item Calcola la rappresentazione decimale di $\frac2{13}$ e di $\frac3{13}$. In quale giro del diagramma del punto (d) si trova ciascuna?
+\item Senza disegnare il diagramma, spiega perché un giro della divisione per $17$ ha al massimo $16$ punti.
+\end{enumerate}
+\end{esercizio}
+
+\begin{definizione}[Periodo e antiperiodo]
+\label{def:razionali-periodo}
+Una rappresentazione decimale $c_0{,}c_1c_2c_3\ldots$ è \emph{periodica} se, da una certa cifra in poi, un blocco di cifre si ripete sempre uguale.
+\par\medskip
+Il blocco che si ripete si chiama \emph{periodo}.
+\par\medskip
+Le cifre fra la virgola e l'inizio del periodo formano l'\emph{antiperiodo}.
+\end{definizione}
+
+Il periodo si scrive una volta sola, con una lineetta sopra:
+\[
+D\Bigl(\frac13\Bigr)=0{,}\overline3,
+\qquad\qquad
+D\Bigl(\frac5{11}\Bigr)=0{,}\overline{45},
+\qquad\qquad
+D\Bigl(\frac7{12}\Bigr)=0{,}58\overline3.
+\]
+In $0{,}58\overline3$ l'antiperiodo è $58$ e il periodo è $3$. In $0{,}\overline{45}$ l'antiperiodo non c'è.
+
+Anche le rappresentazioni finite sono periodiche: arrivati in $0$, la cifra è sempre $0$. Il periodo $0$ di solito non si scrive:
+\[
+D\Bigl(\frac34\Bigr)=0{,}75\overline0,\qquad\text{che si scrive }0{,}75.
+\]
+
+\begin{teorema}[La rappresentazione decimale di un razionale è periodica]
+\label{teo:razionali-periodico}
+Ogni razionale $x\ge0$ ha una rappresentazione decimale periodica.
+\end{teorema}
+
+\begin{dimostrazione}
+Sia $x=\frac ab$. I resti della divisione per $b$ sono i $b$ numeri da $0$ a $b-1$, e ogni passo della procedura dipende soltanto dal resto precedente. Seguendo i resti, entro $b+1$ passi se ne incontra uno già visto: da lì i passi si ripetono uguali, e con loro le cifre.
+\end{dimostrazione}
+
+\subsection*{Dalla rappresentazione decimale alla frazione}
+
+La procedura, cioè la funzione $D$, porta da un razionale alla sua rappresentazione decimale. Per tornare indietro sfruttiamo il fatto che il periodo si ripete. Vediamo prima un caso.
+
+
+\begin{esempio}
+\label{es:razionali-generatrice-antiperiodo}
+Cerchiamo il razionale $x$ con $D(x)=0{,}\antiper{58}\per{\overline3}$. Moltiplicare per $10$ sposta la virgola di un posto. Spostiamola oltre l'\antiper{antiperiodo}, che ha due cifre, e poi oltre un \per{periodo}, che ne ha una:
+\begin{align*}
+D(100\,x)&=\phantom{5}\antiper{58}{,}\per{333}\ldots\\
+D(1000\,x)&=\antiper{58}\per{3}{,}\per{333}\ldots
+\end{align*}
+Dopo la virgola le due scritture sono uguali, e ci aspettiamo che la differenza sia l'intero che resta prima della virgola:
+\[
+900\,x=\antiper{58}\per{3}-\antiper{58}=525,
+\qquad\text{quindi}\qquad
+x=\frac{525}{900}=\frac7{12}.
+\]
+Le scritture infinite non le sappiamo sottrarre: perché il risultato sia giusto lo mostra la dimostrazione del \cref{teo:razionali-generatrice}.
+\end{esempio}
+
+Il denominatore $\per{9}\antiper{00}$ è fatto di \textbf{una cifra $\per{9}$ per ogni cifra del \per{periodo}}, \textbf{seguita da una cifra $\antiper{0}$ per ogni cifra dell'\antiper{antiperiodo}}. Il numeratore è il numero scritto con tutte le cifre fino alla fine del primo periodo, $\antiper{58}\per{3}$, meno il numero scritto con le cifre prima del periodo, $\antiper{58}$.
+
+\begin{definizione}[Frazione generatrice]
+\label{def:razionali-generatrice}
+Sia $c_0{,}a_1\ldots a_h\overline{p_1\ldots p_m}$ una rappresentazione decimale periodica, con antiperiodo di $h$ cifre e periodo di $m$ cifre. Chiamiamo
+\begin{itemize}
+  \item $B$ il numero intero che si scrive $c_0a_1\ldots a_hp_1\ldots p_m$;
+  \item $A$ il numero intero che si scrive $c_0a_1\ldots a_h$.
+\end{itemize}
+La \emph{frazione generatrice} della rappresentazione è
+\[
+G\bigl(c_0{,}a_1\ldots a_h\overline{p_1\ldots p_m}\bigr)\coloneqq\frac{B-A}{\underbrace{9\ldots9}_{m}\underbrace{0\ldots0}_{h}}.
+\]
+\end{definizione}
+
+\begin{teorema}[La frazione generatrice inverte la rappresentazione decimale]
+\label{teo:razionali-generatrice}
+Per ogni razionale $x\ge0$,
+\[
+G\bigl(D(x)\bigr)=x:
+\]
+calcolando la rappresentazione decimale di $x$ e poi la sua frazione generatrice, si ritrova il numero di partenza.
+\end{teorema}
+
+\begin{dimostrazione}
+Sia $x\ge0$ un razionale, scritto come frazione con denominatore $b$, e sia
+\[
+D(x)=c_0{,}\antiper{a_1\ldots a_h}\per{\overline{p_1\ldots p_m}}
+\]
+la sua rappresentazione decimale, con \antiper{antiperiodo} di $h$ cifre e \per{periodo} di $m$ cifre, letti dalla procedura.
+
+\medskip
+\textbf{Il resto si ripete.} Il periodo comincia dopo $h$ cifre e si ripete dopo altre $m$: nella procedura il resto dopo $h$ cifre torna uguale dopo $h+m$ cifre, cioè $r_h=r_{h+m}$. Chiamiamo $r$ questo resto.
+
+\medskip
+\textbf{Spostare la virgola.} Moltiplichiamo $x$ per $10^h$ e per $10^{h+m}$. La virgola si sposta di $h$ posti, cioè subito dopo l'antiperiodo, e di $h+m$ posti, cioè subito dopo il primo periodo. Per la \cref{prop:razionali-troncamento}, scritta per $k=h$ e per $k=h+m$:
+\begin{align*}
+10^h\cdot x&=c_0\antiper{a_1\ldots a_h}+\frac rb=A+\frac rb,\\
+10^{h+m}\cdot x&=c_0\antiper{a_1\ldots a_h}\per{p_1\ldots p_m}+\frac rb=B+\frac rb.
+\end{align*}
+Gli interi $A$ e $B$ della \cref{def:razionali-generatrice} sono le parti \textbf{prima della virgola}. Tutto ciò che sta dopo la virgola finisce nel resto $\frac rb$. Il resto è lo stesso nelle due uguaglianze, perché in entrambe dopo la virgola c'è il periodo che si ripete.
+
+\medskip
+\textbf{Sottrarre.} Sottraendo la prima uguaglianza dalla seconda, la parte dopo la virgola si cancella e restano soltanto interi:
+\[
+\bigl(10^{h+m}-10^h\bigr)\cdot x=B-A,
+\qquad\text{cioè}\qquad
+x=\frac{B-A}{10^{h+m}-10^h}=G\bigl(D(x)\bigr).
+\]
+\end{dimostrazione}
+
+\begin{esempio}
+\label{es:razionali-generatrice-puro}
+In $0{,}\overline{45}$ l'antiperiodo non c'è e il periodo ha due cifre. Allora $B=45$, $A=0$ e
+\[
+G\bigl(0{,}\overline{45}\bigr)=\frac{45-0}{99}=\frac{45}{99}=\frac5{11}.
+\]
+È proprio la frazione da cui eravamo partiti nell'\cref{es:razionali-cinque-undicesimi}, dove $D\bigl(\frac5{11}\bigr)=0{,}\overline{45}$.
+\end{esempio}
+
+\begin{esempio}
+\label{es:razionali-generatrice-intero}
+In $2{,}1\overline{45}$ l'antiperiodo ha una cifra e il periodo due. Allora $B=2145$, $A=21$ e
+\[
+G\bigl(2{,}1\overline{45}\bigr)=\frac{2145-21}{990}=\frac{2124}{990}=\frac{118}{55}.
+\]
+Controlliamo con la procedura:
+\begin{align*}
+118:55&=\mathbf2\quad\text{resto }8\\
+80:55&=\mathbf1\quad\text{resto }25\\
+250:55&=\mathbf4\quad\text{resto }30\\
+300:55&=\mathbf5\quad\text{resto }25
+\end{align*}
+Il resto $25$ torna: $D\bigl(\frac{118}{55}\bigr)=2{,}1\overline{45}$.
+\end{esempio}
+
+\subsection*{Il periodo 9}
+
+Moltiplichiamo per $3$, cifra per cifra, la rappresentazione di $\frac13$. Ogni cifra $3$ diventa $9$, senza riporti:
+\[
+3\cdot0{,}333\ldots\ \longrightarrow\ 0{,}999\ldots
+\]
+Ma $3\cdot\frac13=1$, e la procedura applicata a $1$ dà $D(1)=1{,}\overline0$, non $0{,}\overline9$. Lavorando con le cifre è comparsa una scrittura che $D$ non aveva prodotto.
+
+La frazione generatrice dice quale numero indica:
+\[
+G\bigl(0{,}\overline9\bigr)=\frac99=1=G\bigl(1{,}\overline0\bigr).
+\]
+Lo stesso succede con ogni periodo $9$:
+\[
+G\bigl(0{,}24\overline9\bigr)=\frac{249-24}{900}=\frac{225}{900}=\frac14=G\bigl(0{,}25\overline0\bigr).
+\]
+Una scrittura con periodo $9$ è quindi \textbf{un secondo nome per un numero che ha già una rappresentazione finita}: quella che si ottiene aumentando di $1$ l'ultima cifra prima dei $9$ e cancellando i $9$.
+
+\begin{proposizione}[Il periodo 9]
+\label{prop:razionali-periodo-nove}
+La procedura non produce mai una rappresentazione con periodo $9$. Una scrittura con periodo $9$ ha la stessa frazione generatrice di una scrittura finita. In particolare
+\[
+G\bigl(0{,}\overline9\bigr)=1.
+\]
+\end{proposizione}
+
+\begin{dimostrazione}
+La procedura sceglie a ogni passo la cifra più grande che non fa superare $x$ (\cref{prop:razionali-troncamento}). Se dopo una cifra venissero solo cifre $9$, anche quella cifra aumentata di $1$ non farebbe superare $x$, e la procedura avrebbe scelto quella. La dimostrazione completa è nella \cref{app:dim-razionali}. La seconda parte è il calcolo appena visto.
+\end{dimostrazione}
+
+\subsection*{Una corrispondenza biunivoca}
+
+\begin{teorema}[Razionali e rappresentazioni periodiche]
+\label{teo:razionali-decimali}
+La funzione $D$ è una corrispondenza biunivoca fra i razionali non negativi e le rappresentazioni decimali periodiche con periodo diverso da $9$, e la sua inversa è $G$:
+\begin{align*}
+G\bigl(D(x)\bigr)&=x&&\text{per ogni razionale }x\ge0,\\
+D\bigl(G(d)\bigr)&=d&&\text{per ogni rappresentazione }d\text{ con periodo diverso da }9.
+\end{align*}
+\end{teorema}
+
+\begin{dimostrazione}
+Per il \cref{teo:razionali-periodico} e la \cref{prop:razionali-periodo-nove}, $D(x)$ è periodica, con periodo diverso da $9$. La prima uguaglianza è il \cref{teo:razionali-generatrice}: in particolare razionali diversi hanno rappresentazioni diverse. La seconda dice che ogni scrittura periodica con periodo diverso da $9$ è la rappresentazione decimale di un razionale, la sua frazione generatrice. La dimostrazione è nella \cref{app:dim-razionali}.
+\end{dimostrazione}
+
+Come per le immersioni di $\mathbb{N}$ in $\mathbb{Z}$ e di $\mathbb{Z}$ in $\mathbb{Q}$, una corrispondenza biunivoca permette di non distinguere un razionale dalla sua rappresentazione. D'ora in poi identifichiamo ogni razionale $x$ con $D(x)$, e scriviamo semplicemente
+\[
+\frac13=0{,}\overline3,
+\qquad\qquad
+\frac7{12}=0{,}58\overline3:
+\]
+\textbf{i numeri razionali sono i numeri decimali periodici}, compresi quelli finiti, che hanno periodo $0$. Per un razionale negativo si scrive il segno meno davanti alla rappresentazione del suo opposto: $-\frac7{12}=-0{,}58\overline3$.
+
+\begin{esercizio}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item Trova la frazione generatrice di $0{,}\overline6$, $0{,}\overline{27}$, $1{,}2\overline3$ e $0{,}\overline{142857}$, e riducila ai minimi termini.
+\item Controlla i risultati del punto (a) con la procedura.
+\item Calcola $D\bigl(G(d)\bigr)$ per $d=0{,}4\overline9$, $d=3{,}\overline9$ e $d=1{,}23\overline9$.
+\item Trova la frazione generatrice di $0{,}\overline{09}$ e di $0{,}\overline{18}$. Calcolale anche con la procedura: in quale giro del diagramma dell'\cref{es:razionali-cinque-undicesimi} si trova ciascuna?
+\end{enumerate}
+\end{esercizio}
+
+ 
+% ============================================================
+\section{Un numero che manca}
+\label{sec:razionali-radice-due}
+% ============================================================
+ 
+Consideriamo un quadrato di lato $1$. Per il teorema di Pitagora la sua diagonale $d$ verifica
+\[
+d^2=1^2+1^2=2.
+\]
+La diagonale è una lunghezza come le altre. Ci chiediamo se esiste un razionale che la misura.
+ 
+\begin{teorema}[$\sqrt2$ non è razionale]
+\label{teo:razionali-radice-due}
+Nessun razionale $x$ verifica $x^2=2$.
+\end{teorema}
+ 
+\begin{dimostrazione}
+Per assurdo (\cref{sec:assurdo}). Supponiamo che esista, e scriviamolo con il suo rappresentante canonico: $x=\frac ab$, con $b>0$ e $\mathrm{MCD}(a,b)=1$. Da $x^2=2$ si ottiene
+\[
+a^2=2\,b^2.
+\]
+\begin{description}[style=nextline,leftmargin=1.5em,itemsep=8pt]
+  \item[$a$ è pari] $a^2$ è pari, perché è il doppio di $b^2$. Se $a$ fosse dispari, cioè $a=2k+1$, anche $a^2=4k^2+4k+1$ sarebbe dispari. Quindi $a$ è pari: $a=2a'$.
+  \item[$b$ è pari] Sostituendo, $4a'^2=2b^2$, cioè $b^2=2a'^2$. Con lo stesso ragionamento, anche $b$ è pari.
+  \item[Contraddizione] $2$ divide sia $a$ sia $b$, contro $\mathrm{MCD}(a,b)=1$.
+\end{description}
+\end{dimostrazione}
+ 
+La diagonale di un quadrato di lato $1$ non si misura con nessun razionale.
+ 
+Le cifre di un numero che misuri la diagonale si possono comunque cercare, una alla volta, scegliendo ogni volta la cifra più grande che non fa superare $2$ al quadrato:
+\begin{align*}
+1{,}4^2&=1{,}96<2<2{,}25=1{,}5^2,\\
+1{,}41^2&=1{,}9881<2<2{,}0164=1{,}42^2,\\
+1{,}414^2&=1{,}999396<2<2{,}002225=1{,}415^2.
+\end{align*}
+Il procedimento non si ferma mai e produce le cifre $1{,}41421356\ldots$ Per il \cref{teo:razionali-decimali}, ogni scrittura periodica è la rappresentazione di un razionale. Per il \cref{teo:razionali-radice-due}, nessun razionale ha quadrato $2$. Quindi \textbf{queste cifre non si ripetono mai}: sono una scrittura infinita, non periodica, che non è il nome di nessun razionale.
+ 
+\begin{esercizio}[Altre radici]
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item Dimostra che nessun razionale ha quadrato $3$. \emph{Suggerimento}: se $3$ divide $a^2$, allora divide $a$ (\cref{teo:interi-fattorizzazione}).
+\item Prova a ripetere la dimostrazione del \cref{teo:razionali-radice-due} con $4$ al posto di $2$. In quale passo si interrompe? Perché deve interrompersi?
+\item Esiste un razionale $x$ con $x^2=\frac29$? \emph{Suggerimento}: considera $3x$.
+\item Calcola con lo stesso procedimento le prime tre cifre dopo la virgola di un numero il cui quadrato è $3$.
+\end{enumerate}
+\end{esercizio}
+ 
+ 
+% ============================================================
+\section*{A che punto siamo}
+% ============================================================
+ 
+Con $\mathbb{Q}$ il quoziente è diventato un'operazione, con l'unica eccezione del divisore $0$: l'equazione $x\cdot z=y$ ha una e una sola soluzione per ogni $x\neq0$. Somma e prodotto hanno tutte le proprietà di un campo, e l'ordine è denso: fra due razionali ce n'è sempre un altro. Ogni razionale ha un nome con la virgola, e questi nomi sono esattamente le scritture periodiche.
+ 
+Qualcosa però manca ancora. La diagonale di un quadrato è una lunghezza come le altre, ma nessun razionale la misura: l'equazione $x^2=2$ non ha soluzione, e la radice riesce solo raramente. Le cifre della diagonale si calcolano una alla volta, ma non si ripetono mai, e non sono il nome di nessun razionale.
+ 
+Il prossimo passo è prendere sul serio proprio queste scritture: tutte le sequenze infinite di cifre, periodiche e no. Saranno i numeri reali $\mathbb{R}$, e con loro la radice diventerà un'operazione.
+ 
+\TabellaNumeri{\RigaN\RigaZ\RigaQ\Sfuma\RigaR}

@@ -1,0 +1,2459 @@
+\Egg{\emph{Non entri chi non sa la geometria}}
+\chapter{Geometria euclidea}
+\label{cap:euclide}
+
+Gli \emph{Elementi} di Euclide, scritti ad Alessandria intorno al 300 a.C., raccolgono la geometria dei
+Greci. Molte delle loro proposizioni non affermano che qualcosa è vero, ma chiedono di \emph{costruire} una
+figura con due soli strumenti: la riga e il compasso. Una costruzione è anche una spiegazione: se sappiamo
+costruire l'asse di un segmento, sappiamo che cosa l'asse \emph{è}.
+
+Seguiamo i livelli Alpha e Beta di Euclidea, e per ogni costruzione ci chiediamo perché funziona. La teoria
+arriva quando serve: ogni teorema compare appena prima del livello che lo richiede per essere dimostrato. Così
+ogni livello si legge di seguito, dall'enunciato alla dimostrazione, con tutti gli strumenti già a
+disposizione. Fanno eccezione le basi, che mettiamo all'inizio: i postulati, le definizioni e i criteri di
+congruenza dei triangoli, su cui poggia tutto il resto.
+
+In due casi l'ordine dei livelli non lo permette, perché la dimostrazione richiede un risultato che a sua volta
+usa un livello successivo. Allora dimostriamo subito quello che si può e lasciamo un \emph{conto aperto},
+segnato a margine; lo chiudiamo, con un altro segno a margine, appena abbiamo gli strumenti.
+
+Accanto ai titoli riportiamo, quando c'è, il numero della proposizione corrispondente degli \emph{Elementi}:
+I.5 è la quinta proposizione del primo libro.
+
+\parhead{Notazioni}
+\affianca{Indichiamo i punti con lettere maiuscole, le rette con lettere minuscole. $AB$ è il segmento di
+estremi $A$ e $B$, e anche la sua lunghezza. $\ang{BAC}$ è l'angolo di vertice $A$, la lettera centrale; se
+non ci sono ambiguità scriviamo solo $\ang{A}$, oppure usiamo una lettera greca. $ABC$ è il triangolo di
+vertici $A$, $B$, $C$; il lato $BC$ è \emph{opposto} al vertice $A$.}{%
+\begin{tikzpicture}[glato=4.6]
+  \coordinate (A) at (1.2,2); \coordinate (B) at (0.4,0); \coordinate (C) at (3.4,0);
+  \draw[gcostr] (-0.4,0) -- (4.3,0) node[above left, font=\small, black] {$r$};
+  \draw[glinea] (B) -- (A) -- (C);
+  \draw[gnuovo] (B) -- (C);
+  \pic[gangolo, "$\alpha$", angle eccentricity=1.6, angle radius=6mm, font=\small] {angle=B--A--C};
+  \gp[above]{A} \gp[below]{B} \gp[below]{C}
+\end{tikzpicture}}
+
+% ============================================================
+\section{Il gioco \textit{Euclidea}}
+\label{sec:euclide-gioco}
+% ============================================================
+
+\begin{mondo}{Euclidea}{https://www.euclidea.xyz}
+Euclidea è un gioco di costruzioni geometriche. Ogni livello chiede di costruire una figura; il gioco controlla che la costruzione sia esatta e assegna stelle in base al numero di mosse. Useremo i pacchetti Alpha e Beta.
+\end{mondo}
+
+Euclide apre gli \emph{Elementi} con cinque \emph{postulati}: affermazioni che chiede di accettare senza
+dimostrazione. I primi tre dicono che cosa si può costruire, e sono le regole del gioco.
+
+\begin{postulato}{1}{Retta}
+\leavevmode\par\affianca{Per due punti distinti passa una e una sola retta.}{%
+\begin{tikzpicture}[glato=5]
+  \coordinate (A) at (0.8,0.3); \coordinate (B) at (3.6,1.3);
+  \draw[glinea] ($(A)!-0.35!(B)$) -- ($(A)!1.35!(B)$);
+  \gp[below right]{A} \gp[below right]{B}
+\end{tikzpicture}}
+\end{postulato}
+
+\begin{postulato}{2}{Prolungamento}
+\leavevmode\par\affianca{Il \emph{segmento} $AB$ è la parte di retta compresa fra $A$ e $B$. Ogni segmento si può
+prolungare oltre i suoi estremi (tratteggio in figura).}{%
+\begin{tikzpicture}[glato=5]
+  \coordinate (A) at (1.3,0.5); \coordinate (B) at (3.3,1.2);
+  \draw[gaiuto] ($(A)!-0.6!(B)$) -- (A) (B) -- ($(A)!1.6!(B)$);
+  \draw[glinea] (A) -- (B);
+  \gp[below right]{A} \gp[below right]{B}
+\end{tikzpicture}}
+\end{postulato}
+
+\begin{postulato}{3}{Circonferenza}
+\leavevmode\par\affianca{Dati due punti $O$ e $P$, si può tracciare la circonferenza di \emph{centro} $O$ passante
+per $P$: è formata dai punti che distano da $O$ quanto $P$.}{%
+\begin{tikzpicture}[glato=5]
+  \coordinate (O) at (2.5,0); \coordinate (P) at ($(O)+(35:1.3)$);
+  \draw[glinea] (O) circle (1.3);
+  \draw[gaiuto] (O) -- (P);
+  \gp[below]{O} \gp[above right]{P}
+\end{tikzpicture}}
+\end{postulato}
+
+\textit{Euclidea} traduce i postulati in strumenti: \strumento{Retta} (postulati 1 e 2) e \strumento{Circonferenza}
+(postulato 3). Gli altri due strumenti di base sono \strumento{Punto}, che segna un punto in qualsiasi
+posizione, e \strumento{Intersezione}, che segna i punti comuni a due rette, a due circonferenze, o a una
+retta e una circonferenza. Per le intersezioni Euclide non scrive un postulato: dà per scontato che due linee
+che si attraversano abbiano un punto in comune.
+
+\begin{definizione}[Congruenza]
+\label{def:congruenza}
+Due figure sono \emph{congruenti}, $\mathcal{F}\cong\mathcal{G}$, se si possono sovrapporre facendole
+coincidere. Per segmenti e angoli scriviamo semplicemente $AB=CD$ e $\ang{E}=\ang{F}$. Nelle figure, segmenti
+congruenti hanno lo stesso numero di trattini, angoli congruenti lo stesso numero di archetti.
+\figura{0.9}{11.8}{%
+  % segmenti
+  \coordinate (A) at (0,0.2); \coordinate (B) at (2,0.2);
+  \coordinate (C) at (0.2,1.1); \coordinate (D) at ($(C)+(25:2)$);
+  \draw[glinea, gtratto] (A) -- (B);
+  \draw[glinea, gtratto] (C) -- (D);
+  \gp[below]{A} \gp[below]{B} \gp[left]{C} \gp[right]{D}
+  % angoli
+  \coordinate (E) at (3.3,0.2); \coordinate (E1) at ($(E)+(0:1.7)$); \coordinate (E2) at ($(E)+(40:1.7)$);
+  \coordinate (F) at (6.6,0.2); \coordinate (F1) at ($(F)+(125:1.7)$); \coordinate (F2) at ($(F)+(165:1.7)$);
+  \draw[glinea] (E1) -- (E) -- (E2) (F1) -- (F) -- (F2);
+  \archi{1}{5mm}{E1--E--E2} \archi{1}{5mm}{F1--F--F2}
+  \gp[below]{E} \gp[below]{F}
+  % una figura qualsiasi
+  \begin{scope}[shift={(7.5,0.1)}]
+    \filldraw[glinea, fill=lapislazuli!15] (0,0) -- (1.5,0) -- (1.8,0.9) -- (0.9,1.6) -- (0.3,1.1) -- cycle;
+  \end{scope}
+  \node at (9.65,0.8) {$\cong$};
+  \begin{scope}[shift={(10.6,0)}, rotate=25]
+    \filldraw[glinea, fill=lapislazuli!15] (0,0) -- (1.5,0) -- (1.8,0.9) -- (0.9,1.6) -- (0.3,1.1) -- cycle;
+  \end{scope}
+}
+\end{definizione}
+
+\begin{definizione}[Raggio]
+\label{def:circonferenza}
+\leavevmode\par\affianca{Un \emph{raggio} è un segmento che unisce il centro a un punto della circonferenza,
+come $OX$ e $OX'$. I raggi sono tutti congruenti.}{%
+\begin{tikzpicture}[glato=4.4]
+  \coordinate (O) at (1.7,0); \coordinate (X') at ($(O)+(150:1.5)$); \coordinate (X) at ($(O)+(30:1.5)$);
+  \draw[glinea] (O) circle (1.5);
+  \draw[gnuovo, gtratto] (O) -- (X');
+  \draw[gnuovo, gtratto] (O) -- (X);
+  \gp[below]{O} \gp[above left]{X'} \gp[above right]{X}
+\end{tikzpicture}}
+\end{definizione}
+
+\begin{definizione}[Punti interni ed esterni]
+\leavevmode\par\affianca{Un punto è \emph{interno} alla circonferenza se dista dal centro meno del raggio,
+\emph{esterno} se dista di più.}{%
+\begin{tikzpicture}[glato=4.2]
+  \coordinate (O) at (1.6,0); \coordinate (I) at ($(O)+(-60:0.8)$); \coordinate (E) at ($(O)+(10:2.4)$);
+  \draw[glinea] (O) circle (1.5);
+  \draw[gaiuto] (O) -- (I) (O) -- (E);
+  \fill (O) circle (1.3pt) node[left,font=\small] {$O$};
+  \fill (I) circle (1.4pt) node[right,font=\scriptsize] {interno};
+  \fill (E) circle (1.4pt) node[below,font=\scriptsize] {esterno};
+\end{tikzpicture}}
+\end{definizione}
+
+Gli angoli si misurano in gradi. Se una semiretta divide un angolo in due parti, l'angolo è la somma
+delle parti.
+
+\begin{definizione}[Angolo piatto]
+\label{def:angoli}
+\leavevmode\par\affianca{Un angolo formato da due semirette opposte è \emph{piatto}: misura $180^\circ$.}{%
+\begin{tikzpicture}[glato=4.4]
+  \coordinate (O) at (0,0); \coordinate (A) at (-2.1,0); \coordinate (B) at (2.1,0);
+  \draw[glinea] (A) -- (B);
+  \pic[gangolo, "$180^\circ$", angle eccentricity=1.5, angle radius=6mm, font=\small] {angle=B--O--A};
+  \gp[below]{O}
+\end{tikzpicture}}
+\end{definizione}
+
+\begin{definizione}[Angoli adiacenti]
+\leavevmode\par\affianca{Due angoli sono \emph{adiacenti} se insieme formano un angolo piatto, come
+$\alpha$ e $\beta$: $\alpha+\beta=180^\circ$.}{%
+\begin{tikzpicture}[glato=4.4]
+  \coordinate (O) at (0,0); \coordinate (A) at (-2.1,0); \coordinate (B) at (2.1,0); \coordinate (C) at (55:1.9);
+  \draw[glinea] (A) -- (B) (O) -- (C);
+  \pic[gangolo, "$\alpha$", angle eccentricity=1.6, angle radius=6mm, font=\small] {angle=C--O--A};
+  \pic[gangolob, "$\beta$", angle eccentricity=1.5, angle radius=7mm, font=\small] {angle=B--O--C};
+  \gp[below]{O}
+\end{tikzpicture}}
+\end{definizione}
+
+\begin{definizione}[Rette perpendicolari]
+\leavevmode\par\affianca{Un angolo di $90^\circ$ è \emph{retto}. Due rette sono \emph{perpendicolari} se
+formano angoli retti.}{%
+\begin{tikzpicture}[glato=4]
+  \coordinate (O) at (0,0); \coordinate (X) at (1,0); \coordinate (Y) at (0,1);
+  \draw[glinea] (-2,0) -- (2,0) (0,-1.1) -- (0,1.4);
+  \pic[gretto] {right angle=X--O--Y};
+\end{tikzpicture}}
+\end{definizione}
+
+\begin{postulato}{4}{Angoli retti}
+\leavevmode\par\affianca{Tutti gli angoli retti sono congruenti.}{%
+\begin{tikzpicture}[glato=4.2]
+  \coordinate (O1) at (0.3,0); \coordinate (O2) at (3.2,0.2);
+  \draw[glinea] (O1) -- ++(1.3,0) (O1) -- ++(0,1.3);
+  \draw[glinea] (O2) -- ++(40:1.3) (O2) -- ++(130:1.3);
+  \coordinate (X1) at ($(O1)+(1,0)$); \coordinate (Y1) at ($(O1)+(0,1)$);
+  \coordinate (X2) at ($(O2)+(40:1)$); \coordinate (Y2) at ($(O2)+(130:1)$);
+  \pic[gretto] {right angle=X1--O1--Y1};
+  \pic[gretto] {right angle=X2--O2--Y2};
+\end{tikzpicture}}
+\end{postulato}
+
+\begin{definizione}[Equivalenza]
+\label{def:equivalenza}
+\leavevmode\par\affianca{Due figure sono \emph{equivalenti}, $\mathcal{F}\equivalente\mathcal{G}$, se hanno
+la stessa area. Figure congruenti sono equivalenti, ma non il contrario: il quadrato e il triangolo in figura
+sono equivalenti.}{%
+\begin{tikzpicture}[glato=5.2]
+  \filldraw[glinea, fill=lapislazuli!15] (0,0) rectangle (1.4,1.4);
+  \node at (1.85,0.7) {$\equivalente$};
+  \filldraw[glinea, fill=lapislazuli!15] (2.3,0) -- (5.1,0) -- (2.3,1.4) -- cycle;
+\end{tikzpicture}}
+\end{definizione}
+
+\begin{osservazione}[Prova del trascinamento]
+\label{oss:trascinamento}
+Una costruzione è corretta se resta corretta spostando i punti di partenza. Una figura che sembra giusta
+solo per come è disegnata non è una costruzione.
+\end{osservazione}
+
+% ============================================================
+\section{Triangoli congruenti}
+\label{sec:euclide-triangoli}
+% ============================================================
+
+Prima di iniziare il gioco servono alcuni elementi di teoria. Riguardano soprattutto i triangoli: quando due
+triangoli si possono dire congruenti, e che cosa ne segue. Accettiamo un solo criterio di congruenza, \crit{LAL}; da questo dimostriamo gli altri e le prime proprietà dei triangoli isosceli. Su questi risultati
+poggia il resto del capitolo.
+
+\begin{definizione}[Triangoli]
+\label{def:triangoli}
+Un triangolo si dice:
+\begin{itemize}
+  \item \emph{equilatero} se ha tre lati congruenti;
+  \item \emph{isoscele} se ha due lati congruenti;
+  \item \emph{scaleno} se non ha lati congruenti.
+\end{itemize}
+Il terzo lato di un triangolo isoscele si chiama \emph{base}; i due angoli ai suoi estremi sono gli
+\emph{angoli alla base}.
+\figura{0.85}{8.8}{%
+  \draw[glinea, gtratto] (0,0) -- (2,0);
+  \draw[glinea, gtratto] (2,0) -- (1,1.732);
+  \draw[glinea, gtratto] (1,1.732) -- (0,0);
+  \node[font=\small] at (1,-0.4) {equilatero};
+  \begin{scope}[xshift=3.2*\gunita]
+    \coordinate (B) at (0,0); \coordinate (C) at (1.8,0); \coordinate (A) at (0.9,2);
+    \draw[glinea, gtratto] (A) -- (B);
+    \draw[glinea, gtratto] (A) -- (C);
+    \draw[gnuovo] (B) -- (C);
+    \pic[gangolo] {angle=C--B--A};
+    \pic[gangolo] {angle=A--C--B};
+    \node[font=\scriptsize, lapislazuli] at (0.9,0.22) {base};
+    \node[font=\small] at (0.9,-0.4) {isoscele};
+  \end{scope}
+  \begin{scope}[xshift=6.2*\gunita]
+    \draw[glinea] (0,0) -- (2.6,0) -- (0.7,1.5) -- cycle;
+    \node[font=\small] at (1.3,-0.4) {scaleno};
+  \end{scope}
+}
+\end{definizione}
+
+\begin{definizione}[Triangoli congruenti]
+\label{def:triangoli-congruenti}
+Due triangoli $ABC$ e $DEF$ sono congruenti, $ABC\cong DEF$, se hanno congruenti i lati e gli angoli
+corrispondenti, nell'ordine dei vertici: $AB=DE$, $BC=EF$, $CA=FD$, $\ang{A}=\ang{D}$, $\ang{B}=\ang{E}$,
+$\ang{C}=\ang{F}$. In figura gli elementi corrispondenti hanno gli stessi segni.
+\figura{0.7}{7.4}{%
+  \coordinate (A) at (0,0); \coordinate (B) at (2.6,0); \coordinate (C) at (0.8,2);
+  \draw[glinea, gtratto] (A) -- (B);
+  \draw[glinea, gtratto3] (B) -- (C);
+  \draw[glinea, gtratto2] (C) -- (A);
+  \archi{1}{3.5mm}{B--A--C} \archi{2}{3.5mm}{C--B--A} \archi{3}{3.5mm}{A--C--B}
+  \gp[below left]{A} \gp[below right]{B} \gp[above]{C}
+  \begin{scope}[shift={(4.3,0.2)}, rotate=15]
+    \coordinate (D) at (0,0); \coordinate (E) at (2.6,0); \coordinate (F) at (0.8,2);
+    \draw[glinea, gtratto] (D) -- (E);
+    \draw[glinea, gtratto3] (E) -- (F);
+    \draw[glinea, gtratto2] (F) -- (D);
+    \archi{1}{3.5mm}{E--D--F} \archi{2}{3.5mm}{F--E--D} \archi{3}{3.5mm}{D--F--E}
+    \gp[below left]{D} \gp[below right]{E} \gp[above]{F}
+  \end{scope}
+}
+\end{definizione}
+
+Per riconoscere due triangoli congruenti non serve controllare sei uguaglianze: ne bastano tre, scelte bene.
+
+\begin{teorema}[I.4 -- Lato-angolo-lato, \crit{LAL}]
+\label{teo:lal}
+Se due triangoli hanno congruenti due lati e l'angolo fra essi compreso, allora sono congruenti.
+\figura{0.7}{8}{
+  \coordinate (A) at (0,0); \coordinate (B) at (2.6,0); \coordinate (C) at (0.8,2);
+  \draw[glinea] (B) -- (C);
+  \draw[glinea, gtratto] (A) -- (B);
+  \draw[glinea, gtratto2] (A) -- (C);
+  \archi{1}{4mm}{B--A--C}
+  \gp[below left]{A} \gp[below right]{B} \gp[above]{C}
+  \begin{scope}[shift={(4.3,0.2)}, rotate=15]
+    \coordinate (D) at (0,0); \coordinate (E) at (2.6,0); \coordinate (F) at (0.8,2);
+    \draw[glinea] (E) -- (F);
+    \draw[glinea, gtratto] (D) -- (E);
+    \draw[glinea, gtratto2] (D) -- (F);
+    \archi{1}{4mm}{E--D--F}
+    \gp[below left]{D} \gp[below right]{E} \gp[above]{F}
+  \end{scope}
+}
+\end{teorema}
+
+\begin{osservazione}
+\label{oss:criteri}
+Euclide dimostra \crit{LAL} sovrapponendo un triangolo all'altro, cioè muovendo le figure. Noi lo accettiamo
+come punto di partenza: da \crit{LAL} dimostriamo gli altri criteri.
+\end{osservazione}
+
+\begin{osservazione}[Spostare le figure]
+\label{oss:spostare}
+Due figure congruenti si possono sovrapporre: \textbf{una figura si può spostare, e anche ribaltare, senza deformarla}. Nelle dimostrazioni
+lo useremo per riportare un segmento o un triangolo dove ci serve. Con riga e compasso lo si fa con una
+costruzione: per gli angoli la vedremo nel livello $\beta$4.
+\end{osservazione}
+
+La prima proposizione riguarda i triangoli isosceli.
+
+\begin{proposizione}[I.5 -- Ponte degli asini]
+\label{prop:I5}
+\leavevmode\par\affianca{Se un triangolo è isoscele, allora gli angoli alla base sono congruenti.}{%
+\begin{tikzpicture}[glato=4.6]
+  \coordinate (A) at (1.5,2.3); \coordinate (B) at (0.3,0); \coordinate (C) at (2.7,0);
+  \draw[glinea] (B) -- (C);
+  \draw[glinea, gtratto] (A) -- (B);
+  \draw[glinea, gtratto] (A) -- (C);
+  \pic[gangolo, angle radius=5mm] {angle=C--B--A};
+  \pic[gangolo, angle radius=5mm] {angle=A--C--B};
+  \gp[above]{A} \gp[left]{B} \gp[right]{C}
+\end{tikzpicture}}
+\end{proposizione}
+
+\begin{dimostrazione}
+\affianca[0.6]{Sia $ABC$ con $AB=AC$. Confrontiamo il triangolo $ABC$ con sé stesso, letto nell'ordine
+$ACB$: $AB=AC$, $AC=AB$, e l'angolo $\ang{A}$ è in comune. Per \crit{LAL} $ABC\cong ACB$, quindi
+$\ang{B}=\ang{C}$.}{%
+\begin{tikzpicture}[glato=4.4]
+  \coordinate (A) at (1.6,2.4); \coordinate (B) at (0.4,0); \coordinate (C) at (2.8,0);
+  \draw[glinea] (B) -- (C);
+  \draw[gnuovo, gtratto] (A) -- (B);
+  \draw[gnuovo, gtratto] (A) -- (C);
+  \pic[gangolo] {angle=C--B--A};
+  \pic[gangolo] {angle=A--C--B};
+  \gp[above]{A} \gp[left]{B} \gp[right]{C}
+\end{tikzpicture}}
+\end{dimostrazione}
+\begin{esercizio}[Il vero ponte degli asini]
+\label{es:ponte}
+La dimostrazione della I.5 che abbiamo visto è di Pappo di Alessandria (IV secolo). Quella di Euclide è più
+lunga: prolunga i due lati uguali e confronta due coppie di triangoli. Nel Medioevo era chiamata \emph{pons
+asinorum}, il ponte degli asini: chi non riusciva ad attraversarla non andava avanti con gli
+\emph{Elementi}. Euclide evita di confrontare un triangolo con sé stesso, anche nella proposizione
+successiva, la I.6, che è l'inversa della I.5.
+
+\smallskip
+Dimostra senza confrontare un triangolo con sé stesso, che:
+\begin{enumerate}[label=(\alph*)]
+  \item se un triangolo è isoscele, allora gli angoli alla base sono congruenti (I.5);
+  \item se un triangolo ha due angoli congruenti, allora i lati opposti a quegli angoli sono congruenti (I.6).
+\end{enumerate}
+
+\medskip\noindent\textit{Soluzione (a).}
+\affianca[0.6]{Sia $ABC$ con $AB=AC$. Prolunghiamo $AB$ oltre $B$ e $AC$ oltre $C$ (postulato 2), e prendiamo
+$F$ sul primo prolungamento e $G$ sul secondo, con $AF=AG$. Poiché $AB=AC$, anche $BF=CG$.}{%
+\begin{tikzpicture}[glato=3.2]
+  \coordinate (A) at (1.5,3.6); \coordinate (B) at (0.8,2); \coordinate (C) at (2.2,2);
+  \coordinate (F) at (-0.04,0.08); \coordinate (G) at (3.04,0.08);
+  \draw[glinea, gtratto] (A) -- (B); \draw[glinea, gtratto] (A) -- (C);
+  \draw[glinea, gtratto2] (B) -- (F); \draw[glinea, gtratto2] (C) -- (G);
+  \draw[glinea] (B) -- (C);
+  \draw[gnuovo] (F) -- (C) (G) -- (B);
+  \pic[gangolo] {angle=C--B--A};
+  \pic[gangolo] {angle=A--C--B};
+  \pic[gangolob] {angle=F--B--C};
+  \pic[gangolob] {angle=B--C--G};
+  \gp[above]{A} \gp[left]{B} \gp[right]{C} \gp[below left]{F} \gp[below right]{G}
+\end{tikzpicture}}
+I triangoli $AFC$ e $AGB$ hanno $AF=AG$, $AC=AB$ e l'angolo in $A$ in comune: per \crit{LAL} sono congruenti,
+quindi $FC=GB$, $\ang{AFC}=\ang{AGB}$ e $\ang{ACF}=\ang{ABG}$.
+
+\smallskip
+I triangoli $BFC$ e $CGB$ hanno allora $BF=CG$, $FC=GB$ e $\ang{BFC}=\ang{CGB}$: per \crit{LAL} sono
+congruenti, quindi $\ang{FBC}=\ang{GCB}$ e $\ang{BCF}=\ang{CBG}$.
+
+\smallskip
+Infine $\ang{ABC}$ è ciò che resta di $\ang{ABG}$ togliendo $\ang{CBG}$, e $\ang{ACB}$ è ciò che resta di
+$\ang{ACF}$ togliendo $\ang{BCF}$. Da angoli congruenti togliamo angoli congruenti, quindi
+$\ang{ABC}=\ang{ACB}$. Di passaggio abbiamo dimostrato anche che sono congruenti gli angoli \emph{sotto} la
+base, $\ang{FBC}$ e $\ang{GCB}$, in arancione.
+
+\medskip\noindent\textit{Soluzione (b).}
+\affianca[0.6]{Sia $ABC$ con $\ang{B}=\ang{C}$, e supponiamo per assurdo che $AB$ e $AC$ non siano
+congruenti, per esempio $AB>AC$. Sia $D$ il punto di $AB$ con $DB=AC$: poiché $DB<AB$, $D$ sta fra $A$ e
+$B$.}{%
+\begin{tikzpicture}[glato=3.3]
+  \coordinate (A) at (2,2.2); \coordinate (B) at (0,0); \coordinate (C) at (2.8,0);
+  \coordinate (D) at (1.575,1.732);
+  \draw[glinea] (A) -- (D); \draw[glinea, gtratto] (D) -- (B);
+  \draw[glinea] (B) -- (C); \draw[glinea, gtratto] (C) -- (A);
+  \draw[gnuovo] (D) -- (C);
+  \pic[gangolo] {angle=C--B--D};
+  \pic[gangolo, angle radius=6.5mm] {angle=A--C--B};
+  \pic[gangolob, angle radius=4mm] {angle=D--C--B};
+  \gp[above]{A} \gp[below left]{B} \gp[below right]{C} \gp[above left]{D}
+\end{tikzpicture}}
+I triangoli $DBC$ e $ACB$ hanno $DB=AC$, il lato $BC$ in comune e $\ang{DBC}=\ang{ACB}$ per ipotesi: per
+\crit{LAL} sono congruenti, quindi $\ang{DCB}=\ang{ABC}=\ang{ACB}$. Ma è impossibile: $D$ sta fra $A$ e $B$,
+quindi $\ang{DCB}$ è solo una parte di $\ang{ACB}$. Allo stesso modo, scambiando $B$ e $C$, si esclude
+$AB<AC$. Quindi $AB=AC$.
+\end{esercizio}
+
+\begin{teorema}[Triangolo isoscele]
+\label{teo:isoscele}
+Un triangolo è isoscele, cioè ha due lati congruenti, se e solo se sono congruenti anche gli angoli opposti
+a quei lati.
+\end{teorema}
+
+\begin{dimostrazione}
+Un verso è la \cref{prop:I5}, l'altro è la parte (b) dell'\cref{es:ponte}.
+\end{dimostrazione}
+
+\begin{teorema}[I.8 -- Lato-lato-lato, \crit{LLL}]
+\label{teo:lll}
+Se due triangoli hanno i tre lati congruenti, allora sono congruenti.
+\figura{0.7}{8}{
+  \coordinate (A) at (0,0); \coordinate (B) at (2.6,0); \coordinate (C) at (0.8,2);
+  \draw[glinea, gtratto] (A) -- (B);
+  \draw[glinea, gtratto2] (A) -- (C);
+  \draw[glinea, gtratto3] (B) -- (C);
+  \gp[below left]{A} \gp[below right]{B} \gp[above]{C}
+  \begin{scope}[shift={(4.3,0.2)}, rotate=15]
+    \coordinate (D) at (0,0); \coordinate (E) at (2.6,0); \coordinate (F) at (0.8,2);
+    \draw[glinea, gtratto] (D) -- (E);
+    \draw[glinea, gtratto2] (D) -- (F);
+    \draw[glinea, gtratto3] (E) -- (F);
+    \gp[below left]{D} \gp[below right]{E} \gp[above]{F}
+  \end{scope}
+}
+\end{teorema}
+
+\begin{dimostrazione}
+\affianca[0.55]{Facciamo coincidere i lati più lunghi dei due triangoli
+come in figura (\cref{oss:spostare}). Abbiamo $ABC$ e $ABG$, con $AG=AC$ e $BG=BC$. I triangoli $ACG$ e $BCG$
+sono isosceli, quindi $\ang{ACG}=\ang{AGC}$ e $\ang{BCG}=\ang{BGC}$ (\cref{teo:isoscele}). Sommando,
+$\ang{ACB}=\ang{AGB}$, e per \crit{LAL} $ABC\cong ABG$.}{%
+\begin{tikzpicture}[glato=4]
+  \coordinate (A) at (0,0); \coordinate (B) at (3.4,0); \coordinate (C) at (1.2,1.7); \coordinate (G) at (1.2,-1.7);
+  \draw[gaiuto] (C) -- (G);
+  \draw[glinea] (A) -- (B);
+  \draw[glinea, gtratto] (A) -- (C);
+  \draw[glinea, gtratto2] (B) -- (C);
+  \draw[gnuovo, gtratto] (A) -- (G);
+  \draw[gnuovo, gtratto2] (B) -- (G);
+  \archi{1}{4mm}{A--C--G} \archi[gangolob]{2}{5mm}{G--C--B}
+  \archi{1}{4mm}{C--G--A} \archi[gangolob]{2}{5mm}{B--G--C}
+  \gp[left]{A} \gp[right]{B} \gp[above]{C} \gp[below]{G}
+\end{tikzpicture}}
+\end{dimostrazione}
+
+\begin{teorema}[I.26 -- Angolo-lato-angolo, \crit{ALA}]
+\label{teo:ala}
+Se due triangoli hanno congruenti due angoli e il lato fra essi compreso, allora sono congruenti.
+\figura{0.7}{8}{
+  \coordinate (A) at (1,2); \coordinate (B) at (0,0); \coordinate (C) at (2.8,0);
+  \draw[glinea] (B) -- (A) -- (C);
+  \draw[glinea, gtratto] (B) -- (C);
+  \archi{1}{4mm}{C--B--A}
+  \archi[gangolob]{2}{4mm}{A--C--B}
+  \gp[above]{A} \gp[below left]{B} \gp[below right]{C}
+  \begin{scope}[shift={(4.3,0.2)}, rotate=15]
+    \coordinate (D) at (1,2); \coordinate (E) at (0,0); \coordinate (F) at (2.8,0);
+    \draw[glinea] (E) -- (D) -- (F);
+    \draw[glinea, gtratto] (E) -- (F);
+    \archi{1}{4mm}{F--E--D}
+    \archi[gangolob]{2}{4mm}{D--F--E}
+    \gp[above]{D} \gp[below left]{E} \gp[below right]{F}
+  \end{scope}
+}
+\end{teorema}
+
+\begin{dimostrazione}
+\affianca[0.55]{Facciamo coincidere i lati congruenti come in figura
+(\cref{oss:spostare}): il secondo triangolo diventa $GBC$. Poiché gli angoli in $B$ sono congruenti, $G$ sta
+sulla semiretta $BA$. Se $G$ fosse fra $B$ e $A$, come in figura, $\ang{GCB}$ sarebbe solo una parte di
+$\ang{ACB}$, mentre deve essergli congruente: impossibile. Lo stesso se $A$ fosse fra $B$ e $G$. Quindi
+$G=A$ e i triangoli coincidono.}{%
+\begin{tikzpicture}[glato=3.8]
+  \coordinate (A) at (1,2.25); \coordinate (B) at (0,0); \coordinate (C) at (3.3,0);
+  \coordinate (G) at (0.6,1.35);
+  \draw[glinea] (A) -- (B) -- (C) -- cycle;
+  \draw[gnuovo] (G) -- (C);
+  \pic[gangolo, angle radius=5mm] {angle=C--B--A};
+  \pic[gangolob, angle radius=9mm] {angle=A--C--B};
+  \pic[gangoloc, angle radius=12mm] {angle=G--C--B};
+  \gp[above]{A} \gp[left]{B} \gp[right]{C} \gp[left]{G}
+\end{tikzpicture}}
+\end{dimostrazione}
+
+\subsection*{Esercizi}
+
+\begin{esercizio}[I.6 con \crit{ALA}]
+Dimostra la I.6 (parte (b) dell'\cref{es:ponte}) in modo più semplice, usando \crit{ALA}. Suggerimento: ricorda come Pappo
+dimostra la I.5.
+\end{esercizio}
+
+\begin{esercizio}[\crit{LLL}, incollando un lato corto]
+\label{es:lll-casi}
+Ripeti la dimostrazione di \crit{LLL} facendo coincidere un lato \emph{corto} invece del più lungo. Ora il
+segmento $CG$ può tagliare $AB$ fra $A$ e $B$ oppure fuori: dimostra il teorema in entrambi i casi.
+(Suggerimento: nel secondo caso gli angoli si sottraggono.)
+\figura{0.6}{8}{
+  \foreach \xs/\cx/\bx/\pb in {0/0.5/1.4/right, 4/2.3/1.1/below left}{
+  \begin{scope}[xshift=\xs cm]
+    \coordinate (A) at (0,0); \coordinate (B) at (\bx,0);
+    \coordinate (C) at (\cx,1.5); \coordinate (G) at (\cx,-1.5);
+    \draw[gaiuto] (C) -- (G);
+    \draw[glinea] (A) -- (B);
+    \draw[glinea, gtratto] (A) -- (C);
+    \draw[glinea, gtratto2] (B) -- (C);
+    \draw[gnuovo, gtratto] (A) -- (G);
+    \draw[gnuovo, gtratto2] (B) -- (G);
+    \gp[left]{A} \gp[\pb]{B} \gp[above]{C} \gp[below]{G}
+  \end{scope}}
+}
+\end{esercizio}
+
+% ============================================================
+\section{Livelli Alpha}
+\label{sec:euclide-alpha}
+% ============================================================
+
+Risolvendo i livelli, Euclidea \emph{sblocca} nuovi strumenti: una costruzione risolta una volta diventa una
+mossa sola. Li segnaliamo a margine.
+
+Nelle figure delle costruzioni i dati del livello sono in nero, le linee tracciate durante la costruzione in
+grigio, il risultato in blu. Il numero accanto a ogni linea indica il passo in cui è stata tracciata.
+
+\begin{livello}{$\alpha$1}{Triangolo equilatero}
+Costruisci un triangolo equilatero che ha come lato il segmento $AB$.
+\end{livello}
+
+\begin{costruzione}
+\begin{enumerate}
+  \item Traccia la circonferenza di centro $A$ passante per $B$.
+  \item Traccia la circonferenza di centro $B$ passante per $A$. Le due circonferenze si incontrano in due
+  punti: chiama $C$ quello sopra $AB$.
+  \item Traccia i segmenti $AC$ e $BC$.
+\end{enumerate}
+\begin{figcostr}{-3.2}{2.35}
+  \coordinate (A) at (-1.2,-0.5); \coordinate (B) at (1.2,-0.5); \coordinate (C) at (0,1.578);
+  \draw[gcostr] (A) circle (2.4) (B) circle (2.4);
+  \draw[gnuovo, gtratto] (A) -- (C);
+  \draw[gnuovo, gtratto] (C) -- (B);
+  \draw[glinea, gtratto] (A) -- (B);
+  \gp[below left]{A} \gp[below right]{B} \gp[above=2pt]{C}
+  \np{($(A)+(200:2.75)$)}{1} \np{($(B)+(-20:2.75)$)}{2}
+  \np{($(A)!0.5!(C)+(-0.35,0.15)$)}{3} \np{($(B)!0.5!(C)+(0.35,0.15)$)}{3}
+\end{figcostr}
+\end{costruzione}
+
+\begin{dimostrazione}
+$C$ sta sulla prima circonferenza, quindi $AC=AB$. Sta sulla seconda, $BC=AB$. I tre lati hanno la
+stessa lunghezza.
+\end{dimostrazione}
+
+È la prima proposizione degli \emph{Elementi} (I.1). Euclide non si chiede se le due circonferenze si
+incontrano davvero: lo dà per scontato guardando la figura.
+
+\begin{livello}{$\alpha$2}{Angolo di $60^\circ$}
+Costruisci un angolo di $60^\circ$ che ha come lato la semiretta data, di origine $A$.
+\end{livello}
+
+\begin{costruzione}
+\begin{enumerate}
+  \item Traccia una circonferenza di centro $A$, di raggio qualsiasi. Chiama $B$ il punto in cui incontra la
+  semiretta.
+  \item Traccia la circonferenza di centro $B$ passante per $A$. Chiama $C$ il punto, sopra la semiretta, in
+  cui incontra la prima circonferenza.
+  \item Traccia la semiretta $AC$.
+\end{enumerate}
+\begin{figcostr}{-3.3}{2.75}
+  \coordinate (A) at (-2.2,-0.4); \coordinate (B) at (0.4,-0.4); \coordinate (C) at ($(A)+(60:2.6)$);
+  \draw[gcostr] (A) circle (2.6) (B) circle (2.6);
+  \draw[gaiuto] (B) -- (C);
+  \draw[glinea] (A) -- (6.5,-0.4);
+  \draw[gnuovo] (A) -- ($(A)+(60:4)$);
+  \pic[gangolo, "$60^\circ$", angle eccentricity=1.6, angle radius=8mm, font=\small] {angle=B--A--C};
+  \gp[below left]{A} \gp[below right]{B} \gp[right=2pt]{C}
+  \np{($(A)+(200:2.95)$)}{1} \np{($(B)+(-30:2.95)$)}{2} \np{($(A)+(60:3.4)+(0.35,0)$)}{3}
+\end{figcostr}
+\end{costruzione}
+
+\begin{dimostrazione}
+Il triangolo $ABC$, tratteggiato in figura, è equilatero, come in $\alpha$1. È isoscele rispetto a ciascun
+lato, quindi i suoi tre angoli sono congruenti (\cref{teo:isoscele}). Che ciascuno misuri $60^\circ$, cioè un
+terzo di $180^\circ$, segue dalla somma degli angoli di un triangolo: la dimostreremo prima del livello
+$\alpha$8 (\cref{teo:somma}).
+\end{dimostrazione}
+\contoaperto{i $60^\circ$ di $\alpha$2, si chiude prima di $\alpha$8}
+
+\begin{definizione}[Punto medio]
+\leavevmode\par\affianca{Il \emph{punto medio} di $AB$ è il punto $M$ che lo divide in due parti
+congruenti: $AM=MB$.}{%
+\begin{tikzpicture}[glato=4]
+  \coordinate (A) at (0.3,0); \coordinate (B) at (3.7,0); \coordinate (M) at (2,0);
+  \draw[glinea, gtratto] (A) -- (M);
+  \draw[glinea, gtratto] (M) -- (B);
+  \gp[below]{A} \gp[below]{B} \gp[below]{M}
+\end{tikzpicture}}
+\end{definizione}
+
+\begin{definizione}[Asse]
+\label{def:asse}
+\leavevmode\par\affianca{L'\emph{asse} di $AB$ è la retta perpendicolare ad $AB$ passante per il punto medio
+$M$.}{%
+\begin{tikzpicture}[glato=4]
+  \coordinate (A) at (0.3,0); \coordinate (B) at (3.7,0); \coordinate (M) at (2,0); \coordinate (T) at (2,1);
+  \draw[glinea, gtratto] (A) -- (M);
+  \draw[glinea, gtratto] (M) -- (B);
+  \draw[gnuovo] (2,-1) -- (2,1.4);
+  \pic[gretto] {right angle=B--M--T};
+  \gp[below]{A} \gp[below]{B} \gp[below left]{M}
+\end{tikzpicture}}
+\end{definizione}
+
+\begin{livello}{$\alpha$3}{Asse di un segmento}
+Costruisci l'asse del segmento $AB$.
+\end{livello}
+
+\begin{costruzione}
+\begin{enumerate}
+  \item Traccia la circonferenza di centro $A$ passante per $B$.
+  \item Traccia la circonferenza di centro $B$ passante per $A$. Le due circonferenze si incontrano in $C$
+  e in $D$.
+  \item Traccia la retta $CD$. Si noti che incontra $AB$ ad angolo retto.
+\end{enumerate}
+\begin{figcostr}{-3}{3}
+  \coordinate (A) at (-1.3,0); \coordinate (B) at (1.3,0);
+  \coordinate (C) at (0,2.252); \coordinate (D) at (0,-2.252); \coordinate (M) at (0,0); \coordinate (T) at (0,1);
+  \draw[gcostr] (A) circle (2.6) (B) circle (2.6);
+  \draw[gnuovo] (0,3.2) -- (0,-3.2);
+  \draw[glinea] (A) -- (B);
+  \pic[gretto] {right angle=B--M--T};
+  \gp[below left]{A} \gp[below right]{B} \gp[above right]{C} \gp[below right]{D}
+  \np{($(A)+(195:2.95)$)}{1} \np{($(B)+(-15:2.95)$)}{2} \np{(0.35,2.75)}{3}
+\end{figcostr}
+\end{costruzione}
+
+\begin{dimostrazione}
+\affianca[0.55]{Dobbiamo dimostrare che la retta $CD$ è perpendicolare ad $AB$ e \textbf{passa per il suo punto medio}. Come in $\alpha$1, i triangoli $ABC$ e $ABD$ sono equilateri: $CA=CB$ e $DA=DB$.
+\begin{enumerate}
+  \item $ACD\cong BCD$ per \crit{LLL} ($CD$ in comune), quindi $\ang{ACD}=\ang{BCD}$.
+  \item Sia $M$ il punto in cui $CD$ taglia $AB$. $ACM\cong BCM$ per \crit{LAL}, quindi $AM=MB$ e gli
+  angoli in $M$ sono congruenti. Poiché sono adiacenti, sono retti.
+\end{enumerate}}{%
+\begin{tikzpicture}[glato=4]
+  \coordinate (A) at (0.3,0); \coordinate (B) at (3.3,0); \coordinate (M) at (1.8,0);
+  \coordinate (C) at (1.8,2.598); \coordinate (D) at (1.8,-2.598); \coordinate (T) at (1.8,1);
+  \fill[garea] (A) -- (M) -- (C) -- cycle;
+  \fill[gareab] (M) -- (B) -- (C) -- cycle;
+  \draw[glinea, gtratto2] (A) -- (M);
+  \draw[glinea, gtratto2] (M) -- (B);
+  \draw[gcostr, gtratto] (A) -- (C);
+  \draw[gcostr, gtratto] (B) -- (C);
+  \draw[gcostr, gtratto] (A) -- (D);
+  \draw[gcostr, gtratto] (B) -- (D);
+  \draw[gnuovo] (C) -- (D);
+  \archi{1}{6mm}{A--C--M} \archi{1}{6mm}{M--C--B}
+  \pic[gretto] {right angle=B--M--T};
+  \pic[gretto] {right angle=T--M--A};
+  \gp[left]{A} \gp[right]{B} \gp[above]{C} \gp[below]{D} \gp[below left]{M}
+\end{tikzpicture}}
+\end{dimostrazione}
+\sblocca{\strumento{Asse}}
+
+\begin{livello}{$\alpha$4}{Punto medio}
+Costruisci il punto medio del segmento $AB$.
+\end{livello}
+
+\begin{costruzione}
+\begin{enumerate}
+  \item Traccia l'asse di $AB$. Chiama $M$ il punto in cui incontra $AB$.
+\end{enumerate}
+\begin{figcostr}{-1.7}{1.7}
+  \coordinate (A) at (-3.2,0); \coordinate (B) at (3.2,0); \coordinate (M) at (0,0); \coordinate (T) at (0,1);
+  \draw[glinea] (A) -- (B);
+  \draw[gcostr] (0,-2) -- (0,2);
+  \pic[gretto] {right angle=B--M--T};
+  \fill[lapislazuli] (M) circle (2pt);
+  \gp[below]{A} \gp[below]{B} \node[below left, font=\small] at (M) {$M$};
+  \np{(0.35,1.35)}{1}
+\end{figcostr}
+\end{costruzione}
+
+\begin{dimostrazione}
+Per definizione l'asse passa per il punto medio.
+\end{dimostrazione}
+
+\begin{teorema}[Punti equidistanti]
+\label{teo:asse}
+\leavevmode\par\affianca{Un punto sta sull'asse di $AB$ se e solo se è equidistante da $A$ e da $B$:
+$PA=PB$ in figura.}{%
+\begin{tikzpicture}[glato=4]
+  \coordinate (A) at (0.3,0); \coordinate (B) at (3.7,0); \coordinate (P) at (2,1.9);
+  \draw[gcostr] (2,-0.6) -- (2,2.4);
+  \draw[glinea] (A) -- (B);
+  \draw[gnuovo, gtratto] (A) -- (P);
+  \draw[gnuovo, gtratto] (P) -- (B);
+  \gp[below]{A} \gp[below]{B} \gp[above right]{P}
+\end{tikzpicture}}
+\end{teorema}
+
+\begin{dimostrazione}
+\affianca[0.6]{Sia $M$ il punto medio di $AB$. Se $P$ sta sull'asse, i triangoli $PMA$ e $PMB$ hanno $PM$ in
+comune, $MA=MB$ e gli angoli in $M$ retti: per \crit{LAL} sono congruenti, quindi $PA=PB$.
+
+Viceversa, se $PA=PB$, i triangoli $PMA$ e $PMB$ hanno i tre lati congruenti, quindi sono congruenti. Gli angoli in
+$M$ sono congruenti e adiacenti, quindi di $90^\circ$: $PM$ è perpendicolare ad $AB$ nel punto medio, cioè è
+l'asse.}{%
+\begin{tikzpicture}[glato=4]
+  \coordinate (A) at (0.3,0); \coordinate (B) at (3.7,0); \coordinate (M) at (2,0); \coordinate (P) at (2,2.3);
+  \fill[garea] (A) -- (M) -- (P) -- cycle;
+  \fill[gareab] (M) -- (B) -- (P) -- cycle;
+  \draw[glinea, gtratto] (A) -- (M);
+  \draw[glinea, gtratto] (M) -- (B);
+  \draw[gcostr] (2,-0.5) -- (2,2.8);
+  \draw[gnuovo, gtratto2] (A) -- (P);
+  \draw[gnuovo, gtratto2] (P) -- (B);
+  \pic[gretto] {right angle=B--M--P};
+  \pic[gretto] {right angle=A--M--P};
+  \gp[below]{A} \gp[below]{B} \gp[below left]{M} \gp[above right]{P}
+\end{tikzpicture}}
+\end{dimostrazione}
+
+\textbf{L'asse è quindi il \emph{luogo} dei punti equidistanti da $A$ e $B$.}
+
+\subsection{Angolo esterno}
+
+Con il punto medio possiamo dimostrare il teorema dell'angolo esterno.
+
+\begin{teorema}[I.15 -- Angoli opposti al vertice]
+\label{teo:opposti}
+\leavevmode\par\affianca{Due rette che si incontrano formano due coppie di angoli \emph{opposti al vertice},
+come $\alpha$ e $\alpha'$. Angoli opposti al vertice sono congruenti.}{%
+\begin{tikzpicture}[glato=4]
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (20:2); \coordinate (A') at (200:2);
+  \coordinate (B) at (130:1.8); \coordinate (B') at (310:1.8);
+  \draw[glinea] (A') -- (A) (B) -- (B');
+  \pic[gangolo, "$\alpha$", angle eccentricity=1.5, angle radius=6mm, font=\small] {angle=A--O--B};
+  \pic[gangolo, "$\alpha'$", angle eccentricity=1.5, angle radius=6mm, font=\small] {angle=A'--O--B'};
+  \pic[gangolob, "$\beta$", angle eccentricity=1.7, angle radius=4.5mm, font=\small] {angle=B--O--A'};
+  \fill (O) circle (1.3pt); \node[font=\small] at (-12:0.42) {$O$};
+\end{tikzpicture}}
+\end{teorema}
+
+\begin{dimostrazione}
+$\alpha$ e $\beta$ sono adiacenti, e anche $\alpha'$ e $\beta$: in entrambi i casi la somma è un angolo piatto.
+Togliendo $\beta$ da due angoli piatti restano angoli congruenti, quindi $\alpha=\alpha'$.
+\end{dimostrazione}
+
+\begin{definizione}[Angolo esterno]
+\leavevmode\par\affianca{Prolungando il lato $BC$ oltre $C$ si forma l'\emph{angolo esterno} $\ang{ACD}$. Gli angoli
+$\ang{A}$ e $\ang{B}$ sono i suoi \emph{interni non adiacenti}.}{%
+\begin{tikzpicture}[glato=4.6]
+  \coordinate (B) at (0,0); \coordinate (C) at (3,0); \coordinate (A) at (1,2); \coordinate (D) at (4.4,0);
+  \draw[glinea] (A) -- (B) -- (C) -- cycle;
+  \draw[gaiuto] (C) -- (D);
+  \pic[gangoloc, angle radius=6mm] {angle=D--C--A};
+  \pic[gangolo] {angle=B--A--C};
+  \archi[gangolob]{2}{3.5mm}{C--B--A}
+  \gp[above]{A} \gp[below]{B} \gp[below]{C} \gp[below]{D}
+\end{tikzpicture}}
+\end{definizione}
+
+\begin{proposizione}[I.16 -- Angolo esterno]
+\label{prop:I16}
+Un angolo esterno di un triangolo è maggiore di ciascuno dei due angoli interni non adiacenti.
+\end{proposizione}
+
+\begin{dimostrazione}
+\affianca[0.55]{Mostriamo che $\ang{ACD}>\ang{A}$. Sia $E$ il punto medio di $AC$; prolunghiamo $BE$ fino a
+$F$ con $EF=BE$. I triangoli $ABE$ e $CFE$ hanno $AE=EC$, $BE=EF$ e gli angoli in $E$ congruenti, perché opposti
+al vertice: per \crit{LAL} sono congruenti, e $\ang{A}=\ang{ECF}$. Ma $\ang{ECF}$ è una parte di $\ang{ACD}$. Per $\ang{B}$ si
+ragiona allo stesso modo con il punto medio di $BC$.}{%
+\begin{tikzpicture}[glato=4.6]
+  \coordinate (B) at (0,0); \coordinate (C) at (3,0); \coordinate (A) at (1,2);
+  \coordinate (D) at (4.4,0); \coordinate (E) at (2,1); \coordinate (F) at (4,2);
+  \fill[garea] (A) -- (B) -- (E) -- cycle;
+  \fill[gareab] (C) -- (F) -- (E) -- cycle;
+  \draw[glinea] (A) -- (B) -- (C) (C) -- (D);
+  \draw[glinea, gtratto] (A) -- (E);
+  \draw[glinea, gtratto] (E) -- (C);
+  \draw[gnuovo, gtratto2] (B) -- (E);
+  \draw[gnuovo, gtratto2] (E) -- (F);
+  \draw[gnuovo] (F) -- (C);
+  \pic[gangolo] {angle=B--A--E};
+  \pic[gangolo] {angle=F--C--E};
+  \archi[gangolob]{2}{8mm}{D--C--A}
+  \gp[above]{A} \gp[below]{B} \gp[below]{C} \gp[below]{D} \gp[below right]{E} \gp[right]{F}
+\end{tikzpicture}}
+\end{dimostrazione}
+
+\subsection{Lati, angoli e tangenti}
+
+\begin{proposizione}[I.18, I.19 -- Lati e angoli]
+\label{prop:I18}
+In un triangolo, a lato maggiore si oppone angolo maggiore, e viceversa.
+\end{proposizione}
+
+\begin{dimostrazione}
+\affianca[0.6]{Sia $AC>AB$, e sia $D$ il punto di $AC$ con $AD=AB$. Il triangolo $ABD$ è isoscele, quindi
+$\ang{ABD}=\ang{ADB}$. L'angolo $\ang{ADB}$ è esterno al triangolo $BDC$, quindi è maggiore di $\ang{C}$
+(\cref{prop:I16}). Allora $\ang{B}>\ang{ABD}=\ang{ADB}>\ang{C}$.
+
+Viceversa, se $\ang{B}>\ang{C}$, non può essere $AC=AB$ (gli angoli sarebbero congruenti) né $AC<AB$ (per la prima
+parte sarebbe $\ang{B}<\ang{C}$): quindi $AC>AB$.}{%
+\begin{tikzpicture}[glato=4.3]
+  \coordinate (A) at (0.35,2.1); \coordinate (B) at (0,0); \coordinate (C) at (3.5,0);
+  \coordinate (D) at ($(A)!0.5623!(C)$);
+  \draw[glinea, gtratto] (A) -- (B);
+  \draw[glinea] (B) -- (C) -- (D);
+  \draw[gnuovo] (B) -- (D);
+  \draw[gnuovo, gtratto] (A) -- (D);
+  \pic[gangolo] {angle=D--B--A};
+  \pic[gangolo] {angle=A--D--B};
+  \archi[gangolob]{2}{7mm}{A--C--B}
+  \gp[above]{A} \gp[left]{B} \gp[right]{C} \gp[above right]{D}
+\end{tikzpicture}}
+\end{dimostrazione}
+
+Il prossimo livello chiede una circonferenza che ``tocca'' i lati di un quadrato. Precisiamo che cosa vuol dire.
+
+\begin{definizione}[Tangente]
+\label{def:tangente}
+\leavevmode\par\affianca{Una retta è \emph{tangente} a una circonferenza se ha con essa un solo punto in
+comune.}{%
+\begin{tikzpicture}[glato=4.2]
+  \coordinate (O) at (2,0);
+  \draw[glinea] (O) circle (1.2);
+  \draw[gnuovo] (0,-1.2) -- (4,-1.2);
+  \fill (2,-1.2) circle (1.4pt);
+  \fill (O) circle (1.4pt);
+\end{tikzpicture}}
+\end{definizione}
+
+\begin{teorema}[III.16 -- Tangente e raggio]
+\label{teo:tangente}
+\leavevmode\par\affianca{Una retta che passa per un punto $A$ della circonferenza ed è perpendicolare al
+raggio $OA$ è tangente.}{%
+\begin{tikzpicture}[glato=4]
+  \coordinate (O) at (2,0); \coordinate (A) at (2,-1.2); \coordinate (T) at (3,-1.2);
+  \draw[glinea] (O) circle (1.2);
+  \draw[gnuovo] (0.1,-1.2) -- (3.9,-1.2);
+  \draw[glinea] (O) -- (A);
+  \pic[gretto] {right angle=T--A--O};
+  \gp[above]{O} \gp[below]{A}
+\end{tikzpicture}}
+\end{teorema}
+
+\begin{dimostrazione}
+\affianca[0.6]{Sia $r$ perpendicolare a $OA$ in $A$, e sia $P\neq A$ un altro punto di $r$. Nel triangolo
+$OAP$ l'angolo in $A$ è retto, quindi è il maggiore, e $OP>OA$ (\cref{prop:I18}): $P$ è esterno alla
+circonferenza. Quindi $r$ ha un solo punto in comune con la circonferenza.}{%
+\begin{tikzpicture}[glato=4.2]
+  \coordinate (O) at (1.6,1.3); \coordinate (A) at (1.6,0); \coordinate (P) at (3.3,0);
+  \draw[glinea] (O) circle (1.3);
+  \draw[gnuovo] (0,0) -- (4,0) node[above left,font=\small] {$r$};
+  \draw[glinea] (O) -- (A);
+  \draw[gaiuto] (O) -- (P);
+  \pic[gretto] {right angle=P--A--O};
+  \gp[above]{O} \gp[below]{A} \gp[below]{P}
+\end{tikzpicture}}
+\end{dimostrazione}
+Una circonferenza è
+\emph{inscritta} in un poligono se è tangente a tutti i suoi lati.
+
+
+\subsection{Quadrilateri}
+
+I prossimi livelli usano i quadrilateri e le loro diagonali.
+
+\begin{definizione}[Quadrilateri]
+\label{def:quadrilateri}
+Un quadrilatero si dice:
+\begin{itemize}
+  \item \emph{rettangolo} se ha i quattro angoli retti;
+  \item \emph{rombo} se ha i quattro lati congruenti;
+  \item \emph{quadrato} se è sia un rettangolo sia un rombo.
+\end{itemize}
+\figura{0.85}{10.6}{%
+  \draw[glinea] (0,0) rectangle (3.2,1.9);
+  \coordinate (Ra) at (0,0); \coordinate (Rb) at (3.2,0); \coordinate (Rc) at (3.2,1.9); \coordinate (Rd) at (0,1.9);
+  \pic[gretto] {right angle=Rb--Ra--Rd}; \pic[gretto] {right angle=Rc--Rb--Ra};
+  \pic[gretto] {right angle=Rd--Rc--Rb}; \pic[gretto] {right angle=Ra--Rd--Rc};
+  \node[font=\small] at (1.6,-0.45) {rettangolo};
+  \begin{scope}[xshift=4.1*\gunita]
+    \draw[glinea, gtratto] (0,0.95) -- (1.6,0);
+    \draw[glinea, gtratto] (1.6,0) -- (3.2,0.95);
+    \draw[glinea, gtratto] (3.2,0.95) -- (1.6,1.9);
+    \draw[glinea, gtratto] (1.6,1.9) -- (0,0.95);
+    \node[font=\small] at (1.6,-0.45) {rombo};
+  \end{scope}
+  \begin{scope}[xshift=8.7*\gunita]
+    \draw[glinea, gtratto] (0,0) -- (1.9,0);
+    \draw[glinea, gtratto] (1.9,0) -- (1.9,1.9);
+    \draw[glinea, gtratto] (1.9,1.9) -- (0,1.9);
+    \draw[glinea, gtratto] (0,1.9) -- (0,0);
+    \coordinate (Qa) at (0,0); \coordinate (Qb) at (1.9,0); \coordinate (Qc) at (1.9,1.9); \coordinate (Qd) at (0,1.9);
+    \pic[gretto] {right angle=Qb--Qa--Qd}; \pic[gretto] {right angle=Qc--Qb--Qa};
+    \pic[gretto] {right angle=Qd--Qc--Qb}; \pic[gretto] {right angle=Qa--Qd--Qc};
+    \node[font=\small] at (0.95,-0.45) {quadrato};
+  \end{scope}
+}
+\end{definizione}
+
+\begin{definizione}[Diagonale]
+\leavevmode\par\affianca{Una \emph{diagonale} di un quadrilatero è un segmento che unisce due vertici
+opposti.}{%
+\begin{tikzpicture}[glato=4]
+  \coordinate (A) at (0,0); \coordinate (B) at (3,0.2); \coordinate (C) at (3.5,1.8); \coordinate (D) at (0.6,1.5);
+  \draw[glinea] (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw[gnuovo] (A) -- (C) (B) -- (D);
+  \gp[below left]{A} \gp[below right]{B} \gp[above right]{C} \gp[above left]{D}
+\end{tikzpicture}}
+\end{definizione}
+
+\begin{teorema}[Diagonali del quadrato]
+\label{teo:diag-quadrato}
+Se un quadrilatero è un quadrato, allora le diagonali sono congruenti, si incontrano nel loro punto medio, il
+\emph{centro}, e dividono a metà gli angoli; i punti medi dei lati sono equidistanti dal centro.
+\end{teorema}
+
+\begin{dimostrazione}
+Sia $ABCD$ il quadrato, e sia $O$ il punto in cui si incontrano le diagonali.
+
+I triangoli $ABD$ e $CBD$ hanno $AB=CB$, $AD=CD$ e $BD$ in comune: per \crit{LLL} sono congruenti, quindi
+$\ang{ABD}=\ang{DBC}$ e $\ang{ADB}=\ang{BDC}$. La diagonale $BD$ divide a metà gli angoli in $B$ e in $D$; allo
+stesso modo $AC$ divide a metà quelli in $A$ e in $C$.
+
+I triangoli $AOB$ e $COD$ hanno $AB=CD$, e i loro angoli in $A$, $B$, $C$, $D$ sono metà di angoli retti,
+quindi congruenti: $\ang{OAB}=\ang{OCD}$ e $\ang{OBA}=\ang{ODC}$. Per \crit{ALA} sono congruenti, quindi
+$OA=OC$ e $OB=OD$: le diagonali si incontrano nel loro punto medio.
+
+I triangoli $ABC$ e $BAD$ hanno $AB$ in comune, $BC=AD$ e gli angoli in $B$ e in $A$ retti: per \crit{LAL}
+sono congruenti, quindi $AC=BD$.
+
+\affianca[0.6]{Nel quadrato $ABCD$ di centro $O$, siano $E$ e $E'$ i punti medi di $AB$ e $BC$. I triangoli
+$OEB$ e $OE'B$ hanno $OB$ in comune, $EB=E'B$ (metà di lati congruenti) e $\ang{OBE}=\ang{OBE'}$, perché la
+diagonale divide a metà l'angolo $\ang{B}$: per \crit{LAL} sono congruenti, quindi
+$OE=OE'$. Lo stesso vale per gli altri lati.}{%
+\begin{tikzpicture}[glato=3.4]
+  \coordinate (A) at (0,0); \coordinate (B) at (2.4,0); \coordinate (C) at (2.4,2.4); \coordinate (D) at (0,2.4);
+  \coordinate (O) at (1.2,1.2); \coordinate (E) at (1.2,0); \coordinate (E') at (2.4,1.2);
+  \fill[garea] (O) -- (E) -- (B) -- cycle;
+  \fill[gareab] (O) -- (B) -- (E') -- cycle;
+  \draw[glinea] (B) -- (C) -- (D) -- (A);
+  \draw[glinea, gtratto] (A) -- (E);
+  \draw[glinea, gtratto] (E) -- (B);
+  \draw[glinea, gtratto] (B) -- (E');
+  \draw[glinea, gtratto] (E') -- (C);
+  \draw[gcostr] (O) -- (B);
+  \draw[gnuovo] (O) -- (E) (O) -- (E');
+  \archi{1}{5mm}{O--B--E} \archi{1}{5mm}{E'--B--O}
+  \gp[below left]{A} \gp[below right]{B} \gp[above right]{C} \gp[above left]{D}
+  \gp[above left]{O} \gp[below]{E} \gp[right]{E'}
+\end{tikzpicture}}
+\end{dimostrazione}
+
+
+\begin{livello}{$\alpha$5}{Cerchio nel quadrato}
+Inscrivi una circonferenza nel quadrato $ABCD$.
+\end{livello}
+
+\begin{costruzione}
+\begin{enumerate}
+  \item Traccia la retta $AC$, che contiene una diagonale del quadrato.
+  \item Traccia l'asse di $AB$. Chiama $E$ il punto in cui incontra $AB$ e $F$ il punto in cui incontra la
+  retta $AC$. Si noti che l'asse passa anche per il punto medio di $CD$.
+  \item Traccia la circonferenza di centro $F$ passante per $E$. Si noti che tocca tutti e quattro i lati.
+\end{enumerate}
+\begin{figcostr}{-2.7}{2.7}
+  \coordinate (A) at (-2,-2); \coordinate (B) at (2,-2); \coordinate (C) at (2,2); \coordinate (D) at (-2,2);
+  \coordinate (E) at (0,-2); \coordinate (F) at (0,0);
+  \draw[gcostr] (-3,-3) -- (3,3);
+  \draw[gcostr] (0,-3) -- (0,3);
+  \draw[glinea] (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw[gnuovo] (F) circle (2);
+  \gp[below left]{A} \gp[below right]{B} \gp[above right]{C} \gp[above left]{D}
+  \gp[below right]{E} \gp[right=2pt]{F}
+  \np{(2.75,2.3)}{1} \np{(0.35,2.45)}{2} \np{($(F)+(140:2.4)$)}{3}
+\end{figcostr}
+\end{costruzione}
+
+\begin{dimostrazione}
+Sia $O$ il centro del quadrato. Le diagonali sono congruenti e si incontrano nel loro punto medio
+(\cref{teo:diag-quadrato}), quindi $OA=OB=OC=OD$. Per il \cref{teo:asse} $O$ sta sull'asse di $AB$; sta anche su
+$AC$, quindi $O=F$. Per lo stesso motivo $F$ sta sugli assi di $BC$, $CD$ e $DA$: ogni asse passa per $F$ ed è
+perpendicolare al suo lato nel punto medio.
+
+I punti medi dei lati hanno la stessa distanza dal centro (\cref{teo:diag-quadrato}), quindi la circonferenza di
+centro $F$ passante per $E$ passa per tutti e quattro. In ciascuno di essi il lato è perpendicolare al raggio,
+quindi è tangente alla circonferenza (\cref{teo:tangente}).
+\end{dimostrazione}
+
+\subsection{Rette parallele}
+\label{sec:euclide-parallele}
+
+\begin{definizione}[Rette parallele]
+\leavevmode\par\affianca{Due rette sono \emph{parallele} se non hanno punti in comune.}{%
+\begin{tikzpicture}[glato=4.2]
+  \draw[glinea] (0,1.1) -- (3.6,1.1) node[right,font=\small] {$r$};
+  \draw[glinea] (0,0) -- (3.6,0) node[right,font=\small] {$r'$};
+\end{tikzpicture}}
+\end{definizione}
+
+\begin{definizione}[Angoli formati da una trasversale]
+\label{def:trasversale}
+Una retta $t$ che incontra due rette $r$ e $r'$ è una \emph{trasversale}. Due angoli, uno in $G$ e uno in $H$,
+si dicono:
+\begin{itemize}
+  \item \emph{alterni interni} se stanno fra $r$ e $r'$, da parti opposte di $t$;
+  \item \emph{corrispondenti} se stanno dalla stessa parte di $t$, uno fra le rette e uno fuori;
+  \item \emph{coniugati interni} se stanno fra $r$ e $r'$, dalla stessa parte di $t$.
+\end{itemize}
+\figura{0.9}{14.4}{%
+  \foreach \dx/\nome in {0/alterni interni, 5/corrispondenti, 10/coniugati interni}{
+    \begin{scope}[xshift=\dx*\gunita]
+      \coordinate (G) at (1.45,1.5); \coordinate (H) at (0.7,0);
+      \coordinate (R1) at (-0.4,1.5); \coordinate (R2) at (3.4,1.5);
+      \coordinate (S1) at (-0.4,0); \coordinate (S2) at (3.4,0); \coordinate (T) at (1.9,2.4);
+      \draw[glinea] (R1) -- (R2) node[right,font=\scriptsize] {$r$};
+      \draw[glinea] (S1) -- (S2) node[right,font=\scriptsize] {$r'$};
+      \draw[glinea] (T) -- (0.4,-0.6) node[left,font=\scriptsize] {$t$};
+      \gp[above left]{G} \gp[below right]{H}
+      \node[font=\small] at (1.5,-1) {\nome};
+    \end{scope}}
+  \begin{scope}
+    \coordinate (G) at (1.45,1.5); \coordinate (H) at (0.7,0);
+    \coordinate (R1) at (-0.4,1.5); \coordinate (S2) at (3.4,0);
+    \pic[gangolo, "$\alpha$", angle eccentricity=1.7, font=\scriptsize] {angle=R1--G--H};
+    \pic[gangolo, "$\beta'$", angle eccentricity=1.8, font=\scriptsize] {angle=S2--H--G};
+  \end{scope}
+  \begin{scope}[xshift=5*\gunita]
+    \coordinate (G) at (1.45,1.5); \coordinate (H) at (0.7,0);
+    \coordinate (R2) at (3.4,1.5); \coordinate (S2) at (3.4,0); \coordinate (T) at (1.9,2.4);
+    \pic[gangolo, "$\gamma$", angle eccentricity=1.5, font=\scriptsize] {angle=R2--G--T};
+    \pic[gangolo, "$\beta'$", angle eccentricity=1.8, font=\scriptsize] {angle=S2--H--G};
+  \end{scope}
+  \begin{scope}[xshift=10*\gunita]
+    \coordinate (G) at (1.45,1.5); \coordinate (H) at (0.7,0);
+    \coordinate (R2) at (3.4,1.5); \coordinate (S2) at (3.4,0);
+    \pic[gangolob, "$\beta$", angle eccentricity=1.6, font=\scriptsize] {angle=H--G--R2};
+    \pic[gangolo, "$\beta'$", angle eccentricity=1.8, font=\scriptsize] {angle=S2--H--G};
+  \end{scope}
+}
+\end{definizione}
+
+\begin{proposizione}[I.27, I.28 -- Criterio di parallelismo]
+\label{prop:I27}
+Due rette tagliate da una trasversale sono parallele se la trasversale forma con esse
+\begin{itemize}
+  \item angoli alterni interni congruenti, oppure
+  \item angoli corrispondenti congruenti, oppure
+  \item angoli coniugati interni con somma $180^\circ$.
+\end{itemize}
+\end{proposizione}
+
+\begin{dimostrazione}
+\affianca[0.55]{Basta il caso degli alterni interni: gli altri due si riconducono a questo con gli angoli opposti al vertice e gli adiacenti. Sia dunque $\alpha=\beta'$ e supponiamo, per assurdo, che $r$ e $r'$ si incontrino in un punto $K$. Nel triangolo $GHK$ l'angolo $\alpha$ è esterno e $\beta'$ è interno non adiacente: per la \cref{prop:I16} $\alpha>\beta'$, contro l'ipotesi.}{%
+\begin{tikzpicture}[glato=4.4]
+  \coordinate (H) at (0,0); \coordinate (K) at (4,0); \coordinate (G) at (0.8,1.6);
+  \coordinate (R1) at (-0.48,2.24);
+  \fill[garea] (G) -- (H) -- (K) -- cycle;
+  \draw[glinea] (4.5,0) -- (-0.8,0) node[above, font=\small] {$r'$};
+  \draw[glinea] (R1) -- (4.5,-0.25);
+  \node[font=\small, above] at (R1) {$r$};
+  \draw[glinea] (-0.24,-0.48) -- (1.12,2.24) node[right, font=\small] {$t$};
+  \pic[gangolo, "$\alpha$", angle eccentricity=1.6, angle radius=5mm, font=\small] {angle=R1--G--H};
+  \pic[gangolo, "$\beta'$", angle eccentricity=1.6, angle radius=5mm, font=\small] {angle=K--H--G};
+  \gp[right=3pt]{G} \gp[below right]{H} \gp[below]{K}
+\end{tikzpicture}}
+\end{dimostrazione}
+
+\begin{postulato*}{5}{Parallele}
+\leavevmode\par\affianca{Per un punto fuori da una retta passa una sola retta parallela alla retta
+data.}{%
+\begin{tikzpicture}[glato=4.2]
+  \draw[glinea] (0,0) -- (3.6,0) node[right,font=\small] {$r$};
+  \draw[gnuovo] (0,1.1) -- (3.6,1.1);
+  \coordinate (P) at (1.5,1.1); \gp[above]{P}
+\end{tikzpicture}}
+\end{postulato*}
+
+\begin{approfondimento}[Duemila anni per una riga]
+Nei suoi \emph{Elementi} Euclide non scrive il quinto postulato come lo abbiamo scritto noi, ma così:
+\emph{se una retta che taglia due rette forma, da una stessa parte, angoli coniugati interni con somma minore
+di due retti, le due rette, prolungate all'infinito, si incontrano da quella parte}.
+\figura{0.55}{6}{
+  \coordinate (G) at (1,1.6); \coordinate (H) at (1.6,0); \coordinate (K) at (6.2,0.55);
+  \draw[glinea] (-0.2,1.75) -- (G) -- (4.4,1.18);
+  \draw[glinea] (-0.2,-0.14) -- (H) -- (4.4,0.31);
+  \draw[gaiuto] (4.4,1.18) -- (K) -- (4.4,0.31);
+  \draw[glinea] (0.8,2.13) -- (1.85,-0.67) node[left, font=\small] {$t$};
+  \pic[gangolo, "$\alpha$", angle eccentricity=1.6, angle radius=5mm, font=\small] {angle=H--G--K};
+  \pic[gangolob, "$\beta$", angle eccentricity=1.6, angle radius=5mm, font=\small] {angle=K--H--G};
+  \node[font=\small, right] at (4.6,1.6) {$\alpha+\beta<180^\circ$};
+  \fill (K) circle (1.3pt);
+}
+Accanto agli altri quattro, brevi ed evidenti, questo enunciato sembra fuori posto: parla di ciò che
+accade all'infinito, dove nessuno può andare a controllare. Euclide stesso lo usa il più tardi possibile: le
+prime ventotto proposizioni, compreso il nostro criterio di parallelismo (\cref{prop:I27}), ne fanno a meno.
+Per i suoi lettori la conclusione era ovvia: \textbf{non è un postulato, è un teorema di cui manca la dimostrazione}.
+
+\textbf{La cercarono per duemila anni}. Tolomeo e Proclo nell'antichità, Ibn al-Haytham, Omar Khayyam e al-Tusi nel
+mondo islamico, il gesuita Girolamo Saccheri nel Settecento. Ogni presunta dimostrazione, a guardarla bene,
+nascondeva il postulato da qualche parte, sotto altra forma. La via più promettente era l'assurdo: supporre
+che per un punto passino \emph{più} parallele e attendere la contraddizione. Ne uscivano conseguenze sempre
+più strane, ma la contraddizione non arrivava.
+
+Nel 1823 János Bolyai, un giovane ufficiale ungherese, rovesciò la prospettiva: smise di cercare la
+contraddizione e scrisse al padre di aver creato dal nulla \emph{un nuovo, strano universo}. Prendere sul serio la negazione del quinto
+postulato non porta a un assurdo, ma a un'altra geometria, perfettamente coerente. Negli stessi anni ci
+arrivò, da solo, il russo Nikolaj Lobačevskij. Gauss, il più grande matematico del tempo, rivelò di averlo
+capito da decenni, ma di aver taciuto per timore delle polemiche. Nel 1868 l'italiano Eugenio Beltrami
+chiuse la questione: \textbf{queste geometrie sono coerenti esattamente quanto quella di Euclide. Il quinto
+postulato non si può dimostrare.} È stato uno dei primi casi in cui si è \emph{dimostrato} che qualcosa
+è indimostrabile.
+
+Il quinto postulato, dunque, non è una verità da scoprire, ma una scelta. Ogni scelta genera un mondo
+diverso, e i triangoli lo rivelano.
+\figura{0.95}{15}{
+  % sfera: vertice al polo nord, base sull'equatore, tre angoli retti
+  \begin{scope}[shift={(2.5,1.7)}]
+    \def\R{1.6} \def\f{22}
+    \draw[gcostr] (0,0) circle (\R);
+    \draw[gcostr] plot[domain=0:180, samples=40] ({\R*cos(\x)}, {-\R*sin(\f)*sin(\x)});
+    \draw[gcostr, dashed] plot[domain=180:360, samples=40] ({\R*cos(\x)}, {-\R*sin(\f)*sin(\x)});
+    \filldraw[garea, glinea]
+      plot[domain=-45:45, samples=30] ({\R*sin(\x)}, {-\R*sin(\f)*cos(\x)})
+      -- plot[domain=0:90, samples=30] ({\R*cos(\x)*sin(45)}, {\R*sin(\x)*cos(\f)-\R*cos(\x)*cos(45)*sin(\f)})
+      -- plot[domain=90:0, samples=30] ({-\R*cos(\x)*sin(45)}, {\R*sin(\x)*cos(\f)-\R*cos(\x)*cos(45)*sin(\f)})
+      -- cycle;
+    \fill (0,{\R*cos(\f)}) circle (1.3pt);
+  \end{scope}
+  % piano
+  \begin{scope}[shift={(7.5,1.7)}]
+    \coordinate (a) at (-1.4,-1.1); \coordinate (b) at (1.4,-1.1); \coordinate (c) at (0,1.2);
+    \fill[garea] (a) -- (b) -- (c) -- cycle; \draw[glinea] (a) -- (b) -- (c) -- cycle;
+  \end{scope}
+  % disco di Poincaré: le rette sono archi perpendicolari al bordo
+  \begin{scope}[shift={(12.5,1.7)}]
+    \draw[gcostr] (0,0) circle (1.6);
+    \filldraw[garea, glinea] (-1.081,-0.624) arc[start angle=112, end angle=68, radius=2.885] arc[start angle=-128, end angle=-172, radius=2.885] arc[start angle=-8, end angle=-52, radius=2.885] -- cycle;
+  \end{scope}
+  \node[font=\footnotesize, align=center] at (2.5,-0.75) {sfera\\\textit{nessuna} parallela\\somma $>180^\circ$};
+  \node[font=\footnotesize, align=center] at (7.5,-0.75) {piano\\\textit{una} parallela\\somma $=180^\circ$};
+  \node[font=\footnotesize, align=center] at (12.5,-0.75) {piano iperbolico\\\textit{infinite} parallele\\somma $<180^\circ$};
+}
+Sulla sfera le rette sono i cerchi massimi, come l'equatore, e due rette si incontrano sempre. Un
+triangolo con un vertice al polo nord e due sull'equatore può avere tre angoli retti: $270^\circ$. Nel piano
+iperbolico, invece, più il triangolo è grande, più la somma dei suoi angoli si avvicina a zero. Non a caso
+la nostra dimostrazione che la somma vale $180^\circ$ (\cref{teo:somma}) dovrà usare il quinto postulato.
+
+Resta una domanda vertiginosa: in quale di questi mondi viviamo? La logica non può deciderlo, perché le tre
+geometrie sono ugualmente coerenti. Può deciderlo solo la misura. Negli anni Venti dell'Ottocento Gauss,
+incaricato di rilevare il territorio di Hannover, misurò gli angoli del triangolo formato da tre cime, il
+Brocken, l'Hohehagen e l'Inselsberg, con lati di quasi cento chilometri: la somma risultò $180^\circ$, entro gli
+errori di misura. Se volesse davvero mettere alla prova Euclide è ancora discusso. Quasi un secolo dopo, la
+relatività generale di Einstein (1915) cambiò la natura della domanda: la geometria dello spazio-tempo non è
+fissata una volta per tutte, ma dipende dalla materia che contiene. Vicino a una massa lo spazio-tempo è
+curvo: nel 1919, durante un'eclissi, si osservò che la luce delle stelle lontane devia passando accanto al Sole.
+
+Su scala cosmica, però, la domanda rimane: com'è l'universo nel suo insieme? Per rispondere servono triangoli enormi. I cosmologi li costruiscono con la radiazione cosmica di fondo, la luce più antica che possiamo vedere, partita circa 380\,000 anni dopo il Big Bang. Le macchie di temperatura impresse in quella luce hanno una dimensione reale che sappiamo calcolare. La loro dimensione apparente, vista da qui, dipende dalla geometria dello spazio che la luce ha attraversato. Le misure più precise, quelle del satellite Planck, sono compatibili con un universo piatto. Compatibili, però, non vuol dire dimostrato. Ogni misura ha un margine d'errore, e una curvatura molto piccola resterebbe nascosta, come la curvatura della Terra resta invisibile a chi guarda un campo di calcio. Lo spazio sembra euclideo su ogni scala che riusciamo a osservare; se lo sia davvero, non
+lo sappiamo.
+
+Questa storia, da Euclide fino alla forma dell'universo, è raccontata in modo splendido in un video di
+Veritasium:\\
+\href{https://www.youtube.com/watch?v=lFlu60qs7_4}{\emph{How One Line in the Oldest Math Text Hinted at Hidden Universes}}.
+\end{approfondimento}
+
+\begin{proposizione}[I.29 -- Parallele e trasversale]
+\label{prop:I29}
+Una trasversale che taglia due rette parallele forma
+\begin{itemize}
+  \item angoli alterni interni congruenti,
+  \item angoli corrispondenti congruenti,
+  \item angoli coniugati interni con somma $180^\circ$.
+\end{itemize}
+\end{proposizione}
+
+\begin{dimostrazione}
+\affianca[0.58]{Siano $r$ e $r'$ parallele, tagliate da $t$ in $G$ e $H$. Per $G$ tracciamo la retta $s$
+che forma con $t$ un angolo alterno interno congruente a $\beta'$. Per la \cref{prop:I27} $s$ è parallela a $r'$;
+per il postulato 5 coincide con $r$. Quindi $\alpha=\beta'$: gli alterni interni sono congruenti.
+
+Gli altri due casi seguono da questo. L'angolo $\gamma$, corrispondente di $\beta'$, è opposto al vertice
+di $\alpha$: per la \cref{teo:opposti} $\gamma=\alpha=\beta'$. L'angolo $\beta$, coniugato interno di
+$\beta'$, è adiacente ad $\alpha$: quindi $\beta+\beta'=\beta+\alpha=180^\circ$.}{%
+\begin{tikzpicture}[glato=4.6]
+  \coordinate (G) at (1.45,1.5); \coordinate (H) at (0.7,0);
+  \coordinate (R1) at (-0.6,1.5); \coordinate (R2) at (3.4,1.5);
+  \coordinate (S2) at (3.4,0); \coordinate (T) at (1.9,2.4);
+  \draw[glinea] (R1) -- (R2) node[right,font=\small] {$r=s$};
+  \draw[glinea] (-0.6,0) -- (S2) node[right,font=\small] {$r'$};
+  \draw[glinea] (T) -- (0.4,-0.6) node[left,font=\small] {$t$};
+  \pic[gangolo, "$\alpha$", angle eccentricity=1.7, font=\scriptsize] {angle=R1--G--H};
+  \pic[gangolo, "$\gamma$", angle eccentricity=1.5, font=\scriptsize] {angle=R2--G--T};
+  \pic[gangolob, "$\beta$", angle eccentricity=1.6, font=\scriptsize] {angle=H--G--R2};
+  \pic[gangolo, "$\beta'$", angle eccentricity=1.8, font=\scriptsize] {angle=S2--H--G};
+  \gp[above left]{G} \gp[below right]{H}
+\end{tikzpicture}}
+\end{dimostrazione}
+
+\begin{definizione}[Parallelogramma]
+\leavevmode\par\affianca{Un \emph{parallelogramma} è un quadrilatero con i lati opposti paralleli.}{%
+\begin{tikzpicture}[glato=4.4]
+  \draw[glinea] (0,0) -- (3,0) -- (3.9,1.5) -- (0.9,1.5) -- cycle;
+  \draw[gnuovo] (0,0) -- (3,0) (0.9,1.5) -- (3.9,1.5);
+  \draw[carrotorange, line width=1.1pt] (0,0) -- (0.9,1.5) (3,0) -- (3.9,1.5);
+\end{tikzpicture}}
+\end{definizione}
+
+\begin{proposizione}[I.34 -- Parallelogramma]
+\label{prop:I34}
+Se un quadrilatero è un parallelogramma, allora
+\begin{itemize}
+  \item i lati opposti sono congruenti;
+  \item gli angoli opposti sono congruenti;
+  \item ciascuna diagonale lo divide in due triangoli congruenti;
+  \item le diagonali si incontrano nel loro punto medio.
+\end{itemize}
+\end{proposizione}
+
+\begin{dimostrazione}
+\affianca[0.6]{Sia $ABDC$ il parallelogramma, con $AB\parallel CD$ e $AC\parallel BD$. La diagonale $BC$
+forma angoli alterni interni congruenti con entrambe le coppie di parallele: $\ang{ABC}=\ang{BCD}$ e
+$\ang{ACB}=\ang{CBD}$. Con $BC$ in comune, per \crit{ALA} $ABC\cong DCB$: lati e angoli opposti sono
+congruenti. Le diagonali: esercizio \ref{es:diagonali-par}.}{%
+\begin{tikzpicture}[glato=4.4]
+  \coordinate (A) at (0.8,1.6); \coordinate (B) at (3.8,1.6);
+  \coordinate (C) at (0,0); \coordinate (D) at (3,0);
+  \fill[garea] (A) -- (B) -- (C) -- cycle;
+  \fill[gareab] (B) -- (D) -- (C) -- cycle;
+  \draw[glinea] (A) -- (B) -- (D) -- (C) -- cycle;
+  \draw[gnuovo] (B) -- (C);
+  \pic[gangolo, angle radius=7mm] {angle=A--B--C};
+  \pic[gangolo, angle radius=7mm] {angle=D--C--B};
+  \archi[gangolob]{2}{4mm}{B--C--A}
+  \archi[gangolob]{2}{4mm}{C--B--D}
+  \gp[above]{A} \gp[above]{B} \gp[below]{C} \gp[below]{D}
+\end{tikzpicture}}
+\end{dimostrazione}
+
+\begin{esercizio}[Diagonali del parallelogramma]
+\label{es:diagonali-par}
+Dimostra che le diagonali di un parallelogramma si incontrano nel loro punto medio.
+\end{esercizio}
+
+\begin{esercizio}[Il rombo è un parallelogramma]
+\label{es:rombo-par}
+Dimostra che un quadrilatero con i lati opposti congruenti è un parallelogramma. Deduci che ogni rombo è un
+parallelogramma.
+\end{esercizio}
+
+\begin{teorema}[Diagonali del rettangolo]
+\label{teo:diag-rettangolo}
+Se un quadrilatero è un rettangolo, allora le diagonali sono congruenti e si incontrano nel loro punto medio,
+il \emph{centro}.
+\figura{0.35}{3.8}{%
+  \draw[glinea] (0,0) rectangle (3.4,2);
+  \foreach \v in {(0,0),(3.4,2),(0,2),(3.4,0)} \draw[gnuovo, gtratto] (1.7,1) -- \v;
+  \fill (1.7,1) circle (1.6pt);
+}
+\end{teorema}
+
+\begin{dimostrazione}
+Nel rettangolo i lati opposti sono perpendicolari a uno stesso lato, quindi paralleli (\cref{prop:I27}): il
+rettangolo è un parallelogramma, e per la \cref{prop:I34} le diagonali si incontrano nel loro punto medio $O$.
+
+\affianca[0.6]{Nel rettangolo $ABCD$ i triangoli $ABC$ e $BAD$ hanno $AB$ in comune, $BC=AD$ e gli angoli in
+$B$ e in $A$ retti: per \crit{LAL} sono congruenti, quindi $AC=BD$.}{%
+\begin{tikzpicture}[glato=4]
+  \coordinate (A) at (0,0); \coordinate (B) at (3.4,0); \coordinate (C) at (3.4,1.8); \coordinate (D) at (0,1.8);
+  \draw[glinea] (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw[gnuovo] (A) -- (C);
+  \draw[carrotorange, line width=1.1pt] (B) -- (D);
+  \pic[gretto] {right angle=C--B--A};
+  \pic[gretto] {right angle=B--A--D};
+  \gp[below left]{A} \gp[below right]{B} \gp[above right]{C} \gp[above left]{D}
+\end{tikzpicture}}
+\end{dimostrazione}
+
+
+\begin{livello}{$\alpha$6}{Rombo nel rettangolo}
+Nel rettangolo $ABCD$, con $AB>AD$, inscrivi un rombo che ha in comune con il rettangolo la diagonale $AC$.
+\end{livello}
+
+\begin{costruzione}
+\begin{enumerate}
+  \item Traccia l'asse di $AC$. Chiama $E$ il punto in cui incontra $AB$ e $F$ il punto in cui incontra
+  $CD$.
+  \item Traccia i segmenti $AF$ e $CE$. Il rombo è $AECF$.
+\end{enumerate}
+\begin{figcostr}{-2.3}{2.3}
+  \coordinate (A) at (-3.6,-1.6); \coordinate (B) at (3.6,-1.6); \coordinate (C) at (3.6,1.6); \coordinate (D) at (-3.6,1.6);
+  \coordinate (O) at (0,0); \coordinate (E) at (1.138,-1.6); \coordinate (F) at (-1.138,1.6);
+  \draw[gaiuto] (A) -- (C);
+  \draw[gcostr] ($(O)!-1.45!(E)$) -- ($(O)!1.45!(E)$);
+  \draw[glinea] (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw[gnuovo] (A) -- (E) -- (C) -- (F) -- cycle;
+  \gp[below left]{A} \gp[below right]{B} \gp[above right]{C} \gp[above left]{D}
+  \gp[below right]{E} \gp[above left]{F}
+  \np{($(O)!1.32!(F)+(0.3,0)$)}{1} \np{($(A)!0.5!(F)+(-0.3,0.15)$)}{2} \np{($(C)!0.5!(E)+(0.3,-0.15)$)}{2}
+\end{figcostr}
+\end{costruzione}
+
+\begin{dimostrazione}
+\affianca[0.55]{$E$ e $F$ stanno sull'asse di $AC$, quindi $EA=EC$ e $FA=FC$ (\cref{teo:asse}). Resta da vedere che $AE=CF$. L'asse di $AC$ passa per il punto medio $O$ di $AC$.
+I triangoli $AOE$ e $COF$ hanno $AO=OC$, gli angoli in $O$ opposti al vertice e $\ang{OAE}=\ang{OCF}$, alterni
+interni rispetto alle parallele $AB$ e $CD$ (\cref{prop:I29}): per \crit{ALA} sono congruenti, quindi
+$AE=CF$. I quattro lati di $AECF$ sono congruenti.}{%
+\begin{tikzpicture}[glato=8.4]
+  \coordinate (A) at (-3.6,-1.6); \coordinate (B) at (3.6,-1.6); \coordinate (C) at (3.6,1.6); \coordinate (D) at (-3.6,1.6);
+  \coordinate (O) at (0,0); \coordinate (E) at (1.138,-1.6); \coordinate (F) at (-1.138,1.6);
+  \fill[garea] (A) -- (O) -- (E) -- cycle;
+  \fill[gareab] (C) -- (O) -- (F) -- cycle;
+  \draw[glinea] (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw[gcostr, gtratto] (A) -- (O);
+  \draw[gcostr, gtratto] (O) -- (C);
+  \draw[gcostr] (E) -- (F);
+  \draw[gnuovo] (A) -- (E) (C) -- (F);
+  \pic[gangolo, angle radius=5mm] {angle=E--A--O};
+  \pic[gangolo, angle radius=5mm] {angle=F--C--O};
+  \gp[below left]{A} \gp[below right]{B} \gp[above right]{C} \gp[above left]{D} \gp[below]{E}
+  \gp[above]{F} \gp[above left]{O}
+\end{tikzpicture}}
+\end{dimostrazione}
+
+\begin{definizione}[Corda]
+\label{def:corda}
+\leavevmode\par\affianca{Una \emph{corda} è un segmento che unisce due punti della circonferenza.}{%
+\begin{tikzpicture}[glato=3.6]
+  \coordinate (O) at (1.8,0); \coordinate (P) at ($(O)+(160:1.4)$); \coordinate (Q) at ($(O)+(40:1.4)$);
+  \draw[glinea] (O) circle (1.4);
+  \draw[gnuovo] (P) -- (Q);
+  \fill (O) circle (1.4pt);
+  \gp[left]{P} \gp[above right]{Q}
+\end{tikzpicture}}
+\end{definizione}
+
+\begin{definizione}[Diametro]
+\leavevmode\par\affianca{Un \emph{diametro} è una corda che passa per il centro.}{%
+\begin{tikzpicture}[glato=3.6]
+  \coordinate (O) at (1.8,0); \coordinate (P) at ($(O)+(200:1.4)$); \coordinate (Q) at ($(O)+(20:1.4)$);
+  \draw[glinea] (O) circle (1.4);
+  \draw[gnuovo] (P) -- (Q);
+  \gp[below]{O} \gp[left]{P} \gp[right]{Q}
+\end{tikzpicture}}
+\end{definizione}
+
+\begin{livello}{$\alpha$7}{Centro della circonferenza (III.1)}
+Costruisci il centro della circonferenza data.
+\end{livello}
+
+\begin{costruzione}
+\begin{enumerate}
+  \item Segna tre punti $P$, $Q$, $R$ sulla circonferenza. Traccia l'asse di $PQ$.
+  \item Traccia l'asse di $QR$. Chiama $O$ il punto in cui incontra il primo asse: è il centro.
+\end{enumerate}
+\begin{figcostr}{-3}{3}
+  \coordinate (O) at (0,0);
+  \coordinate (P) at (190:2.5); \coordinate (Q) at (270:2.5); \coordinate (R) at (350:2.5);
+  \draw[glinea] (O) circle (2.5);
+  \draw[gaiuto] (P) -- (Q) -- (R);
+  \draw[gcostr] (230:5) -- (50:5);
+  \draw[gcostr] (310:5) -- (130:5);
+  \fill[lapislazuli] (O) circle (2.2pt) node[above=3pt,font=\small,black] {$O$};
+  \gp[left]{P} \gp[below]{Q} \gp[right]{R}
+  \np{($(50:3.3)+(0.35,0)$)}{1} \np{($(130:3.3)+(-0.35,0)$)}{2}
+\end{figcostr}
+\end{costruzione}
+
+\begin{dimostrazione}
+Il centro ha la stessa distanza da tutti i punti della circonferenza, in particolare dagli estremi di ogni
+corda. Per il \cref{teo:asse} sta sull'asse di ogni corda, quindi nel punto in cui due assi si incontrano.
+\end{dimostrazione}
+
+\subsection{Somma degli angoli}
+
+\begin{proposizione}[I.31 -- Parallela per un punto]
+\label{prop:I31}
+Per un punto $P$ fuori da una retta $r$ si può tracciare una parallela a $r$.
+\end{proposizione}
+
+\begin{costruzione}
+Prendi un punto $A$ su $r$.
+\begin{enumerate}
+  \item Traccia la circonferenza di centro $A$ passante per $P$. Chiama $B$ uno dei punti in cui incontra $r$.
+  \item Traccia la circonferenza di centro $P$ passante per $A$.
+  \item Traccia la circonferenza di centro $B$ passante per $A$. Chiama $Q$ il punto, diverso da $A$, in cui
+  incontra la circonferenza 2.
+  \item Traccia la retta $PQ$. Si noti che è parallela a $r$.
+\end{enumerate}
+\begin{figcostr}{-3.4}{2.9}
+  \coordinate (A) at (-1.6,-1.2); \coordinate (P) at (-0.6,0.6);
+  \coordinate (B) at (0.459,-1.2); \coordinate (Q) at (1.459,0.6);
+  \draw[gcostr] (A) circle (2.059) (P) circle (2.059) (B) circle (2.059);
+  \draw[glinea] (-6,-1.2) -- (6,-1.2) node[above left, font=\small] {$r$};
+  \draw[gnuovo] (-6,0.6) -- (6,0.6);
+  \gp[below left]{A} \gp[above left]{P} \gp[below right]{B} \gp[above right]{Q}
+  \np{($(A)+(215:2.4)$)}{1} \np{($(P)+(150:2.4)$)}{2} \np{($(B)+(-35:2.4)$)}{3} \np{(5.4,0.95)}{4}
+\end{figcostr}
+\end{costruzione}
+
+\begin{dimostrazione}
+\affianca[0.55]{$AP=AB$ perché raggi della circonferenza 1; $PQ=AP$ e $BQ=AB$ perché raggi delle
+circonferenze 2 e 3. I triangoli $PAB$ e $BQP$ hanno quindi i tre lati congruenti ($PB$ in comune): per
+\crit{LLL} $\ang{PBA}=\ang{BPQ}$. Sono alterni interni rispetto a $PB$, quindi $PQ$ è parallela a $r$
+(\cref{prop:I27}).}{%
+\begin{tikzpicture}[glato=4.2]
+  \coordinate (A) at (0,0); \coordinate (P) at (1.2,1.8); \coordinate (B) at (2.163,0); \coordinate (Q) at (3.363,1.8);
+  \fill[garea] (P) -- (A) -- (B) -- cycle;
+  \fill[gareab] (B) -- (Q) -- (P) -- cycle;
+  \draw[glinea] (-0.6,0) -- (4,0) node[below, font=\small] {$r$};
+  \draw[gaiuto] (P) -- (B);
+  \draw[glinea, gtratto] (A) -- (P);
+  \draw[glinea, gtratto] (A) -- (B);
+  \draw[glinea, gtratto] (B) -- (Q);
+  \draw[gnuovo] (-0.2,1.8) -- (4,1.8); \draw[gnuovo, gtratto] (P) -- (Q);
+  \archi{1}{5mm}{P--B--A} \archi{1}{5mm}{B--P--Q}
+  \gp[above]{P} \gp[below]{A} \gp[below]{B} \gp[above right]{Q}
+\end{tikzpicture}}
+\end{dimostrazione}
+
+\begin{teorema}[I.32 -- Somma degli angoli]
+\label{teo:somma}
+\leavevmode\par\affianca{In ogni triangolo la somma degli angoli è $180^\circ$. Ogni angolo esterno è congruente alla somma dei due interni non adiacenti.}{%
+\begin{tikzpicture}[glato=4.2]
+  \coordinate (A) at (1,2); \coordinate (B) at (0,0); \coordinate (C) at (3.2,0);
+  \draw[glinea] (A) -- (B) -- (C) -- cycle;
+  \pic[gangolo, "$\alpha$", angle eccentricity=1.6, font=\scriptsize] {angle=B--A--C};
+  \pic[gangolob, "$\beta$", angle eccentricity=1.6, font=\scriptsize] {angle=C--B--A};
+  \pic[gangoloc, "$\gamma$", angle eccentricity=1.5, font=\scriptsize] {angle=A--C--B};
+  \node[font=\small] at (1.6,-0.45) {$\alpha+\beta+\gamma=180^\circ$};
+\end{tikzpicture}}
+\end{teorema}
+
+\begin{dimostrazione}
+\affianca[0.55]{Prolunghiamo $BC$ oltre $C$ fino a $D$ e tracciamo per $C$ la parallela $CE$ ad $AB$. Per la
+\cref{prop:I29}, $\ang{ACE}=\ang{A}$ (alterni interni) e $\ang{ECD}=\ang{B}$ (corrispondenti). Quindi
+$\ang{ACD}=\ang{A}+\ang{B}$, e $\ang{A}+\ang{B}+\ang{C}=\ang{ACD}+\ang{C}=180^\circ$.}{%
+\begin{tikzpicture}[glato=4.6]
+  \coordinate (A) at (1,2); \coordinate (B) at (0,0); \coordinate (C) at (2.8,0);
+  \coordinate (D) at (4.3,0); \coordinate (E) at (3.8,2);
+  \draw[glinea] (A) -- (B) -- (C) -- cycle (C) -- (D);
+  \draw[gnuovo] (C) -- (E);
+  \pic[gangolo] {angle=B--A--C};
+  \pic[gangolo] {angle=E--C--A};
+  \archi[gangolob]{2}{4mm}{C--B--A}
+  \archi[gangolob]{2}{4mm}{D--C--E}
+  \gp[above]{A} \gp[below]{B} \gp[below]{C} \gp[below]{D} \gp[right]{E}
+\end{tikzpicture}}
+\end{dimostrazione}
+
+Il teorema sembra evidente, ma dipende dal postulato 5: è falso, per esempio, per i triangoli disegnati su
+una sfera.
+
+Ora possiamo completare $\alpha$2: i tre angoli del triangolo equilatero sono congruenti e hanno somma
+$180^\circ$, quindi ciascuno misura $60^\circ$.
+\contochiuso{$\alpha$2}
+
+\begin{osservazione}
+\label{oss:laa}
+Se due triangoli hanno due angoli congruenti, hanno congruente anche il terzo. Quindi \crit{ALA} vale con un
+lato congruente qualsiasi, purché in posizione corrispondente.
+\end{osservazione}
+
+\begin{livello}{$\alpha$8}{Quadrato inscritto}
+Inscrivi un quadrato nella circonferenza di centro $O$, dato un suo vertice $A$.
+\end{livello}
+
+\begin{costruzione}
+\begin{enumerate}
+  \item Traccia la retta $OA$. Chiama $B$ il secondo punto in cui incontra la circonferenza.
+  \item Traccia l'asse di $AB$. Si noti che passa per $O$. Chiama $C$ e $D$ i punti in cui incontra la
+  circonferenza.
+  \item Traccia i segmenti $AC$, $CB$, $BD$ e $DA$.
+\end{enumerate}
+\begin{figcostr}{-3}{3}
+  \coordinate (O) at (0,0); \coordinate (A) at (0,2.5); \coordinate (B) at (0,-2.5);
+  \coordinate (C) at (-2.5,0); \coordinate (D) at (2.5,0);
+  \draw[glinea] (O) circle (2.5);
+  \draw[gcostr] (0,-3.2) -- (0,3.2);
+  \draw[gcostr] (-6.5,0) -- (6.5,0);
+  \draw[gnuovo] (A) -- (C) -- (B) -- (D) -- cycle;
+  \gp[above right]{A} \gp[below right]{B} \gp[above left]{C} \gp[above right]{D}
+  \fill (O) circle (1.4pt) node[above right,font=\small] {$O$};
+  \np{(-0.35,2.75)}{1} \np{(4.2,0.3)}{2} \np{($(A)!0.5!(D)+(0.3,0.3)$)}{3}
+\end{figcostr}
+\end{costruzione}
+
+\begin{dimostrazione}
+$AB$ e $CD$ sono diametri, quindi congruenti, e si incontrano nel loro punto medio $O$; sono perpendicolari
+perché $CD$ è l'asse di $AB$. I quattro triangoli $OAC$, $OCB$, $OBD$, $ODA$ hanno due lati congruenti, che
+sono raggi, e l'angolo retto in $O$: per \crit{LAL} sono congruenti, quindi i quattro lati di $ACBD$ sono
+congruenti. Ognuno di questi triangoli è isoscele, quindi i suoi angoli alla base sono congruenti
+(\cref{teo:isoscele}); la loro somma è $90^\circ$ (\cref{teo:somma}), quindi misurano $45^\circ$. In ogni vertice
+di $ACBD$ si sommano due di questi angoli: $45^\circ+45^\circ=90^\circ$. $ACBD$ ha i quattro lati congruenti e i
+quattro angoli retti: è un quadrato.
+\end{dimostrazione}
+
+\begin{proposizione}[I.20 -- Disuguaglianza triangolare]
+\label{prop:I20}
+In ogni triangolo ciascun lato è minore della somma degli altri due.
+\end{proposizione}
+
+\begin{dimostrazione}
+\affianca[0.6]{Mostriamo che $BC<BA+AC$. Prolunghiamo $BA$ oltre $A$ fino a $D$ con $AD=AC$. Il triangolo
+$ACD$ è isoscele, quindi $\ang{ADC}=\ang{ACD}$, che è una parte di $\ang{BCD}$. Nel triangolo $BCD$ l'angolo
+in $C$ è maggiore dell'angolo in $D$, quindi $BD>BC$ (\cref{prop:I18}). Ma $BD=BA+AC$.}{%
+\begin{tikzpicture}[glato=4.2]
+  \coordinate (A) at (1,1.2); \coordinate (B) at (0,0); \coordinate (C) at (3,0);
+  \coordinate (D) at (2.493,2.991);
+  \draw[glinea] (C) -- (B) -- (A);
+  \draw[glinea, gtratto] (A) -- (C);
+  \draw[gnuovo, gtratto] (A) -- (D);
+  \draw[gnuovo] (D) -- (C);
+  \pic[gangolo] {angle=A--D--C};
+  \pic[gangolo] {angle=D--C--A};
+  \gp[left]{A} \gp[left]{B} \gp[right]{C} \gp[above]{D}
+\end{tikzpicture}}
+\end{dimostrazione}
+
+
+\subsection*{Esercizi}
+
+\begin{esercizio}[Le stelle di Euclidea]
+Risolvi i livelli Alpha in Euclidea con il numero minimo di mosse indicato dal gioco. Per ogni soluzione,
+scrivi perché funziona.
+\end{esercizio}
+
+\begin{esercizio}[Un'altra figura]
+In $\alpha$1 le due circonferenze si incontrano in due punti. Che figura ottieni unendo $A$, $B$ e i due
+punti di intersezione? Perché?
+\end{esercizio}
+
+\begin{esercizio}[Il triangolo rettangolo]
+Usando la costruzione di $\alpha$2, costruisci un triangolo con angoli di $30^\circ$, $60^\circ$ e $90^\circ$.
+\end{esercizio}
+
+\begin{esercizio}[Somma degli angoli di un poligono]
+Quanto vale la somma degli angoli di un quadrilatero? E di un poligono convesso di $n$ lati?
+\end{esercizio}
+
+\begin{esercizio}
+Dimostra che, se un triangolo è rettangolo, allora l'ipotenusa è il lato maggiore.
+\end{esercizio}
+
+\begin{esercizio}[Triangoli impossibili]
+In Euclidea o in GeoGebra prova a costruire un triangolo di lati $2$, $3$ e $6$ con due circonferenze, come in
+$\alpha$1. Che cosa succede? Quale proposizione lo spiega?
+\end{esercizio}
+
+% ============================================================
+\section{Livelli Beta}
+\label{sec:euclide-beta}
+% ============================================================
+
+\begin{definizione}[Bisettrice]
+\label{def:bisettrice}
+\leavevmode\par\affianca{La \emph{bisettrice} di un angolo è la semiretta che lo divide in due angoli
+congruenti.}{%
+\begin{tikzpicture}[glato=4]
+  \coordinate (A) at (0.2,0); \coordinate (X) at (3.6,0); \coordinate (Y) at ($(A)+(64:3)$);
+  \coordinate (T) at ($(A)+(32:3.5)$);
+  \draw[glinea] (X) -- (A) -- (Y);
+  \draw[gnuovo] (A) -- (T);
+  \pic[gangolo, angle radius=9mm] {angle=X--A--T};
+  \pic[gangolo, angle radius=9mm] {angle=T--A--Y};
+  \gp[left]{A}
+\end{tikzpicture}}
+\end{definizione}
+
+\begin{livello}{$\beta$1}{Bisettrice (I.9)}
+Costruisci la bisettrice dell'angolo di vertice $A$.
+\end{livello}
+
+\begin{costruzione}
+\begin{enumerate}
+  \item Traccia una circonferenza di centro $A$, di raggio qualsiasi. Chiama $B$ e $C$ i punti in cui
+  incontra i lati.
+  \item Traccia l'asse di $BC$. Si noti che passa per $A$: la sua parte che parte da $A$ ed entra
+  nell'angolo è la bisettrice.
+\end{enumerate}
+\begin{figcostr}{-2.6}{2.6}
+  \coordinate (A) at (-2.5,-1.8); \coordinate (B) at ($(A)+(2.4,0)$); \coordinate (C) at ($(A)+(60:2.4)$);
+  \coordinate (T) at ($(A)+(30:1)$);
+  \draw[gcostr] (A) circle (2.4);
+  \draw[gaiuto] (B) -- (C);
+  \draw[gcostr] ($(A)+(210:3)$) -- (A);
+  \draw[glinea] (A) -- ++(9,0) (A) -- ++(60:6);
+  \draw[gnuovo] (A) -- ++(30:11);
+  \pic[gangolo, angle radius=9mm] {angle=B--A--T};
+  \pic[gangolo, angle radius=9mm] {angle=T--A--C};
+  \gp[below left]{A} \gp[below right]{B} \gp[left=2pt]{C}
+  \np{($(A)+(125:2.75)$)}{1} \np{($(A)+(30:7.2)+(0,0.4)$)}{2}
+\end{figcostr}
+\end{costruzione}
+
+\begin{dimostrazione}
+\affianca[0.6]{$AB=AC$ perché sono raggi, quindi $A$ sta sull'asse di $BC$ (\cref{teo:asse}). Sia $M$ il
+punto medio di $BC$. I triangoli $ABM$ e $ACM$ hanno $AB=AC$, $BM=MC$ e $AM$ in comune: per \crit{LLL}
+sono congruenti, quindi $\ang{BAM}=\ang{MAC}$.}{%
+\begin{tikzpicture}[glato=4.6]
+  \coordinate (A) at (0,0); \coordinate (B) at (3.4,0); \coordinate (C) at (60:3.4);
+  \coordinate (M) at ($(B)!0.5!(C)$);
+  \fill[garea] (A) -- (B) -- (M) -- cycle;
+  \fill[gareab] (A) -- (M) -- (C) -- cycle;
+  \draw[glinea, gtratto] (A) -- (B);
+  \draw[glinea, gtratto] (A) -- (C);
+  \draw[glinea, gtratto2] (B) -- (M);
+  \draw[glinea, gtratto2] (M) -- (C);
+  \draw[gnuovo] (A) -- (M);
+  \archi{1}{6mm}{B--A--M} \archi{1}{6mm}{M--A--C}
+  \gp[left]{A} \gp[right]{B} \gp[above]{C} \gp[above right]{M}
+\end{tikzpicture}}
+\end{dimostrazione}
+\sblocca{\strumento{Bisettrice}}
+
+La dimostrazione vale per ogni triangolo isoscele: l'asse della base passa per il vertice e ne divide a metà
+l'angolo.
+
+\begin{livello}{$\beta$2}{Incentro}
+Trova il punto in cui si incontrano le bisettrici del triangolo $ABC$.
+\end{livello}
+
+\begin{costruzione}
+\begin{enumerate}
+  \item Traccia la bisettrice di $\ang{A}$.
+  \item Traccia la bisettrice di $\ang{C}$. Chiama $I$ il punto in cui incontra la prima. Si noti che anche
+  la bisettrice di $\ang{B}$, tratteggiata in figura, passa per $I$.
+\end{enumerate}
+\begin{figcostr}{-2.6}{2.8}
+  \coordinate (A) at (-3.2,-2); \coordinate (B) at (3.6,-2); \coordinate (C) at (-0.6,2.3);
+  \coordinate (I) at (-0.293,-0.361);
+  \draw[gaiuto] (B) -- (I);
+  \draw[gcostr] (A) -- ($(A)!2.6!(I)$);
+  \draw[gcostr] (C) -- ($(C)!1.62!(I)$);
+  \draw[glinea] (A) -- (B) -- (C) -- cycle;
+  \fill[lapislazuli] (I) circle (2.2pt);
+  \node[below=3pt, font=\small] at (I) {$I$};
+  \gp[below left]{A} \gp[below right]{B} \gp[above]{C}
+  \np{($(A)!2.45!(I)+(0,0.35)$)}{1} \np{($(C)!0.45!(I)+(0.35,0.1)$)}{2}
+\end{figcostr}
+\end{costruzione}
+
+Per costruzione $I$ sta sulle bisettrici di $\ang{A}$ e di $\ang{C}$. Che passi per $I$ anche la bisettrice di
+$\ang{B}$ non è affatto evidente: lo dimostreremo prima del livello $\beta$11
+(\cref{prop:incentro}).
+\contoaperto{l'incentro di $\beta$2, si chiude prima di $\beta$11}
+
+\begin{livello}{$\beta$3}{Angolo di $30^\circ$}
+Costruisci un angolo di $30^\circ$ che ha come lato la semiretta data, di origine $A$.
+\end{livello}
+
+\begin{costruzione}
+\begin{enumerate}
+  \item Traccia la semiretta che forma con quella data un angolo di $60^\circ$, come in $\alpha$2.
+  \item Traccia la bisettrice dell'angolo di $60^\circ$.
+\end{enumerate}
+\begin{figcostr}{-2.4}{2.4}
+  \coordinate (A) at (-4.5,-1.8); \coordinate (B) at (0,-1.8); \coordinate (T) at ($(A)+(30:1)$);
+  \draw[glinea] (A) -- (6.5,-1.8);
+  \draw[gcostr] (A) -- ++(60:6);
+  \draw[gnuovo] (A) -- ++(30:13);
+  \pic[gangolo, "$30^\circ$", angle eccentricity=1.35, angle radius=14mm, font=\small] {angle=B--A--T};
+  \gp[below]{A}
+  \np{($(A)+(60:4.2)+(0.35,0)$)}{1} \np{($(A)+(30:8)+(0,0.4)$)}{2}
+\end{figcostr}
+\end{costruzione}
+
+\begin{dimostrazione}
+La bisettrice divide l'angolo di $60^\circ$ in due angoli congruenti, di $30^\circ$ ciascuno.
+\end{dimostrazione}
+
+Euclidea accetta anche una soluzione più breve. Per giustificarla serve il teorema di Talete
+(\cref{cor:talete}), che dimostriamo nella \cref{sec:euclide-circonferenza}: è l'esercizio \ref{es:trenta}.
+
+\begin{livello}{$\beta$4}{Angolo doppio}
+Costruisci un angolo congruente all'angolo dato, di vertice $O$, che abbia un lato in comune con esso.
+\end{livello}
+
+\begin{costruzione}
+\begin{enumerate}
+  \item Traccia una circonferenza di centro $O$, di raggio qualsiasi. Chiama $A$ e $B$ i punti in cui
+  incontra i lati.
+  \item Traccia la circonferenza di centro $B$ passante per $A$. Chiama $D$ il secondo punto in cui incontra
+  la prima circonferenza.
+  \item Traccia la semiretta $OD$.
+\end{enumerate}
+\begin{figcostr}{-2.6}{2.6}
+  \coordinate (O) at (-3,-1.8); \coordinate (A) at ($(O)+(3,0)$); \coordinate (B) at ($(O)+(35:3)$);
+  \coordinate (D) at ($(O)+(70:3)$);
+  \draw[gcostr] (O) circle (3);
+  \draw[gcostr] (B) circle (1.804);
+  \draw[gaiuto, gtratto] (A) -- (B);
+  \draw[gaiuto, gtratto] (B) -- (D);
+  \draw[glinea] (O) -- ++(10,0) (O) -- ++(35:10);
+  \draw[gnuovo] (O) -- ++(70:6);
+  \pic[gangolo, angle radius=9mm] {angle=A--O--B};
+  \pic[gangolo, angle radius=9mm] {angle=B--O--D};
+  \gp[below left]{O} \gp[below right]{A} \gp[below right]{B} \gp[left=2pt]{D}
+  \np{($(O)+(130:3.35)$)}{1} \np{($(B)+(-10:2.15)$)}{2} \np{($(O)+(70:4.2)+(0.35,0)$)}{3}
+\end{figcostr}
+\end{costruzione}
+
+\begin{dimostrazione}
+I triangoli $OAB$ e $OBD$, tratteggiati in figura, hanno i tre lati congruenti: $OA=OD$ e $OB$ sono raggi della
+prima circonferenza, $BA=BD$ raggi della seconda. Per \crit{LLL} (\cref{teo:lll}) sono congruenti, quindi
+$\ang{BOD}=\ang{AOB}$.
+\end{dimostrazione}
+
+
+Per confrontare le aree servono le regole di Euclide sulle grandezze.
+
+\begin{nozione}{Nozioni comuni}
+\label{noz:comuni}
+Euclide chiama \emph{nozioni comuni} le regole valide per tutte le grandezze. Per le aree:
+\begin{enumerate}
+  \item figure equivalenti a una stessa figura sono equivalenti fra loro;
+  \item unendo figure equivalenti a figure equivalenti si ottengono figure equivalenti;
+  \item togliendo figure equivalenti da figure equivalenti si ottengono figure equivalenti;
+  \item figure congruenti sono equivalenti;
+  \item il tutto è maggiore della parte.
+\end{enumerate}
+Lo stesso vale per le metà e per i doppi di figure equivalenti.
+\end{nozione}
+
+\begin{livello}{$\beta$5}{Taglia il rettangolo}
+Traccia una retta passante per il punto $O$ che divida il rettangolo $ABCD$ in due parti equivalenti.
+\end{livello}
+
+\begin{costruzione}
+\begin{enumerate}
+  \item Traccia la retta $AC$.
+  \item Traccia la retta $BD$. Chiama $E$ il punto in cui incontra $AC$: è il centro del rettangolo.
+  \item Traccia la retta $OE$.
+\end{enumerate}
+\begin{figcostr}{-2.6}{2.6}
+  \coordinate (A) at (-3.6,-2); \coordinate (B) at (3.6,-2); \coordinate (C) at (3.6,2); \coordinate (D) at (-3.6,2);
+  \coordinate (E) at (0,0); \coordinate (O) at (-1.44,1.44);
+  \fill[garea] (A) -- (2,-2) -- (-2,2) -- (D) -- cycle;
+  \draw[gcostr] ($(A)!-0.6!(C)$) -- ($(A)!1.6!(C)$);
+  \draw[gcostr] ($(B)!-0.6!(D)$) -- ($(B)!1.6!(D)$);
+  \draw[glinea] (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw[gnuovo] (-3,3) -- (3,-3);
+  \gp[below left]{A} \gp[below right]{B} \gp[above right]{C} \gp[above left]{D}
+  \gp[right=2pt]{E} \gp[above right]{O}
+  \np{(5,2.25)}{1} \np{(-5,2.25)}{2} \np{(2.75,-2.15)}{3}
+\end{figcostr}
+\end{costruzione}
+
+\begin{dimostrazione}
+\affianca[0.55]{Sia $E$ il centro del rettangolo $ABCD$, e supponiamo che la retta incontri $AB$ in $P$ e
+$CD$ in $Q$. I triangoli $EAP$ ed $ECQ$ hanno $EA=EC$, gli angoli in $E$ opposti al vertice e
+$\ang{EAP}=\ang{ECQ}$, alterni interni rispetto alle parallele $AB$ e $CD$: per \crit{ALA} sono
+congruenti. La diagonale $AC$ divide il rettangolo in due triangoli congruenti (\cref{prop:I34}). La parte che
+contiene $B$ si ottiene dal triangolo $ABC$ togliendo $EAP$ e aggiungendo $ECQ$; la parte che contiene $D$
+si ottiene da $CDA$ togliendo $ECQ$ e aggiungendo $EAP$. Le due parti sono equivalenti. Se la retta incontra
+$BC$ e $AD$ si ragiona allo stesso modo.}{%
+\begin{tikzpicture}[glato=4]
+  \coordinate (A) at (0,0); \coordinate (B) at (3.4,0); \coordinate (C) at (3.4,2); \coordinate (D) at (0,2);
+  \coordinate (E) at (1.7,1); \coordinate (P) at (2.7,0); \coordinate (Q) at (0.7,2);
+  \fill[garea] (A) -- (E) -- (P) -- cycle;
+  \fill[gareab] (C) -- (E) -- (Q) -- cycle;
+  \draw[glinea] (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw[gcostr, gtratto] (A) -- (E);
+  \draw[gcostr, gtratto] (E) -- (C);
+  \draw[gnuovo] (Q) -- (P);
+  \gp[below left]{A} \gp[below right]{B} \gp[above right]{C} \gp[above left]{D}
+  \gp[above]{E} \gp[below]{P} \gp[above]{Q}
+\end{tikzpicture}}
+\end{dimostrazione}
+
+\begin{livello}{$\beta$6}{Perpendicolare da un punto (I.12)}
+Traccia la perpendicolare alla retta data passante per il punto $O$, che non sta sulla retta.
+\end{livello}
+
+\begin{costruzione}
+\begin{enumerate}
+  \item Traccia una circonferenza di centro $O$ abbastanza grande da incontrare la retta in due punti.
+  Chiamali $A$ e $B$.
+  \item Traccia l'asse di $AB$. Si noti che passa per $O$.
+\end{enumerate}
+\begin{figcostr}{-2.6}{2.6}
+  \coordinate (O) at (0.5,1); \coordinate (A) at (-1.3,-1.4); \coordinate (B) at (2.3,-1.4);
+  \coordinate (H) at (0.5,-1.4);
+  \draw[gcostr] (O) circle (3);
+  \draw[glinea] (-6.5,-1.4) -- (6.5,-1.4);
+  \draw[gnuovo] (0.5,-3) -- (0.5,3);
+  \pic[gretto] {right angle=B--H--O};
+  \gp[right=2pt]{O} \gp[below left]{A} \gp[below right]{B}
+  \np{($(O)+(200:3.35)$)}{1} \np{(0.85,-2.2)}{2}
+\end{figcostr}
+\end{costruzione}
+
+\begin{dimostrazione}
+$OA=OB$ sono raggi, quindi $O$ sta sull'asse di $AB$. L'asse è perpendicolare ad $AB$, cioè alla retta data.
+\end{dimostrazione}
+
+\begin{livello}{$\beta$7}{Perpendicolare per un punto della retta (I.11)}
+Traccia la perpendicolare alla retta data nel suo punto $O$; $A$ e $B$ sono punti della retta da parti
+opposte rispetto a $O$.
+\end{livello}
+
+\begin{costruzione}
+\begin{enumerate}
+  \item Traccia la bisettrice dell'angolo piatto $\ang{AOB}$.
+\end{enumerate}
+\begin{figcostr}{-1.5}{2.2}
+  \coordinate (O) at (0,-0.8); \coordinate (A) at (-3,-0.8); \coordinate (B) at (3,-0.8); \coordinate (T) at (0,0.5);
+  \draw[glinea] (-6.5,-0.8) -- (6.5,-0.8);
+  \draw[gnuovo] (O) -- (0,2.5);
+  \pic[gretto] {right angle=B--O--T};
+  \gp[below]{O} \gp[below]{A} \gp[below]{B}
+  \np{(0.35,1.7)}{1}
+\end{figcostr}
+\end{costruzione}
+
+\begin{dimostrazione}
+$\ang{AOB}$ è un angolo piatto, di $180^\circ$; la bisettrice lo divide in due angoli di $90^\circ$.
+\end{dimostrazione}
+\sblocca{\strumento{Perpendicolare}}
+
+Con $\beta$6 e $\beta$7 Euclidea sblocca lo strumento \strumento{Perpendicolare}: si sceglie una retta e un
+punto, sulla retta o fuori.
+
+\begin{livello}{$\beta$9}{Tangente in un punto (III.16)}
+Traccia la tangente alla circonferenza di centro $O$ nel suo punto $A$.
+\end{livello}
+
+\begin{costruzione}
+\begin{enumerate}
+  \item Traccia la retta $OA$.
+  \item Traccia la perpendicolare a $OA$ passante per $A$.
+\end{enumerate}
+\begin{figcostr}{-3}{2.8}
+  \coordinate (O) at (-0.6,-0.6); \coordinate (A) at ($(O)+(50:2.2)$); \coordinate (T) at ($(A)+(-40:1)$);
+  \draw[glinea] (O) circle (2.2);
+  \draw[gcostr] ($(O)!-1.6!(A)$) -- ($(O)!2.2!(A)$);
+  \draw[gnuovo] ($(A)+(140:6)$) -- ($(A)+(-40:7)$);
+  \pic[gretto] {right angle=O--A--T};
+  \gp[below left]{O} \gp[above left]{A}
+  \np{($(O)!1.65!(A)+(0.38,-0.12)$)}{1} \np{($(A)+(-40:3)+(0.25,0.3)$)}{2}
+\end{figcostr}
+\end{costruzione}
+
+\begin{dimostrazione}
+La retta costruita è perpendicolare al raggio $OA$ nel punto $A$, quindi è tangente (\cref{teo:tangente}).
+\end{dimostrazione}
+
+\begin{livello}{$\beta$10}{Circonferenza tangente a una retta}
+Traccia la circonferenza di centro $O$ tangente alla retta data.
+\end{livello}
+
+\begin{costruzione}
+\begin{enumerate}
+  \item Traccia la perpendicolare alla retta passante per $O$. Chiama $A$ il punto in cui incontra la retta.
+  \item Traccia la circonferenza di centro $O$ passante per $A$. Si noti che tocca la retta solo in $A$.
+\end{enumerate}
+\begin{figcostr}{-2.6}{2.9}
+  \coordinate (O) at (0,0.3); \coordinate (A) at (0,-2); \coordinate (T) at (1,-2);
+  \draw[gcostr] (0,-3) -- (0,3);
+  \draw[glinea] (-6.5,-2) -- (6.5,-2);
+  \draw[gnuovo] (O) circle (2.3);
+  \pic[gretto] {right angle=T--A--O};
+  \gp[right=2pt]{O} \gp[below left]{A}
+  \np{(0.35,-2.35)}{1} \np{($(O)+(30:2.65)$)}{2}
+\end{figcostr}
+\end{costruzione}
+
+\begin{dimostrazione}
+La retta è perpendicolare al raggio $OA$ nel suo estremo $A$, quindi è tangente (\cref{teo:tangente}).
+\end{dimostrazione}
+
+
+\subsection{Distanze e bisettrici}
+
+Con le perpendicolari possiamo misurare quanto un punto è lontano da una retta.
+
+\begin{definizione}[Distanza da una retta]
+\label{def:distanza}
+\leavevmode\par\affianca{La \emph{distanza} di un punto $P$ da una retta $r$ è la lunghezza di $PH$, il segmento
+perpendicolare a $r$ condotto da $P$.}{%
+\begin{tikzpicture}[glato=4.2]
+  \coordinate (P) at (1.6,1.6); \coordinate (H) at (1.6,0); \coordinate (T) at (3,0);
+  \draw[glinea] (0,0) -- (4,0) node[above left,font=\small] {$r$};
+  \draw[gnuovo] (P) -- (H);
+  \pic[gretto] {right angle=T--H--P};
+  \gp[above]{P} \gp[below]{H}
+\end{tikzpicture}}
+\end{definizione}
+
+\begin{teorema}[Criterio dei triangoli rettangoli]
+\label{teo:rettangoli}
+Due triangoli rettangoli con l'ipotenusa e un cateto congruenti sono congruenti.
+\end{teorema}
+
+\begin{dimostrazione}
+\affianca[0.6]{Siano $ABC$ e $DEF$ rettangoli in $B$ ed $E$, con $AC=DF$ e $AB=DE$. Spostiamo $DEF$ in modo che
+$DE$ coincida con $AB$ e che $F$ vada in un punto $G$ dalla parte opposta di $C$ rispetto alla retta $AB$
+(\cref{oss:spostare}). Gli angoli in $B$ sono retti, quindi $C$, $B$, $G$ sono allineati. Il triangolo $ACG$ è
+isoscele, quindi $\ang{C}=\ang{G}$ (\cref{teo:isoscele}). I triangoli $ABC$ e $ABG$ hanno gli angoli in $B$
+retti, $\ang{C}=\ang{G}$ e $AB$ in comune: per \crit{ALA} (\cref{oss:laa}) sono congruenti.}{%
+\begin{tikzpicture}[glato=4]
+  \coordinate (A) at (1.7,2.2); \coordinate (B) at (1.7,0); \coordinate (C) at (3.3,0); \coordinate (G) at (0.1,0);
+  \coordinate (T) at (1.7,1);
+  \draw[glinea] (A) -- (B) (C) -- (G);
+  \draw[glinea, gtratto] (A) -- (C);
+  \draw[gnuovo, gtratto] (A) -- (G);
+  \pic[gretto] {right angle=C--B--T};
+  \pic[gretto] {right angle=T--B--G};
+  \pic[gangolo, angle radius=5mm] {angle=A--C--B};
+  \pic[gangolo, angle radius=5mm] {angle=B--G--A};
+  \gp[above]{A} \gp[below]{B} \gp[right]{C} \gp[left]{G}
+\end{tikzpicture}}
+\end{dimostrazione}
+
+\begin{teorema}[Bisettrice e distanze]
+\label{teo:bisettrice}
+\leavevmode\par\affianca{Un punto interno a un angolo sta sulla bisettrice se e solo se è equidistante dai due
+lati: $PH=PK$ in figura.}{%
+\begin{tikzpicture}[glato=3.6]
+  \coordinate (A) at (0,0); \coordinate (P) at (25:2.4); \coordinate (H) at (2.175,0); \coordinate (K) at (50:2.175);
+  \draw[glinea] (A) -- (3.3,0) (A) -- (50:3.1);
+  \draw[gcostr] (A) -- (25:3.2);
+  \draw[gnuovo] (P) -- (H) (P) -- (K);
+  \pic[gretto] {right angle=A--H--P};
+  \pic[gretto] {right angle=P--K--A};
+  \gp[left]{A} \gp[right]{P} \gp[below]{H} \gp[above left]{K}
+\end{tikzpicture}}
+\end{teorema}
+
+\begin{dimostrazione}
+\affianca[0.6]{Siano $H$ e $K$ i piedi delle perpendicolari da $P$ ai due lati. I triangoli $APH$ e $APK$
+hanno $AP$ in comune, gli angoli in $A$ congruenti e gli angoli in $H$ e $K$ retti: per \crit{ALA}
+(\cref{oss:laa}) sono congruenti, quindi $PH=PK$. Viceversa, se $PH=PK$, i triangoli rettangoli $APH$ e $APK$
+hanno l'ipotenusa $AP$ in comune e $PH=PK$: per il \cref{teo:rettangoli} sono congruenti, quindi
+$\ang{HAP}=\ang{PAK}$.}{%
+\begin{tikzpicture}[glato=3.6]
+  \coordinate (A) at (0,0); \coordinate (P) at (25:2.4); \coordinate (H) at (2.175,0); \coordinate (K) at (50:2.175);
+  \fill[garea] (A) -- (H) -- (P) -- cycle;
+  \fill[gareab] (A) -- (P) -- (K) -- cycle;
+  \draw[glinea] (A) -- (3.3,0) (A) -- (50:3.1);
+  \draw[gcostr] (A) -- (25:3.2);
+  \draw[gnuovo] (P) -- (H) (P) -- (K);
+  \pic[gretto] {right angle=A--H--P};
+  \pic[gretto] {right angle=P--K--A};
+  \gp[left]{A} \gp[right]{P} \gp[below]{H} \gp[above left]{K}
+\end{tikzpicture}}
+\end{dimostrazione}
+
+\begin{proposizione}[Incentro]
+\label{prop:incentro}
+Le tre bisettrici di un triangolo passano per uno stesso punto $I$, equidistante dai tre lati. La
+circonferenza di centro $I$ e raggio questa distanza è tangente ai tre lati.
+\end{proposizione}
+
+\begin{dimostrazione}
+\affianca[0.55]{Sia $I$ il punto in cui si incontrano le bisettrici di $\ang{A}$ e di $\ang{C}$. $I$ sta
+sulla bisettrice di $\ang{A}$, quindi ha la stessa distanza da $AB$ e da $AC$; sta sulla bisettrice di
+$\ang{C}$, quindi ha la stessa distanza da $CA$ e da $CB$. Le tre distanze sono uguali, quindi $I$ sta anche
+sulla bisettrice di $\ang{B}$. Ogni lato è perpendicolare, nel piede della perpendicolare da $I$, a un raggio
+della circonferenza: per il \cref{teo:tangente} è tangente.}{%
+\begin{tikzpicture}[glato=7.8]
+  \coordinate (A) at (-3.2,-2); \coordinate (B) at (3.6,-2); \coordinate (C) at (-0.6,2.3);
+  \coordinate (I) at (-0.293,-0.361); \coordinate (H) at (-0.293,-2);
+  \draw[glinea] (A) -- (B) -- (C) -- cycle;
+  \draw[gcostr] (A) -- (I) (B) -- (I) (C) -- (I);
+  \draw[gnuovo] (I) circle (1.639);
+  \draw[gaiuto] (I) -- (H);
+  \pic[gretto] {right angle=B--H--I};
+  \gp[below left]{A} \gp[below right]{B} \gp[above]{C} \gp[below]{H}
+  \fill (I) circle (1.4pt) node[above right,font=\small] {$I$};
+\end{tikzpicture}}
+\end{dimostrazione}
+
+Il punto $I$ è l'\emph{incentro} del triangolo, e la circonferenza è \emph{inscritta} nel triangolo.
+\contochiuso{$\beta$2}
+
+\begin{teorema}[Diagonali del rombo]
+\label{teo:diag-rombo}
+Se un quadrilatero è un rombo, allora le diagonali si incontrano nel loro punto medio e sono
+perpendicolari.
+\figura{0.35}{3.8}{%
+  \draw[glinea] (0,1) -- (1.7,0) -- (3.4,1) -- (1.7,2) -- cycle;
+  \draw[gnuovo, gtratto] (1.7,1) -- (0,1);
+  \draw[gnuovo, gtratto] (1.7,1) -- (3.4,1);
+  \draw[gnuovo, gtratto2] (1.7,1) -- (1.7,0);
+  \draw[gnuovo, gtratto2] (1.7,1) -- (1.7,2);
+  \coordinate (S1) at (3.4,1); \coordinate (S0) at (1.7,1); \coordinate (S2) at (1.7,2);
+  \pic[gretto] {right angle=S1--S0--S2};
+  \fill (1.7,1) circle (1.6pt);
+}
+\end{teorema}
+
+\begin{dimostrazione}
+Il rombo è un parallelogramma (esercizio \ref{es:rombo-par}): per la \cref{prop:I34} le diagonali si
+incontrano nel loro punto medio $O$.
+
+\affianca[0.6]{Nel rombo $ABCD$ il punto $O$ è punto medio di $BD$, e $AB=AD$: per il \cref{teo:asse} $A$ sta
+sull'asse di $BD$, e così $O$. La retta $AO$, cioè la diagonale $AC$, è l'asse di $BD$, quindi è
+perpendicolare a $BD$.}{%
+\begin{tikzpicture}[glato=4]
+  \coordinate (A) at (0,1); \coordinate (B) at (1.7,0); \coordinate (C) at (3.4,1); \coordinate (D) at (1.7,2);
+  \coordinate (O) at (1.7,1);
+  \draw[glinea] (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw[gcostr] (B) -- (D);
+  \draw[gnuovo] (A) -- (C);
+  \pic[gretto] {right angle=C--O--D};
+  \gp[left]{A} \gp[below]{B} \gp[right]{C} \gp[above]{D} \gp[below left]{O}
+\end{tikzpicture}}
+\end{dimostrazione}
+
+\begin{livello}{$\beta$11}{Cerchio nel rombo}
+Inscrivi una circonferenza nel rombo $ABCD$.
+\end{livello}
+
+\begin{costruzione}
+\begin{enumerate}
+  \item Traccia la retta $AC$.
+  \item Traccia la retta $BD$. Chiama $O$ il punto in cui incontra $AC$.
+  \item Traccia la perpendicolare ad $AB$ passante per $O$. Chiama $E$ il punto in cui incontra $AB$.
+  \item Traccia la circonferenza di centro $O$ passante per $E$. Si noti che tocca tutti e quattro i lati.
+\end{enumerate}
+\begin{figcostr}{-2.7}{2.7}
+  \coordinate (A) at (-3.6,0); \coordinate (B) at (0,-2.2); \coordinate (C) at (3.6,0); \coordinate (D) at (0,2.2);
+  \coordinate (O) at (0,0); \coordinate (E) at (-0.979,-1.602);
+  \draw[gcostr] (-6.5,0) -- (6.5,0);
+  \draw[gcostr] (0,-3) -- (0,3);
+  \draw[gcostr] ($(O)!-1.5!(E)$) -- ($(O)!1.65!(E)$);
+  \draw[glinea] (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw[gnuovo] (O) circle (1.877);
+  \pic[gretto] {right angle=A--E--O};
+  \gp[above left]{A} \gp[below right]{B} \gp[above right]{C} \gp[above right]{D} \gp[below left]{E}
+  \fill (O) circle (1.4pt) node[above right,font=\small] {$O$};
+  \np{(5.3,0.3)}{1} \np{(-0.35,2.45)}{2} \np{($(O)!-1.3!(E)+(0.35,0)$)}{3} \np{($(O)+(25:2.2)$)}{4}
+\end{figcostr}
+\end{costruzione}
+
+\begin{dimostrazione}
+Ogni diagonale divide a metà gli angoli che unisce: i triangoli $ABC$ e $ADC$ hanno $AB=AD$, $CB=CD$ e $AC$ in
+comune, quindi sono congruenti (\cref{teo:lll}), e $\ang{BAC}=\ang{CAD}$, $\ang{BCA}=\ang{ACD}$; lo stesso vale per
+$BD$. Quindi $O$ sta sulle bisettrici dei quattro angoli, quindi ha la stessa distanza dai quattro lati
+(\cref{teo:bisettrice}), uguale a $OE$. Ogni lato è perpendicolare al raggio che va nel piede della
+perpendicolare da $O$, quindi è tangente alla circonferenza di centro $O$ passante per $E$
+(\cref{teo:tangente}).
+\end{dimostrazione}
+
+\subsection*{Esercizi}
+
+\begin{esercizio}[Le stelle di Euclidea]
+Risolvi i livelli Beta in Euclidea con il numero minimo di mosse indicato dal gioco.
+\end{esercizio}
+
+\begin{esercizio}[Circocentro]
+Traccia gli assi dei tre lati di un triangolo. Spiega perché si incontrano in un punto, e perché la
+circonferenza con centro in quel punto passa per i tre vertici.
+\end{esercizio}
+
+\begin{esercizio}[Mediana, altezza, bisettrice]
+Dimostra che, se un triangolo è isoscele, allora la mediana relativa alla base (il segmento che unisce il
+vertice al punto medio della base) è anche altezza e bisettrice.
+\end{esercizio}
+
+\begin{esercizio}[Angoli da costruire]
+Costruisci con riga e compasso angoli di $90^\circ$, $45^\circ$, $15^\circ$, $120^\circ$ e $75^\circ$.
+\end{esercizio}
+
+\begin{esercizio}[Il quadrato su un lato]
+Costruisci un quadrato che ha come lato il segmento $AB$, e spiega perché la figura è un quadrato.
+\end{esercizio}
+
+\begin{esercizio}[La perpendicolare è la più corta]
+Dimostra che la distanza di un punto $P$ da una retta $r$ è minore della lunghezza di qualsiasi altro
+segmento che unisce $P$ a un punto di $r$.
+\end{esercizio}
+
+% ============================================================
+\section{Circonferenza}
+\label{sec:euclide-circonferenza}
+% ============================================================
+
+\begin{proposizione}[III.3 -- Diametro e corda]
+\label{prop:III3}
+Un diametro passa per il punto medio di una corda se e solo se è perpendicolare alla corda.
+\end{proposizione}
+
+\begin{dimostrazione}
+\affianca[0.6]{Il centro $O$ ha la stessa distanza dagli estremi della corda, quindi sta sul suo asse
+(\cref{teo:asse}). L'asse è l'unica retta per $O$ perpendicolare alla corda, ed è l'unica retta per $O$ che
+passa per il punto medio.}{%
+\begin{tikzpicture}[glato=3.6]
+  \coordinate (O) at (1.6,1.6); \coordinate (P) at ($(O)+(200:1.5)$); \coordinate (Q) at ($(O)+(-20:1.5)$);
+  \coordinate (M) at ($(P)!0.5!(Q)$); \coordinate (T) at ($(O)+(90:1.5)$); \coordinate (S) at ($(O)+(270:1.5)$);
+  \draw[glinea] (O) circle (1.5);
+  \draw[gnuovo] (P) -- (Q);
+  \draw[gcostr] (T) -- (S);
+  \draw[gaiuto] (O) -- (P) (O) -- (Q);
+  \pic[gretto] {right angle=Q--M--O};
+  \gp[above right]{O} \gp[left]{P} \gp[right]{Q} \gp[below left]{M}
+\end{tikzpicture}}
+\end{dimostrazione}
+
+\begin{teorema}[III.18 -- Tangente e raggio, viceversa]
+\label{teo:tangente-inv}
+Se una retta è tangente alla circonferenza in un punto $A$, allora è perpendicolare al raggio $OA$.
+\end{teorema}
+
+\begin{dimostrazione}
+\affianca[0.6]{Se $r$ non fosse perpendicolare a $OA$, sia $H$ il piede della perpendicolare da $O$ a
+$r$. Nel triangolo $OHA$ l'angolo retto è in $H$, quindi $OH<OA$: $H$ è interno alla circonferenza. Una retta
+che passa per un punto interno incontra la circonferenza in due punti, quindi $r$ non è tangente.}{%
+\begin{tikzpicture}[glato=4.2]
+  \coordinate (O) at (2,1.4); \coordinate (A) at ($(O)+(240:1.4)$);
+  \coordinate (H) at ($(A)!(O)!($(A)+(17:1)$)$);
+  \draw[glinea] (O) circle (1.4);
+  \draw[gnuovo] ($(A)+(17:-0.6)$) -- ($(A)+(17:3.4)$) node[above left,font=\small] {$r$};
+  \draw[glinea] (O) -- (A);
+  \draw[gaiuto] (O) -- (H);
+  \pic[gretto] {right angle=O--H--A};
+  \gp[above]{O} \gp[below left]{A} \gp[below right]{H}
+\end{tikzpicture}}
+\end{dimostrazione}
+
+\begin{proposizione}[III.17 -- Tangente da un punto esterno]
+\label{prop:III17}
+Da un punto esterno a una circonferenza si può tracciare una tangente.
+\end{proposizione}
+
+\begin{costruzione}
+Siano $E$ il centro e $A$ il punto esterno.
+\begin{enumerate}
+  \item Traccia la retta $EA$. Chiama $D$ il punto in cui incontra la circonferenza data, fra $E$ e $A$.
+  \item Traccia la circonferenza di centro $E$ passante per $A$.
+  \item Traccia la perpendicolare a $EA$ passante per $D$. Chiama $F$ uno dei punti in cui incontra la
+  circonferenza grande.
+  \item Traccia la retta $EF$. Chiama $B$ il punto in cui incontra la circonferenza data.
+  \item Traccia la retta $AB$. Si noti che tocca la circonferenza data solo in $B$.
+\end{enumerate}
+\begin{figcostr}{-2.8}{2.8}
+  \coordinate (E) at (-1,-1); \coordinate (A) at (2.4,-1); \coordinate (D) at (0.2,-1);
+  \coordinate (F) at (0.2,2.181); \coordinate (B) at (-0.5765,0.1228);
+  \draw[gcostr] (-6.5,-1) -- (6.5,-1);
+  \draw[gcostr] (E) circle (3.4);
+  \draw[gcostr] (0.2,-3) -- (0.2,3);
+  \draw[gcostr] ($(E)!-0.6!(F)$) -- ($(E)!1.25!(F)$);
+  \draw[glinea] (E) circle (1.2);
+  \draw[gnuovo] ($(A)!-0.45!(B)$) -- ($(A)!1.8!(B)$);
+  \pic[gretto] {right angle=A--D--F};
+  \pic[gretto] {right angle=E--B--A};
+  \gp[below left]{E} \gp[below right]{A} \gp[below right]{D} \gp[right=2pt]{F} \gp[above left]{B}
+  \np{(-5.3,-0.7)}{1} \np{($(E)+(200:3.75)$)}{2} \np{(0.55,-2.4)}{3} \np{($(E)!-0.45!(F)+(0.38,0)$)}{4}
+  \np{($(A)!-0.35!(B)+(0.1,0.38)$)}{5}
+\end{figcostr}
+\end{costruzione}
+
+\begin{dimostrazione}
+I triangoli $EAB$ ed $EFD$ hanno $EA=EF$, $EB=ED$ e l'angolo in $E$ in comune: per \crit{LAL} sono
+congruenti, quindi $\ang{EBA}=\ang{EDF}=90^\circ$. Per il \cref{teo:tangente} $AB$ è tangente.
+\end{dimostrazione}
+
+\begin{definizione}[Angolo alla circonferenza]
+\leavevmode\par\affianca{Un \emph{angolo alla circonferenza} ha il vertice sulla circonferenza e i lati che
+la tagliano in altri due punti, come $\ang{BAC}$.}{%
+\begin{tikzpicture}[glato=3.8]
+  \coordinate (E) at (1.7,1.6);
+  \coordinate (A) at ($(E)+(110:1.5)$); \coordinate (B) at ($(E)+(215:1.5)$); \coordinate (C) at ($(E)+(325:1.5)$);
+  \draw[glinea] (E) circle (1.5);
+  \draw[gnuovo] (B) -- (A) -- (C);
+  \pic[gangolo, angle radius=5mm] {angle=B--A--C};
+  \gp[above]{A} \gp[left]{B} \gp[right]{C}
+\end{tikzpicture}}
+\end{definizione}
+
+\begin{definizione}[Angolo al centro]
+\leavevmode\par\affianca{L'\emph{angolo al centro} corrispondente a $\ang{BAC}$ è $\ang{BEC}$, con il
+vertice nel centro $E$.}{%
+\begin{tikzpicture}[glato=3.8]
+  \coordinate (E) at (1.7,1.6);
+  \coordinate (A) at ($(E)+(110:1.5)$); \coordinate (B) at ($(E)+(215:1.5)$); \coordinate (C) at ($(E)+(325:1.5)$);
+  \draw[glinea] (E) circle (1.5);
+  \draw[gcostr] (B) -- (A) -- (C);
+  \draw[gnuovo] (B) -- (E) -- (C);
+  \archi[gangolob]{2}{3.5mm}{B--E--C}
+  \gp[above]{A} \gp[left]{B} \gp[right]{C}
+  \node[above,font=\small] at (E) {$E$};
+\end{tikzpicture}}
+\end{definizione}
+
+\begin{proposizione}[III.20 -- Angolo al centro]
+\label{prop:III20}
+Se $A$ ed $E$ stanno dalla stessa parte della retta $BC$, allora l'angolo al centro è il doppio dell'angolo alla
+circonferenza: $\ang{BEC}=2\,\ang{BAC}$.
+\end{proposizione}
+
+\begin{dimostrazione}
+\affianca[0.6]{Supponiamo che $E$ sia interno all'angolo $\ang{BAC}$, e sia $F$ il secondo punto in cui la
+retta $AE$ incontra la circonferenza. Il triangolo $EAB$ è isoscele, quindi $\ang{EBA}=\ang{EAB}$, e l'angolo
+esterno $\ang{BEF}$ è la loro somma (\cref{teo:somma}): $\ang{BEF}=2\,\ang{EAB}$. Allo stesso modo
+$\ang{FEC}=2\,\ang{EAC}$. Sommando, $\ang{BEC}=2\,\ang{BAC}$. Se $E$ è esterno all'angolo, gli angoli si
+sottraggono invece di sommarsi.}{%
+\begin{tikzpicture}[glato=3.8]
+  \coordinate (E) at (1.7,1.7);
+  \coordinate (A) at ($(E)+(100:1.6)$); \coordinate (B) at ($(E)+(220:1.6)$); \coordinate (C) at ($(E)+(320:1.6)$);
+  \coordinate (F) at ($(E)+(280:1.6)$);
+  \draw[glinea] (E) circle (1.6);
+  \draw[glinea] (B) -- (A) -- (C);
+  \draw[gnuovo, dashed] (A) -- (F);
+  \draw[glinea, gtratto] (E) -- (A);
+  \draw[glinea, gtratto] (E) -- (B);
+  \draw[glinea, gtratto] (E) -- (C);
+  \archi{1}{7mm}{B--A--E} \archi{1}{4mm}{E--B--A}
+  \archi[gangolob]{2}{7mm}{E--A--C} \archi[gangolob]{2}{4mm}{A--C--E}
+  \gp[above]{A} \gp[left]{B} \gp[right]{C} \gp[below]{F}
+  \fill (E) circle (1.4pt) node[right=2pt,font=\small] {$E$};
+\end{tikzpicture}}
+\end{dimostrazione}
+
+\begin{corollario}[Teorema di Talete]
+\label{cor:talete}
+Un angolo alla circonferenza che insiste su un diametro è retto: se $BC$ è un diametro,
+$\ang{BAC}=90^\circ$.
+\end{corollario}
+
+\begin{dimostrazione}
+\affianca[0.6]{Sia $E$ il centro. I triangoli $EAB$ ed $EAC$ sono isosceli, quindi $\ang{B}=\ang{EAB}$ e
+$\ang{C}=\ang{EAC}$. La somma degli angoli di $ABC$ è il doppio di $\ang{BAC}$, ed è $180^\circ$: quindi
+$\ang{BAC}=90^\circ$.}{%
+\begin{tikzpicture}[glato=3.8]
+  \coordinate (E) at (1.7,0); \coordinate (B) at (0.1,0); \coordinate (C) at (3.3,0); \coordinate (A) at ($(E)+(60:1.6)$);
+  \draw[glinea] (E) circle (1.6);
+  \draw[glinea] (B) -- (A) -- (C);
+  \draw[glinea, gtratto] (B) -- (E);
+  \draw[glinea, gtratto] (E) -- (C);
+  \draw[gnuovo, gtratto] (E) -- (A);
+  \pic[gangolo] {angle=C--B--A};
+  \pic[gangolo] {angle=B--A--E};
+  \archi[gangolob]{2}{4.5mm}{A--C--B}
+  \archi[gangolob]{2}{6mm}{E--A--C}
+  \gp[left]{B} \gp[right]{C} \gp[above]{A}
+  \fill (E) circle (1.4pt) node[below,font=\small] {$E$};
+\end{tikzpicture}}
+\end{dimostrazione}
+
+\subsection*{Esercizi}
+
+\begin{esercizio}[L'angolo di $30^\circ$ in due mosse]
+\label{es:trenta}
+Euclidea risolve $\beta$3 così: preso un punto $B$, dalla parte giusta della retta, la circonferenza di centro
+$B$ passante per $A$ incontra la semiretta in $C$; la circonferenza di centro $C$ passante per $B$ incontra la
+prima in $D$. La retta $AD$ forma con la semiretta un angolo di $30^\circ$. Perché? \emph{Suggerimento}:
+quanto misura l'angolo al centro $\ang{CBD}$?
+\end{esercizio}
+
+\begin{esercizio}[Tangenti congruenti]
+Dimostra che i due segmenti di tangente condotti da un punto esterno a una circonferenza sono congruenti.
+\end{esercizio}
+
+\begin{esercizio}[La tangente con Talete]
+La circonferenza che ha per diametro $EA$, dove $E$ è il centro della circonferenza data e $A$ un punto esterno,
+la incontra in $B$ e $B'$. Dimostra che $AB$ e $AB'$ sono tangenti.
+\end{esercizio}
+
+\begin{esercizio}[III.14]
+Dimostra che due corde di una circonferenza sono congruenti se e solo se hanno la stessa distanza dal centro.
+\end{esercizio}
+
+\begin{esercizio}[Quadrilatero inscritto]
+Un quadrilatero ha i vertici su una circonferenza e il centro al suo interno. Dimostra che gli angoli opposti
+hanno somma $180^\circ$.
+\end{esercizio}
+
+% ============================================================
+\section{Aree e teorema di Pitagora}
+\label{sec:euclide-pitagora}
+% ============================================================
+
+Euclide non misura le aree con numeri: confronta le figure, tagliandole e ricomponendole.
+
+\begin{definizione}[Equivalenza per scomposizione]
+\label{def:figure-equivalenti}
+Per Euclide due poligoni sono equivalenti (\cref{def:equivalenza}) se si possono tagliare in pezzi a due a due
+congruenti, come in figura.
+\figura{0.75}{9}{%
+  \fill[garea] (0,0) -- (1,0) -- (1,2) -- cycle;
+  \draw[glinea] (0,0) rectangle (3.4,2);
+  \draw[gnuovo] (0,0) -- (1,2);
+  \node at (4.3,1) {$\equivalente$};
+  \begin{scope}[xshift=5.2*\gunita]
+    \fill[garea] (3.4,0) -- (4.4,0) -- (4.4,2) -- cycle;
+    \draw[glinea] (1,0) -- (4.4,0) -- (4.4,2) -- (1,2) -- cycle;
+    \draw[gnuovo] (3.4,0) -- (4.4,2);
+    \draw[gaiuto] (0,0) -- (1,2) (0,0) -- (1,0);
+  \end{scope}
+}
+\end{definizione}
+
+\begin{proposizione}[I.35 -- Parallelogrammi fra le stesse parallele]
+\label{prop:I35}
+Due parallelogrammi con la stessa base e i lati opposti sulla stessa parallela alla base sono equivalenti.
+\end{proposizione}
+
+\begin{dimostrazione}
+Siano $ABCD$ ed $EBCF$ i parallelogrammi. I triangoli $ABE$ e $DCF$ sono congruenti: $AB=DC$, $AE=DF$ (entrambi
+somma di un lato lungo come $BC$ e di $DE$) e gli angoli in $A$ e in $D$ sono corrispondenti. Togliendo a
+entrambi il triangolo $DGE$ e aggiungendo il triangolo $GBC$ si ottengono i due parallelogrammi.
+\figura{0.85}{6.6}{%
+  \coordinate (B) at (0,0); \coordinate (C) at (2,0);
+  \coordinate (A) at (0.5,1.4); \coordinate (D) at (2.5,1.4);
+  \coordinate (E) at (3.2,1.4); \coordinate (F) at (5.2,1.4);
+  \coordinate (G) at (2.370,1.037);
+  \fill[garea] (A) -- (B) -- (G) -- (D) -- cycle;
+  \fill[gareab] (G) -- (C) -- (F) -- (E) -- cycle;
+  \draw[gcostr] (-0.6,1.4) -- (5.8,1.4) (-0.6,0) -- (5.8,0);
+  \draw[glinea] (A) -- (B) -- (C) -- (D) (B) -- (E) (C) -- (F) -- (E);
+  \gp[above]{A} \gp[below]{B} \gp[below]{C} \gp[above]{D} \gp[above]{E} \gp[above]{F}
+  \fill (G) circle (1.4pt) node[right,font=\small] {$G$};
+}
+\end{dimostrazione}
+
+\begin{proposizione}[I.37, I.41 -- Triangoli fra le stesse parallele]
+\label{prop:I37}
+Due triangoli con la stessa base e il terzo vertice sulla stessa parallela alla base sono equivalenti. Un
+parallelogramma con la stessa base e il lato opposto su quella parallela è il doppio di ciascuno.
+\end{proposizione}
+
+\begin{dimostrazione}
+Ogni triangolo è metà di un parallelogramma con la stessa base, tagliato dalla diagonale
+(\cref{prop:I34}). I parallelogrammi sono equivalenti (\cref{prop:I35}), quindi lo sono le loro metà.
+\figura{0.85}{6.9}{%
+  \coordinate (B) at (0,0); \coordinate (C) at (2,0);
+  \coordinate (A) at (1.2,1.3); \coordinate (D) at (3.3,1.3);
+  \coordinate (E) at (-0.8,1.3); \coordinate (F) at (5.3,1.3);
+  \fill[garea] (A) -- (B) -- (C) -- cycle;
+  \fill[gareab] (D) -- (B) -- (C) -- cycle;
+  \draw[gcostr] (-1.0,1.3) -- (5.6,1.3) (-1.0,0) -- (5.6,0);
+  \draw[glinea] (A) -- (B) -- (C) -- cycle (D) -- (B) (D) -- (C);
+  \draw[gnuovo] (B) -- (E) (C) -- (F);
+  \gp[above]{A} \gp[below]{B} \gp[below]{C} \gp[above]{D} \gp[above]{E} \gp[above]{F}
+}
+\end{dimostrazione}
+
+\begin{teorema}[I.47 -- Teorema di Pitagora]
+\label{teo:pitagora}
+Se un triangolo è rettangolo, allora il quadrato costruito sull'ipotenusa è equivalente alla somma dei
+quadrati costruiti sui cateti.
+\end{teorema}
+
+\begin{costruzione}
+Sia $ABC$ rettangolo in $A$.
+\begin{enumerate}
+  \item Costruisci i quadrati $BDEC$, $ABFG$ e $ACKH$ sui tre lati, all'esterno del triangolo (esercizio
+  \emph{Il quadrato su un lato}).
+  \item Traccia la parallela a $BD$ passante per $A$. Chiama $M$ e $L$ i punti in cui incontra $BC$ e $DE$.
+  \item Traccia i segmenti $AD$ e $FC$.
+\end{enumerate}
+\begin{figcostr}{-4.15}{4.15}
+\begin{scope}[shift={(-1.8,-0.22)}, scale=0.9]
+  \coordinate (B) at (0,0); \coordinate (C) at (4,0); \coordinate (A) at (1.44,1.92);
+  \coordinate (D) at (0,-4); \coordinate (E) at (4,-4);
+  \coordinate (F) at (-1.92,1.44); \coordinate (G) at (-0.48,3.36);
+  \coordinate (H) at (3.36,4.48); \coordinate (K) at (5.92,2.56);
+  \coordinate (L) at (1.44,-4); \coordinate (M) at (1.44,0);
+  \fill[garea] (B) -- (D) -- (L) -- (M) -- cycle;
+  \fill[garea] (A) -- (B) -- (F) -- (G) -- cycle;
+  \fill[gareab] (M) -- (L) -- (E) -- (C) -- cycle;
+  \fill[gareab] (A) -- (C) -- (K) -- (H) -- cycle;
+  \draw[gcostr] (1.44,-5) -- (1.44,5.2);
+  \draw[gcostr] (B) -- (D) -- (E) -- (C);
+  \draw[gcostr] (A) -- (G) -- (F) -- (B);
+  \draw[gcostr] (A) -- (H) -- (K) -- (C);
+  \draw[glinea] (A) -- (B) -- (C) -- cycle;
+  \draw[gnuovo] (A) -- (D) (F) -- (C);
+  \pic[gretto] {right angle=B--A--C};
+  \gp[above]{A} \gp[below left]{B} \gp[below right]{C} \gp[below left]{D} \gp[below right]{E}
+  \gp[left]{F} \gp[above left]{G} \gp[above]{H} \gp[right]{K} \gp[below right]{L}
+  \fill (M) circle (1.4pt) node[below right,font=\small] {$M$};
+  \np{(3.3,-3.4)}{1} \np{(-1.45,2.5)}{1} \np{(5.3,3.6)}{1}
+  \np{(1.8,4.6)}{2}
+  \np{($(A)!0.3!(D)+(-0.35,0)$)}{3} \np{($(F)!0.25!(C)+(0,0.35)$)}{3}
+\end{scope}
+\end{figcostr}
+\end{costruzione}
+
+\begin{dimostrazione}
+$G$, $A$, $C$ sono allineati, perché $\ang{BAG}+\ang{BAC}=90^\circ+90^\circ$. I triangoli $ABD$ e $FBC$ hanno
+$AB=FB$, $BD=BC$ e $\ang{ABD}=\ang{FBC}=90^\circ+\ang{ABC}$: sono congruenti. Il rettangolo $BDLM$ ha la base $BD$
+e il lato $ML$ sulla parallela $AL$, quindi è il doppio del triangolo $ABD$ (\cref{prop:I37}). Il quadrato
+$ABFG$ ha la base $FB$ e il lato opposto sulla retta $GC$, quindi è il doppio del triangolo $FBC$. Perciò
+$BDLM\equivalente ABFG$. Allo stesso modo, con $AE$ e $BK$, $MLEC\equivalente ACKH$. Sommando, il quadrato
+$BDEC$ è equivalente alla somma degli altri due.
+\end{dimostrazione}
+
+\begin{proposizione}[I.48 -- Inversa del teorema di Pitagora]
+\label{prop:I48}
+Se il quadrato su un lato di un triangolo è equivalente alla somma dei quadrati sugli altri due, allora
+l'angolo opposto a quel lato è retto.
+\end{proposizione}
+
+\begin{dimostrazione}
+\affianca[0.6]{Sia $ABC$ il triangolo, con il quadrato su $BC$ equivalente alla somma dei quadrati su $AB$ e
+$AC$. Tracciamo in $A$ la perpendicolare ad $AC$, dalla parte opposta a $B$, e prendiamo $D$ con $AD=AB$. Per
+il teorema di Pitagora il quadrato su $DC$ è equivalente alla somma dei quadrati su $AB$ e $AC$, cioè al
+quadrato su $BC$; quadrati equivalenti hanno lati congruenti, quindi $DC=BC$. Per \crit{LLL} $DAC\cong BAC$, e
+$\ang{BAC}=\ang{DAC}=90^\circ$.}{%
+\begin{tikzpicture}[glato=4.6]
+  \coordinate (A) at (0,0); \coordinate (C) at (2.8,0); \coordinate (B) at (0.35,1.86); \coordinate (D) at (0,-1.893);
+  \draw[glinea] (A) -- (C);
+  \draw[glinea, gtratto] (A) -- (B);
+  \draw[glinea, gtratto2] (B) -- (C);
+  \draw[gnuovo, gtratto] (A) -- (D);
+  \draw[gnuovo, gtratto2] (D) -- (C);
+  \pic[gretto] {right angle=C--A--D};
+  \gp[left]{A} \gp[right]{C} \gp[above]{B} \gp[below]{D}
+\end{tikzpicture}}
+\end{dimostrazione}
+
+\begin{osservazione}
+Misurando i lati con un'unità fissata, il teorema diventa $a^2=b^2+c^2$, dove $a$ è l'ipotenusa e $b$, $c$ i
+cateti. Con i due cateti lunghi $1$ si ottiene $a^2=2$: è il problema che ci ha portati ai numeri reali
+(\cref{cap:reali}).
+\end{osservazione}
+
+\subsection*{Esercizi}
+
+\begin{esercizio}[La mediana]
+Dimostra che la mediana di un triangolo lo divide in due triangoli equivalenti.
+\end{esercizio}
+
+\begin{esercizio}[Il vertice che scivola]
+In GeoGebra disegna una retta $r$ e una sua parallela $s$, e un triangolo con la base su $r$ e il vertice su
+$s$. Misura l'area con lo strumento \strumento{Area} e trascina il vertice lungo $s$. Che cosa osservi?
+Quale proposizione lo spiega?
+\end{esercizio}
+
+\begin{esercizio}[Il quadrato doppio]
+Dimostra che il quadrato costruito sulla diagonale di un quadrato è equivalente al doppio del quadrato dato.
+\end{esercizio}
+
+\begin{esercizio}[La corda con i nodi]
+Gli agrimensori egizi tracciavano angoli retti con una corda divisa da nodi in $12$ tratti uguali, tesa a
+formare un triangolo di lati $3$, $4$ e $5$ tratti. Perché funziona?
+\end{esercizio}
+
+% ============================================================
+\section{Conclusione}
+% ============================================================
+
+Siamo partiti da quattro mosse, segnare punti, tracciare rette e circonferenze, intersecarle, e da queste
+abbiamo costruito asse, punto medio, bisettrice, perpendicolari e tangenti. Ogni volta che una costruzione
+chiedeva un perché ci siamo fermati a dimostrarlo, a partire da un solo criterio accettato, \crit{LAL}, e dai
+postulati. È il metodo degli \emph{Elementi}: poche regole accettate, e da queste tutto il resto.
+
+Non abbiamo mai misurato lunghezze con i numeri. Fissando sul piano due rette perpendicolari e un'unità di
+misura, ogni punto diventa una coppia di numeri reali e ogni figura un'equazione: è la \emph{geometria
+analitica}, dove il teorema di Pitagora diventa la formula della distanza fra due punti.

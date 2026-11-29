@@ -1,0 +1,1806 @@
+\Egg{$=\bigl(2^{\sqrt3}\bigr)^{\sqrt3}$}
+\chapter{Numeri reali}
+\label{cap:reali}
+
+Ci sono grandezze che si disegnano e si calcolano con precisione arbitraria, ma che nessun razionale riesce a rappresentare. In questo capitolo estendiamo $\mathbb{Q}$ a un insieme che le contiene: i \emph{numeri reali}.
+
+% ============================================================
+\section{Grandezze senza nome}
+\label{sec:reali-grandezze}
+% ============================================================
+
+\subsection*{La diagonale e i fogli}
+
+Riportiamo con il compasso la diagonale del quadrato di lato $1$ sulla retta dei numeri. La punta si ferma in un punto preciso, ma per il \cref{teo:razionali-radice-due} quel punto \textbf{non corrisponde a nessun razionale}.
+
+\begin{center}
+\begin{tikzpicture}[x=2.2cm,y=2.2cm]
+\fill[lapislazuli!8] (0,0) rectangle (1,1);
+\draw[lapislazuli,line width=.8pt] (0,0) rectangle (1,1);
+\draw[lapislazuli,line width=1.2pt] (0,0) -- (1,1) node[midway,above left,font=\small] {$d$};
+\draw[orangecrayola,dashed,line width=.8pt] (1,1) arc[start angle=45,end angle=0,radius={sqrt(2)}];
+\draw[->,black!60] (-0.25,0) -- (2.25,0);
+\foreach \x in {0,1,2} \draw[black!60] (\x,0.04) -- (\x,-0.04) node[below,font=\small] {$\x$};
+\fill[orangecrayola] ({sqrt(2)},0) circle (1.6pt);
+\node[above right,font=\small,orangecrayola] at ({sqrt(2)},0) {$d$};
+\end{tikzpicture}
+\end{center}
+
+La stessa lunghezza si trova nei fogli che usiamo ogni giorno. Piegando a metà un foglio A3 si ottengono due A4, piegando un A4 due A5, e così via: i fogli piccoli hanno \textbf{la stessa forma} di quelli grandi.
+
+\begin{center}
+\begin{tikzpicture}
+\pgfmathsetmacro{\h}{2.6}
+\pgfmathsetmacro{\W}{sqrt(2)*\h}
+\fill[lapislazuli!6] (0,0) rectangle (\W,\h);
+\draw[lapislazuli,line width=.8pt] (\W/2,0) -- (\W/2,\h);
+\draw[lapislazuli,line width=.8pt] (\W/2,\h/2) -- (\W,\h/2);
+\draw[lapislazuli,line width=.8pt] (3*\W/4,0) -- (3*\W/4,\h/2);
+\draw[lapislazuli,line width=.8pt] (3*\W/4,\h/4) -- (\W,\h/4);
+\draw[lapislazuli,line width=1.1pt] (0,0) rectangle (\W,\h);
+\node[font=\small,lapislazuli] at (\W/4,\h/2) {A3};
+\node[font=\small,lapislazuli] at (3*\W/4,3*\h/4) {A4};
+\node[font=\small,lapislazuli] at (5*\W/8,\h/4) {A5};
+\node[font=\scriptsize,lapislazuli] at (7*\W/8,3*\h/8) {A6};
+\node[font=\scriptsize,lapislazuli] at (7*\W/8,\h/8) {A6};
+\end{tikzpicture}
+\end{center}
+
+Se il lato corto è $1$ e il lato lungo è $x$, piegando a metà si ottiene un foglio di lati $\frac x2$ e $1$. Perché la forma sia la stessa deve essere $x:1=1:\frac x2$, cioè $x^2=2$: il lato lungo è la diagonale del quadrato.
+
+\subsection*{La sezione aurea}
+ 
+Costruiamo un rettangolo con dei quadrati. Partiamo da due quadrati di lato $1$, affiancati; poi, ogni volta, appoggiamo sul lato lungo un nuovo quadrato. I lati dei quadrati sono i \emph{numeri di Fibonacci}
+\[
+1,\quad1,\quad2,\quad3,\quad5,\quad8,\quad13,\quad21,\quad\ldots
+\]
+e ognuno è la somma dei due precedenti.
+ 
+\begin{center}
+\begin{tikzpicture}[x=0.42cm,y=0.42cm]
+\fill[orangecrayola!7] (-3,-5) rectangle (10,3);
+\foreach \a/\b/\c/\d/\l in {0/0/1/1/1, 1/0/2/1/1, 0/1/2/3/2, -3/0/0/3/3, -3/-5/2/0/5, 2/-5/10/3/8}{
+  \draw[lapislazuli,line width=.8pt] (\a,\b) rectangle (\c,\d);
+  \node[font=\scriptsize,lapislazuli] at ({(\a+\c)/2},{(\b+\d)/2}) {$\l$};
+}
+\draw[orangecrayola,line width=1.1pt] (-3,-5) rectangle (10,3);
+\end{tikzpicture}
+\end{center}
+ 
+Ogni rettangolo ha per lati due numeri di Fibonacci consecutivi, e togliendo il quadrato più grande si torna al rettangolo precedente. Nel grafico, per ogni rettangolo, il punto riporta il rapporto fra lato lungo e lato corto.
+ 
+\begin{center}
+\begin{tikzpicture}[x=1.0cm,y=0.7cm]
+\foreach \h/\l in {2.25/1, 1.75/0{,}1, 1.25/0{,}01, 0.75/0{,}001, 0.25/0{,}0001}{
+  \draw[black!12] (0.4,\h) -- (9.6,\h);
+  \draw[black!12] (0.4,-\h) -- (9.6,-\h);
+  \node[left,font=\scriptsize,black!70] at (0.4,\h) {$\varphi+\l$};
+  \node[left,font=\scriptsize,black!70] at (0.4,-\h) {$\varphi-\l$};
+}
+\draw[orangecrayola,dashed,line width=.8pt] (0.4,0) -- (9.6,0) node[right,font=\small] {$\varphi$};
+\draw[black!60] (0.4,-2.65) -- (9.6,-2.65);
+\draw[lapislazuli,line width=.8pt] (1,2.041) -- (2,-1.786) -- (3,1.593) -- (4,-1.378) -- (5,1.171) -- (6,-0.962) -- (7,0.753) -- (8,-0.544) -- (9,0.335);
+\foreach \x/\y/\f in {1/2.041/\frac{2}{1}, 2/-1.786/\frac{3}{2}, 3/1.593/\frac{5}{3}, 4/-1.378/\frac{8}{5}, 5/1.171/\frac{13}{8}, 6/-0.962/\frac{21}{13}, 7/0.753/\frac{34}{21}, 8/-0.544/\frac{55}{34}, 9/0.335/\frac{89}{55}}{
+  \fill[lapislazuli] (\x,\y) circle (1.8pt);
+  \node[below,font=\small] at (\x,-2.65) {$\f$};
+}
+\end{tikzpicture}
+\end{center}
+ 
+I rapporti si avvicinano a un valore preciso,
+\[
+\varphi=1{,}6180339\ldots,
+\]
+una volta da sopra e una volta da sotto. Sull'asse verticale la linea tratteggiata è all'altezza di $\varphi$, e ogni tacca, sopra e sotto, è dieci volte più vicina a $\varphi$ della precedente: così si vede di quanto ogni rapporto si discosta da $\varphi$, anche quando lo scarto è piccolissimo.
+ 
+È il rapporto del rettangolo che, togliendo il quadrato, resta \textbf{esattamente} della stessa forma: il \emph{rettangolo aureo}. Se il lato corto è $1$ e il lato lungo è $\varphi$, togliendo il quadrato restano i lati $1$ e $\varphi-1$, e deve essere
+\[
+\varphi:1=1:(\varphi-1),
+\qquad\text{cioè}\qquad
+\varphi^2=\varphi+1.
+\]
+Il numero $\varphi$ si chiama \emph{sezione aurea}, e non è razionale. Se il rettangolo aureo avesse lati interi, togliendo il quadrato si otterrebbe un rettangolo aureo con lati interi più piccoli, e poi un altro ancora, all'infinito: ma i naturali non possono diminuire per sempre.
+
+\subsection*{Pi greco}
+
+Il rapporto fra la lunghezza di una circonferenza e il suo diametro è lo stesso per tutte le circonferenze, e si indica con $\pi$. Una ruota di diametro $1$ che fa un giro completo sulla retta si ferma in $\pi$.
+
+\begin{center}
+\begin{tikzpicture}[x=2cm,y=2cm]
+\draw[->,black!60] (-0.6,0) -- (3.6,0);
+\foreach \x in {0,1,2,3} \draw[black!60] (\x,0.03) -- (\x,-0.03) node[below,font=\small] {$\x$};
+\draw[lapislazuli,line width=.9pt] (0,0.5) circle (0.5);
+\draw[lapislazuli,dashed,line width=.7pt] (pi,0.5) circle (0.5);
+\draw[lapislazuli,line width=.6pt] (0,0) -- (0,1);
+\fill[orangecrayola] (0,0) circle (1.5pt);
+\fill[orangecrayola] (pi,0) circle (1.5pt);
+\node[below,font=\small,orangecrayola] at (pi,-0.12) {$\pi$};
+\draw[->,orangecrayola,line width=.8pt] (0.2,1.12) to[bend left=12] node[above,font=\small] {un giro} (pi-0.2,1.12);
+\end{tikzpicture}
+\end{center}
+
+Già Archimede, nel III secolo a.C., stimò $\pi$ stringendo la circonferenza fra due poligoni regolari, uno inscritto e uno circoscritto. Che $\pi$ non sia razionale lo dimostrò Lambert, nel 1761.
+
+\subsection*{Due obiettivi}
+
+Anche questa volta \textbf{estendiamo l'insieme dei numeri}. Le tre grandezze, però, non mancano allo stesso modo: la diagonale e la sezione aurea risolvono un'equazione, $x^2=2$ e $x^2=x+1$; per $\pi$ un'equazione così non c'è.
+
+\begin{definizione}[Numero algebrico, numero trascendente]
+\label{def:reali-algebrico}
+Un numero è \emph{algebrico} se è soluzione di un'equazione della forma
+\[
+a_n x^n+a_{n-1}x^{n-1}+\cdots+a_1x+a_0=0,
+\]
+con $a_0,a_1,\ldots,a_n$ razionali e $a_n\neq0$. Un numero che non è algebrico si dice \emph{trascendente}.
+\end{definizione}
+
+Ogni razionale $q$ è algebrico, perché risolve $x-q=0$. La diagonale del quadrato e la sezione aurea sono algebriche ma non razionali; $\pi$ è trascendente (Lindemann, 1882).
+
+\medskip
+\textbf{Primo obiettivo: i numeri algebrici.} Il nuovo insieme deve contenere tutti i numeri algebrici. In particolare la radice quadrata deve diventare un'operazione: per ogni $x\ge0$ deve esistere un unico $y\ge0$ tale che $y^2=x$, che indichiamo con $\sqrt x$.
+
+\medskip
+\textbf{Secondo obiettivo: i numeri trascendenti.} Il nuovo insieme deve contenere anche tutti i numeri trascendenti. Per questi non c'è un'equazione da risolvere: vogliamo che ogni punto della retta corrisponda a un numero, cioè che la retta dei numeri non abbia buchi.
+
+\subsection*{Il gioco dello zero}
+
+Il \emph{gioco dello zero} funziona così: si parte da un numero e lo si deve portare a $0$. A ogni mossa si sceglie un naturale $n\ge1$ e si applica al risultato della mossa precedente una di queste operazioni:
+\[
++\,n,
+\qquad
+-\,n,
+\qquad
+\cdot\,n,
+\qquad
+\text{elevare alla }n.
+\]
+Il numero di partenza compare solo all'inizio: non si può, per esempio, sottrarlo a sé stesso.
+
+Nelle soluzioni ogni riga è una mossa. A sinistra, in \textcolor{orangecrayola}{arancione}, c'è il risultato: la mossa si applica al risultato della riga precedente, e ne produce uno nuovo. A destra, in \textcolor{lapislazuli}{blu}, c'è l'espressione completa, che si allunga a ogni mossa. Quando il risultato è $0$, nell'espressione si sostituisce il numero di partenza con $x$: si ottiene un'equazione che il numero risolve.
+
+\begin{esercizio}[Svolto]
+Porta a $0$ il numero $10$.
+
+\smallskip
+\emph{Soluzione.}
+\[
+\begin{array}{r@{\;}l@{\qquad\qquad}l}
+\multicolumn{2}{c}{\text{risultato}} & \text{espressione}\\[6pt]
+\textcolor{orangecrayola}{10} & & \textcolor{lapislazuli}{10}\\[6pt]
+\textcolor{orangecrayola}{10}-10 &= \textcolor{orangecrayola}{0} & \textcolor{lapislazuli}{10-10}
+\end{array}
+\]
+Sostituendo $10$ con $x$ si ottiene $x-10=0$.
+\end{esercizio}
+
+\begin{esercizio}[Svolto]
+Porta a $0$ il numero $\dfrac{24}{56}$.
+
+\smallskip
+\emph{Soluzione.}
+\[
+\begin{array}{r@{\;}l@{\qquad\qquad}l}
+\multicolumn{2}{c}{\text{risultato}} & \text{espressione}\\[6pt]
+\textcolor{orangecrayola}{\dfrac{24}{56}} & & \textcolor{lapislazuli}{\dfrac{24}{56}}\\[12pt]
+\textcolor{orangecrayola}{\dfrac{24}{56}}\cdot56 &= \textcolor{orangecrayola}{24} & \textcolor{lapislazuli}{\dfrac{24}{56}\cdot56}\\[12pt]
+\textcolor{orangecrayola}{24}-24 &= \textcolor{orangecrayola}{0} & \textcolor{lapislazuli}{\dfrac{24}{56}\cdot56-24}
+\end{array}
+\]
+Sostituendo $\frac{24}{56}$ con $x$ si ottiene $56x-24=0$.
+\end{esercizio}
+
+\begin{esercizio}[Svolto]
+Porta a $0$ il numero $\sqrt7$.
+
+\smallskip
+\emph{Soluzione.}
+\[
+\begin{array}{r@{\;}l@{\qquad\qquad}l}
+\multicolumn{2}{c}{\text{risultato}} & \text{espressione}\\[6pt]
+\textcolor{orangecrayola}{\sqrt7} & & \textcolor{lapislazuli}{\sqrt7}\\[6pt]
+\bigl(\textcolor{orangecrayola}{\sqrt7}\bigr)^2 &= \textcolor{orangecrayola}{7} & \textcolor{lapislazuli}{\bigl(\sqrt7\bigr)^2}\\[6pt]
+\textcolor{orangecrayola}{7}-7 &= \textcolor{orangecrayola}{0} & \textcolor{lapislazuli}{\bigl(\sqrt7\bigr)^2-7}
+\end{array}
+\]
+Sostituendo $\sqrt7$ con $x$ si ottiene $x^2-7=0$.
+\end{esercizio}
+
+In tutti e tre i casi si ottiene un'equazione algebrica, e funziona sempre. Ogni mossa trasforma un'espressione della forma $a_nx^n+\cdots+a_1x+a_0$, con coefficienti interi, in un'altra della stessa forma. Il coefficiente del termine di grado più alto non si annulla mai, perché si moltiplica soltanto per naturali diversi da $0$. Quindi \textbf{ogni numero che si può portare a $0$ è algebrico}.
+
+\begin{esercizio}
+Porta a $0$ ciascun numero con il gioco dello zero. Poi sostituisci il numero con $x$, e scrivi l'equazione algebrica che ottieni nella forma della \cref{def:reali-algebrico}.
+\begin{enumerate}[label=(\alph*)]
+\item $1+\sqrt2$.
+\item $3\sqrt2$.
+\item $\dfrac{\sqrt2}2$.
+\item $2-\sqrt2$.
+\item $\sqrt[3]4$.
+\item $\sqrt{1+\sqrt2}$.
+\item $\sqrt2+\sqrt3$.
+\item $\dfrac{1+\sqrt5}2$, la sezione aurea $\varphi$. Confronta l'equazione che ottieni con $\varphi^2=\varphi+1$.
+\item $\dfrac{-1+\sqrt5}2$.
+\item $\pi$. Non ci riuscirai: nessuna sequenza di mosse porta $\pi$ a $0$. È il teorema di Lindemann, che dice che $\pi$ è trascendente.
+\end{enumerate}
+\end{esercizio}
+
+% ============================================================
+\section{I decimali infiniti}
+\label{sec:reali-decimali}
+% ============================================================
+
+Nel capitolo sui razionali abbiamo identificato ogni razionale con la sua rappresentazione decimale, e abbiamo visto che le rappresentazioni dei razionali sono esattamente le scritture periodiche con periodo diverso da $9$ (\cref{teo:razionali-decimali}). Le scritture non periodiche non rappresentano nessun razionale. Le prendiamo come nuovi numeri.
+
+Per un razionale $x$, la scrittura $D(x)$ era il nome di un numero che esisteva già. Ora \textbf{scegliamo di usare le scritture stesse come numeri}. È una scelta fra quelle possibili: i reali si possono costruire anche in altri modi, che portano allo stesso risultato.
+
+\subsection*{I numeri reali}
+
+\begin{definizione}[Numero reale]
+\label{def:reali}
+Un \emph{numero reale} è una scrittura
+\[
+\pm\,c_0{,}c_1c_2c_3\ldots
+\]
+con
+\[
+c_0\in\mathbb{N}
+\qquad\text{e}\qquad
+c_k\in\{0,1,\ldots,9\}\ \text{per }k\ge1,
+\]
+che non termina con il periodo $9$ e che, se ha il segno $-$, ha almeno una cifra diversa da $0$. L'insieme dei numeri reali si indica con $\mathbb{R}$.
+\end{definizione}
+
+Le cifre di un reale negativo misurano la sua distanza da $0$ verso sinistra: quando si ragiona sulle cifre, i negativi si comportano al contrario dei non negativi. Per questo, d'ora in poi, \textbf{quando scriviamo un reale come $c_0{,}c_1c_2\ldots$, senza segno, intendiamo che è non negativo}. Ai negativi si passa con gli opposti.
+
+\begin{proposizione}[I razionali sono reali]
+\label{prop:reali-razionali}
+I razionali sono i reali con una scrittura periodica. In particolare
+\[
+\mathbb{Q}\subset\mathbb{R}.
+\]
+\end{proposizione}
+
+\begin{definizione}[Numero irrazionale]
+\label{def:reali-irrazionale}
+Un numero reale che non è razionale si dice \emph{irrazionale}. Gli irrazionali sono quindi i reali con una scrittura non periodica.
+\end{definizione}
+
+\begin{esempio}
+\label{es:reali-zeri-crescenti}
+Costruiamo una scrittura alternando cifre $1$ e blocchi di zeri, mettendo ogni volta uno zero in più: un $1$, uno $0$, un $1$, due $0$, un $1$, tre $0$, e così via.
+\[
+x=0{,}1\,0\,1\,00\,1\,000\,1\,0000\,1\ldots
+\]
+I blocchi di zeri diventano sempre più lunghi, quindi nessun blocco di cifre si ripete: la scrittura non è periodica, e $x$ è irrazionale.
+\end{esempio}
+
+\subsection*{L'ordine}
+
+\begin{definizione}[Ordine nei reali]
+\label{def:reali-ordine}
+Definiamo quando $x<y$, distinguendo tre casi secondo il segno di $x$ e di $y$.
+\begin{itemize}
+\item \emph{$x$ e $y$ non negativi.} Siano $x=c_0{,}c_1c_2\ldots$ e $y=d_0{,}d_1d_2\ldots$ diversi, e sia $k$ la prima posizione in cui $c_k\neq d_k$. Poniamo
+\[
+x<y \;:\Longleftrightarrow\; c_k<d_k.
+\]
+\item \emph{$x$ negativo e $y$ non negativo.} Poniamo $x<y$.
+\item \emph{$x$ e $y$ negativi.} Poniamo
+\[
+x<y \;:\Longleftrightarrow\; -y<-x.
+\]
+\end{itemize}
+Scriviamo $x\le y$ se $x<y$ oppure $x=y$.
+\end{definizione}
+
+Per esempio
+\[
+0{,}1010010\ldots<0{,}1011,
+\qquad\qquad
+-1{,}5<-1{,}49.
+\]
+Nel primo caso le scritture differiscono per la prima volta alla quarta cifra, $0<1$. Nel secondo $1{,}49<1{,}5$, quindi $-1{,}5<-1{,}49$.
+
+Due reali diversi ricadono sempre in uno dei tre casi, quindi \textbf{due reali si possono sempre confrontare}. Sui razionali avevamo già un ordine (\cref{def:razionali-ordine}): i due ordini coincidono.
+
+\begin{proposizione}[L'ordine dei reali estende quello dei razionali]
+\label{prop:reali-ordine-razionali}
+Siano $x$ e $y$ due razionali. Allora $x<y$ nell'ordine dei reali se e solo se $x<y$ nell'ordine dei razionali.
+\end{proposizione}
+
+
+Qui si vede perché il periodo $9$ è escluso. Le scritture $0{,}4\overline9$ e $0{,}5$ hanno la stessa frazione generatrice (\cref{prop:razionali-periodo-nove}), ma cifra per cifra $0{,}4\overline9<0{,}5$: se le ammettessimo entrambe, l'ordine cifra per cifra non sarebbe più quello dei razionali.
+
+\subsection*{I troncamenti}
+
+\begin{definizione}[Troncamento]
+\label{def:reali-troncamento}
+Sia $x=c_0{,}c_1c_2c_3\ldots$ Il \emph{troncamento $k$-esimo} di $x$ è il decimale finito
+\[
+x^{(k)}\coloneqq c_0{,}c_1c_2\ldots c_k.
+\]
+\end{definizione}
+
+Per un razionale è il troncamento della \cref{def:razionali-troncamento}. Anche la proprietà principale resta la stessa.
+
+\begin{proposizione}[Troncamenti di un reale]
+\label{prop:reali-troncamento}
+Sia $x=c_0{,}c_1c_2c_3\ldots$ Per ogni $k\in\mathbb{N}$
+\[
+x^{(k)}\le x<x^{(k)}+\frac1{10^k}.
+\]
+\end{proposizione}
+
+\begin{dimostrazione}
+Scriviamo $x^{(k)}$ sotto $x$:
+\[
+\begin{array}{r@{\;=\;}l}
+x & c_0{,}c_1\ldots c_k\,c_{k+1}\,c_{k+2}\ldots\\[4pt]
+x^{(k)} & c_0{,}c_1\ldots c_k\,0\,0\ldots
+\end{array}
+\]
+Se $x\neq x^{(k)}$, le due scritture differiscono per la prima volta dopo la posizione $k$, dove $x^{(k)}$ ha uno $0$ e $x$ una cifra maggiore. Quindi $x^{(k)}\le x$.
+
+Per la seconda disuguaglianza, sommiamo $\frac1{10^k}$ a $x^{(k)}$. Le eventuali cifre $9$ in fondo diventano $0$ con il riporto, e la cifra prima di loro, in una posizione $j\le k$, aumenta di $1$:
+\[
+\begin{array}{r@{\;=\;}l}
+x & c_0{,}c_1\ldots c_{j-1}\,c_j\,c_{j+1}\ldots\\[4pt]
+x^{(k)}+\dfrac1{10^k} & c_0{,}c_1\ldots c_{j-1}\,(c_j+1)\,0\,0\ldots
+\end{array}
+\]
+Le due scritture differiscono per la prima volta in posizione $j$, dove $x$ ha la cifra minore. Quindi $x<x^{(k)}+\frac1{10^k}$.
+\end{dimostrazione}
+
+Per $\pi=3{,}14159\ldots$:
+\[
+3{,}14\le\pi<3{,}15,
+\qquad\qquad
+3{,}141\le\pi<3{,}142.
+\]
+
+\begin{esercizio}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item Ordina dal più piccolo al più grande: $0{,}\overline3$, \enspace $0{,}33$, \enspace $0{,}3\overline4$, \enspace $0{,}\overline{30}$, \enspace $-0{,}\overline3$, \enspace $-0{,}34$.
+\item Scrivi i troncamenti $x^{(0)},\ldots,x^{(4)}$ di $x=2{,}\overline{7}$ e di $x=0{,}\overline{18}$, e controlla la \cref{prop:reali-troncamento}.
+\item Scrivi un numero irrazionale compreso fra $0{,}2$ e $0{,}3$, e spiega perché non è periodico.
+\item Confronta cifra per cifra $0{,}\overline9$ e $1$. Perché questo confronto non contraddice la \cref{prop:reali-ordine-razionali}?
+\item Sia $x=0{,}c_1c_2c_3\ldots$ Che cosa si può dire di $x$ se $x^{(3)}=x^{(4)}=x^{(5)}=\cdots$?
+\end{enumerate}
+\end{esercizio}
+
+% ============================================================
+\section{Intervalli, estremi e completezza}
+\label{sec:reali-completezza}
+% ============================================================
+
+\subsection*{Fra due reali c'è un razionale}
+
+\begin{proposizione}[Densità di $\mathbb{Q}$ in $\mathbb{R}$]
+\label{prop:reali-densita}
+Siano $x<y$. Allora esiste un razionale $r$ con $x<r<y$.
+\end{proposizione}
+
+\begin{dimostrazione}
+Siano $x<y$, e sia $k$ la prima posizione in cui le loro scritture differiscono. Fino alla posizione $k-1$ le cifre sono le stesse. In posizione $k$, $x$ ha la cifra $c_k$ e $y$ una cifra $d>c_k$. Per semplicità supponiamo che la cifra di $x$ dopo $c_k$, che chiamiamo $a$, non sia $9$. Aumentiamo $a$ di $1$ e cancelliamo le cifre successive:
+\[
+\begin{array}{r@{\;=\;}l}
+x & c_0{,}c_1\ldots c_{k-1}\,c_k\,a\ldots\\[4pt]
+r & c_0{,}c_1\ldots c_{k-1}\,c_k\,(a+1)\\[4pt]
+y & c_0{,}c_1\ldots c_{k-1}\,d\ldots
+\end{array}
+\]
+Il numero $r$ è un decimale finito, quindi razionale, e per la \cref{prop:reali-troncamento} $x<r$. Inoltre $r$ e $y$ differiscono per la prima volta in posizione $k$, dove $r$ ha $c_k<d$: quindi $r<y$.
+
+Se invece $a$ è $9$, ripetiamo il ragionamento con la cifra successiva. Le cifre di $x$ non possono essere tutte $9$ da un certo punto in poi, quindi prima o poi troviamo una cifra diversa da $9$.
+
+Se $x<0<y$ basta $r=0$. Negli altri casi con $x$ negativo si ragiona allo stesso modo su $-y<-x$.
+\end{dimostrazione}
+
+Ripetendo la proposizione fra $x$ e $r$, poi fra $x$ e il nuovo razionale, e così via, si vede che fra due reali diversi ci sono \textbf{infiniti} razionali.
+
+\subsection*{Intervalli}
+
+Finora abbiamo confrontato due numeri alla volta. Ora guardiamo insiemi di numeri reali. I più semplici sono i tratti di retta.
+
+\begin{definizione}[Intervalli limitati]
+\label{def:reali-intervalli}
+Siano $a<b$. Gli \emph{intervalli} di estremi $a$ e $b$ sono gli insiemi
+\[
+\begin{array}{r@{\;=\;}l}
+{[a,b]} & \{x\in\mathbb{R} : a\le x\le b\},\\[4pt]
+(a,b) & \{x\in\mathbb{R} : a< x< b\},\\[4pt]
+{[a,b)} & \{x\in\mathbb{R} : a\le x< b\},\\[4pt]
+(a,b] & \{x\in\mathbb{R} : a< x\le b\}.
+\end{array}
+\]
+L'intervallo $[a,b]$ si dice \emph{chiuso}, l'intervallo $(a,b)$ \emph{aperto}, gli altri due \emph{misti}.
+\end{definizione}
+
+La parentesi quadra dice che l'estremo appartiene all'intervallo, quella tonda che non appartiene. Sulla retta, un pallino pieno indica un estremo che appartiene all'intervallo, un pallino vuoto uno che non appartiene.
+
+\begin{center}
+\begin{tikzpicture}[x=1.6cm,y=0.75cm]
+\foreach \y/\nome/\sx/\dx in {0/{[a,b]}/1/1, -1/{(a,b)}/0/0, -2/{[a,b)}/1/0, -3/{(a,b]}/0/1}{
+  \node[left,font=\small] at (-0.3,\y) {$\nome$};
+  \draw[->,black!40] (-0.2,\y) -- (4.2,\y);
+  \draw[lapislazuli,line width=1.6pt] (1,\y) -- (3,\y);
+  \ifnum\sx=1 \fill[lapislazuli] (1,\y) circle (2.5pt); \else \filldraw[fill=white,draw=lapislazuli,line width=1pt] (1,\y) circle (2.5pt); \fi
+  \ifnum\dx=1 \fill[lapislazuli] (3,\y) circle (2.5pt); \else \filldraw[fill=white,draw=lapislazuli,line width=1pt] (3,\y) circle (2.5pt); \fi
+}
+\node[below,font=\small] at (1,-3.2) {$a$};
+\node[below,font=\small] at (3,-3.2) {$b$};
+\end{tikzpicture}
+\end{center}
+
+Ci sono anche intervalli che proseguono senza fine in una direzione.
+
+\begin{definizione}[Intervalli illimitati]
+\label{def:reali-intervalli-illimitati}
+Sia $a$ un reale. Poniamo
+\[
+\begin{array}{l@{\;=\;}l@{\qquad\qquad}l@{\;=\;}l}
+{[a,+\infty)} & \{x\in\mathbb{R} : x\ge a\}, & (-\infty,a] & \{x\in\mathbb{R} : x\le a\},\\[4pt]
+(a,+\infty) & \{x\in\mathbb{R} : x> a\}, & (-\infty,a) & \{x\in\mathbb{R} : x< a\}.
+\end{array}
+\]
+\end{definizione}
+
+I simboli $+\infty$ e $-\infty$ non sono numeri: dicono solo che l'intervallo non ha fine, e per questo accanto a loro la parentesi è sempre tonda. Anche $\mathbb{R}$ si può scrivere come intervallo: $\mathbb{R}=(-\infty,+\infty)$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.6cm,y=0.75cm]
+\node[left,font=\small] at (-0.3,0) {$[a,+\infty)$};
+\draw[->,black!40] (-0.2,0) -- (4.2,0);
+\draw[->,lapislazuli,line width=1.6pt] (1.5,0) -- (4.1,0);
+\fill[lapislazuli] (1.5,0) circle (2.5pt);
+\node[left,font=\small] at (-0.3,-1) {$(-\infty,a)$};
+\draw[->,black!40] (-0.2,-1) -- (4.2,-1);
+\draw[<-,lapislazuli,line width=1.6pt] (-0.1,-1) -- (1.5,-1);
+\filldraw[fill=white,draw=lapislazuli,line width=1pt] (1.5,-1) circle (2.5pt);
+\node[below,font=\small] at (1.5,-1.2) {$a$};
+\end{tikzpicture}
+\end{center}
+
+\subsection*{Maggioranti e minoranti}
+
+\begin{definizione}[Maggiorante, minorante]
+\label{def:reali-maggiorante}
+Sia $A\subseteq\mathbb{R}$ un insieme non vuoto di numeri reali.
+\begin{itemize}
+\item Un \emph{maggiorante} di $A$ è un reale $b$ tale che
+\[
+x\le b\quad\text{per ogni }x\in A.
+\]
+\item Un \emph{minorante} di $A$ è un reale $b$ tale che
+\[
+b\le x\quad\text{per ogni }x\in A.
+\]
+\end{itemize}
+\end{definizione}
+
+\begin{definizione}[Insieme limitato]
+\label{def:reali-limitato}
+Sia $A\subseteq\mathbb{R}$ non vuoto.
+\begin{itemize}
+\item $A$ è \emph{limitato superiormente} se ha almeno un maggiorante.
+\item $A$ è \emph{limitato inferiormente} se ha almeno un minorante.
+\item $A$ è \emph{limitato} se è limitato sia superiormente sia inferiormente.
+\end{itemize}
+\end{definizione}
+
+Un maggiorante sta a destra di tutto l'insieme, o al più sul suo bordo; un minorante sta a sinistra. \textbf{Un maggiorante non deve per forza appartenere all'insieme.}
+
+L'insieme $A$ non deve per forza essere un intervallo: può essere anche fatto di punti staccati fra loro. Il significato di maggiorante e minorante non cambia. Nella maggior parte dei casi, comunque, considereremo intervalli.
+
+\begin{esempio}
+Sia $A=\{-1,\ 2,\ 5\}$. Un reale $b$ è un maggiorante di $A$ se $b\ge5$, perché allora supera anche $-1$ e $2$; è un minorante se $b\le-1$. Quindi
+\[
+\text{maggioranti di }A=[5,+\infty),
+\qquad\qquad
+\text{minoranti di }A=(-\infty,-1].
+\]
+\begin{center}
+\begin{tikzpicture}[x=0.8cm]
+\draw[->,black!40] (-4,0) -- (9,0);
+\draw[orangecrayola,line width=3pt,opacity=.35] (-3.9,0) -- (-1,0);
+\draw[orangecrayola,line width=3pt,opacity=.35] (5,0) -- (8.9,0);
+\foreach \p in {-1,2,5} {
+  \fill[lapislazuli] (\p,0) circle (2.5pt);
+  \node[below,font=\small] at (\p,-0.15) {$\p$};
+}
+\node[above,font=\small,lapislazuli] at (2,0.1) {$A$};
+\node[above,font=\small,orangecrayola] at (-2.5,0.1) {minoranti};
+\node[above,font=\small,orangecrayola] at (7,0.1) {maggioranti};
+\end{tikzpicture}
+\end{center}
+I numeri fra $-1$ e $5$, come $3$, non sono né maggioranti né minoranti, anche se non appartengono ad $A$: $3$ è minore di $5$ e maggiore di $-1$.
+\end{esempio}
+
+\begin{esempio}
+Sia $A=[1,3)$. I maggioranti sono i reali $b\ge3$: ogni $b\ge3$ supera tutti gli elementi di $A$, mentre se $b<3$ fra $b$ e $3$ c'è un elemento di $A$ più grande di $b$. I minoranti sono i reali $b\le1$. Quindi
+\[
+\text{maggioranti di }A=[3,+\infty),
+\qquad\qquad
+\text{minoranti di }A=(-\infty,1].
+\]
+\begin{center}
+\begin{tikzpicture}[x=1.4cm]
+\draw[->,black!40] (-0.6,0) -- (5.6,0);
+\draw[orangecrayola,line width=3pt,opacity=.35] (-0.5,0) -- (1,0);
+\draw[orangecrayola,line width=3pt,opacity=.35] (3,0) -- (5.5,0);
+\draw[lapislazuli,line width=1.6pt] (1,0) -- (3,0);
+\fill[lapislazuli] (1,0) circle (2.5pt);
+\filldraw[fill=white,draw=lapislazuli,line width=1pt] (3,0) circle (2.5pt);
+\node[below,font=\small] at (1,-0.15) {$1$};
+\node[below,font=\small] at (3,-0.15) {$3$};
+\node[above,font=\small,lapislazuli] at (2,0.1) {$A$};
+\node[above,font=\small,orangecrayola] at (0.2,0.1) {minoranti};
+\node[above,font=\small,orangecrayola] at (4.3,0.1) {maggioranti};
+\end{tikzpicture}
+\end{center}
+\end{esempio}
+
+\begin{esempio}
+Sia $A=\{1,\ \frac12,\ \frac13,\ \frac14,\ \ldots\}$. Tutti i suoi elementi stanno fra $0$ e $1$, quindi $1$ è un maggiorante e $0$ un minorante: $A$ è limitato.
+\begin{center}
+\begin{tikzpicture}[x=8cm]
+\draw[->,black!40] (-0.15,0) -- (1.35,0);
+\draw[orangecrayola,line width=3pt,opacity=.35] (-0.14,0) -- (0,0);
+\node[above,font=\small,orangecrayola] at (-0.07,0.1) {minoranti};
+\draw[orangecrayola,line width=3pt,opacity=.35] (1,0) -- (1.34,0);
+\node[above,font=\small,orangecrayola] at (1.17,0.1) {maggioranti};
+\foreach \n in {1,...,30} \fill[lapislazuli] ({1/\n},0) circle (1.4pt);
+\draw[black!60] (0,0.06) -- (0,-0.06) node[below,font=\small] {$0$};
+\foreach \n/\l in {1/1, 2/\frac12, 3/\frac13, 4/\frac14} \node[below,font=\small] at ({1/\n},-0.06) {$\l$};
+\end{tikzpicture}
+\end{center}
+I punti si addensano verso $0$ senza mai raggiungerlo.
+\end{esempio}
+
+\begin{lemma}
+\label{lem:reali-finito-limitato}
+Ogni insieme finito e non vuoto di reali è limitato: il suo elemento più grande è un maggiorante, il più piccolo un minorante.
+\end{lemma}
+
+\subsection*{Massimo e minimo}
+
+\begin{definizione}[Massimo, minimo]
+\label{def:reali-massimo}
+Sia $A\subseteq\mathbb{R}$ non vuoto.
+\begin{itemize}
+\item Il \emph{massimo} di $A$ è un maggiorante di $A$ che appartiene ad $A$. Si indica con $\max A$.
+\item Il \emph{minimo} di $A$ è un minorante di $A$ che appartiene ad $A$. Si indica con $\min A$.
+\end{itemize}
+\end{definizione}
+
+Il massimo, se c'è, è unico: se $M$ e $M'$ fossero due massimi, sarebbe $M\le M'$ perché $M'$ è un maggiorante e $M\in A$, e $M'\le M$ per lo stesso motivo. Valendo entrambe le disuguaglianze, $M=M'$. Lo stesso vale per il minimo.
+
+Per il \cref{lem:reali-finito-limitato}, un insieme finito ha sempre massimo e minimo: sono il suo elemento più grande e il suo elemento più piccolo. Per gli insiemi infiniti non è così.
+
+\begin{esempio}
+L'intervallo $[1,3]$ ha massimo $3$ e minimo $1$. L'intervallo $[1,3)$ ha ancora minimo $1$, ma \textbf{non ha massimo}: i suoi maggioranti sono $[3,+\infty)$, e nessuno di questi appartiene a $[1,3)$. Per lo stesso motivo $(1,3)$ non ha né massimo né minimo.
+\end{esempio}
+
+\begin{esempio}
+L'insieme $\{1,\ \frac12,\ \frac13,\ \ldots\}$ ha massimo $1$, ma non ha minimo: dopo ogni $\frac1n$ c'è $\frac1{n+1}$, più piccolo.
+\end{esempio}
+
+\subsection*{Estremo superiore ed estremo inferiore}
+
+L'intervallo $[1,3)$ non ha massimo, ma il numero $3$ ne svolge quasi il ruolo: non sta in $A$, ma è il bordo destro dell'insieme. \textbf{È il più piccolo dei maggioranti.}
+
+\begin{definizione}[Estremo superiore, estremo inferiore]
+\label{def:reali-sup}
+Sia $A\subseteq\mathbb{R}$ non vuoto.
+\begin{itemize}
+\item Un reale $s$ è l'\emph{estremo superiore} di $A$ se è il minimo dei maggioranti di $A$. Si scrive $s=\sup A$.
+\item Un reale $s$ è l'\emph{estremo inferiore} di $A$ se è il massimo dei minoranti di $A$. Si scrive $s=\inf A$.
+\end{itemize}
+\end{definizione}
+
+L'estremo superiore, se c'è, è unico, perché è un minimo. Che ogni insieme limitato superiormente ne abbia uno non è ovvio: è il \cref{teo:reali-completezza}, alla fine della sezione.
+
+\begin{center}
+\begin{tikzpicture}[x=1.4cm]
+\draw[->,black!40] (-0.6,0) -- (5.6,0);
+\draw[orangecrayola,line width=3pt,opacity=.35] (3,0) -- (5.5,0);
+\draw[lapislazuli,line width=1.6pt] (1,0) -- (3,0);
+\fill[lapislazuli] (1,0) circle (2.5pt);
+\filldraw[fill=white,draw=lapislazuli,line width=1pt] (3,0) circle (2.5pt);
+\draw[orangecrayola,line width=1pt] (3,-0.25) -- (3,0.25);
+\node[below,font=\small] at (1,-0.15) {$1$};
+\node[below,font=\small] at (3,-0.25) {$3=\sup A$};
+\node[above,font=\small,lapislazuli] at (2,0.1) {$A=[1,3)$};
+\node[above,font=\small,orangecrayola] at (4.3,0.1) {maggioranti};
+\end{tikzpicture}
+\end{center}
+
+L'estremo superiore è il punto in cui comincia l'insieme dei maggioranti. Può stare in $A$ oppure fuori da $A$, sul suo bordo. Se sta in $A$, è il massimo.
+
+\begin{proposizione}[Massimo ed estremo superiore]
+\label{prop:reali-max-sup}
+Se $A$ ha massimo, allora $\sup A=\max A$. Se $A$ ha minimo, allora $\inf A=\min A$.
+\end{proposizione}
+
+\begin{dimostrazione}
+Il massimo $M$ è un maggiorante, e ogni altro maggiorante $b$ verifica $M\le b$, perché $M\in A$. Quindi $M$ è il più piccolo dei maggioranti. Per il minimo si ragiona allo stesso modo.
+\end{dimostrazione}
+
+\begin{esempio}
+$\sup[1,3]=\max[1,3]=3$. Invece $\sup[1,3)=3$ anche se $[1,3)$ non ha massimo, e allo stesso modo $\sup(1,3)=3$ e $\inf(1,3)=1$.
+\end{esempio}
+
+\begin{esempio}
+Sia $A=\{0{,}9;\ 0{,}99;\ 0{,}999;\ \ldots\}$. Mostriamo che $\sup A=1$.
+\begin{itemize}
+\item Ogni elemento di $A$ è minore di $1$, quindi $1$ è un maggiorante.
+\item Se $b<1$, la scrittura di $b$ ha una prima cifra decimale diversa da $9$, in una posizione $k$. L'elemento di $A$ con $k$ cifre $9$ è maggiore di $b$, quindi $b$ non è un maggiorante.
+\end{itemize}
+Quindi $1$ è il più piccolo dei maggioranti. L'insieme non ha massimo, perché $1\notin A$.
+\end{esempio}
+
+\begin{esempio}
+Sia $A=\{1,\ \frac12,\ \frac13,\ \ldots\}$. Mostriamo che $\inf A=0$.
+\begin{itemize}
+\item Ogni elemento di $A$ è positivo, quindi $0$ è un minorante.
+\item Se $b>0$, la scrittura di $b$ ha una cifra diversa da $0$, in una posizione $k$. Allora $\frac1{10^{k+1}}$ è un elemento di $A$ minore di $b$, quindi $b$ non è un minorante.
+\end{itemize}
+Quindi $0$ è il più grande dei minoranti. L'insieme non ha minimo, perché $0\notin A$.
+\end{esempio}
+
+\subsection*{Un buco in $\mathbb{Q}$}
+
+La stessa definizione si può dare restando dentro $\mathbb{Q}$: maggioranti razionali, e il più piccolo fra questi. Lì l'estremo superiore può davvero mancare.
+
+Sia $x$ un irrazionale non negativo, e sia $A$ l'insieme dei suoi troncamenti:
+\[
+A=\{\,x^{(0)},\ x^{(1)},\ x^{(2)},\ \ldots\,\}.
+\]
+Sono tutti razionali. Un razionale $q$ è un maggiorante di $A$ esattamente quando $q\ge x$. Infatti, se $q\ge x$, per la \cref{prop:reali-troncamento} ogni troncamento di $x$ è minore o uguale a $q$. Se invece $q<x$, le scritture di $q$ e di $x$ differiscono per la prima volta in una posizione $k$, dove $q$ ha la cifra minore, e allora già $x^{(k)}>q$.
+
+Fra i razionali, quindi, i maggioranti di $A$ sono i razionali maggiori di $x$, perché $x$ stesso non è razionale. Fra questi \textbf{non c'è un minimo}: per la \cref{prop:reali-densita}, fra $x$ e ogni razionale $q>x$ c'è un razionale più piccolo di $q$. \textbf{Se ci limitiamo ai razionali}, $A$ non ha estremo superiore: \textbf{al suo posto c'è un buco}. Fra i reali il buco è riempito, e $\sup A=x$.
+
+\subsection*{Il teorema di completezza}
+
+\begin{definizione}[Insieme completo]
+\label{def:reali-completo}
+Un insieme ordinato si dice \emph{completo} se ogni suo sottoinsieme non vuoto e limitato superiormente ha estremo superiore.
+\end{definizione}
+
+\begin{teorema}[Completezza di $\mathbb{R}$]
+\label{teo:reali-completezza}
+$\mathbb{R}$ è completo:
+\begin{itemize}
+\item ogni insieme $A\subseteq\mathbb{R}$ non vuoto e limitato superiormente ha estremo superiore;
+\item ogni insieme $A\subseteq\mathbb{R}$ non vuoto e limitato inferiormente ha estremo inferiore.
+\end{itemize}
+$\mathbb{Q}$, invece, non è completo.
+\end{teorema}
+
+\begin{dimostrazione}
+Dimostriamo la prima affermazione; la seconda è analoga. Supponiamo che $A$ contenga un elemento non negativo; se gli elementi di $A$ sono tutti negativi, si ragiona sugli opposti.
+
+Costruiamo $s$ una cifra alla volta. Al passo $k$ dividiamo la retta in tratti lunghi $\frac1{10^k}$ e guardiamo il tratto più a destra che contiene elementi di $A$: restano in gara gli elementi con il troncamento $k$-esimo più grande, e quel troncamento è $s^{(k)}$. Gli altri, tutti più a sinistra, escono dalla gara. Poi guardiamo quel tratto con una lente, dieci volte più da vicino.
+
+\begin{center}
+\begin{tikzpicture}[x=0.78cm,y=1cm]
+\tikzset{
+  vivo/.style={fill=lapislazuli},
+  morto/.style={fill=black!40},
+  tratto/.style={fill=orangecrayola!18},
+  onda/.style={fill=black!8},
+  lente/.style={orangecrayola,dashed,line width=.5pt}
+}
+% passo 0
+\fill[tratto] (3.333,-0.18) rectangle (6.667,0.18);
+\draw[black!60] (0,0) -- (10,0);
+\draw[black!60] (0.000,0.08) -- (0.000,-0.08) node[below,font=\scriptsize] {$-1$};
+\draw[black!60] (3.333,0.08) -- (3.333,-0.08) node[below,font=\scriptsize] {$0$};
+\draw[black!60] (6.667,0.08) -- (6.667,-0.08) node[below,font=\scriptsize] {$1$};
+\draw[black!60] (10.000,0.08) -- (10.000,-0.08) node[below,font=\scriptsize] {$2$};
+\fill[vivo] (0.667,0) circle (1pt);
+\fill[vivo] (2.167,0) circle (1pt);
+\fill[vivo] (3.733,0) circle (1pt);
+\fill[vivo] (4.233,0) circle (1pt);
+\fill[vivo] (4.409,0) circle (1pt);
+\fill[vivo] (4.433,0) circle (1pt);
+\fill[vivo] (4.700,0) circle (1pt);
+\fill[vivo] (4.742,0) circle (1pt);
+\fill[vivo] (4.933,0) circle (1pt);
+\fill[vivo] (4.942,0) circle (1pt);
+\fill[vivo] (5.017,0) circle (1pt);
+\fill[vivo] (5.062,0) circle (1pt);
+\fill[vivo] (5.100,0) circle (1pt);
+\fill[vivo] (5.134,0) circle (1pt);
+\fill[vivo] (5.178,0) circle (1pt);
+\fill[vivo] (5.187,0) circle (1pt);
+\fill[vivo] (5.203,0) circle (1pt);
+\fill[vivo] (5.206,0) circle (1pt);
+\fill[vivo] (5.219,0) circle (1pt);
+\fill[vivo] (5.228,0) circle (1pt);
+\fill[vivo] (5.234,0) circle (1pt);
+\fill[vivo] (5.234,0) circle (1pt);
+\fill[vivo] (5.237,0) circle (1pt);
+\fill[vivo] (5.239,0) circle (1pt);
+\fill[vivo] (5.241,0) circle (1pt);
+\fill[vivo] (5.241,0) circle (1pt);
+\fill[vivo] (5.242,0) circle (1pt);
+\fill[vivo] (5.242,0) circle (1pt);
+\fill[vivo] (5.242,0) circle (1pt);
+\fill[vivo] (5.242,0) circle (1pt);
+\fill[vivo] (5.242,0) circle (1pt);
+\fill[vivo] (5.242,0) circle (1pt);
+\fill[vivo] (5.242,0) circle (1pt);
+\fill[vivo] (5.242,0) circle (1pt);
+\fill[vivo] (5.242,0) circle (1pt);
+\fill[vivo] (5.242,0) circle (1pt);
+\fill[vivo] (5.242,0) circle (1pt);
+\fill[vivo] (5.242,0) circle (1pt);
+\fill[vivo] (5.242,0) circle (1pt);
+\fill[vivo] (5.242,0) circle (1pt);
+\fill[vivo] (5.242,0) circle (1pt);
+\fill[vivo] (5.242,0) circle (1pt);
+\fill[vivo] (5.242,0) circle (1pt);
+\fill[vivo] (5.242,0) circle (1pt);
+\fill[vivo] (5.242,0) circle (1pt);
+\fill[vivo] (5.242,0) circle (1pt);
+\fill[vivo] (5.242,0) circle (1pt);
+\fill[vivo] (5.242,0) circle (1pt);
+\fill[vivo] (5.242,0) circle (1pt);
+\fill[vivo] (5.242,0) circle (1pt);
+\fill[vivo] (5.242,0) circle (1pt);
+\fill[vivo] (5.242,0) circle (1pt);
+\fill[vivo] (5.242,0) circle (1pt);
+\fill[vivo] (5.242,0) circle (1pt);
+\fill[vivo] (5.242,0) circle (1pt);
+\fill[vivo] (5.242,0) circle (1pt);
+\node[left,font=\small] at (-0.3,0) {passo $0$};
+\node[right,font=\small] at (10.3,0) {$s=0{,}???\ldots$};
+\draw[lente] (3.333,-0.18) -- (0,-1.42);
+\draw[lente] (6.667,-0.18) -- (10,-1.42);
+% passo 1
+\fill[onda] (0,-1.78) rectangle (5.000,-1.42);
+\fill[tratto] (5.000,-1.78) rectangle (6.000,-1.42);
+\draw[black!60] (0,-1.6) -- (10,-1.6);
+\foreach \t in {0,...,10} \draw[black!60] (\t,-1.54) -- (\t,-1.66);
+\draw[black!60] (0.000,-1.52) -- (0.000,-1.68) node[below,font=\scriptsize] {$0$};
+\draw[black!60] (5.000,-1.52) -- (5.000,-1.68) node[below,font=\scriptsize] {$0{,}5$};
+\draw[black!60] (6.000,-1.52) -- (6.000,-1.68) node[below,font=\scriptsize] {$0{,}6$};
+\draw[black!60] (10.000,-1.52) -- (10.000,-1.68) node[below,font=\scriptsize] {$1$};
+\fill[morto] (1.200,-1.6) circle (1pt);
+\fill[morto] (2.700,-1.6) circle (1pt);
+\fill[morto] (3.227,-1.6) circle (1pt);
+\fill[morto] (3.300,-1.6) circle (1pt);
+\fill[morto] (4.100,-1.6) circle (1pt);
+\fill[morto] (4.227,-1.6) circle (1pt);
+\fill[morto] (4.800,-1.6) circle (1pt);
+\fill[morto] (4.827,-1.6) circle (1pt);
+\fill[vivo] (5.050,-1.6) circle (1pt);
+\fill[vivo] (5.187,-1.6) circle (1pt);
+\fill[vivo] (5.300,-1.6) circle (1pt);
+\fill[vivo] (5.403,-1.6) circle (1pt);
+\fill[vivo] (5.533,-1.6) circle (1pt);
+\fill[vivo] (5.560,-1.6) circle (1pt);
+\fill[vivo] (5.610,-1.6) circle (1pt);
+\fill[vivo] (5.619,-1.6) circle (1pt);
+\fill[vivo] (5.657,-1.6) circle (1pt);
+\fill[vivo] (5.685,-1.6) circle (1pt);
+\fill[vivo] (5.702,-1.6) circle (1pt);
+\fill[vivo] (5.703,-1.6) circle (1pt);
+\fill[vivo] (5.712,-1.6) circle (1pt);
+\fill[vivo] (5.718,-1.6) circle (1pt);
+\fill[vivo] (5.722,-1.6) circle (1pt);
+\fill[vivo] (5.724,-1.6) circle (1pt);
+\fill[vivo] (5.725,-1.6) circle (1pt);
+\fill[vivo] (5.726,-1.6) circle (1pt);
+\fill[vivo] (5.726,-1.6) circle (1pt);
+\fill[vivo] (5.727,-1.6) circle (1pt);
+\fill[vivo] (5.727,-1.6) circle (1pt);
+\fill[vivo] (5.727,-1.6) circle (1pt);
+\fill[vivo] (5.727,-1.6) circle (1pt);
+\fill[vivo] (5.727,-1.6) circle (1pt);
+\fill[vivo] (5.727,-1.6) circle (1pt);
+\fill[vivo] (5.727,-1.6) circle (1pt);
+\fill[vivo] (5.727,-1.6) circle (1pt);
+\fill[vivo] (5.727,-1.6) circle (1pt);
+\fill[vivo] (5.727,-1.6) circle (1pt);
+\fill[vivo] (5.727,-1.6) circle (1pt);
+\fill[vivo] (5.727,-1.6) circle (1pt);
+\fill[vivo] (5.727,-1.6) circle (1pt);
+\fill[vivo] (5.727,-1.6) circle (1pt);
+\fill[vivo] (5.727,-1.6) circle (1pt);
+\fill[vivo] (5.727,-1.6) circle (1pt);
+\fill[vivo] (5.727,-1.6) circle (1pt);
+\fill[vivo] (5.727,-1.6) circle (1pt);
+\fill[vivo] (5.727,-1.6) circle (1pt);
+\fill[vivo] (5.727,-1.6) circle (1pt);
+\fill[vivo] (5.727,-1.6) circle (1pt);
+\fill[vivo] (5.727,-1.6) circle (1pt);
+\fill[vivo] (5.727,-1.6) circle (1pt);
+\fill[vivo] (5.727,-1.6) circle (1pt);
+\fill[vivo] (5.727,-1.6) circle (1pt);
+\fill[vivo] (5.727,-1.6) circle (1pt);
+\fill[vivo] (5.727,-1.6) circle (1pt);
+\node[left,font=\small] at (-0.3,-1.6) {passo $1$};
+\node[right,font=\small] at (10.3,-1.6) {$s=0{,}5??\ldots$};
+\draw[lente] (5.000,-1.78) -- (0,-3.02);
+\draw[lente] (6.000,-1.78) -- (10,-3.02);
+% passo 2
+\fill[onda] (0,-3.38) rectangle (7.000,-3.02);
+\fill[tratto] (7.000,-3.38) rectangle (8.000,-3.02);
+\draw[black!60] (0,-3.2) -- (10,-3.2);
+\foreach \t in {0,...,10} \draw[black!60] (\t,-3.14) -- (\t,-3.26);
+\draw[black!60] (0.000,-3.12) -- (0.000,-3.28) node[below,font=\scriptsize] {$0{,}5$};
+\draw[black!60] (7.000,-3.12) -- (7.000,-3.28) node[below,font=\scriptsize] {$0{,}57$};
+\draw[black!60] (8.000,-3.12) -- (8.000,-3.28) node[below,font=\scriptsize] {$0{,}58$};
+\draw[black!60] (10.000,-3.12) -- (10.000,-3.28) node[below,font=\scriptsize] {$0{,}6$};
+\fill[morto] (0.500,-3.2) circle (1pt);
+\fill[morto] (1.870,-3.2) circle (1pt);
+\fill[morto] (3.000,-3.2) circle (1pt);
+\fill[morto] (4.030,-3.2) circle (1pt);
+\fill[morto] (5.326,-3.2) circle (1pt);
+\fill[morto] (5.600,-3.2) circle (1pt);
+\fill[morto] (6.104,-3.2) circle (1pt);
+\fill[morto] (6.190,-3.2) circle (1pt);
+\fill[morto] (6.570,-3.2) circle (1pt);
+\fill[morto] (6.850,-3.2) circle (1pt);
+\fill[vivo] (7.018,-3.2) circle (1pt);
+\fill[vivo] (7.030,-3.2) circle (1pt);
+\fill[vivo] (7.119,-3.2) circle (1pt);
+\fill[vivo] (7.179,-3.2) circle (1pt);
+\fill[vivo] (7.216,-3.2) circle (1pt);
+\fill[vivo] (7.237,-3.2) circle (1pt);
+\fill[vivo] (7.250,-3.2) circle (1pt);
+\fill[vivo] (7.258,-3.2) circle (1pt);
+\fill[vivo] (7.263,-3.2) circle (1pt);
+\fill[vivo] (7.266,-3.2) circle (1pt);
+\fill[vivo] (7.267,-3.2) circle (1pt);
+\fill[vivo] (7.268,-3.2) circle (1pt);
+\fill[vivo] (7.269,-3.2) circle (1pt);
+\fill[vivo] (7.269,-3.2) circle (1pt);
+\fill[vivo] (7.270,-3.2) circle (1pt);
+\fill[vivo] (7.270,-3.2) circle (1pt);
+\fill[vivo] (7.270,-3.2) circle (1pt);
+\fill[vivo] (7.270,-3.2) circle (1pt);
+\fill[vivo] (7.270,-3.2) circle (1pt);
+\fill[vivo] (7.270,-3.2) circle (1pt);
+\fill[vivo] (7.270,-3.2) circle (1pt);
+\fill[vivo] (7.270,-3.2) circle (1pt);
+\fill[vivo] (7.270,-3.2) circle (1pt);
+\fill[vivo] (7.270,-3.2) circle (1pt);
+\fill[vivo] (7.270,-3.2) circle (1pt);
+\fill[vivo] (7.270,-3.2) circle (1pt);
+\fill[vivo] (7.270,-3.2) circle (1pt);
+\fill[vivo] (7.270,-3.2) circle (1pt);
+\fill[vivo] (7.270,-3.2) circle (1pt);
+\fill[vivo] (7.270,-3.2) circle (1pt);
+\fill[vivo] (7.270,-3.2) circle (1pt);
+\fill[vivo] (7.270,-3.2) circle (1pt);
+\fill[vivo] (7.270,-3.2) circle (1pt);
+\fill[vivo] (7.270,-3.2) circle (1pt);
+\fill[vivo] (7.270,-3.2) circle (1pt);
+\fill[vivo] (7.270,-3.2) circle (1pt);
+\node[left,font=\small] at (-0.3,-3.2) {passo $2$};
+\node[right,font=\small] at (10.3,-3.2) {$s=0{,}57?\ldots$};
+\draw[lente] (7.000,-3.38) -- (0,-4.62);
+\draw[lente] (8.000,-3.38) -- (10,-4.62);
+% passo 3
+\fill[onda] (0,-4.98) rectangle (2.000,-4.62);
+\fill[tratto] (2.000,-4.98) rectangle (3.000,-4.62);
+\draw[black!60] (0,-4.8) -- (10,-4.8);
+\foreach \t in {0,...,10} \draw[black!60] (\t,-4.74) -- (\t,-4.86);
+\draw[black!60] (0.000,-4.72) -- (0.000,-4.88) node[below,font=\scriptsize] {$0{,}57$};
+\draw[black!60] (2.000,-4.72) -- (2.000,-4.88) node[below,font=\scriptsize] {$0{,}572$};
+\draw[black!60] (3.000,-4.72) -- (3.000,-4.88) node[below,font=\scriptsize] {$0{,}573$};
+\draw[black!60] (10.000,-4.72) -- (10.000,-4.88) node[below,font=\scriptsize] {$0{,}58$};
+\fill[morto] (0.181,-4.8) circle (1pt);
+\fill[morto] (0.300,-4.8) circle (1pt);
+\fill[morto] (1.188,-4.8) circle (1pt);
+\fill[morto] (1.793,-4.8) circle (1pt);
+\fill[vivo] (2.156,-4.8) circle (1pt);
+\fill[vivo] (2.373,-4.8) circle (1pt);
+\fill[vivo] (2.504,-4.8) circle (1pt);
+\fill[vivo] (2.582,-4.8) circle (1pt);
+\fill[vivo] (2.629,-4.8) circle (1pt);
+\fill[vivo] (2.658,-4.8) circle (1pt);
+\fill[vivo] (2.675,-4.8) circle (1pt);
+\fill[vivo] (2.685,-4.8) circle (1pt);
+\fill[vivo] (2.691,-4.8) circle (1pt);
+\fill[vivo] (2.695,-4.8) circle (1pt);
+\fill[vivo] (2.697,-4.8) circle (1pt);
+\fill[vivo] (2.698,-4.8) circle (1pt);
+\fill[vivo] (2.699,-4.8) circle (1pt);
+\fill[vivo] (2.699,-4.8) circle (1pt);
+\fill[vivo] (2.700,-4.8) circle (1pt);
+\fill[vivo] (2.700,-4.8) circle (1pt);
+\fill[vivo] (2.700,-4.8) circle (1pt);
+\fill[vivo] (2.700,-4.8) circle (1pt);
+\fill[vivo] (2.700,-4.8) circle (1pt);
+\fill[vivo] (2.700,-4.8) circle (1pt);
+\fill[vivo] (2.700,-4.8) circle (1pt);
+\fill[vivo] (2.700,-4.8) circle (1pt);
+\fill[vivo] (2.700,-4.8) circle (1pt);
+\fill[vivo] (2.700,-4.8) circle (1pt);
+\fill[vivo] (2.700,-4.8) circle (1pt);
+\fill[vivo] (2.700,-4.8) circle (1pt);
+\fill[vivo] (2.700,-4.8) circle (1pt);
+\fill[vivo] (2.700,-4.8) circle (1pt);
+\fill[vivo] (2.700,-4.8) circle (1pt);
+\fill[vivo] (2.700,-4.8) circle (1pt);
+\fill[vivo] (2.700,-4.8) circle (1pt);
+\fill[vivo] (2.700,-4.8) circle (1pt);
+\node[left,font=\small] at (-0.3,-4.8) {passo $3$};
+\node[right,font=\small] at (10.3,-4.8) {$s=0{,}572?\ldots$};
+\end{tikzpicture}
+\end{center}
+
+La parte grigia avanza da sinistra: a ogni passo elimina gli elementi rimasti indietro, e $s$ guadagna una cifra. Al passo $0$ il tratto più a destra esiste perché $A$ è limitato superiormente; ai passi successivi i tratti sono solo dieci. \textbf{Continuando senza fine si ottengono tutte le cifre di $s$.}
+
+\emph{$s$ è un maggiorante.} Un elemento $x\in A$ o resta in gara a tutti i passi, e allora $x=s$, oppure esce a un passo $k$, con $x^{(k)}<s^{(k)}$, e allora $x<s$.
+
+\emph{Nessun numero minore di $s$ è un maggiorante.} Se $b<s$, esiste un $k$ con $b^{(k)}<s^{(k)}$. Gli elementi in gara dopo il passo $k$ hanno troncamento $k$-esimo uguale a $s^{(k)}$, quindi sono maggiori di $b$.
+
+Se la scrittura di $s$ termina con il periodo $9$, come per $\{0{,}9;\ 0{,}99;\ \ldots\}$, si sostituisce $s$ con il decimale finito corrispondente, come $0{,}\overline9$ con $1$, e lo stesso ragionamento continua a valere.
+\end{dimostrazione}
+
+\begin{esercizio}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item Scrivi come intervalli, e disegna sulla retta, gli insiemi dei reali $x$ tali che
+  \begin{enumerate}[label=(\roman*)]
+  \item $x>-2$;
+  \item $0<x\le1$;
+  \item $x\le\pi$.
+  \end{enumerate}
+
+\item Completa la tabella con $\in$ oppure $\notin$.
+\[
+\renewcommand{\arraystretch}{1.3}
+\begin{array}{c|cccc}
+ & [0,3) & (-1,0] & (-\infty,0) & [3,+\infty)\\\hline
+3 & & & & \\
+0 & & & & \\
+-1 & & & &
+\end{array}
+\]
+
+\item Per ciascuno di questi insiemi trova maggioranti e minoranti e, se esistono, massimo, minimo, estremo superiore ed estremo inferiore.
+  \begin{enumerate}[label=(\roman*)]
+  \item $[-2,5]$
+  \item $(0,1]$
+  \item $(-\infty,4)$
+  \item $\mathbb{N}$
+  \item $\{2;\ 2{,}1;\ 2{,}11;\ 2{,}111;\ \ldots\}$
+  \item $\{q\in\mathbb{Q} : 0<q\le1\}$
+  \end{enumerate}
+
+\item Vero o falso? Giustifica la risposta.
+  \begin{enumerate}[label=(\roman*)]
+  \item Se un insieme ha massimo, il massimo è l'estremo superiore.
+  \item L'estremo superiore di un insieme appartiene sempre all'insieme.
+  \item Un insieme limitato superiormente ha infiniti maggioranti.
+  \item Fra $0{,}333$ e $0{,}334$ ci sono infiniti razionali.
+  \end{enumerate}
+
+\item Seguendo la dimostrazione della \cref{prop:reali-densita}, trova un razionale compreso fra
+\[
+\pi=3{,}14159\ldots
+\qquad\text{e}\qquad
+3{,}1416.
+\]
+
+\item Seguendo la dimostrazione del \cref{teo:reali-completezza}, costruisci cifra per cifra l'estremo superiore di
+\[
+\{0{,}3;\ 0{,}33;\ 0{,}333;\ \ldots\}.
+\]
+\end{enumerate}
+\end{esercizio}
+
+% ============================================================
+\section{Le operazioni}
+\label{sec:reali-operazioni}
+% ============================================================
+
+Per sommare due decimali finiti si parte dall'ultima cifra e si procede verso sinistra con i riporti. Un decimale infinito non ha un'ultima cifra, quindi così non si può fare. I suoi troncamenti, però, sono decimali finiti, e con quelli sappiamo fare tutte le operazioni. L'idea è semplice: operiamo sui troncamenti e guardiamo quanto il risultato si discosta da quello vero.
+
+\subsection*{Due approssimazioni}
+
+Per la \cref{prop:reali-troncamento}, ogni $x$ sta fra due decimali finiti:
+\[
+x^{(k)}\;\le\;x\;<\;x^{(k)}+\frac1{10^k}.
+\]
+Il primo si ottiene cancellando le cifre dopo la posizione $k$, quindi non supera $x$: è un'\emph{approssimazione per difetto}. Il secondo si ottiene aggiungendo un'unità nella posizione $k$, e le cifre cancellate valgono meno di un'unità in quella posizione, quindi supera $x$: è un'\emph{approssimazione per eccesso}. Sulla retta, \textbf{un'approssimazione per difetto sta a sinistra di $x$, una per eccesso a destra}.
+
+\begin{center}
+\begin{tikzpicture}[x=0.95cm,y=1cm]
+\tikzset{
+  difetto/.style={fill=lapislazuli},
+  eccesso/.style={fill=zomp},
+  tratto/.style={fill=black!7},
+  lente/.style={black!40,dashed,line width=.5pt}
+}
+% riga k=0: [1,2]
+\fill[tratto] (4,-0.15) rectangle (5,0.15);
+\draw[black!60] (0,0) -- (10,0);
+\foreach \t in {0,...,10} \draw[black!60] (\t,0.06) -- (\t,-0.06);
+\draw[line width=1pt] (4.142,0.22) -- (4.142,-0.22) node[below,font=\scriptsize] {$\sqrt2$};
+\fill[difetto] (0,0) circle (2.5pt) node[below=3pt,font=\scriptsize,lapislazuli] {$1$};
+\fill[eccesso] (10,0) circle (2.5pt) node[below=3pt,font=\scriptsize,zomp] {$2$};
+\node[left,font=\small] at (-0.4,0) {$k=0$};
+\draw[lente] (4,-0.15) -- (0,-1.55);
+\draw[lente] (5,-0.15) -- (10,-1.55);
+% riga k=1: [1,4;1,5]
+\fill[tratto] (1,-1.85) rectangle (2,-1.55);
+\draw[black!60] (0,-1.7) -- (10,-1.7);
+\foreach \t in {0,...,10} \draw[black!60] (\t,-1.64) -- (\t,-1.76);
+\draw[line width=1pt] (1.421,-1.48) -- (1.421,-1.92) node[below,font=\scriptsize] {$\sqrt2$};
+\fill[difetto] (0,-1.7) circle (2.5pt) node[below=3pt,font=\scriptsize,lapislazuli] {$1{,}4$};
+\fill[eccesso] (10,-1.7) circle (2.5pt) node[below=3pt,font=\scriptsize,zomp] {$1{,}5$};
+\node[left,font=\small] at (-0.4,-1.7) {$k=1$};
+\draw[lente] (1,-1.85) -- (0,-3.25);
+\draw[lente] (2,-1.85) -- (10,-3.25);
+% riga k=2: [1,41;1,42]
+\draw[black!60] (0,-3.4) -- (10,-3.4);
+\foreach \t in {0,...,10} \draw[black!60] (\t,-3.34) -- (\t,-3.46);
+\draw[line width=1pt] (4.21,-3.18) -- (4.21,-3.62) node[below,font=\scriptsize] {$\sqrt2$};
+\fill[difetto] (0,-3.4) circle (2.5pt) node[below=3pt,font=\scriptsize,lapislazuli] {$1{,}41$};
+\fill[eccesso] (10,-3.4) circle (2.5pt) node[below=3pt,font=\scriptsize,zomp] {$1{,}42$};
+\node[left,font=\small] at (-0.4,-3.4) {$k=2$};
+\end{tikzpicture}
+\end{center}
+
+A ogni passo $x$ resta chiuso fra il punto \textcolor{lapislazuli}{blu}, per difetto, e il punto \textcolor{zomp}{verde}, per eccesso, in un tratto dieci volte più corto del precedente. Ogni riga guarda con una lente il tratto grigio della riga precedente.
+
+\subsection*{Per difetto il sup, per eccesso l'inf}
+
+Mettiamo ora tutte le approssimazioni sulla stessa retta. Scriviamo
+\[
+\sup_k a_k
+\]
+per l'estremo superiore di $\{a_0,a_1,a_2,\ldots\}$, e allo stesso modo $\inf_k a_k$.\graffito{$\sup_k a_k$ si legge ``sup al variare di $k$ di $a_k$''.}
+
+Nella figura $x=0{,}\overline3$. La scala è logaritmica, come nel grafico della sezione aurea: ogni tacca è dieci volte più vicina a $x$ della precedente.
+
+\begin{center}
+\begin{tikzpicture}[x=1.05cm,y=1cm]
+\foreach \Y/\riga in {0/difetto,-1.9/eccesso}{
+  \draw[black!40] (-5.4,\Y) -- (5.4,\Y);
+  \foreach \j in {0,...,6}{
+    \pgfmathsetmacro{\p}{5-0.75*\j}
+    \draw[black!50] (-\p,\Y+0.07) -- (-\p,\Y-0.07);
+    \draw[black!50] (\p,\Y+0.07) -- (\p,\Y-0.07);
+  }
+  \node[below,font=\scriptsize,black!70] at (-5,\Y-0.07) {$x-1$};
+  \node[below,font=\scriptsize,black!70] at (5,\Y-0.07) {$x+1$};
+}
+% riga per difetto
+\draw[orangecrayola,line width=3pt,opacity=.35] (0,0) -- (5.4,0);
+\foreach \k in {0,...,6}{
+  \pgfmathsetmacro{\p}{0.5+0.75*(6+log10(1/3)-\k)}
+  \pgfmathtruncatemacro{\c}{25+75*\k/6}
+  \fill[lapislazuli!\c] (-\p,0) circle (2.3pt);
+}
+\draw[line width=1pt] (0,0.25) -- (0,-0.25);
+\node[above,font=\small] at (0,0.25) {$x=\sup_k x^{(k)}$};
+\node[above,font=\small,lapislazuli] at (-3.3,0.1) {$x^{(k)}$};
+\node[above,font=\small,orangecrayola] at (3.3,0.1) {maggioranti};
+% riga per eccesso
+\draw[orangecrayola,line width=3pt,opacity=.35] (-5.4,-1.9) -- (0,-1.9);
+\foreach \k in {0,...,6}{
+  \pgfmathsetmacro{\p}{0.5+0.75*(6+log10(2/3)-\k)}
+  \pgfmathtruncatemacro{\c}{25+75*\k/6}
+  \fill[zomp!\c] (\p,-1.9) circle (2.3pt);
+}
+\draw[line width=1pt] (0,-1.65) -- (0,-2.15);
+\node[above,font=\small] at (0,-1.65) {$x=\inf_k\Bigl(x^{(k)}+\frac1{10^k}\Bigr)$};
+\node[above,font=\small,zomp] at (2.6,-1.8) {$x^{(k)}+\frac1{10^k}$};
+\node[above,font=\small,orangecrayola] at (-3.3,-1.8) {minoranti};
+\draw[->,black!60] (4.87,-1.45) node[above,font=\scriptsize] {$\sup=1$} -- (4.87,-1.78);
+\end{tikzpicture}
+\end{center}
+
+Le approssimazioni per difetto si avvicinano a $x$ senza superarlo. I maggioranti cominciano esattamente in $x$: ogni numero minore di $x$ viene superato da qualche troncamento. Quindi
+\[
+\sup_k x^{(k)}=x.
+\]
+
+Per le approssimazioni per eccesso l'estremo superiore non serve: è la più grande, $1$, che con $x$ non ha niente a che fare. I minoranti, invece, finiscono esattamente in $x$:
+\[
+\inf_k\Bigl(x^{(k)}+\frac1{10^k}\Bigr)=x.
+\]
+
+\textbf{Le approssimazioni per difetto si raccolgono con l'estremo superiore, quelle per eccesso con l'estremo inferiore.} Per definire un'operazione, quindi, costruiamo con i troncamenti approssimazioni del risultato che stiano tutte dalla stessa parte: se sono per difetto ne prendiamo l'estremo superiore, se sono per eccesso l'estremo inferiore.
+
+\subsection*{Somma}
+
+Rappresentiamo $x$ come un segmento diviso in pezzi. Il pezzo più scuro è $x^{(0)}$; ogni pezzo più chiaro è ciò che si aggiunge passando da un troncamento al successivo. Il pezzo bianco è la \emph{parte mancante}, ciò che manca a $x^{(3)}$ per arrivare a $x$. Lo stesso per $y$. Il disegno è schematico: le lunghezze non sono in scala.
+
+\begin{center}
+\begin{tikzpicture}[x=1.15cm,y=1cm]
+\tikzset{
+  k0/.style={fill=lapislazuli!95,draw=white},
+  k1/.style={fill=lapislazuli!70,draw=white},
+  k2/.style={fill=lapislazuli!45,draw=white},
+  k3/.style={fill=lapislazuli!25,draw=white},
+  manca/.style={fill=white,draw=lapislazuli!45,line width=.5pt}
+}
+% x
+\node[left,font=\small] at (-0.15,0.225) {$x$};
+\filldraw[k0] (0,0) rectangle (2.0,0.45);
+\filldraw[k1] (2.0,0) rectangle (2.8,0.45);
+\filldraw[k2] (2.8,0) rectangle (3.2,0.45);
+\filldraw[k3] (3.2,0) rectangle (3.4,0.45);
+\draw[manca] (3.4,0) rectangle (3.6,0.45);
+\node[font=\scriptsize,white] at (1.0,0.225) {$x^{(0)}$};
+% y
+\node[left,font=\small] at (-0.15,-0.625) {$y$};
+\filldraw[k0] (0,-0.85) rectangle (1.2,-0.4);
+\filldraw[k1] (1.2,-0.85) rectangle (1.8,-0.4);
+\filldraw[k2] (1.8,-0.85) rectangle (2.1,-0.4);
+\filldraw[k3] (2.1,-0.85) rectangle (2.25,-0.4);
+\draw[manca] (2.25,-0.85) rectangle (2.4,-0.4);
+\node[font=\scriptsize,white] at (0.6,-0.625) {$y^{(0)}$};
+% x+y: troncamenti prima, parti mancanti in fondo
+\node[left,font=\small] at (-0.15,-1.675) {$x+y$};
+\filldraw[k0] (0,-1.9) rectangle (2.0,-1.45);
+\filldraw[k0] (2.0,-1.9) rectangle (3.2,-1.45);
+\filldraw[k1] (3.2,-1.9) rectangle (4.0,-1.45);
+\filldraw[k1] (4.0,-1.9) rectangle (4.6,-1.45);
+\filldraw[k2] (4.6,-1.9) rectangle (5.0,-1.45);
+\filldraw[k2] (5.0,-1.9) rectangle (5.3,-1.45);
+\filldraw[k3] (5.3,-1.9) rectangle (5.5,-1.45);
+\filldraw[k3] (5.5,-1.9) rectangle (5.65,-1.45);
+\draw[manca] (5.65,-1.9) rectangle (5.85,-1.45);
+\draw[manca] (5.85,-1.9) rectangle (6.0,-1.45);
+\node[font=\scriptsize,white] at (1.0,-1.675) {$x^{(0)}$};
+\node[font=\scriptsize,white] at (2.6,-1.675) {$y^{(0)}$};
+\draw[black!50] (0,-2.0) -- (0,-2.1) -- (5.65,-2.1) -- (5.65,-2.0);
+\node[below,font=\scriptsize] at (2.8,-2.1) {$x^{(3)}+y^{(3)}$};
+\draw[black!50] (5.65,-2.0) -- (5.65,-2.1) -- (6.0,-2.1) -- (6.0,-2.0);
+\node[below,font=\scriptsize,align=center] at (6.2,-2.1) {parte\\mancante};
+% legenda
+\foreach \k/\s in {0/k0,1/k1,2/k2,3/k3}{
+  \filldraw[\s] (7.2,0.25-0.35*\k) rectangle (7.45,0.05-0.35*\k);
+  \node[right,font=\scriptsize] at (7.5,0.15-0.35*\k) {$k=\k$};
+}
+\end{tikzpicture}
+\end{center}
+
+In generale $x^{(k)}+y^{(k)}$ è un'approssimazione per difetto di $x+y$, a cui manca meno di $\frac2{10^k}$: al crescere di $k$ la parte colorata avanza e la parte mancante si accorcia.
+
+\begin{definizione}[Somma]
+\label{def:reali-somma}
+Siano $x,y\ge0$. La \emph{somma} di $x$ e $y$ è
+\[
+x+y\;\coloneqq\;\sup_k\Bigl(x^{(k)}+y^{(k)}\Bigr).
+\]
+\end{definizione}
+
+\subsection*{Prodotto}
+
+Il prodotto di $x$ e $y$ è l'area del rettangolo di lati $x$ e $y$. Il rettangolo di lati $x^{(k)}$ e $y^{(k)}$ ci sta dentro, e cresce con $k$: ogni cornice più chiara è l'area che si aggiunge passando da un troncamento al successivo.
+
+\begin{center}
+\begin{tikzpicture}[x=1.3cm,y=1.3cm]
+\filldraw[fill=white,draw=lapislazuli!45,line width=.5pt] (0,0) rectangle (3.6,2.4);
+\fill[lapislazuli!25] (0,0) rectangle (3.4,2.25);
+\fill[lapislazuli!45] (0,0) rectangle (3.2,2.1);
+\fill[lapislazuli!70] (0,0) rectangle (2.8,1.8);
+\fill[lapislazuli!95] (0,0) rectangle (2.0,1.2);
+\node[white,font=\scriptsize] at (1.0,0.6) {$x^{(0)}\cdot y^{(0)}$};
+\draw[|<->|,black!60] (0,-0.2) -- (3.4,-0.2) node[midway,below,font=\scriptsize] {$x^{(3)}$};
+\draw[|<->|,black!60] (0,-0.65) -- (3.6,-0.65) node[midway,below,font=\scriptsize] {$x$};
+\draw[|<->|,black!60] (-0.2,0) -- (-0.2,2.25) node[midway,left,font=\scriptsize] {$y^{(3)}$};
+\draw[|<->|,black!60] (-0.85,0) -- (-0.85,2.4) node[midway,left,font=\scriptsize] {$y$};
+\draw[black!60] (3.5,1.2) -- (4.0,1.2) node[right,font=\scriptsize,align=left] {parte mancante};
+\end{tikzpicture}
+\end{center}
+
+In generale $x^{(k)}\cdot y^{(k)}$ è un'approssimazione per difetto di $x\cdot y$, e la cornice si assottiglia al crescere di $k$.
+
+\begin{definizione}[Prodotto]
+\label{def:reali-prodotto}
+Siano $x,y\ge0$. Il \emph{prodotto} di $x$ e $y$ è
+\[
+x\cdot y\;\coloneqq\;\sup_k\Bigl(x^{(k)}\cdot y^{(k)}\Bigr).
+\]
+\end{definizione}
+
+\subsection*{Differenza}
+
+Proviamo a fare come per la somma, con $x^{(k)}-y^{(k)}$. Con i segmenti, $x-y$ è il tratto che va dalla fine di $y$ alla fine di $x$. Fissiamo un $k$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.1cm,y=1cm]
+\tikzset{
+  pieno/.style={fill=lapislazuli!95,draw=white},
+  manca/.style={fill=white,draw=lapislazuli!45,line width=.5pt},
+  eccede/.style={fill=imperialred!60,draw=white},
+  guida/.style={black!25,densely dotted}
+}
+\foreach \p in {2,2.8,3,6,6.2} \draw[guida] (\p,0.6) -- (\p,-4.1);
+% x
+\node[left,font=\small] at (-0.15,0.225) {$x$};
+\filldraw[pieno] (0,0) rectangle (6,0.45);
+\draw[manca] (6,0) rectangle (6.2,0.45);
+\node[font=\scriptsize,white] at (3,0.225) {$x^{(k)}$};
+% y
+\node[left,font=\small] at (-0.15,-0.625) {$y$};
+\filldraw[pieno] (0,-0.85) rectangle (2,-0.4);
+\draw[manca] (2,-0.85) rectangle (2.8,-0.4);
+\node[font=\scriptsize,white] at (1,-0.625) {$y^{(k)}$};
+\fill[zomp] (3,-0.625) circle (2pt);
+\node[below,font=\scriptsize,zomp] at (3.25,-0.85) {$y^{(k)}+\frac1{10^k}$};
+% x-y
+\node[left,font=\small] at (-0.15,-1.675) {$x-y$};
+\draw[black!70,line width=.6pt] (2.8,-1.9) rectangle (6.2,-1.45);
+% senza accortezza
+\node[left,font=\small] at (-0.15,-2.725) {$x^{(k)}-y^{(k)}$};
+\filldraw[eccede] (2,-2.95) rectangle (2.8,-2.5);
+\filldraw[pieno] (2.8,-2.95) rectangle (6,-2.5);
+\draw[manca] (6,-2.95) rectangle (6.2,-2.5);
+\node[below,font=\scriptsize,imperialred] at (2.4,-2.95) {in eccesso};
+\node[below,font=\scriptsize,lapislazuli] at (6.3,-2.95) {mancante};
+% con accortezza
+\node[left,font=\small] at (-0.15,-3.775) {$x^{(k)}-\Bigl(y^{(k)}+\frac1{10^k}\Bigr)$};
+\draw[manca] (2.8,-4.0) rectangle (3,-3.55);
+\filldraw[pieno] (3,-4.0) rectangle (6,-3.55);
+\draw[manca] (6,-4.0) rectangle (6.2,-3.55);
+\end{tikzpicture}
+\end{center}
+
+Il segmento $x^{(k)}-y^{(k)}$ ha una parte mancante alla fine, perché $x^{(k)}$ approssima $x$ per difetto. Ma all'inizio ha una \textcolor{imperialred}{parte in eccesso}: togliendo $y^{(k)}$ al posto di $y$ \textbf{si toglie troppo poco}. Se la parte in eccesso è più lunga di quella mancante, come in figura, $x^{(k)}-y^{(k)}$ è un'approssimazione per eccesso di $x-y$, e il sup non funziona più.
+
+La parte in eccesso va eliminata. Basta togliere un'approssimazione per eccesso di $y$, cioè $y^{(k)}+\frac1{10^k}$: si toglie un po' troppo, e nell'ultima riga restano due parti mancanti, ma nessuna parte in eccesso. Il risultato è un'approssimazione per difetto di $x-y$.
+
+\begin{definizione}[Differenza]
+\label{def:reali-differenza}
+Siano $x,y\ge0$. La \emph{differenza} di $x$ e $y$ è
+\[
+x-y\;\coloneqq\;\sup_k\Bigl(x^{(k)}-\Bigl(y^{(k)}+\frac1{10^k}\Bigr)\Bigr).
+\]
+\end{definizione}
+
+Se $x<y$ la definizione non cambia: le approssimazioni sono negative, e la differenza è un numero negativo.
+
+\subsection*{Inverso e quoziente}
+
+Un rettangolo di area $1$ e base $x$ ha altezza $\frac1x$. Prendiamo come basi i troncamenti di $x$, che sono più corti di $x$: perché l'area resti $1$, i rettangoli devono essere più alti. \textbf{Più la base è corta, più l'altezza è grande.}
+
+\begin{center}
+\begin{tikzpicture}[x=1.1cm,y=1.1cm]
+\fill[zomp!95] (0,0) rectangle (1.2,3.333);
+\fill[zomp!70] (0,0) rectangle (1.6,2.5);
+\fill[zomp!45] (0,0) rectangle (1.8,2.222);
+\fill[zomp!25] (0,0) rectangle (1.9,2.105);
+\draw[black!70,line width=.6pt] (0,0) rectangle (2,2);
+\node[font=\scriptsize,black!70] at (1.0,1.0) {area $1$};
+\draw[|<->|,black!60] (0,-0.2) -- (2,-0.2) node[midway,below,font=\scriptsize] {$x$};
+\draw[|<->|,black!60] (0,-0.75) -- (1.2,-0.75) node[midway,below,font=\scriptsize] {$x^{(0)}$};
+\draw[|<->|,black!60] (2.2,0) -- (2.2,2) node[midway,right,font=\scriptsize] {$\frac1x$};
+\draw[|<->|,black!60] (-0.2,0) -- (-0.2,3.333) node[midway,left,font=\scriptsize] {$\dfrac1{x^{(0)}}$};
+\foreach \k/\s in {0/95,1/70,2/45,3/25}{
+  \fill[zomp!\s] (3.4,2.6-0.4*\k) rectangle (3.65,2.8-0.4*\k);
+  \node[right,font=\scriptsize] at (3.7,2.7-0.4*\k) {$k=\k$};
+}
+\end{tikzpicture}
+\end{center}
+
+Ogni rettangolo colorato ha area $1$ e base $x^{(k)}$, quindi altezza $\frac1{x^{(k)}}$. Il contorno nero è il rettangolo di base $x$. Al crescere di $k$ la base si allunga verso $x$, e l'altezza scende verso $\frac1x$ restando sempre più alta: \textbf{$\frac1{x^{(k)}}$ è un'approssimazione per eccesso di $\frac1x$}. Per la regola, ne prendiamo l'estremo inferiore.
+
+C'è solo un dettaglio: un troncamento può valere $0$, come per $x=0{,}003$, che ha $x^{(0)}=x^{(1)}=x^{(2)}=0$, e con base $0$ nessun rettangolo ha area $1$. Poiché $x>0$, però, $x$ ha una cifra diversa da $0$, e da quella posizione in poi i troncamenti sono positivi: usiamo solo quelli.
+
+\begin{definizione}[Inverso]
+\label{def:reali-inverso}
+Sia $x>0$. L'\emph{inverso} di $x$ è
+\[
+\frac1x\;\coloneqq\;\inf_k\Bigl\{\,\frac1{x^{(k)}} \;:\; x^{(k)}>0\,\Bigr\}.
+\]
+\end{definizione}
+
+\begin{definizione}[Quoziente]
+\label{def:reali-quoziente}
+Siano $x>0$ e $y\ge0$. Il \emph{quoziente} di $y$ e $x$ è
+\[
+\frac yx\;\coloneqq\;y\cdot\frac1x.
+\]
+\end{definizione}
+
+\subsection*{I numeri negativi}
+
+Finora $x$ e $y$ erano non negativi. Con i negativi valgono le regole dei segni di $\mathbb{Z}$ e di $\mathbb{Q}$.
+
+\begin{definizione}[Operazioni con i negativi]
+\label{def:reali-segni}
+Siano $x,y\ge0$. Poniamo
+\[
+x+(-y)\;\coloneqq\;x-y,
+\]
+\[
+x\cdot(-y)\;\coloneqq\;-(x\cdot y).
+\]
+\end{definizione}
+
+\subsection*{Le proprietà delle operazioni}
+
+\begin{proposizione}[Le operazioni dei reali estendono quelle dei razionali]
+\label{prop:reali-estensione}
+Su due razionali, somma, prodotto, differenza e quoziente dei reali danno lo stesso risultato di quelli dei razionali.
+\end{proposizione}
+
+Anche le proprietà sono quelle di sempre.
+
+\begin{teorema}[Proprietà di somma e prodotto nei reali]
+\label{teo:proprieta-reali}
+Le proprietà seguenti valgono per ogni scelta di $x,y,z\in\mathbb{R}$.
+\vspace{5pt}
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textsc{Nome} & \textsc{Proprietà}\\
+\midrule
+\multirow{2}{*}{Associatività}
+  & $(x+y)+z=x+(y+z)$\\[2pt]
+  & $(x\cdot y)\cdot z=x\cdot(y\cdot z)$\\[8pt]
+\multirow{2}{*}{Commutatività}
+  & $x+y=y+x$\\[2pt]
+  & $x\cdot y=y\cdot x$\\[8pt]
+\multirow{2}{*}{Elemento neutro}
+  & $x+0=x$\\[2pt]
+  & $x\cdot 1=x$\\[8pt]
+\multirow{2}{*}{Elemento inverso}
+  & $x+(-x)=0$\\[2pt]
+  & $x\cdot \frac1x=1$ \quad se $x\neq0$\\[8pt]
+\multirow{2}{*}{Elemento assorbente}
+  & \textcolor{colorfalso}{$\times$}\\[2pt]
+  & $x\cdot 0=0$\\[8pt]
+\multirow{2}{*}{Distributività}
+  & \textcolor{colorfalso}{$\times$}\\[2pt]
+  & $x\cdot(y+z)=x\cdot y+x\cdot z$\\[8pt]
+\bottomrule
+\end{tabular}
+\end{center}
+\end{teorema}
+
+\begin{proposizione}[Ordine e operazioni]
+\label{prop:reali-ordine-operazioni}
+Nei reali l'ordine è compatibile con le operazioni come nei razionali: valgono le regole della \cref{prop:interi-ordine-operazioni} e della \cref{prop:razionali-ordine-inverso}.
+\end{proposizione}
+
+\begin{osservazione}
+La tabella è quella del \cref{teo:proprieta-razionali}, senza caselle nuove: \textbf{nessuna proprietà delle operazioni si è persa, e nessuna si è aggiunta}. Come $\mathbb{Q}$, anche $\mathbb{R}$ è un campo, e per la \cref{prop:reali-ordine-operazioni} l'ordine va d'accordo con le operazioni: si dice che è un \emph{campo ordinato}. La novità sta fuori dalla tabella: per il \cref{teo:reali-completezza}, $\mathbb{R}$ è un \emph{campo ordinato completo}.
+\end{osservazione}
+
+\begin{esercizio}[Operare con i troncamenti]
+\leavevmode
+\begin{enumerate}[label=(\alph*),itemsep=6pt]
+\item Per $x=0{,}\overline3$ e $y=0{,}\overline6$ calcola $x^{(k)}+y^{(k)}$ per $k=0,\ldots,4$. Qual è l'estremo superiore? Verifica il risultato con le frazioni generatrici.
+\item Per $x=0{,}\overline3$ calcola $3\cdot x^{(k)}$ per $k=1,\ldots,4$. Quanto vale $3\cdot0{,}\overline3$?
+\item Calcola $1-0{,}\overline3$ in due modi, per $k=0,\ldots,4$: prima con $1^{(k)}-x^{(k)}$, poi con la \cref{def:reali-differenza}. In quale dei due casi le approssimazioni sono per difetto? Qual è l'estremo superiore nei due casi, e quale dei due è il risultato giusto?
+\item Per $x=0{,}\overline3$ calcola $\frac1{x^{(k)}}$ per $k=1,2,3$. Le approssimazioni sono per difetto o per eccesso? Quanto vale il loro estremo inferiore?
+\item Sapendo che $\sqrt2=1{,}41421\ldots$ e $\pi=3{,}14159\ldots$, calcola $\bigl(\sqrt2\bigr)^{(k)}+\pi^{(k)}$ per $k=0,\ldots,4$. Di quali cifre di $\sqrt2+\pi$ puoi essere sicuro?
+\item Spiega con un disegno, come quello della somma, perché $x^{(k)}+y^{(k)}$ cresce, o resta uguale, quando $k$ aumenta.
+\end{enumerate}
+\end{esercizio}
+
+% ============================================================
+\section{La radice}
+\label{sec:reali-radice}
+% ============================================================
+
+Nel capitolo sui naturali abbiamo definito la radice $n$-esima di $x$ come il numero $y$ tale che $y^n=x$, \emph{se esiste} (\cref{def:radice}). In $\mathbb{N}$, in $\mathbb{Z}$ e in $\mathbb{Q}$ esiste solo raramente. Nei reali le cose cambiano.
+
+\subsection*{La radice esiste}
+
+Prendiamo $x=2$ e l'insieme dei $y\ge0$ con $y^2\le2$. Nei razionali questo insieme non ha estremo superiore: al suo posto c'è un buco, proprio dove dovrebbe stare la diagonale del quadrato. Nei reali il buco è riempito.
+
+\begin{center}
+\begin{tikzpicture}[x=3cm]
+\draw[->,black!40] (-0.2,0) -- (2.6,0);
+\draw[orangecrayola,line width=3pt,opacity=.35] (1.4142,0) -- (2.55,0);
+\draw[lapislazuli,line width=1.6pt] (0,0) -- (1.4142,0);
+\fill[lapislazuli] (0,0) circle (2.5pt);
+\draw[orangecrayola,line width=1pt] (1.4142,-0.25) -- (1.4142,0.25);
+\foreach \t in {0,1,2} \draw[black!60] (\t,0.06) -- (\t,-0.06) node[below,font=\small] {$\t$};
+\node[below,font=\small,orangecrayola] at (1.4142,-0.25) {$\sqrt2$};
+\node[above,font=\small,lapislazuli] at (0.7,0.1) {$y^2\le2$};
+\node[above,font=\small,orangecrayola] at (2.0,0.1) {maggioranti};
+\end{tikzpicture}
+\end{center}
+
+\begin{teorema}[Esistenza della radice]
+\label{teo:reali-radice}
+Siano $x\ge0$ e $n\ge1$. Esiste un unico $y\ge0$ tale che
+\[
+y^n=x,
+\]
+ed è
+\[
+\sqrt[n]x\;=\;\sup\bigl\{\,y\ge0 \;:\; y^n\le x\,\bigr\}.
+\]
+\end{teorema}
+
+\begin{dimostrazione}
+Omessa.
+\end{dimostrazione}
+
+\subsection*{Un obiettivo raggiunto a metà}
+
+Il primo obiettivo del capitolo era rendere la radice un'operazione. Ci siamo riusciti \textbf{a patto che il radicando non sia negativo}. Per $x<0$ la radice quadrata continua a non esistere: ogni reale $y$ ha quadrato $y^2\ge0$, quindi nessun reale ha quadrato $-1$.
+
+La radice, quindi, non è ancora un'operazione su tutto $\mathbb{R}$. Il suo campo d'azione, però, è cresciuto molto: in $\mathbb{Q}$ la radice esisteva solo per pochi radicandi, come $4$ o $\frac9{25}$; in $\mathbb{R}$ esiste per tutti i radicandi non negativi.
+
+\subsection*{Potenze con esponente razionale}
+
+Nel capitolo sui razionali, con l'inverso abbiamo dato senso agli esponenti negativi (\cref{def:razionali-potenza-negativa}). Con la radice possiamo dare senso agli esponenti razionali. Se vogliamo che valga ancora $(x^m)^n=x^{m\cdot n}$, deve essere
+\[
+\bigl(x^{\frac1n}\bigr)^n=x^{\frac1n\cdot n}=x,
+\]
+cioè $x^{\frac1n}$ deve essere la radice $n$-esima di $x$.
+
+\begin{definizione}[Potenza con esponente razionale]
+\label{def:reali-potenza-razionale}
+Siano $x>0$, $m\in\mathbb{Z}$ e $n\ge1$. Poniamo
+\[
+x^{\frac mn}\;\coloneqq\;\bigl(\sqrt[n]x\bigr)^m.
+\]
+\end{definizione}
+
+Il risultato non dipende dalla frazione scelta per rappresentare l'esponente: per esempio $x^{\frac12}$ e $x^{\frac24}$ coincidono.
+
+\begin{esempio}
+\[
+4^{\frac12}=\sqrt4=2,
+\qquad
+8^{\frac23}=\bigl(\sqrt[3]8\bigr)^2=4,
+\qquad
+2^{-\frac12}=\bigl(\sqrt2\bigr)^{-1}=\frac1{\sqrt2}.
+\]
+\end{esempio}
+
+\begin{osservazione}
+\label{oss:reali-base-positiva}
+Le radici di indice dispari dei numeri negativi esistono, e le ammettiamo. Una potenza dispari conserva il segno, quindi, se $n$ è dispari e $x<0$, l'unico $y$ con $y^n=x$ è
+\[
+\sqrt[n]x=-\sqrt[n]{-x}.
+\]
+Per esempio $\sqrt[3]{-1}=-1$, perché $(-1)^3=-1$, e $\sqrt[3]{-8}=-2$. Con indice pari, invece, la radice di un negativo non esiste.
+
+Si potrebbe quindi pensare di definire $x^{\frac mn}=\bigl(\sqrt[n]x\bigr)^m$ anche per $x<0$, almeno quando $n$ è dispari. Il problema è che la definizione usa il denominatore $n$, e il denominatore non è determinato dal numero $\frac mn$: per la proprietà invariantiva $\frac13=\frac26$, ma il primo denominatore è dispari e il secondo pari. Con la base $-8$:
+\[
+(-8)^{\frac13}=\sqrt[3]{-8}=-2,
+\qquad\qquad
+(-8)^{\frac26}=\bigl(\sqrt[6]{-8}\bigr)^2\ \text{non esiste}.
+\]
+Lo stesso esponente darebbe due risultati diversi. Scegliere sempre la frazione ridotta ai minimi termini non basta: smetterebbero di valere le proprietà delle potenze. Per esempio
+\[
+\bigl((-8)^2\bigr)^{\frac16}=64^{\frac16}=2,
+\qquad\text{mentre}\qquad
+(-8)^{2\cdot\frac16}=(-8)^{\frac13}=-2.
+\]
+Per questo nelle potenze con esponente razionale \textbf{la base è positiva per scelta}. Con una base positiva tutte le frazioni equivalenti danno lo stesso risultato. Le radici dei negativi restano radici, ma non si scrivono come potenze.
+\end{osservazione}
+
+\subsection*{Potenze con esponente reale}
+
+Nulla ci impedisce di andare oltre gli esponenti razionali. Se $x>1$, al crescere dell'esponente la potenza cresce: per $r\ge0$ reale, le potenze $x^{r^{(k)}}$, che hanno esponenti razionali, sono quindi approssimazioni per difetto della potenza cercata. Se $0<x<1$, al crescere dell'esponente la potenza cala, e le stesse potenze sono approssimazioni per eccesso. Agli esponenti negativi si passa con l'inverso, come per gli interi.
+
+\begin{definizione}[Potenza con esponente reale]
+\label{def:reali-potenza-reale}
+Siano $x>0$ e $r\ge0$ reali. Poniamo
+\[
+x^r\;\coloneqq\;
+\begin{cases}
+\sup_k x^{r^{(k)}} & \text{se } x\ge1,\\[4pt]
+\inf_k x^{r^{(k)}} & \text{se } 0<x<1,
+\end{cases}
+\]
+e
+\[
+x^{-r}\;\coloneqq\;\frac1{x^r}.
+\]
+\end{definizione}
+
+Se l'esponente è razionale, si ritrova la potenza della \cref{def:reali-potenza-razionale}.
+
+\begin{esempio}
+$2^{\sqrt2}$ è l'estremo superiore di
+\[
+2^1,\qquad 2^{1{,}4},\qquad 2^{1{,}41},\qquad 2^{1{,}414},\qquad\ldots
+\]
+\end{esempio}
+
+Numeri come $2^{\sqrt2}$ di solito \textbf{li lasciamo scritti così}: le loro cifre si possono calcolare una alla volta, ma la scrittura $2^{\sqrt2}$ dice di più. Li semplifichiamo solo quando le proprietà delle potenze lo permettono.
+
+\subsection*{Le proprietà delle potenze}
+
+Le proprietà delle potenze restano le stesse: cambia solo l'insieme degli esponenti, che ora sono reali.
+
+\begin{proposizione}[Proprietà delle potenze con esponente reale]
+\label{prop:reali-potenze}
+Per ogni $x,y\in\mathbb{R}$ positivi e ogni $p,q\in\mathbb{R}$:
+\begin{align*}
+x^{p+q}&=x^p\cdot x^q\\
+x^p:x^q&=x^{p-q}\\
+(x\cdot y)^p&=x^p\cdot y^p\\
+(x^p)^q&=x^{p\cdot q}
+\end{align*}
+\end{proposizione}
+
+\begin{dimostrazione}
+Per esponenti razionali si riconducono alla \cref{prop:razionali-potenze}, usando l'unicità della radice (\cref{teo:reali-radice}). Per esponenti reali passano dagli esponenti razionali attraverso l'estremo superiore; non entriamo nei dettagli.
+\end{dimostrazione}
+
+Le regole di calcolo con le radici sono casi particolari di queste proprietà: basta scrivere ogni radice come potenza con esponente razionale, $\sqrt[n]x=x^{\frac1n}$, applicare le proprietà agli esponenti e tornare alle radici. Per ogni $x,y$ positivi e ogni $m,n\ge1$:
+\begin{align*}
+\sqrt[n]{x\cdot y}&=(x\cdot y)^{\frac1n}=x^{\frac1n}\cdot y^{\frac1n}=\sqrt[n]x\cdot\sqrt[n]y,\\[6pt]
+\sqrt[n]{x^m}&=\bigl(x^m\bigr)^{\frac1n}=x^{\frac mn}=\bigl(x^{\frac1n}\bigr)^m=\bigl(\sqrt[n]x\bigr)^m,\\[6pt]
+\bigl(\sqrt[n]x\bigr)^n&=\bigl(x^{\frac1n}\bigr)^n=x^{\frac1n\cdot n}=x^1=x.
+\end{align*}
+Con queste regole espressioni che contengono radici e potenze, anche con esponenti irrazionali, possono semplificarsi molto, fino a dare numeri interi o razionali.
+
+\begin{esempio}
+\[
+\bigl(2^{\sqrt2}\bigr)^{\sqrt2}=2^{\sqrt2\cdot\sqrt2}=2^2=4.
+\]
+Il numero $2^{\sqrt2}$, che lasciamo scritto così, elevato a $\sqrt2$ dà un naturale.
+\end{esempio}
+
+\begin{esempio}
+\[
+\sqrt[3]4\cdot\sqrt[3]2=\sqrt[3]{4\cdot2}=\sqrt[3]8=2.
+\]
+Il prodotto di due radici irrazionali dà un naturale.
+\end{esempio}
+
+\begin{esercizio}[Semplificare con le proprietà delle potenze]
+Semplifica le espressioni, indicando a ogni passaggio quale proprietà usi.
+\begin{enumerate}[label=(\alph*),align=left,widest=m,leftmargin=*,itemsep=6pt]
+\item $5^{\sqrt3}\cdot5^{2-\sqrt3}$
+\item $7^{1+\sqrt2}:7^{\sqrt2}$
+\item $\bigl(3^{\sqrt5}\bigr)^{\sqrt5}$
+\item $2^{\frac13}\cdot4^{\frac13}$
+\item $27^{\frac23}$
+\item $16^{-\frac34}$
+\item $\sqrt{12}\cdot\sqrt3$
+\item $\dfrac{\sqrt{50}}{\sqrt2}$
+\item $\sqrt[3]{5^6}$
+\item $\sqrt{\sqrt{16}}$
+\item $\bigl(\sqrt[4]9\bigr)^2$
+\item $9^{\sqrt2}:3^{2\sqrt2}$
+\item $\bigl(2^{\sqrt2}\bigr)^{\sqrt8}$
+\end{enumerate}
+\end{esercizio}
+
+% ============================================================
+\section{Quanti sono i reali?}
+\label{sec:reali-cantor}
+% ============================================================
+
+Nel capitolo sugli interi abbiamo visto che $\mathbb{N}$, $\mathbb{Z}$ e perfino $\mathbb{Z}^2$ hanno la stessa cardinalità $\aleph_0$, e nel capitolo sui razionali che anche $\mathbb{Q}$, nonostante sia denso, si mette in fila (\cref{prop:razionali-numerabili}). Viene da pensare che ogni insieme infinito si possa mettere in fila. Per i reali non è così.
+
+\subsection*{L'argomento diagonale}
+
+\begin{teorema}[Cantor]
+\label{teo:reali-non-numerabili}
+I reali non sono numerabili:
+\[
+|\mathbb{R}|\neq\aleph_0.
+\]
+\end{teorema}
+
+Basta considerare una parte di $\mathbb{R}$: i reali $x$ con $0\le x<1$, cioè quelli che si scrivono $0{,}c_1c_2c_3\ldots$ Se tutti i reali si potessero mettere in fila, anche questi si potrebbero mettere in fila: basterebbe percorrere la fila di $\mathbb{R}$ e tenere solo loro. Mostriamo che invece non si può.
+
+\begin{dimostrazione}
+Per assurdo (\cref{sec:assurdo}). Supponiamo che i reali fra $0$ e $1$ si possano mettere in fila. Numeriamo i posti della fila a partire da $1$, e scriviamo ciascun reale con le sue cifre, uno sotto l'altro: $c_{nj}$ è la cifra in posizione $j$ del reale $x_n$, che occupa il posto $n$.
+
+\begin{center}
+\begin{tikzpicture}[x=0.95cm,y=0.72cm]
+\tikzset{
+  cella/.style={minimum width=0.95cm,minimum height=0.72cm,inner sep=0pt,font=\small},
+  diag/.style={cella,fill=lapislazuli!22,text=lapislazuli!80!black},
+  nuova/.style={cella,fill=orangecrayola!30,text=orangecrayola!70!black}
+}
+\foreach \n in {1,...,5}{
+  \node[anchor=east,font=\small] at (0.35,-\n) {$x_{\n}=0,$};
+  \foreach \j in {1,...,5}{
+    \ifnum\j=\n
+      \node[diag] at (\j,-\n) {$\boldsymbol{c_{\n\j}}$};
+    \else
+      \node[cella] at (\j,-\n) {$c_{\n\j}$};
+    \fi
+  }
+  \node[cella,black!50] at (6,-\n) {$\ldots$};
+}
+\node[black!50] at (3,-6) {$\vdots$};
+\node[black!50] at (6,-6) {$\ddots$};
+\draw[black!35] (-1,-6.6) -- (6.6,-6.6);
+\node[anchor=east,font=\small] at (0.35,-7.3) {$d=0,$};
+\foreach \j in {1,...,5}{
+  \node[nuova] at (\j,-7.3) {$\boldsymbol{d_{\j}}$};
+  \node[font=\scriptsize,orangecrayola!70!black] at (\j,-8.0) {$\neq c_{\j\j}$};
+}
+\node[cella,black!50] at (6,-7.3) {$\ldots$};
+\end{tikzpicture}
+\end{center}
+
+Costruiamo un reale $d=0{,}d_1d_2d_3\ldots$ scegliendo ogni cifra diversa da quella sulla \textcolor{lapislazuli}{diagonale}:
+\[
+d_n\neq c_{nn}.
+\]
+Per esempio, possiamo porre $d_n=1$ se $c_{nn}\neq1$, e $d_n=2$ se $c_{nn}=1$. L'unica accortezza è non usare mai la cifra $9$: così la scrittura di $d$ non termina con il periodo $9$, e $d$ è un reale fra $0$ e $1$. Ora mettiamo a confronto due affermazioni.
+\begin{itemize}
+\item \emph{$d$ è nella fila.} Abbiamo supposto che la fila contenga \emph{tutti} i reali fra $0$ e $1$, e $d$ è uno di questi: deve quindi occupare un posto, cioè essere uguale a qualche $x_n$.
+\item \emph{$d$ non è nella fila.} Confrontiamo $d$ con ciascun reale della fila. Con $x_1$ differisce nella prima cifra, perché $d_1\neq c_{11}$; con $x_2$ nella seconda, perché $d_2\neq c_{22}$; e in generale con $x_n$ nella cifra in posizione $n$, perché $d_n\neq c_{nn}$. Scritture diverse sono reali diversi, quindi $d$ è diverso da $x_1$, da $x_2$, da $x_3$, \ldots: da tutti i reali della fila.
+\end{itemize}
+Le due affermazioni si contraddicono: $d$ dovrebbe stare fra i reali elencati, ma è diverso da ciascuno di loro. Quindi l'ipotesi da cui siamo partiti è falsa: \textbf{non esiste una fila che contenga tutti i reali fra $0$ e $1$}.
+\end{dimostrazione}
+
+\textbf{Ogni reale della fila sbaglia almeno una cifra di $d$}, quella sulla diagonale: comunque si costruisca la fila, $d$ ne resta fuori.
+
+\begin{corollario}[Gli irrazionali non sono numerabili]
+\label{cor:irrazionali-non-numerabili}
+L'insieme degli irrazionali non è numerabile.
+\end{corollario}
+
+\begin{dimostrazione}
+Per assurdo. Supponiamo che gli irrazionali si possano mettere in fila: $i_0,i_1,i_2,\ldots$ Anche i razionali si mettono in fila (\cref{prop:razionali-numerabili}): $q_0,q_1,q_2,\ldots$ Alterniamo le due file, prendendo un posto dall'una e uno dall'altra, come abbiamo fatto con i segni nel \cref{teo:naturali-interi}.
+
+\begin{center}
+\begin{tikzpicture}[x=1.05cm,y=1cm]
+\tikzset{
+  raz/.style={circle,draw=lapislazuli,fill=lapislazuli!15,inner sep=1.5pt,minimum size=19pt,font=\small},
+  irr/.style={circle,draw=orangecrayola,fill=orangecrayola!18,inner sep=1.5pt,minimum size=19pt,font=\small},
+  freccia/.style={-{Stealth[length=5pt]},line width=.7pt}
+}
+\node[anchor=east,font=\small,lapislazuli] at (-0.6,2.2) {razionali};
+\node[anchor=east,font=\small,orangecrayola!80!black] at (-0.6,1.1) {irrazionali};
+\node[anchor=east,font=\small] at (-0.6,-0.4) {reali};
+\foreach \k in {0,...,3}{
+  \pgfmathtruncatemacro{\p}{2*\k}
+  \pgfmathtruncatemacro{\d}{2*\k+1}
+  \node[raz] (q\k) at (\p,2.2) {$q_{\k}$};
+  \node[irr] (i\k) at (\d,1.1) {$i_{\k}$};
+  \node[raz] (r\p) at (\p,-0.4) {$q_{\k}$};
+  \node[irr] (r\d) at (\d,-0.4) {$i_{\k}$};
+  \draw[freccia,lapislazuli] (q\k) -- (r\p);
+  \draw[freccia,orangecrayola] (i\k) -- (r\d);
+  \node[font=\scriptsize,black!55] at (\p,-1.0) {$\p$};
+  \node[font=\scriptsize,black!55] at (\d,-1.0) {$\d$};
+}
+\node[black!50] at (8,2.2) {$\cdots$};
+\node[black!50] at (8,1.1) {$\cdots$};
+\node[black!50] at (8,-0.4) {$\cdots$};
+\node[font=\scriptsize,black!55,anchor=east] at (-0.6,-1.0) {posto};
+\end{tikzpicture}
+\end{center}
+
+Nella nuova fila i razionali occupano i posti pari e gli irrazionali i posti dispari. Ogni reale è razionale o irrazionale, quindi compare nella nuova fila, una e una sola volta: abbiamo messo in fila tutti i reali, contro il \cref{teo:reali-non-numerabili}.
+\end{dimostrazione}
+
+I razionali sono numerabili, gli irrazionali no: di conseguenza, \textbf{quasi tutti i reali sono irrazionali}.
+
+\subsection*{Infiniti di grandezze diverse}
+
+Il \cref{teo:reali-non-numerabili} dice che $\mathbb{R}$ e $\mathbb{N}$ non sono equipotenti. Per dire quale dei due è più grande serve un confronto fra cardinalità.
+
+\begin{definizione}[Confronto fra cardinalità]
+\label{def:cardinalita-confronto}
+Siano $A$ e $B$ insiemi. Scriviamo
+\[
+|A|\le|B|
+\]
+se esiste una funzione iniettiva da $A$ a $B$, e
+\[
+|A|<|B|
+\]
+se esiste una funzione iniettiva da $A$ a $B$, \textbf{ma non da $B$ ad $A$}.
+\end{definizione}
+
+L'inclusione $\mathbb{N}\subset\mathbb{R}$ è una funzione iniettiva da $\mathbb{N}$ a $\mathbb{R}$. Una funzione iniettiva da $\mathbb{R}$ a $\mathbb{N}$, invece, darebbe a ogni reale un numero diverso, cioè li metterebbe in fila: è proprio quello che l'argomento diagonale esclude (\cref{teo:reali-non-numerabili}). Quindi
+\[
+\aleph_0<|\mathbb{R}|.
+\]
+\textbf{Ci sono più reali che razionali}, anche se fra due reali c'è sempre un razionale. Gli infiniti non sono tutti uguali.
+
+\begin{definizione}[Potenza del continuo]
+\label{def:potenza-continuo}
+Un insieme $A$ ha la \emph{potenza del continuo} se $|A|=|\mathbb{R}|$.
+\end{definizione}
+
+\subsection*{L'ipotesi del continuo}
+
+Si dimostra che le cardinalità infinite si possono mettere in ordine, e che dopo $\aleph_0$ ce n'è una più piccola di tutte le altre: si chiama $\aleph_1$, \emph{aleph-uno}.\graffito{Per mettere in ordine le cardinalità infinite serve l'assioma della scelta (\cref{cap:insiemi}).} Sappiamo che $|\mathbb{R}|$ viene dopo $\aleph_0$. Resta da capire se viene subito dopo, o se fra $\aleph_0$ e $|\mathbb{R}|$ c'è posto per un'altra cardinalità.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[black!40,->] (-0.3,0) -- (10.4,0);
+\foreach \p/\l in {0/0,0.7/1,1.4/2,2.1/3} {
+  \fill[black!60] (\p,0) circle (2pt);
+  \node[below=2pt,font=\small] at (\p,0) {$\l$};
+}
+\node[black!50] at (3.0,-0.32) {$\cdots$};
+\node[font=\scriptsize,black!55] at (1.05,0.55) {finiti};
+\fill[lapislazuli] (5,0) circle (2.6pt);
+\node[below=2pt,font=\small,lapislazuli] at (5,0) {$\aleph_0$};
+\node[font=\scriptsize,lapislazuli] at (5,0.55) {$\mathbb{N}$, $\mathbb{Z}$, $\mathbb{Q}$};
+\draw[orangecrayola,line width=.8pt,fill=white] (7,0) circle (2.6pt);
+\node[below=2pt,font=\small,orangecrayola!80!black] at (7,0) {$?$};
+\node[font=\scriptsize,orangecrayola!80!black,align=center] at (7,0.75) {un insieme\\intermedio?};
+\fill[orangecrayola] (9,0) circle (2.6pt);
+\node[below=2pt,font=\small,orangecrayola!80!black] at (9,0) {$|\mathbb{R}|$};
+\node[font=\scriptsize,orangecrayola!80!black] at (9,0.55) {$\mathbb{R}$, irrazionali};
+\end{tikzpicture}
+\end{center}
+
+Cantor congetturò che il punto vuoto non esista, cioè che non ci siano insiemi \emph{più grandi} di $\mathbb{N}$ e \emph{più piccoli} di $\mathbb{R}$. In questo caso la potenza del continuo è la prima cardinalità dopo $\aleph_0$.
+
+\begin{definizione}[Ipotesi del continuo]
+\label{def:ipotesi-continuo}
+L'\emph{ipotesi del continuo} è l'enunciato
+\[
+|\mathbb{R}|=\aleph_1.
+\]
+\end{definizione}
+
+La risposta è sorprendente: \textbf{con gli assiomi di ZFC, cioè di ZF con l'assioma della scelta, l'ipotesi del continuo non si può né dimostrare né confutare}. Esistono modelli degli assiomi in cui è vera e modelli in cui è falsa: in termini logici, né l'ipotesi né la sua negazione sono conseguenza degli assiomi. Si dice che è \emph{indipendente} da ZFC.
+
+\begin{approfondimento}[Un'idea che ha fatto discutere]
+Quando Cantor cominciò a confrontare gli infiniti, il primo a stupirsi fu lui stesso. Nel 1877, dopo aver scoperto che i punti di un quadrato sono tanti quanti quelli di un suo lato, scrisse all'amico Dedekind:
+\begin{quote}
+\emph{``Lo vedo, ma non ci credo!''}
+\end{quote}
+
+Molti contemporanei non ci credettero affatto. Il critico più duro fu Leopold Kronecker, uno dei matematici più influenti della Germania, per il quale gli unici oggetti legittimi erano quelli costruiti a partire dai naturali:
+\begin{quote}
+\emph{``Dio ha fatto i numeri interi; tutto il resto è opera dell'uomo.''}
+\end{quote}
+Kronecker definì Cantor un \emph{ciarlatano scientifico} e un \emph{corruttore della gioventù}, e cercò di ostacolarne la carriera.
+
+Anche Henri Poincaré, il più grande matematico francese dell'epoca, guardava con sospetto alla teoria degli insiemi, che con i suoi paradossi gli sembrava una teoria malata. Nel 1908 scrisse che, qualunque cura si fosse scelta, si poteva almeno contare sulla gioia
+\begin{quote}
+\emph{``del medico chiamato a seguire un bel caso patologico''.}
+\end{quote}
+Gli viene spesso attribuita una frase ancora più dura, secondo cui le generazioni future avrebbero considerato la teoria degli insiemi una malattia da cui si è guariti; ma non se ne è mai trovata traccia nei suoi scritti.
+
+Cantor rispose rivendicando il diritto della matematica di creare i propri oggetti:
+\begin{quote}
+\emph{``L'essenza della matematica sta nella sua libertà.''}
+\end{quote}
+Col tempo la sua posizione prevalse. Nel 1926 David Hilbert, il matematico più autorevole della sua generazione, scrisse:
+\begin{quote}
+\emph{``Nessuno potrà cacciarci dal paradiso che Cantor ha creato per noi.''}
+\end{quote}
+
+Il trucco della diagonale si rivelò molto più fecondo di quanto si potesse immaginare. Il paradosso di Russell (\cref{sec:insiemi-naive}), i teoremi di incompletezza di Gödel e i limiti di ciò che un computer può calcolare, scoperti da Turing, sono varianti della stessa idea: costruire un oggetto che, per come è fatto, differisce da tutti quelli di un elenco. Il video \href{https://www.youtube.com/watch?v=JydyDTPwzws}{\emph{What Happens When Math Goes Meta?}} racconta questa storia.
+
+Anche l'ipotesi del continuo ha una storia lunga. Cantor la formulò nel 1878 e ci lavorò per il resto della vita, senza riuscire né a dimostrarla né a confutarla. Nel 1900 Hilbert la mise al primo posto nella sua lista dei ventitré problemi più importanti per il nuovo secolo. La risposta arrivò in due tempi: nel 1940 Kurt Gödel costruì un modello degli assiomi in cui l'ipotesi è vera, quindi non si può confutare; nel 1963 Paul Cohen ne costruì uno in cui è falsa, quindi non si può nemmeno dimostrare. Per questo risultato Cohen ricevette la medaglia Fields, il più importante riconoscimento per un matematico.
+\end{approfondimento}
+
+\begin{esercizio}[L'argomento diagonale]
+\leavevmode
+\begin{enumerate}[label=(\alph*),itemsep=6pt]
+\item Considera la fila dei razionali fra $0$ e $1$ ordinati per denominatore e, a parità di denominatore, per numeratore: $0,\ \frac12,\ \frac13,\ \frac23,\ \frac14,\ \frac34,\ \ldots$ Costruisci le prime otto cifre di $d$. Perché questa volta non c'è nessuna contraddizione? Che cosa si può dire di $d$?
+\item Perché nella costruzione di $d$ non si usa mai la cifra $9$? Costruisci una fila in cui la regola ``ogni cifra della diagonale diversa da $9$ diventa $9$'' produrrebbe una scrittura con periodo $9$.
+\item Il $d$ costruito nella dimostrazione non sta nella fila. Perché non basta aggiungerlo in testa alla fila per risolvere il problema?
+\item Mostra che anche i reali fra $0$ e $\frac1{10}$ non sono numerabili.
+\end{enumerate}
+\end{esercizio}
+
+% ============================================================
+\section{Conclusione}
+% ============================================================
+
+Con $\mathbb{R}$ la retta dei numeri non ha più buchi: ogni insieme limitato superiormente ha estremo superiore. Le quattro operazioni hanno le stesse proprietà che avevano in $\mathbb{Q}$, e la radice esiste per ogni radicando non negativo. Le potenze accettano come esponente qualsiasi reale.
+
+Resta un ostacolo. Nessun reale ha quadrato negativo, quindi l'equazione $x^2=-1$ non ha soluzione, e la radice quadrata di un numero negativo non esiste. Per rendere la radice un'operazione anche sui negativi dovremo estendere ancora l'insieme dei numeri: saranno i numeri complessi $\mathbb{C}$, di cui ci occuperemo il prossimo anno. I nuovi numeri non staranno più su una retta.
+
+\TabellaNumeri{\RigaN\RigaZ\RigaQ\RigaR\Sfuma\RigaC}
+
+Con questo capitolo si conclude la parte dedicata agli insiemi numerici. Il percorso è stato lungo e denso. Dagli assiomi di Peano abbiamo costruito gli interi e i razionali come classi di coppie, e i reali come scritture decimali infinite; a ogni ampliamento abbiamo dovuto ridefinire le operazioni e verificare che conservassero le proprietà note. Ogni nuovo insieme ha risolto un problema del precedente: la sottrazione, la divisione, le lacune della retta.
+
+Sarebbe tuttavia un errore credere di aver compreso, con questo, la natura dei numeri. Ciò che abbiamo costruito è solo una piccola parte dell'edificio. Non abbiamo studiato i numeri \emph{complessi}, nei quali anche i numeri negativi hanno radice quadrata; né i numeri \emph{computabili}, le cui cifre possono essere generate da un procedimento finito, e che pure sono soltanto un'infinità numerabile fra i reali; né i numeri \emph{normali}, nelle cui cifre ogni sequenza compare con la frequenza che ci si aspetterebbe dal caso. Di numeri familiari come $\pi$ ed $e$ ignoriamo ancora proprietà elementari: non si sa, per esempio, se $\pi+e$ sia razionale, né se $\pi$ sia normale.
+
+La mappa che chiude questa parte raccoglie gli insiemi che abbiamo incontrato e alcuni di quelli che restano da esplorare. Neppure essa, però, rappresenta l'intera disciplina: si estende ben oltre i suoi margini, verso sistemi numerici e domande di cui qui non è possibile dare nemmeno un'idea. La teoria dei numeri è fra i rami più antichi della matematica, e alcune delle sue domande più semplici da enunciare attendono ancora una risposta.
+
+\MappaNumeri

@@ -1,0 +1,27 @@
+\begin{titlepage}
+\begin{tikzpicture}[remember picture, overlay]
+  % fascia laterale
+  \fill[lapislazuli] (current page.north west) rectangle ([xshift=1.6cm]current page.south west);
+  % diagramma di Venn a cinque insiemi, in basso a destra
+  \begin{scope}[shift={([xshift=-5.2cm,yshift=6.2cm]current page.south east)}, scale=1.15]
+    \foreach \c [count=\i from 0] in {carrotorange,zomp,saffron,imperialred,lapislazuli}
+      \fill[\c!55, fill opacity=0.45, shift={(83+72*\i:1.2)}, rotate=93+72*\i] (0,0) ellipse (3 and 1.25);
+    \foreach \i in {0,...,4}
+      \draw[paynesgray, line width=0.5pt, shift={(83+72*\i:1.2)}, rotate=93+72*\i]
+        (0,0) ellipse (3 and 1.25);
+  \end{scope}
+  % titolo
+  \node[anchor=north west, align=left, text width=13cm]
+    at ([xshift=3cm,yshift=-4cm]current page.north west) {%
+    {\large\scshape\color{paynesgray} Corso superiore per i licei}\\[6pt]
+    {\fontsize{40}{44}\selectfont\scshape Matematica}\\[14pt]
+    {\Large\itshape Materiali per il biennio}\\[4pt]
+    \textcolor{lapislazuli}{\rule{5cm}{1.2pt}}};
+  % autore e scuola
+  \node[anchor=south west, align=left, text width=9cm]
+    at ([xshift=3cm,yshift=3cm]current page.south west) {%
+    {\large Isacco Beretta}\\[10pt]
+    {\small Liceo Scientifico}\\
+    {\small a.s.\ 2026/27}};
+\end{tikzpicture}
+\end{titlepage}

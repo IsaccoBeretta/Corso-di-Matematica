@@ -1,0 +1,536 @@
+% ============================================================
+%  Appendice B -- Deduzione naturale nella logica del prim'ordine
+%  Materiale facoltativo: completa la sezione "Conseguenza
+%  sintattica" del capitolo sulla logica del prim'ordine.
+% ============================================================
+\chapter{Deduzione naturale in FOL}
+\label{app:deduzione-fol}
+
+Questa appendice completa la \cref{sec:fol-deduzione}: presenta le regole di deduzione per i
+quantificatori e per l'uguaglianza, che nel capitolo abbiamo soltanto annunciato. È materiale che va
+oltre il programma del liceo, pensato per chi vuole vedere come funziona davvero il sistema.
+
+Tutte le regole della \cref{sec:regole-inferenza} restano valide, e se ne aggiungono sei: una di
+introduzione e una di eliminazione per ciascun quantificatore e per l'uguaglianza. La definizione di
+deduzione e il simbolo $\Deduce$ sono gli stessi della \cref{def:deduzione-sequenza}.
+
+Per scrivere le nuove regole serve una notazione. Se $\alpha(x)$ è una formula e $t$ è un termine, scriviamo
+$\alpha(t)$ per la formula che si ottiene sostituendo $t$ al posto di $x$. Per esempio, se $\alpha(x)$ è
+$P(x) \to R(x, b)$, allora $\alpha(a)$ è $P(a) \to R(a, b)$.
+
+\section{Tre tipi di nome}
+
+Nel \cref{cap:fol} $a, b, c, \dots$ indicavano costanti del linguaggio. Da qui in poi le riserviamo a un uso diverso,
+che stiamo per introdurre, e i nomi propri li scriviamo per esteso, come $\mathit{socrate}$.
+
+Nell'italiano usiamo le parole \emph{chiunque} e \emph{qualcuno} in modi molto diversi.
+\textbf{Entrambe si accompagnano a un verbo al singolare}: parliamo di una persona alla volta.
+Ma \emph{chiunque} ci invita a prendere una persona qualsiasi, mentre \emph{qualcuno}
+ci dice che esiste una persona con una certa proprietà.
+Diversa è la parola \emph{tutti}, che vuole il plurale: non parla di una persona alla
+volta, ma di tutte le persone insieme.
+
+Leggeremo quindi $\forall x$ come \emph{tutti} e $\exists x$ come \emph{esiste qualcuno che}.
+
+Questa distinzione ci aiuta a capire i nomi che useremo nelle dimostrazioni. Sono di
+tre tipi: i nomi propri, che il linguaggio possiede già, e due tipi di nomi nuovi, che
+corrispondono a \emph{chiunque} e a \emph{qualcuno}.
+
+\parhead{Costanti del linguaggio.} Sono i nomi propri: $\mathit{alice}$,
+$\mathit{socrate}$, \dots\ Ciascuno nomina un individuo preciso, fissato una volta per tutte.
+
+\emph{Socrate è un filosofo}: $\relazione{Filosofo}(\mathit{socrate})$.
+
+\parhead{Costanti arbitrarie.} Le scriviamo $a, b, \dots$ e significano \emph{chiunque}.
+
+$\relazione{Mortale}(a)$ si legge: \emph{chiunque è mortale}.
+
+\parhead{Testimoni.} Li scriviamo $a^*, b^*, \dots$ e nominano un \emph{qualcuno} preciso:
+quello di cui un \emph{esiste} ci garantisce l'esistenza. Non sappiamo chi sia, ma gli
+diamo un nome provvisorio per poterne parlare.
+
+\emph{Esiste qualcuno che ha vinto la gara: chiamiamo $a^*$ quel qualcuno}. Allora
+$\relazione{Vincitore}(a^*)$.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{llll}
+\toprule
+\textsc{Nome} & \textsc{Scrittura} & \textsc{Si legge} & \textsc{Si generalizza?}\\
+\midrule
+costante del linguaggio & $\mathit{socrate}$ & \emph{Socrate}         & no\\
+costante arbitraria     & $a$                & \emph{chiunque}        & sì\\
+testimone               & $a^*$              & \emph{quel qualcuno}   & no\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Le regole dei quantificatori}
+
+\parhead{Per ogni, eliminazione ($\forall$E).}
+\[
+\dfrac{\forall x\, \alpha(x)}{\alpha(t)}
+\qquad \text{con } t \text{ termine qualsiasi}
+\]
+Ciò che vale per tutti vale anche per l'individuo di cui vogliamo parlare.
+Al posto di $x$ possiamo quindi mettere il termine $t$ che lo indica.
+
+\emph{Tutti sono mortali. Quindi anche Socrate è mortale.}
+\[
+\dfrac{\forall x\,\relazione{Mortale}(x)}{\relazione{Mortale}(\mathit{socrate})}.
+\]
+
+A volte applicare l'affermazione generale proprio a un individuo particolare
+è indispensabile. Consideriamo:
+\begin{quote}
+Tutti i filosofi sono mortali. Socrate è un filosofo.
+Quindi Socrate è mortale.
+\end{quote}
+Abbiamo $\relazione{Filosofo}(\mathit{socrate})$.
+Per usare l'altra informazione dobbiamo applicarla proprio a lui:
+\[
+\dfrac{\forall x\,\bigl(\relazione{Filosofo}(x)\to\relazione{Mortale}(x)\bigr)}
+      {\relazione{Filosofo}(\mathit{socrate})\to\relazione{Mortale}(\mathit{socrate})}.
+\]
+Ora, mediante $\to$E, possiamo concludere $\relazione{Mortale}(\mathit{socrate})$:
+\emph{Socrate è mortale}.
+Se avessimo applicato l'affermazione generale a $a$, cioè a \emph{chiunque},
+avremmo ottenuto $\relazione{Filosofo}(a)\to\relazione{Mortale}(a)$: \emph{se chiunque è un
+filosofo, è mortale}. Ma non sappiamo che chiunque sia un filosofo.
+\textbf{Le due informazioni devono riguardare lo stesso individuo.}
+
+Possiamo usare anche un termine composto:
+\emph{tutti sono mortali, quindi anche il padre di Socrate è mortale}.
+\[
+\dfrac{\forall x\,\relazione{Mortale}(x)}
+      {\relazione{Mortale}(\funzione{il\_padre\_di}(\mathit{socrate}))}.
+\]
+
+``Termine qualsiasi'' significa dunque che il termine può essere di uno qualunque dei tre
+tipi, oppure un termine composto. \textbf{Scegliamo quello che ci serve per collegare le
+informazioni.}
+
+\parhead{Esiste, introduzione ($\exists$I).}
+\[
+\dfrac{\alpha(t)}{\exists x\, \alpha(x)}
+\qquad \text{con } t \text{ termine qualsiasi}
+\]
+Se un individuo ha una proprietà, allora \textbf{esiste} qualcuno che ha quella proprietà.
+
+\emph{Socrate è mortale. Quindi esiste qualcuno che è mortale.}
+\[
+\dfrac{\relazione{Mortale}(\mathit{socrate})}{\exists x\,\relazione{Mortale}(x)}.
+\]
+
+Anche qui il tipo di termine non conta:
+\textbf{stellato o no, semplice o composto, non fa differenza}.
+Per esempio, se sappiamo che il padre di Socrate è mortale,
+possiamo ugualmente concludere che esiste qualcuno che è mortale:
+\[
+\dfrac{\relazione{Mortale}(\funzione{il\_padre\_di}(\mathit{socrate}))}
+      {\exists x\,\relazione{Mortale}(x)}.
+\]
+
+La conclusione dice soltanto che esiste qualcuno che è mortale: non dice più chi.
+
+\parhead{Per ogni, introduzione ($\forall$I).}
+\[
+\dfrac{\alpha(a)}{\forall x\, \alpha(x)}
+\qquad \text{con } a \text{ costante arbitraria}
+\]
+Se una proprietà vale per \emph{chiunque}, allora vale per \emph{tutti}.
+
+\emph{Chiunque è mortale. Quindi tutti sono mortali.}
+\[
+\dfrac{\relazione{Mortale}(a)}{\forall x\,\relazione{Mortale}(x)}.
+\]
+Dal singolare passiamo al plurale.
+
+Attenzione però alle ipotesi: se abbiamo assunto qualcosa su $a$, per esempio $P(a)$, finché
+l'ipotesi non è scaricata $a$ non significa più \emph{chiunque}, ma \emph{uno che è $P$}, e non
+possiamo generalizzare. Prima scarichiamo tutte le ipotesi su \(a\) da cui dipende la conclusione, poi passiamo al plurale.
+
+Nel passare al plurale, inoltre, $a$ va sostituita ovunque compaia: nella conclusione
+$\forall x\,\alpha(x)$ non deve restare nessuna $a$.
+
+\emph{Dimostriamo $\Deduce\forall x\,(P(x)\to P(x))$.}
+\begin{center}
+\begin{prooftree}
+\AxiomC{$[P(a)]^1$}
+\rlabel{$\to$I$^1$}
+\UnaryInfC{$P(a)\to P(a)$}
+\rlabel{$\forall$I}
+\UnaryInfC{$\forall x\,(P(x)\to P(x))$}
+\end{prooftree}
+\end{center}
+Quando applichiamo $\forall$I l'ipotesi $P(a)$ è già stata scaricata: $a$ è tornata a significare
+\emph{chiunque}. L'ordine dei due passi non si può invertire.
+
+\parhead{Esiste, eliminazione ($\exists$E).}
+\[
+\dfrac{\exists x\, \alpha(x)}{\alpha(a^*)}
+\qquad \text{con } a^* \text{ testimone nuovo}
+\]
+Sappiamo che esiste qualcuno che ha la proprietà $\alpha$: diamo un nome a quel qualcuno
+per continuare il ragionamento.
+
+\emph{Esiste qualcuno che è un filosofo. Chiamiamo $a^*$ quel qualcuno. Allora $a^*$ è un
+filosofo.}
+\[
+\dfrac{\exists x\,\relazione{Filosofo}(x)}{\relazione{Filosofo}(a^*)}.
+\]
+
+Il nome stellato deve essere \textbf{nuovo}, cioè non ancora usato
+nella dimostrazione per un altro \emph{esiste}. Non possiamo invece dire:
+\emph{esiste qualcuno che è un filosofo, quindi Socrate è un filosofo}.
+L'informazione iniziale non ci dice che quel qualcuno sia proprio Socrate.
+
+Analogamente, se sappiamo anche che esiste qualcuno che è un atleta, dobbiamo dare a
+quel qualcuno un nuovo nome, $b^*$: non possiamo attribuire questa proprietà
+al filosofo $a^*$.
+Il nuovo nome non implica che si tratti di una persona diversa:
+\emph{potrebbe essere la stessa, ma non lo sappiamo}.
+
+Se invece eliminiamo di nuovo \emph{lo stesso esiste}, per esempio perché la stessa formula
+compare in due rami dell'albero, usiamo lo stesso nome: parla dello stesso qualcuno.
+
+Dare un nome a qualcuno senza conoscerne l'identità è un'idea familiare:
+\textit{Londra, 1888: nella nebbia di Whitechapel qualcuno si macchiò
+di terribili delitti, e nessuno sapeva chi fosse.
+Gli diedero un nome: Jack lo Squartatore.}
+
+\parhead{Quando il testimone dipende da qualcosa.}
+Consideriamo la frase: \emph{tutti hanno un padre}.
+Per chiunque, cioè per $a$, esiste qualcuno che è suo padre: quel qualcuno
+\textbf{può dipendere da $a$}. Non possiamo supporre che sia lo stesso per tutti.
+
+Quando la scelta del testimone dipende da una costante arbitraria $a$,
+registriamo questa dipendenza scrivendolo come una funzione stellata di $a$:
+\[
+\dfrac{\exists x\, \alpha(a,x)}{\alpha(a,f^*(a))}.
+\]
+Qui $f^*$ è un \emph{simbolo di funzione} nuovo.
+Il termine $f^*(a)$ nomina quel qualcuno che abbiamo scelto per $a$.
+La stella vale per tutto il blocco: anche la $a$ che compare dentro $f^*(a)$ è stellata.
+
+Per esempio:
+\[
+\exists x\,\relazione{Padre\_di}(x,a)
+\quad\Longrightarrow\quad
+\relazione{Padre\_di}(f^*(a),a).
+\]
+Il termine $f^*(a)$ significa: \emph{il padre che abbiamo scelto per $a$}.
+Somiglia a $\funzione{il\_padre\_di}(a)$, ma non è un simbolo del linguaggio:
+è un nome provvisorio, che vive solo dentro questa dimostrazione.
+Con un'altra costante arbitraria $b$, il testimone sarà $f^*(b)$:
+potrebbe essere lo stesso padre, ma potrebbe anche essere diverso.
+
+Se le costanti arbitrarie in gioco sono più d'una, le registriamo tutte
+fra gli argomenti. Le costanti del linguaggio, che nominano individui fissati, non vanno invece aggiunte come argomenti.
+
+\begin{osservazione}[Le stelle non arrivano in fondo]
+I testimoni introdotti mediante $\exists$E tengono traccia di scelte fatte
+durante il ragionamento. La formula finale di una dimostrazione non deve
+contenere questi simboli provvisori; anche le conclusioni ottenute mediante
+$\to$I o mediante una dimostrazione per assurdo devono esserne prive.
+
+I testimoni servono nel mezzo del ragionamento e devono sparire prima
+della fine, di solito riassorbiti da un $\exists$I.
+Per esempio, da $\relazione{Mortale}(a^*)$ possiamo concludere
+$\exists x\,\relazione{Mortale}(x)$: \emph{esiste qualcuno che è mortale}.
+La conclusione conserva ciò che abbiamo dimostrato, senza conservare
+il nome provvisorio del testimone.
+\end{osservazione}
+
+\begin{osservazione}[Le condizioni, in breve]
+Tutte le attenzioni richieste dalle regole dei quantificatori stanno in quattro righe.
+\begin{itemize}
+  \item \textbf{$\forall$I.} Si generalizza solo una costante arbitraria che significa ancora
+  \emph{chiunque}: non sotto un'ipotesi aperta su di lei, non dentro una stella. La si sostituisce
+  ovunque compaia.
+  \item \textbf{$\exists$E.} A ogni nuovo \emph{esiste} si dà un nome nuovo; allo stesso
+  \emph{esiste}, lo stesso nome.
+  \item \textbf{Dipendenze.} Se nell'\emph{esiste} compaiono costanti arbitrarie, il testimone le
+  porta con sé come argomenti: $f^*(a)$.
+  \item \textbf{Stelle.} Non compaiono nella conclusione finale, né in quelle di $\to$I e
+  dell'assurdo.
+\end{itemize}
+\end{osservazione}
+
+\parhead{Uguaglianza, introduzione ($=$I).}
+\[
+\dfrac{}{t = t} \qquad \text{con } t \text{ termine qualsiasi}
+\]
+Tutti gli oggetti sono uguali a sé stessi: la formula $t=t$ si può scrivere in qualunque punto della deduzione,
+senza premesse.
+
+\parhead{Uguaglianza, eliminazione ($=$E).}
+\[
+\dfrac{t = s \qquad \alpha(t)}{\alpha(s)}
+\]
+Se due termini nominano lo stesso oggetto, ciò che vale per l'uno vale anche per l'altro: in una formula si
+può sostituire $s$ al posto di $t$.
+
+\emph{Il padre di alice è carlo. Il padre di alice è sveglio. Quindi carlo è sveglio.}
+
+
+\section{Perché i quantificatori non si possono scambiare}
+
+\begin{esempio}
+Consideriamo, sui numeri naturali, le due formule
+\[
+\forall x\, \exists y\, (x < y)
+\qquad\qquad
+\exists y\, \forall x\, (x < y)
+\]
+Contengono gli stessi simboli e differiscono solo per l'ordine dei quantificatori, ma dicono cose molto
+diverse. La prima dice che per tutti i numeri esiste qualcuno più grande, ed è vera. La seconda dice che
+esiste qualcuno più grande di tutti, ed è falsa.
+
+La differenza sta in \emph{quando} si sceglie il numero più grande. Nella prima lo si sceglie dopo aver
+visto il numero da superare, e può cambiare da un numero all'altro. Nella seconda lo si sceglie prima, una
+volta per tutte, e deve superare tutti.
+
+Proviamo a dedurre la seconda dalla prima, in due modi.
+
+\parhead{Primo tentativo: il testimone riceve un nome fisso.}
+\begin{center}
+\begin{prooftree}
+\AxiomC{$\forall x\, \exists y\, (x < y)$}
+\rlabel{$\forall$E}
+\UnaryInfC{$\exists y\, (a < y)$}
+\rlabel{$\exists$E}
+\UnaryInfC{$a < b^*$}
+\rlabel{$\forall$I}
+\UnaryInfC{$\forall x\, (x < b^*)$}
+\rlabel{$\exists$I}
+\UnaryInfC{$\exists y\, \forall x\, (x < y)$}
+\end{prooftree}
+\end{center}
+Leggiamo i passi. \emph{Tutti hanno qualcuno più grande; quindi chiunque ha qualcuno più grande; chiamiamo
+$b^*$ quel qualcuno: chiunque è minore di $b^*$; quindi tutti sono minori di $b^*$; quindi esiste qualcuno
+più grande di tutti.}
+
+Da una premessa vera abbiamo dedotto una conclusione falsa: qualche passo è sbagliato. Il colpevole è
+$b^*$. Quel qualcuno è stato scelto \emph{dopo} $a$, per superare proprio $a$, ma il nome $b^*$ non lo
+dice. Così, al passo successivo, $a$ sembra ancora \emph{chiunque}, e la generalizzazione sembra lecita.
+
+\parhead{Secondo tentativo: il testimone porta con sé la sua dipendenza.}
+\begin{center}
+\begin{prooftree}
+\AxiomC{$\forall x\, \exists y\, (x < y)$}
+\rlabel{$\forall$E}
+\UnaryInfC{$\exists y\, (a < y)$}
+\rlabel{$\exists$E}
+\UnaryInfC{$a < f^*(a)$}
+\end{prooftree}
+\end{center}
+Il primo passo è identico. Al secondo, nella formula $\exists y\, (a < y)$ compare la costante
+arbitraria $a$, quindi il testimone si scrive $f^*(a)$: \emph{quel qualcuno scelto per $a$}.
+
+Qui la derivazione si ferma. Per proseguire servirebbe $\forall$I su $a$, ma la stella di $f^*(a)$ si
+estende a tutto ciò che contiene: dentro il testimone, anche $a$ è stellata. Non è più \emph{chiunque}, e
+non possiamo generalizzarla. La conclusione $\exists y\, \forall x\, (x < y)$ non è raggiungibile, come
+deve essere: una conclusione falsa non deve seguire da una premessa vera.
+\end{esempio}
+
+\section{Esempi}
+
+\begin{esempio}
+Dimostriamo $\forall x\, (\relazione{Uomo}(x) \to \relazione{Mortale}(x)),\
+\relazione{Uomo}(\mathit{socrate}) \Deduce \relazione{Mortale}(\mathit{socrate})$. È il sillogismo
+classico: \emph{tutti gli uomini sono mortali; Socrate è un uomo; dunque Socrate è mortale}.
+\begin{center}
+\begin{prooftree}
+\AxiomC{$\relazione{Uomo}(\mathit{socrate})$}
+\AxiomC{$\forall x\, (\relazione{Uomo}(x) \to \relazione{Mortale}(x))$}
+\rlabel{$\forall$E}
+\UnaryInfC{$\relazione{Uomo}(\mathit{socrate}) \to \relazione{Mortale}(\mathit{socrate})$}
+\rlabel{$\to$E}
+\BinaryInfC{$\relazione{Mortale}(\mathit{socrate})$}
+\end{prooftree}
+\end{center}
+La logica proposizionale non riusciva a stabilire la validità di questo ragionamento; qui bastano due
+regole.
+\end{esempio}
+
+\begin{esempio}
+Dimostriamo $\forall x\, (P(x) \to Q(x)),\ \forall x\, P(x) \Deduce \forall x\, Q(x)$.
+\begin{center}
+\begin{prooftree}
+\AxiomC{$\forall x\, P(x)$}
+\rlabel{$\forall$E}
+\UnaryInfC{$P(b)$}
+\AxiomC{$\forall x\, (P(x) \to Q(x))$}
+\rlabel{$\forall$E}
+\UnaryInfC{$P(b) \to Q(b)$}
+\rlabel{$\to$E}
+\BinaryInfC{$Q(b)$}
+\rlabel{$\forall$I}
+\UnaryInfC{$\forall x\, Q(x)$}
+\end{prooftree}
+\end{center}
+Qui $b$ è una costante arbitraria, e significa \emph{chiunque}: chiunque soddisfa $Q$,
+quindi tutti soddisfano $Q$.
+\end{esempio}
+
+\begin{esempio}
+Dimostriamo $\exists x\, P(x),\ \forall x\, (P(x) \to Q(x)) \Deduce \exists x\, Q(x)$.
+\begin{center}
+\begin{prooftree}
+\AxiomC{$\exists x\, P(x)$}
+\rlabel{$\exists$E}
+\UnaryInfC{$P(a^*)$}
+\AxiomC{$\forall x\, (P(x) \to Q(x))$}
+\rlabel{$\forall$E}
+\UnaryInfC{$P(a^*) \to Q(a^*)$}
+\rlabel{$\to$E}
+\BinaryInfC{$Q(a^*)$}
+\rlabel{$\exists$I}
+\UnaryInfC{$\exists x\, Q(x)$}
+\end{prooftree}
+\end{center}
+L'elemento che ha la proprietà $P$ riceve il nome $a^*$: la scelta non dipende da nulla, perché in
+$\exists x\, P(x)$ non compaiono costanti arbitrarie. L'ultimo passo elimina la stella, e la conclusione è
+legittima.
+\end{esempio}
+
+\begin{approfondimento}\textbf{I nomi stellati nella logica matematica}.
+
+Per chi volesse approfondire: la regola $\exists$E che abbiamo adottato, che introduce un testimone invece di
+aprire e scaricare un'ipotesi, è nota come \emph{istanziazione esistenziale con flagging}, e si deve a Copi e
+Quine. La formulazione classica, dovuta a Gentzen, ragiona invece su un caso generico e scarica l'ipotesi
+alla fine, in modo simile a quanto accade con $\vee$E; le due versioni dimostrano esattamente le stesse
+formule, ma con la nostra le dimostrazioni restano lineari, al prezzo di tenere il conto dei nomi.\\
+
+I simboli stellati, poi, non sono un espediente didattico: sono le \textbf{costanti} e le \textbf{funzioni di
+Skolem}, dal nome del logico norvegese Thoralf Skolem. Scrivere il testimone come funzione degli oggetti da
+cui dipende è un passaggio standard nella dimostrazione automatica: i programmi che cercano dimostrazioni
+in modo automatico trasformano le formule proprio in questo modo prima di lavorarci.
+\end{approfondimento}
+
+\section{Esercizi}
+
+\begin{esercizio}
+Costruire una deduzione per ciascuna delle conseguenze seguenti, usando le regole dei quantificatori insieme
+a quelle della logica proposizionale.
+\begin{enumerate}
+  \item $\forall x\, \big(P(x) \land Q(x)\big) \Deduce \forall x\, P(x) \land \forall x\, Q(x)$
+  \item $\exists x\, \big(P(x) \land Q(x)\big) \Deduce \exists x\, \big(Q(x) \land P(x)\big)$
+  \item $\exists x\, \big(P(x) \land Q(x)\big),\ \forall x\, \big(Q(x) \to R(x)\big) \Deduce
+        \exists x\, \big(P(x) \land R(x)\big)$
+  \item $\forall x\, \big(P(x) \to Q(x)\big),\ \forall x\, \big(Q(x) \to R(x)\big) \Deduce
+        \forall x\, \big(P(x) \to R(x)\big)$
+  \item $\neg \exists x\, P(x) \Deduce \forall x\, \neg P(x)$
+\end{enumerate}
+\end{esercizio}
+
+\parhead{Soluzioni.}
+
+\emph{1.} Si elimina il $\forall$ con la stessa costante arbitraria in due rami, si separano i
+congiunti e si generalizza ciascuno.
+\begin{center}
+\begin{prooftree}
+\AxiomC{$\forall x\,(P(x)\land Q(x))$}
+\rlabel{$\forall$E}
+\UnaryInfC{$P(a)\land Q(a)$}
+\rlabel{\andE}
+\UnaryInfC{$P(a)$}
+\rlabel{$\forall$I}
+\UnaryInfC{$\forall x\,P(x)$}
+\AxiomC{$\forall x\,(P(x)\land Q(x))$}
+\rlabel{$\forall$E}
+\UnaryInfC{$P(a)\land Q(a)$}
+\rlabel{\andE}
+\UnaryInfC{$Q(a)$}
+\rlabel{$\forall$I}
+\UnaryInfC{$\forall x\,Q(x)$}
+\rlabel{\andI}
+\BinaryInfC{$\forall x\,P(x)\land\forall x\,Q(x)$}
+\end{prooftree}
+\end{center}
+
+\emph{2.} Lo stesso \emph{esiste} viene eliminato in due rami: in entrambi il testimone si chiama
+$a^*$, perché parla dello stesso qualcuno.
+\begin{center}
+\begin{prooftree}
+\AxiomC{$\exists x\,(P(x)\land Q(x))$}
+\rlabel{$\exists$E}
+\UnaryInfC{$P(a^*)\land Q(a^*)$}
+\rlabel{\andE}
+\UnaryInfC{$Q(a^*)$}
+\AxiomC{$\exists x\,(P(x)\land Q(x))$}
+\rlabel{$\exists$E}
+\UnaryInfC{$P(a^*)\land Q(a^*)$}
+\rlabel{\andE}
+\UnaryInfC{$P(a^*)$}
+\rlabel{\andI}
+\BinaryInfC{$Q(a^*)\land P(a^*)$}
+\rlabel{$\exists$I}
+\UnaryInfC{$\exists x\,(Q(x)\land P(x))$}
+\end{prooftree}
+\end{center}
+
+\emph{3.} Come nel 2, ma il secondo ramo usa anche la premessa universale, applicata proprio al
+testimone.
+\begin{center}
+\scalebox{0.9}{%
+\AxiomC{$\exists x\,(P(x)\land Q(x))$}
+\rlabel{$\exists$E}
+\UnaryInfC{$P(a^*)\land Q(a^*)$}
+\rlabel{\andE}
+\UnaryInfC{$P(a^*)$}
+\AxiomC{$\exists x\,(P(x)\land Q(x))$}
+\rlabel{$\exists$E}
+\UnaryInfC{$P(a^*)\land Q(a^*)$}
+\rlabel{\andE}
+\UnaryInfC{$Q(a^*)$}
+\AxiomC{$\forall x\,(Q(x)\to R(x))$}
+\rlabel{$\forall$E}
+\UnaryInfC{$Q(a^*)\to R(a^*)$}
+\rlabel{$\to$E}
+\BinaryInfC{$R(a^*)$}
+\rlabel{\andI}
+\BinaryInfC{$P(a^*)\land R(a^*)$}
+\rlabel{$\exists$I}
+\UnaryInfC{$\exists x\,(P(x)\land R(x))$}
+\DisplayProof}
+\end{center}
+
+\emph{4.} Si assume $P(a)$, si arriva a $R(a)$, si scarica l'ipotesi e solo allora si generalizza.
+\begin{center}
+\scalebox{0.9}{%
+\AxiomC{$[P(a)]^1$}
+\AxiomC{$\forall x\,(P(x)\to Q(x))$}
+\rlabel{$\forall$E}
+\UnaryInfC{$P(a)\to Q(a)$}
+\rlabel{$\to$E}
+\BinaryInfC{$Q(a)$}
+\AxiomC{$\forall x\,(Q(x)\to R(x))$}
+\rlabel{$\forall$E}
+\UnaryInfC{$Q(a)\to R(a)$}
+\rlabel{$\to$E}
+\BinaryInfC{$R(a)$}
+\rlabel{$\to$I$^1$}
+\UnaryInfC{$P(a)\to R(a)$}
+\rlabel{$\forall$I}
+\UnaryInfC{$\forall x\,(P(x)\to R(x))$}
+\DisplayProof}
+\end{center}
+
+\emph{5.} Si assume $P(a)$ e si trova una contraddizione con la premessa; si scarica con $\neg$I
+e solo allora si generalizza.
+\begin{center}
+\begin{prooftree}
+\AxiomC{$[P(a)]^1$}
+\rlabel{$\exists$I}
+\UnaryInfC{$\exists x\,P(x)$}
+\AxiomC{$\neg\exists x\,P(x)$}
+\rlabel{$\bot$I}
+\BinaryInfC{$\bot$}
+\rlabel{$\neg$I$^1$}
+\UnaryInfC{$\neg P(a)$}
+\rlabel{$\forall$I}
+\UnaryInfC{$\forall x\,\neg P(x)$}
+\end{prooftree}
+\end{center}

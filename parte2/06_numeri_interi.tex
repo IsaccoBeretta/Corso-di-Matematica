@@ -1,0 +1,1115 @@
+\Egg{$=[(6,0)]=[(9,3)]$}
+\chapter{Numeri interi}
+\label{cap:interi}
+
+\noindent
+\begin{tikzpicture}
+\node[
+  inner xsep=12pt, inner ysep=10pt,
+  text width=\linewidth-24pt,
+  left color=orange!14, right color=violet!12,
+  rounded corners=3pt
+] {%
+  {\large\bfseries Un capitolo d'eccezione}\par\smallskip
+  Fin qui abbiamo imparato a leggere la matematica: prendere degli assiomi, capirne il significato, seguire una costruzione anche complessa che li soddisfi. La matematica però non è solo questo. La parte più difficile è creare tutto da zero, teoria compresa: decidere che cosa vogliamo ottenere, provare, sbagliare, scartare ciò che non regge. È una competenza avanzata, ed è quella che rende la disciplina davvero affascinante.\par\smallskip
+  Per questo il capitolo si apre con una pagina di sole domande. Le risposte le cerchiamo insieme, prima di leggere la costruzione.
+};
+\end{tikzpicture}
+% ============================================================
+\section{Le domande}
+\label{sec:interi-domande}
+% ============================================================
+
+\subsection*{Il problema}
+
+Nella \cref{def:differenza} la differenza $y-x$ è il naturale $z$ tale che $x+z=y$. Calcolare $y-x$ \textbf{significa quindi risolvere in $\mathbb{N}$ l'equazione}
+\[
+x+z=y
+\]
+nell'incognita $z$. Se $x\le y$ la soluzione esiste ed è unica: $7-3=4$, perché $3+4=7$. Se $x>y$ la soluzione non esiste: $3-7$ non ha senso in $\mathbb{N}$, perché nessun naturale $z$ verifica $7+z=3$.
+
+Vogliamo un insieme di numeri che estenda $\mathbb{N}$, in cui l'equazione $x+z=y$ \textbf{abbia sempre una soluzione}, qualunque siano $x$ e $y$. \textbf{Non vogliamo però ricominciare da capo}: nel capitolo precedente abbiamo ricavato con fatica molti risultati e teoremi su somma e prodotto, e nel nuovo insieme queste operazioni non devono cambiare il loro comportamento sugli elementi che conosciamo già.
+
+\begin{domanda}{La differenza troncata}
+\label{dom:troncata}
+Per ogni $x,y\in\mathbb{N}$ definiamo
+\[
+y\ominus x=\begin{cases} y-x & \text{se } x\le y\\ 0 & \text{se } x>y\end{cases}
+\]
+\begin{enumerate}[label=\alph*)]
+  \item Calcola $7\ominus 3$, $3\ominus 7$ e $7+(3\ominus 7)$.
+  \item L'operazione $\ominus$ si può calcolare sempre. Risolve la nostra equazione iniziale?
+\end{enumerate}
+\end{domanda}
+\utile{la definizione di differenza (\cref{def:differenza}).}
+
+\begin{domanda}{L'orologio}
+\label{dom:orologio}
+Sul quadrante di un orologio le ore vanno da $0$ a $11$: dopo le $11$ vengono di nuovo le $0$. Sommare $y$ a un'ora $x$ significa spostare la lancetta di $y$ ore in avanti a partire da $x$: sull'orologio $9+5=2$. Il prodotto $x\cdot y$ è la somma di $y$ addendi uguali a $x$.
+\begin{enumerate}[label=\alph*)]
+  \item Calcola sull'orologio $7+8$ e $3\cdot 4$, e trova un'ora $z$ tale che $7+z=3$.
+  \item Per ogni coppia di ore $x,y$, \textbf{l'equazione $x+z=y$ ha soluzione?}
+  \item Partendo dalle $0$, sposta la lancetta di $n$ ore in avanti. Due naturali $n$ diversi possono portare alla stessa ora?
+  \item L'orologio risolve il nostro problema?
+\end{enumerate}
+\end{domanda}
+\utile{gli assiomi di Peano (\cref{def:peano}).}
+
+\begin{domanda}{Le richieste}
+\label{dom:richieste}
+Nel capitolo precedente $\mathbb{N}$ è descritto dagli assiomi di PA: P1--P5 (\cref{def:peano}) per lo zero e il successore, S1, S2, M1, M2 (\cref{def:pa}) per somma e prodotto. Da questi abbiamo dimostrato le proprietà del \cref{teo:proprieta-naturali}. Nel nuovo insieme il successore è $s(z)=z+1$.
+\begin{enumerate}[label=\alph*)]
+  \item Quali assiomi di PA deve ancora soddisfare il nuovo insieme, e quali vanno abbandonati? Quale richiesta nuova serve?
+  \item Le dimostrazioni del \cref{teo:proprieta-naturali} funzionano ancora? Se no, come garantiamo che le proprietà valgano?
+  \item \textbf{Scrivi l'elenco delle richieste}. Ognuna deve essere precisa: dobbiamo poter controllare se è soddisfatta oppure no.
+\end{enumerate}
+\end{domanda}
+\utile{gli assiomi di PA (\cref{def:peano,def:pa}), le proprietà di somma e prodotto (\cref{teo:proprieta-naturali}), la dimostrazione per induzione (Appendice~\ref{app:tecniche_di_dimostrazione}).}
+
+\subsection*{Se un tale insieme esistesse}
+
+Supponiamo che esista un insieme $\mathbb{Z}$ che soddisfa le richieste formulate sopra. Non sappiamo che cosa siano i suoi elementi, ma possiamo già chiederci che cosa le richieste ci obbligano ad accettare.
+
+\begin{domanda}{L'opposto}
+\label{dom:opposto}
+Sia $x\in\mathbb{Z}$ e sia $\bar{x}$ una soluzione dell'equazione $x+z=0$.
+\begin{enumerate}[label=\alph*)]
+  \item L'equazione $x+z=0$ può avere soluzione diversa da $\bar{x}$?
+  \item Usando $\bar{x}$, scrivi una soluzione dell'equazione $x+z=y$.
+  \item La soluzione di $x+z=y$ è unica?
+\end{enumerate}
+\end{domanda}
+\utile{associatività, commutatività ed elemento neutro della somma.}
+
+\begin{domanda}{Le regole dei segni}
+\label{dom:segni}
+Siano $x,y\in\mathbb{Z}$.
+\begin{enumerate}[label=\alph*)]
+  \item Dimostra che l'opposto di $\bar{x}$ è $x$, e calcola $x\cdot\bar{y}$ e $\bar{x}\cdot\bar{y}$.
+  \item Un compagno propone di stabilire che $\bar{1}\cdot\bar{1}=\bar{1}$. Quale richiesta viene violata?
+\end{enumerate}
+\end{domanda}
+\utile{distributività, elemento assorbente del prodotto, unicità dell'opposto (\cref{dom:opposto}).}
+
+\begin{domanda}{Bastano le differenze?}
+\label{dom:differenze}
+Per $x,y\in\mathbb{N}$ indichiamo con $[y-x]$ la soluzione in $\mathbb{Z}$ dell'equazione $x+z=y$.
+\begin{enumerate}[label=\alph*)]
+  \item Siano $x,y,u,v\in\mathbb{N}$. Scrivi $[y-x]+[v-u]$ e $[y-x]\cdot[v-u]$ nella forma $[q-p]$, con $p,q\in\mathbb{N}$.
+  \item Quando vale $[y-x]=[v-u]$? Esprimi la condizione usando soltanto la somma di naturali.
+  \item Per soddisfare le richieste bastano gli elementi della forma $[y-x]$, o ne servono altri?
+\end{enumerate}
+\end{domanda}
+\utile{le risposte alle \cref{dom:opposto,dom:segni}, associatività, commutatività e distributività.}
+
+\subsection*{Costruirlo}
+
+\begin{domanda}{La costruzione}
+\label{dom:costruzione}
+Come si costruisce, usando soltanto i naturali, un insieme che soddisfi le richieste formulate sopra?
+\end{domanda}
+\utile{il prodotto cartesiano (\cref{sec:prodotto-cartesiano}), le relazioni di equivalenza e l'insieme quoziente (\cref{def:equivalenza,def:classe}).}
+
+% ============================================================
+\section{La costruzione dei numeri interi}
+\label{sec:interi-costruzione}
+% ============================================================
+
+In $\mathbb{N}$ la differenza non è un'operazione chiusa: l'equazione
+\[
+b+z=a
+\]
+nell'incognita $z$ ha soluzione solo se $b\le a$. In particolare, se $a\neq b$, delle due differenze $a-b$ e $b-a$ ne esiste una sola: conta l'ordine in cui sono scritti i due numeri.
+
+Partiamo da questa osservazione e consideriamo oggetti in cui l'ordine conta, ma che esistono sempre: le coppie ordinate di naturali, cioè gli elementi del quadrato cartesiano (\cref{def:quadrato-cartesiano})
+\[
+\mathbb{N}^2=\{(a,b) : a,b\in\mathbb{N}\}.
+\]
+Il nostro obiettivo è costruire, a partire da $\mathbb{N}^2$, un insieme che estenda $\mathbb{N}$ quanto basta per \emph{rendere la differenza un'operazione chiusa}.
+
+La coppia $(a,b)$ è pensata per rappresentare la differenza $a-b$, anche quando in $\mathbb{N}$ questa differenza non esiste. La rappresentazione però non è unica. Quando $b\le a$, per ogni $m\in\mathbb{N}$
+\[
+(a+m)-(b+m)=a-b:
+\]
+se $(a,b)$ rappresenta $a-b$, anche $(a+m,b+m)$ rappresenta $a-b$. Tutte le coppie che si ottengono da $(a,b)$ sommando uno stesso naturale a entrambe le componenti \textbf{rappresentano la stessa cosa}. Questa osservazione ha senso per ogni coppia, anche quando $a<b$, e la usiamo per definire quando due coppie sono equivalenti.
+
+\subsection*{Quando due coppie rappresentano lo stesso numero}
+
+Coppie che rappresentano la stessa differenza devono diventare un unico oggetto. Per riunirle serve una relazione di equivalenza: la definiamo a partire dall'osservazione precedente, e poi verifichiamo che sia davvero un'equivalenza.
+
+\begin{definizione}[La relazione $\simp$]
+\label{def:interi-equivalenza}
+Due coppie $(a,b),(c,d)\in\mathbb{N}^2$ sono in relazione $\simp$ se una si ottiene dall'altra sommando a entrambe le componenti uno stesso naturale $m$:
+\[
+(a,b)\simp(c,d) \quad:\Longleftrightarrow\quad
+\begin{cases}
+(c,d)=(a+m,\;b+m) & \text{oppure}\\[2pt]
+(a,b)=(c+m,\;d+m)
+\end{cases}
+\]
+\end{definizione}
+
+\begin{proposizione}[$\simp$ è una relazione di equivalenza]
+\label{prop:interi-equivalenza}
+La relazione $\simp$ è riflessiva, simmetrica e transitiva su $\mathbb{N}^2$.
+\end{proposizione}
+
+\begin{dimostrazione}
+\begin{description}[style=nextline,leftmargin=1.5em,itemsep=8pt]
+  \item[Riflessiva] $(a,b)=(a+0,\;b+0)$, quindi $(a,b)\simp(a,b)$.
+  \item[Simmetrica] La definizione non cambia scambiando le due coppie.
+  \item[Transitiva] Dalla definizione si ottiene con una lunga analisi di casi. La dimostriamo più avanti, dopo aver ricavato un criterio che la rende immediata.
+\end{description}
+\end{dimostrazione}
+
+Da qui in poi, se $(a,b)\simp(c,d)$, diciamo che le due coppie sono \emph{equivalenti}.
+
+Per verificare se due coppie sono equivalenti, la definizione richiede di trovare il numero naturale $m$. Il criterio seguente lo evita: basta confrontare due somme.
+
+\begin{proposizione}[Criterio di equivalenza]
+\label{prop:interi-criterio}
+Per ogni $(a,b),(c,d)\in\mathbb{N}^2$:
+\[
+(a,b)\simp(c,d) \quad\iff\quad a+d=c+b.
+\]
+\end{proposizione}
+
+\begin{dimostrazione}
+\begin{description}[style=nextline,leftmargin=1.5em,itemsep=8pt]
+  \item[$(\Rightarrow)$] Se $(c,d)=(a+m,\;b+m)$, cioè $c=a+m$ e $d=b+m$, allora
+  \[
+  a+d=a+(b+m)=a+(m+b)=(a+m)+b=c+b.
+  \]
+  L'altro caso è analogo.
+  \item[$(\Leftarrow)$] Sia $a+d=c+b$. Se $a\le c$, scriviamo $c=a+m$: da $a+d=a+m+b$, per la \eqref{eq:canc-somma}, $d=b+m$, quindi $(c,d)=(a+m,\;b+m)$. Se $c<a$ si procede allo stesso modo scambiando le due coppie.
+\end{description}
+\end{dimostrazione}
+
+Con il criterio completiamo la dimostrazione della \cref{prop:interi-equivalenza}.
+
+\begin{dimostrazione}
+Resta da dimostrare la transitività. Siano $(a,b)\simp(c,d)$ e $(c,d)\simp(e,f)$: vogliamo ottenere $a+f=e+b$. Per il criterio di equivalenza
+\[
+a+d=c+b \qquad\text{e}\qquad c+f=e+d.
+\]
+Queste uguaglianze contengono anche $c$ e $d$, che nella tesi non compaiono. Per eliminarli, sommiamo le due uguaglianze membro a membro:
+\[
+(a+d)+(c+f)=(c+b)+(e+d).
+\]
+Riordinando gli addendi di ciascun membro,
+\[
+(a+f)+(c+d)=(e+b)+(c+d).
+\]
+Ora $c+d$ compare in entrambi i membri, e per la \eqref{eq:canc-somma} possiamo cancellarlo: $a+f=e+b$, cioè $(a,b)\simp(e,f)$.
+\end{dimostrazione}
+
+\subsection*{Dalle coppie alle classi}
+
+\begin{definizione}[Insieme dei numeri interi]
+\label{def:interi}
+L'insieme dei \emph{numeri interi} è l'insieme quoziente
+\[
+\mathbb{Z}\coloneqq\mathbb{N}^2/{\simp}.
+\]
+Un \emph{numero intero} è una classe di equivalenza $[(a,b)]$.
+\end{definizione}
+
+Ogni intero ha infiniti rappresentanti. Fra questi ce n'è uno più semplice degli altri.
+
+\begin{proposizione}[Rappresentante canonico]
+\label{prop:interi-rappresentante}
+Ogni intero contiene una e una sola coppia con almeno una componente nulla, cioè della forma $(n,0)$ oppure $(0,n)$, con $n\in\mathbb{N}$. Questa coppia si chiama \emph{rappresentante canonico} dell'intero.
+\end{proposizione}
+
+\begin{dimostrazione}
+\begin{description}[style=nextline,leftmargin=1.5em,itemsep=8pt]
+  \item[Esistenza] Sia $[(a,b)]$ un intero e sia $m$ la più piccola fra $a$ e $b$. Togliendo $m$ a entrambe le componenti si ottiene una coppia con una componente nulla, equivalente ad $(a,b)$ per la \cref{def:interi-equivalenza}.
+  \item[Unicità] Per il criterio di equivalenza, $(n,0)\simp(k,0)$ significa $n=k$, e $(n,0)\simp(0,k)$ significa $n+k=0$, cioè $n=k=0$ per la \eqref{eq:somma-zero}.
+\end{description}
+\end{dimostrazione}
+
+Grazie al rappresentante canonico, per dire se due interi sono uguali basta confrontare i rappresentanti canonici: due interi sono uguali se e solo se hanno lo stesso rappresentante canonico.
+
+\begin{esempio}[Le classi come rette]
+\label{es:classi-rette}
+Disegniamo $\mathbb{N}^2$ come una griglia di punti: la coppia $(a,b)$ è il punto di ascissa $a$ e ordinata $b$. Sommare $1$ a entrambe le componenti significa passare da $(a,b)$ a $(a+1,b+1)$, cioè fare un passo in diagonale; sommare $m$ significa fare $m$ passi. Per la \cref{def:interi-equivalenza}, due coppie sono equivalenti quando si raggiunge l'una dall'altra con passi in diagonale.
+
+Due coppie sono quindi equivalenti esattamente quando stanno sulla stessa retta inclinata di $45^\circ$. Ogni classe è una di queste rette.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \foreach \x in {0,...,6} \foreach \y in {0,...,6} \fill[black!25] (\x,\y) circle (2pt);
+  \draw[->] (0,0) -- (7.4,0) node[right] {$a$};
+  \draw[->] (0,0) -- (0,7.4) node[above] {$b$};
+  \foreach \k/\o in \listasfumate {\classediag[\o]{\k}{classegrigia}\classediag[\o]{-\k}{classegrigia}}
+  \foreach \k/\c in \listaclassi \classediag{\k}{\c!\satclassi!gray};
+  \foreach \k/\c in \listaclassi {
+    \pgfmathtruncatemacro{\xa}{max(0,\k)}\pgfmathtruncatemacro{\ya}{max(0,-\k)}
+    \draw[\c!\satclassi!gray, line width=0.9pt, fill=white] (\xa,\ya) circle (4.5pt);
+    \fill[\c!\satclassi!gray] (\xa,\ya) circle (2.8pt);
+    \ifnum\k>0 \node[below, font=\scriptsize, text=\c!\satclassi!gray] at (\xa,-0.15) {$(\xa,0)$}; \fi
+    \ifnum\k<0 \node[left, font=\scriptsize, text=\c!\satclassi!gray] at (-0.15,\ya) {$(0,\ya)$}; \fi}
+  \node[below left, font=\scriptsize, text=green!75!black!\satclassi!gray] at (-0.05,-0.05) {$(0,0)$};
+  \node[font=\small, black!45] at (6.9,1.2) {$\cdots$};
+  \node[font=\small, black!45, rotate=90] at (1.2,6.9) {$\cdots$};
+\end{tikzpicture}
+\end{center}
+
+Ogni retta incontra gli assi in un solo punto: quelle sotto la bisettrice incontrano l'asse $a$ in un punto $(n,0)$, quelle sopra incontrano l'asse $b$ in un punto $(0,n)$, la bisettrice passa per $(0,0)$. Questi punti, cerchiati nella figura, sono i rappresentanti canonici delle loro classi (\cref{prop:interi-rappresentante}): fra tutti i punti di una retta, sono quelli più vicini all'origine.
+
+Ora ruotiamo il semiasse $b$ attorno all'origine, finché si sovrappone alla parte sinistra della retta orizzontale, e prolunghiamo le rette fino a incontrarla. Il punto $(0,n)$ va a cadere a sinistra dello zero, alla stessa distanza da $0$ del punto $(n,0)$. Ogni classe corrisponde così a un punto di una retta che si estende senza fine in entrambe le direzioni.
+
+A questo punto diamo un nome nuovo alle classi. La classe di $(n,0)$ si comporterà come il naturale $n$, e la chiamiamo $n$; la classe di $(0,n)$ sta in posizione simmetrica, e la chiamiamo $-n$. Sono i nomi che useremo sulla \emph{retta degli interi}. Che siano nomi legittimi lo mostreranno l'immersione dei naturali (\cref{prop:immersione}) e la definizione di opposto (\cref{def:opposto}).
+
+\begin{center}
+\begin{tikzpicture}[scale=0.72]
+  \foreach \x in {0,...,6} \foreach \y in {0,...,6} \fill[black!12] (\x,\y) circle (2pt);
+  \draw[black!30, dashed] (0,0) -- (0,7.2);
+  \draw[->, black!45, thick] (0,3.6) arc (90:178:3.6);
+  \draw (-6.4,0) -- (6.4,0);
+  \draw[dash pattern=on 3pt off 2.5pt] (6.4,0) -- (7.2,0); \draw[dash pattern=on 3pt off 2.5pt] (-6.4,0) -- (-7.2,0);
+  \node[right] at (7.2,0) {$\mathbb{Z}$};
+  \foreach \k/\o in \listasfumate {
+    \foreach \s in {1,-1} {
+      \pgfmathtruncatemacro{\kk}{\s*\k}
+      \pgfmathtruncatemacro{\xa}{max(0,\kk)}\pgfmathtruncatemacro{\ya}{max(0,-\kk)}
+      \pgfmathtruncatemacro{\xb}{min(6,6+\kk)}\pgfmathtruncatemacro{\yb}{min(6,6-\kk)}
+      \begin{scope}[opacity=\o]
+      \draw[classegrigia, line width=1.6pt] (\xa,\ya) -- (\xb,\yb);
+      \draw[classegrigia, line width=1.3pt, dash pattern=on 3pt off 2.5pt] (\xb,\yb) -- ++(0.75,0.75);
+      \ifnum\kk<0 \draw[classegrigia, line width=1.3pt, dashed] (\kk,0) -- (0,\ya); \fi
+      \fill[classegrigia] (\kk,0) circle (3.2pt);
+      \node[below, font=\small, text=classegrigia] at (\kk,-0.15) {$\kk$};
+      \end{scope}}}
+  \foreach \k/\c in \listaclassi {
+    \pgfmathtruncatemacro{\xa}{max(0,\k)}\pgfmathtruncatemacro{\ya}{max(0,-\k)}
+    \pgfmathtruncatemacro{\xb}{min(6,6+\k)}\pgfmathtruncatemacro{\yb}{min(6,6-\k)}
+    \draw[\c!\satclassi!gray, line width=1.6pt] (\xa,\ya) -- (\xb,\yb);
+    \draw[\c!\satclassi!gray, line width=1.3pt, dash pattern=on 3pt off 2.5pt] (\xb,\yb) -- ++(0.75,0.75);
+    \ifnum\k<0 \draw[\c!\satclassi!gray, line width=1.3pt, dashed] (\k,0) -- (0,\ya); \fi
+    \fill[\c!\satclassi!gray] (\k,0) circle (3.2pt);
+    \node[below, font=\small, text=\c!\satclassi!gray] at (\k,-0.15) {$\k$};}
+\end{tikzpicture}
+\end{center}
+\end{esempio}
+
+
+% ============================================================
+\section{Le operazioni e l'estensione dei naturali}
+\label{sec:interi-operazioni}
+% ============================================================
+
+\subsection*{Somma e prodotto}
+
+Le operazioni su $\mathbb{Z}$ si definiscono sui rappresentanti, usando soltanto somma e prodotto di naturali. Le formule si ricavano dal caso in cui le differenze esistono già in $\mathbb{N}$: se $b\le a$ e $d\le c$, valgono
+\begin{align*}
+(a-b)+(c-d)&=(a+c)-(b+d),\\
+(a-b)\cdot(c-d)&=(ac+bd)-(ad+bc).
+\end{align*}
+Le coppie a destra hanno senso per ogni scelta di $a,b,c,d$, e le prendiamo come definizioni.
+
+\begin{definizione}[Somma e prodotto negli interi]
+\label{def:interi-somma}
+\label{def:interi-prodotto}
+Per ogni $[(a,b)],[(c,d)]\in\mathbb{Z}$:
+\begin{align*}
+[(a,b)]+[(c,d)]&\coloneqq[(a+c,\;b+d)],\\
+[(a,b)]\cdot[(c,d)]&\coloneqq[(ac+bd,\;ad+bc)].
+\end{align*}
+\end{definizione}
+\graffito{I simboli $+$ e $\cdot$ indicano a sinistra le operazioni fra interi che stiamo definendo, a destra quelle fra naturali.}
+
+Le definizioni usano un rappresentante per ciascun intero, e devono dare lo stesso risultato qualunque rappresentante scegliamo.
+
+\begin{proposizione}[Somma e prodotto non dipendono dai rappresentanti]
+\label{prop:interi-somma}
+\label{prop:interi-prodotto}
+Somma e prodotto di due interi non dipendono dai rappresentanti scelti.
+\end{proposizione}
+
+Per questa volta, per ragioni didattiche, dimostriamo la proposizione appoggiandoci al disegno dell'\cref{es:classi-rette}, invece di procedere per via puramente algebrica. La dimostrazione usuale si basa sul criterio di equivalenza e sulla cancellazione; i calcoli che servono sono gli stessi, ma senza l'aiuto della figura.
+
+\begin{dimostrazione}
+Nella griglia dell'\cref{es:classi-rette} ogni intero è una retta, e i suoi rappresentanti sono i punti di quella retta. Per la \cref{def:interi-equivalenza}, due rappresentanti dello stesso intero si ottengono l'uno dall'altro sommando uno stesso naturale $m$ a entrambe le componenti, cioè con $m$ passi in diagonale. Basta quindi verificare che, se un rappresentante fa $m$ passi in diagonale, anche il risultato si sposta in diagonale, e quindi resta sulla stessa retta.
+
+\parhead{Somma.} Pensiamo a ogni coppia come a una freccia che parte dall'origine. Sommare due coppie significa mettere le due frecce una dopo l'altra: la freccia di $Q$ parte dalla punta della freccia di $P$, e la sua punta è $P+Q$. Se $P$ fa $m$ passi in diagonale, la freccia di $Q$ parte $m$ passi più avanti in diagonale, e anche $P+Q$ fa $m$ passi in diagonale:
+\[
+(a+m,\;b+m)+(c,d)=\bigl((a+c)+m,\;(b+d)+m\bigr).
+\]
+
+\begin{center}
+\begin{tikzpicture}[scale=0.75,
+  vett/.style={-{Stealth[length=6pt]}, line width=1.1pt, shorten >=2pt},
+  passo/.style={-{Stealth[length=5pt]}, thick, black!55, dashed, shorten >=3pt, shorten <=3pt}]
+  \foreach \x in {0,...,6} \foreach \y in {0,...,6} \fill[black!18] (\x,\y) circle (1.8pt);
+  \draw[->] (0,0) -- (6.7,0) node[right] {$a$};
+  \draw[->] (0,0) -- (0,6.7) node[above] {$b$};
+  \draw[blue!25, line width=4pt] (3,0) -- (6.4,3.4) node[right,font=\small,text=blue!70] {$x$};
+  \draw[orange!30, line width=4pt] (0,2) -- (4.4,6.4) node[above,font=\small,text=orange!90!black] {$y$};
+  \draw[green!25, line width=4pt] (1,0) -- (6.4,5.4) node[right,font=\small,text=green!50!black] {$x+y$};
+  \draw[vett, blue!70] (0,0) -- (3,0);
+  \draw[vett, orange!90!black] (0,0) -- (1,3);
+  \draw[vett, orange!90!black] (3,0) -- (4,3);
+  \draw[vett, blue!70] (0,0) -- (4,1);
+  \draw[vett, orange!90!black] (4,1) -- (5,4);
+  \draw[passo] (3,0) -- (4,1);
+  \draw[passo] (4,3) -- (5,4);
+  \foreach \p/\c/\l/\pos in {3/0/P/below, 4/1/P'/right, 1/3/Q/left, 4/3/P+Q/left, 5/4/P'+Q/left}
+    \fill (\p,\c) circle (2.4pt) node[\pos,font=\small] {$\l$};
+\end{tikzpicture}
+\end{center}
+
+\parhead{Prodotto.} Se il primo fattore fa $m$ passi in diagonale, il prodotto fa $m(c+d)$ passi in diagonale:
+\[
+(a+m,\;b+m)\cdot(c,d)=\bigl((ac+bd)+m(c+d),\;(ad+bc)+m(c+d)\bigr).
+\]
+
+In entrambi i casi il risultato resta sulla stessa retta, cioè nella stessa classe. Per il secondo addendo o fattore il ragionamento è lo stesso, perché le formule non cambiano scambiando i due interi.
+\end{dimostrazione}
+
+
+
+\subsection*{Ritrovare i numeri naturali}
+
+Gli elementi di $\mathbb{Z}$ sono classi di coppie, non naturali: $\mathbb{N}\not\subseteq\mathbb{Z}$. $\mathbb{Z}$ contiene però una copia di $\mathbb{N}$, formata dagli interi che hanno rappresentante canonico $(n,0)$.
+
+\begin{definizione}[Immersione dei naturali negli interi]
+\label{def:immersione}
+L'\emph{immersione} di $\mathbb{N}$ in $\mathbb{Z}$ è la funzione
+\[
+\imm:\mathbb{N}\to\mathbb{Z},\qquad \imm(n)\coloneqq[(n,0)].
+\]
+\end{definizione}
+
+\begin{proposizione}[L'immersione è iniettiva e conserva le operazioni]
+\label{prop:immersione}
+Per ogni $n,m\in\mathbb{N}$:
+\begin{enumerate}
+  \item se $\imm(n)=\imm(m)$, allora $n=m$;
+  \item $\imm(n+m)=\imm(n)+\imm(m)$;
+  \item $\imm(n\cdot m)=\imm(n)\cdot\imm(m)$.
+\end{enumerate}
+\end{proposizione}
+
+\begin{dimostrazione}
+\begin{enumerate}
+  \item $(n,0)$ e $(m,0)$ sono rappresentanti canonici: se le loro classi coincidono, per l'unicità del rappresentante canonico $n=m$.
+  \item $[(n,0)]+[(m,0)]=[(n+m,\;0)]$.
+  \item $[(n,0)]\cdot[(m,0)]=[(nm+0\cdot 0,\;n\cdot 0+0\cdot m)]=[(nm,\;0)]$.
+\end{enumerate}
+\end{dimostrazione}
+
+L'immersione è iniettiva e conserva somma e prodotto. Identifichiamo quindi ogni naturale $n$ con l'intero $[(n,0)]$ e scriviamo $\mathbb{N}\subseteq\mathbb{Z}$. In particolare $0=[(0,0)]$ e $1=[(1,0)]$.
+
+\subsection*{L'opposto}
+
+\begin{definizione}[Opposto di un intero]
+\label{def:opposto}
+L'\emph{opposto} dell'intero $[(a,b)]$ si ottiene scambiando le componenti:
+\[
+-[(a,b)]\coloneqq[(b,a)].
+\]
+In particolare, sul rappresentante canonico:
+\[
+-[(n,0)]=[(0,n)],\qquad -[(0,n)]=[(n,0)],\qquad -0=0.
+\]
+\end{definizione}
+
+\begin{proposizione}[Esistenza e unicità dell'opposto]
+\label{prop:opposto}
+Per ogni $x\in\mathbb{Z}$, $-x$ è l'unico intero tale che $x+(-x)=0$.
+\end{proposizione}
+
+\begin{dimostrazione}
+Sia $x=[(n,0)]$; il caso $x=[(0,n)]$ è analogo.
+\begin{description}[style=nextline,leftmargin=1.5em,itemsep=8pt]
+  \item[Esistenza] $x+(-x)=[(n,0)]+[(0,n)]=[(n,n)]=[(0,0)]=0$.
+  \item[Unicità] Supponiamo che anche $-x'$ verifichi $x+(-x')=0$. Il rappresentante canonico di $-x'$ non può essere $(k,0)$ con $k\neq 0$: in quel caso $x+(-x')=[(n+k,\;0)]$, con rappresentante canonico diverso da $(0,0)$. Quindi $-x'=[(0,n')]$ per un opportuno $n'\in\mathbb{N}$, e
+  \[
+  0=x+(-x')=[(n,0)]+[(0,n')]=[(n,\;n')].
+  \]
+  Per il criterio di equivalenza $n=n'$, cioè $-x'=-x$.
+\end{description}
+\end{dimostrazione}
+
+\begin{proposizione}[Proprietà dell'opposto]
+\label{prop:opposto-proprieta}
+Per ogni $x,y\in\mathbb{Z}$:
+\[
+-(-x)=x,\qquad -(x+y)=(-x)+(-y).
+\]
+\end{proposizione}
+
+\begin{dimostrazione}
+La prima: scambiando due volte le componenti si torna al punto di partenza. Per la seconda, con $x=[(a,b)]$ e $y=[(c,d)]$:
+\begin{align*}
+-(x+y)&=-[(a+c,\;b+d)]=[(b+d,\;a+c)]\\
+&=[(b,a)]+[(d,c)]=(-x)+(-y).
+\end{align*}
+\end{dimostrazione}
+
+Ogni intero ha rappresentante canonico $(n,0)$ oppure $(0,n)$: è quindi $n$ oppure $-n$, per un opportuno $n\in\mathbb{N}$. Gli interi sono i naturali e i loro opposti:
+\[
+\mathbb{Z}=\{\dots,-3,-2,-1,0,1,2,3,\dots\}.
+\]
+
+\subsection*{Le proprietà delle operazioni}
+
+\begin{teorema}[Proprietà di somma e prodotto negli interi]
+\label{teo:proprieta-interi}
+Le proprietà seguenti valgono per ogni scelta di $x,y,z\in\mathbb{Z}$.
+\vspace{5pt}
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textsc{Nome} & \textsc{Proprietà}\\
+\midrule
+\multirow{2}{*}{Associatività}
+  & $(x+y)+z=x+(y+z)$\\[2pt]
+  & $(x\cdot y)\cdot z=x\cdot(y\cdot z)$\\[8pt]
+\multirow{2}{*}{Commutatività}
+  & $x+y=y+x$\\[2pt]
+  & $x\cdot y=y\cdot x$\\[8pt]
+\multirow{2}{*}{Elemento neutro}
+  & $x+0=x$\\[2pt]
+  & $x\cdot 1=x$\\[8pt]
+\multirow{2}{*}{\textcolor{colorvero}{Elemento inverso}}
+  & \textcolor{colorvero}{$x+(-x)=0$}\\[2pt]
+  & \textcolor{colorfalso}{$\times$}\\[8pt]
+\multirow{2}{*}{Elemento assorbente}
+  & \textcolor{colorfalso}{$\times$}\\[2pt]
+  & $x\cdot 0=0$\\[8pt]
+\multirow{2}{*}{Distributività}
+  & \textcolor{colorfalso}{$\times$}\\[2pt]
+  & $x\cdot(y+z)=x\cdot y+x\cdot z$\\[8pt]
+\bottomrule
+\end{tabular}
+\end{center}
+\end{teorema}
+
+\begin{osservazione}
+La tabella è quella del \cref{teo:proprieta-naturali}, con una riga in più, in blu: in $\mathbb{Z}$ ogni elemento ha un opposto rispetto alla somma. È la proprietà che mancava in $\mathbb{N}$, e la ragione per cui abbiamo costruito gli interi. Per il prodotto non c'è nulla di analogo: in generale un intero non ha un ``inverso'' $y$ tale che $x\cdot y=1$.
+\end{osservazione}
+
+\begin{dimostrazione}
+L'elemento opposto è la \cref{prop:opposto}. Le altre proprietà si riducono alla stessa proprietà in $\mathbb{N}$, applicata alle componenti dei rappresentanti. Vediamo per esempio la commutatività della somma: con $x=[(a,b)]$ e $y=[(c,d)]$,
+\[
+x+y=[(a+c,\;b+d)]=[(c+a,\;d+b)]=y+x.
+\]
+Le altre si dimostrano allo stesso modo.
+\end{dimostrazione}
+
+
+% ============================================================
+% ============================================================
+\section{Differenza e regole di calcolo}
+\label{sec:interi-differenza}
+% ============================================================
+
+\subsection*{La sottrazione diventa un'operazione}
+
+In $\mathbb{N}$ la differenza $y-x$ esiste solo se $x\le y$. In $\mathbb{Z}$ ogni intero ha un opposto, e possiamo definirla sempre.
+
+\begin{definizione}[Differenza negli interi]
+\label{def:interi-differenza}
+Per ogni $x,y\in\mathbb{Z}$:
+\[
+y-x\coloneqq y+(-x).
+\]
+\end{definizione}
+
+\begin{teorema}[Esistenza e unicità della soluzione di un'equazione additiva]
+\label{teo:equazione-additiva}
+Per ogni $x,y\in\mathbb{Z}$ l'equazione
+\[
+x+z=y
+\]
+nell'incognita $z$ ha una e una sola soluzione in $\mathbb{Z}$: $z=y-x$.
+\end{teorema}
+
+\begin{dimostrazione}
+\begin{description}[style=nextline,leftmargin=1.5em,itemsep=8pt]
+  \item[Esistenza] $x+(y-x)=x+\bigl((-x)+y\bigr)=\bigl(x+(-x)\bigr)+y=0+y=y$.
+  \item[Unicità] Se $x+z=y$, sommando $-x$ a entrambi i membri:
+  \[
+  z=\bigl(x+(-x)\bigr)+z=(-x)+(x+z)=(-x)+y=y-x.
+  \]
+\end{description}
+\end{dimostrazione}
+
+Se $x,y\in\mathbb{N}$ e $x\le y$, la differenza in $\mathbb{N}$ è anch'essa una soluzione di $x+z=y$. Per l'unicità le due differenze coincidono: la nuova operazione estende quella dei naturali, e possiamo indicarle con lo stesso simbolo.
+
+\begin{esercizio}[Proprietà della differenza]
+\label{es:interi-differenza}
+Dimostra che per ogni $x,y,z\in\mathbb{Z}$:
+\begin{enumerate}[label=(\alph*)]
+\item $x-x=0$,\quad $x-0=x$,\quad $0-x=-x$;
+\item $-(x-y)=y-x$;
+\item $x-(y+z)=(x-y)-z$;
+\item $x-(y-z)=(x-y)+z$.
+\end{enumerate}
+Deduci dalla (b) che la differenza non è commutativa, e dalle (c) e (d) che non è associativa, trovando un controesempio a $x-(y-z)=(x-y)-z$.
+\emph{Suggerimento}: usa la \cref{prop:opposto-proprieta}.
+\end{esercizio}
+
+\subsection*{Le regole dei segni}
+
+Per la \cref{prop:interi-rappresentante}, ogni intero si scrive come $[(m,0)]$ oppure $[(0,m)]$, con $m\in\mathbb{N}$, e per la \cref{def:opposto} l'opposto si ottiene passando da una forma all'altra senza cambiare $m$. Dalla \cref{def:interi-prodotto}, per ogni $m,n\in\mathbb{N}$:
+\begin{equation}
+\label{eq:tabella-prodotto}
+\begin{aligned}
+[(m,0)]\cdot[(n,0)]&=[(mn,0)], & [(m,0)]\cdot[(0,n)]&=[(0,mn)],\\
+[(0,m)]\cdot[(n,0)]&=[(0,mn)], & [(0,m)]\cdot[(0,n)]&=[(mn,0)].
+\end{aligned}
+\end{equation}
+Il prodotto ha quindi la forma $[(mn,0)]$ se i due fattori hanno la stessa forma, la forma $[(0,mn)]$ altrimenti.
+
+\begin{proposizione}[Prodotto e opposti]
+\label{prop:segni}
+Per ogni $x,y,z\in\mathbb{Z}$:
+\begin{align}
+&(-x)\cdot y=-(x\cdot y)=x\cdot(-y), \label{eq:segni-meno}\\
+&(-x)\cdot(-y)=x\cdot y, \label{eq:segni-meno-meno}\\
+&x\cdot(y-z)=x\cdot y-x\cdot z. \label{eq:distr-diff}
+\end{align}
+In particolare $(-1)\cdot x=-x$.
+\end{proposizione}
+
+\begin{dimostrazione}
+Scriviamo $x$ e $y$ con i rappresentanti con una componente nulla. Passare da $x$ a $-x$, oppure da $y$ a $-y$, cambia la forma di un solo fattore. Per la \eqref{eq:tabella-prodotto} cambia allora la forma del prodotto, mentre $mn$ resta uguale: il prodotto diventa il suo opposto, e questo dà la \eqref{eq:segni-meno}. Se si cambiano entrambi i fattori, la forma del prodotto cambia due volte, cioè resta la stessa: questo dà la \eqref{eq:segni-meno-meno}.
+
+Per la distributività (\cref{teo:proprieta-interi}) e la \eqref{eq:segni-meno},
+\[
+x\cdot(y-z)=x\cdot\bigl(y+(-z)\bigr)=x\cdot y+x\cdot(-z)=x\cdot y-x\cdot z.
+\]
+Infine $(-1)\cdot x=-(1\cdot x)=-x$.
+\end{dimostrazione}
+
+\begin{osservazione}
+La regola ``meno per meno fa più'' non è una convenzione. È l'ultima riga della \eqref{eq:tabella-prodotto}, che segue direttamente dalla definizione di prodotto.
+\end{osservazione}
+
+Le potenze con esponente naturale si definiscono come in $\mathbb{N}$ (\cref{def:potenza}): per ogni $x\in\mathbb{Z}$ e $n\in\mathbb{N}$,
+\[
+x^0\coloneqq 1,\qquad x^{n+1}\coloneqq x^n\cdot x.
+\]
+
+\begin{proposizione}[Potenze con base negativa ed esponente naturale]
+\label{prop:potenze-segno}
+Per ogni $m,n\in\mathbb{N}$:
+\[
+[(m,0)]^n=[(m^n,0)],\qquad
+[(0,m)]^n=\begin{cases} [(m^n,0)] & \text{se $n$ è pari,}\\ [(0,m^n)] & \text{se $n$ è dispari.}\end{cases}
+\]
+Di conseguenza, per ogni $x\in\mathbb{Z}$, si ha $(-x)^n=x^n$ se $n$ è pari e $(-x)^n=-x^n$ se $n$ è dispari. In particolare $(-1)^n$ vale $1$ se $n$ è pari e $-1$ se $n$ è dispari.
+\end{proposizione}
+
+\begin{dimostrazione}
+Per induzione su $n$, usando la \eqref{eq:tabella-prodotto}. Per $n=0$, che è pari, entrambe le potenze valgono $1=[(1,0)]=[(m^0,0)]$. Supponiamo vera la tesi per $n$. Allora
+\[
+[(m,0)]^{n+1}=[(m^n,0)]\cdot[(m,0)]=[(m^{n+1},0)].
+\]
+Per la seconda formula ci sono due casi:
+\begin{itemize}
+\item se $n$ è pari, allora $n+1$ è dispari e $[(0,m)]^{n+1}=[(m^n,0)]\cdot[(0,m)]=[(0,m^{n+1})]$;
+\item se $n$ è dispari, allora $n+1$ è pari e $[(0,m)]^{n+1}=[(0,m^n)]\cdot[(0,m)]=[(m^{n+1},0)]$.
+\end{itemize}
+\end{dimostrazione}
+
+\begin{proposizione}[Cancellazione della somma e del prodotto]
+\label{prop:interi-cancellazione}
+Per ogni $x,y,z\in\mathbb{Z}$:
+\begin{alignat}{2}
+&x+z=y+z &\quad&\Rightarrow\quad x=y, \label{eq:interi-canc-somma}\\
+&x\cdot y=0 &&\Rightarrow\quad x=0 \text{ oppure } y=0, \label{eq:interi-annullamento}\\
+&x\cdot z=y\cdot z,\ z\neq 0 &&\Rightarrow\quad x=y. \label{eq:interi-canc-prodotto}
+\end{alignat}
+\end{proposizione}
+
+\begin{dimostrazione}Omessa.
+\end{dimostrazione}
+
+% ============================================================
+% ============================================================
+\section{Ordine e valore assoluto}
+\label{sec:interi-ordine}
+% ============================================================
+
+L'ordine, il valore assoluto e la divisibilità si riconducono ai naturali. In questa sezione e nella prossima ci fermiamo solo sui punti in cui $\mathbb{Z}$ si comporta diversamente da $\mathbb{N}$.
+
+\subsection*{Estendere l'ordine dei naturali}
+
+\begin{definizione}[Ordine negli interi]
+\label{def:interi-ordine}
+Per ogni $x,y\in\mathbb{Z}$ poniamo
+\[
+x\le y \;:\Longleftrightarrow\; y-x\in\mathbb{N}.
+\]
+Scriviamo $x<y$ se $x\le y$ e $x\neq y$. Un intero $x$ è \emph{positivo} se $x>0$ e \emph{negativo} se $x<0$.
+\end{definizione}
+
+\begin{proposizione}
+\label{prop:interi-ordine}
+$\le$ è una relazione d'ordine totale su $\mathbb{Z}$.
+\end{proposizione}
+
+\begin{dimostrazione}
+\begin{description}[style=nextline,leftmargin=1.5em,itemsep=8pt]
+  \item[Riflessiva] $x-x=0\in\mathbb{N}$.
+  \item[Transitiva] Se $y-x$ e $z-y$ sono naturali, lo è anche la loro somma $z-x$.\item[Antisimmetrica e totale] Per la \cref{prop:interi-rappresentante}, ogni intero non nullo è positivo oppure negativo, e mai entrambe le cose. Se $x=y$, valgono sia $x\le y$ sia $y\le x$. Se $x\neq y$, uno fra $y-x$ e il suo opposto $x-y$ è positivo e l'altro è negativo: vale quindi una sola delle due.
+\end{description}
+\end{dimostrazione}
+
+\begin{osservazione}
+\label{oss:interi-no-minimo}
+Per ogni $x\in\mathbb{Z}$ si ha $x-1<x<x+1$: ogni intero ha un successivo e un precedente. Quindi $\mathbb{Z}$ non ha massimo e, a differenza di $\mathbb{N}$, \textbf{non ha nemmeno minimo}. Per questo in $\mathbb{Z}$ non si può fare induzione partendo da $0$: scendendo, i passi non finiscono mai.
+\end{osservazione}
+
+\subsection*{Ordine e operazioni}
+
+\begin{proposizione}[Ordine e operazioni]
+\label{prop:interi-ordine-operazioni}
+Per ogni $x,y,z\in\mathbb{Z}$ con $x\le y$:
+\begin{enumerate}
+\item $x+z\le y+z$;
+\item $-y\le -x$;
+\item se $z\ge 0$, allora $x\cdot z\le y\cdot z$; se $z<0$, allora $x\cdot z\ge y\cdot z$.
+\end{enumerate}
+\end{proposizione}
+
+\begin{dimostrazione}
+Sia $n=y-x\in\mathbb{N}$.
+\begin{enumerate}
+\item $(y+z)-(x+z)=y-x=n$.
+\item $(-x)-(-y)=y-x=n$.
+\item Per la \eqref{eq:distr-diff}, $y\cdot z-x\cdot z=n\cdot z$. Se $x=y$ non c'è nulla da dimostrare; altrimenti $n$ è positivo. Allora, per le regole dei segni, se $z$ è positivo anche $n\cdot z$ è positivo, se $z$ è negativo anche $n\cdot z$ è negativo, e se $z$ è nullo anche $n\cdot z$ è nullo.
+\end{enumerate}
+\end{dimostrazione}
+
+Le prime due regole dicono che sommare non cambia il verso di una disuguaglianza, mentre passare agli opposti lo inverte. La terza regola è la novità rispetto alla \cref{prop:compat-ordine}: \textbf{moltiplicando per un negativo, il verso si inverte}.
+
+\subsection*{Valore assoluto}
+
+\begin{definizione}[Valore assoluto]
+\label{def:valore-assoluto}
+Il \emph{valore assoluto} di un intero è il naturale
+\[
+\lvert[(m,0)]\rvert\coloneqq m,\qquad \lvert[(0,m)]\rvert\coloneqq m.
+\]
+Equivalentemente, $\lvert x\rvert=x$ se $x\ge 0$ e $\lvert x\rvert=-x$ se $x<0$.
+\end{definizione}
+
+\begin{proposizione}[Proprietà del valore assoluto]
+\label{prop:valore-assoluto}
+Per ogni $x,y\in\mathbb{Z}$:
+\[
+\lvert x\rvert=0 \iff x=0,\qquad \lvert -x\rvert=\lvert x\rvert,\qquad \lvert x\cdot y\rvert=\lvert x\rvert\cdot\lvert y\rvert.
+\]
+\end{proposizione}
+
+\begin{dimostrazione}
+Le prime due seguono dalla \cref{def:valore-assoluto}, perché $-x$ ha lo stesso $m$ di $x$. Per la terza, nella \eqref{eq:tabella-prodotto} il prodotto contiene sempre $mn$, in qualunque forma siano i due fattori.
+\end{dimostrazione}
+
+\begin{esercizio}[Disuguaglianza triangolare e distanza]
+\label{es:interi-triangolare}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item Dimostra che $\lvert x+y\rvert\le\lvert x\rvert+\lvert y\rvert$ per ogni $x,y\in\mathbb{Z}$. Quando vale l'uguaglianza? \emph{Suggerimento}: distingui i casi in base al segno di $x$ e di $y$.
+\item La \emph{distanza} fra $x$ e $y$ è $d(x,y)\coloneqq\lvert x-y\rvert$. Calcola $d(-3,4)$ e $d(-3,-7)$, e interpreta i risultati sulla retta degli interi.
+\item Dimostra che $d(x,z)\le d(x,y)+d(y,z)$.
+\end{enumerate}
+\end{esercizio}
+
+
+% ============================================================
+\section{Divisibilità negli interi}
+\label{sec:interi-divisibilita}
+% ============================================================
+
+\subsection*{Divisori e segni}
+
+\begin{definizione}[Divisibilità negli interi]
+\label{def:interi-divisibilita}
+Per ogni $x,y\in\mathbb{Z}$ poniamo
+\[
+x\mid y \;:\Longleftrightarrow\; \exists z\in\mathbb{Z}\,(x\cdot z=y).
+\]
+\end{definizione}
+
+\begin{proposizione}[Divisibilità e valore assoluto]
+\label{prop:divisibilita-valore-assoluto}
+Per ogni $x,y\in\mathbb{Z}$:
+\[
+x\mid y \quad\text{in } \mathbb{Z} \qquad\Longleftrightarrow\qquad \lvert x\rvert\mid\lvert y\rvert \quad\text{in } \mathbb{N}.
+\]
+In particolare, $x\mid y$ se e solo se $\pm x\mid\pm y$.
+\end{proposizione}
+
+\begin{dimostrazione}
+Lasciata come esercizio.
+\end{dimostrazione}
+
+Il segno, quindi, non conta: \textbf{tutte le questioni di divisibilità si risolvono sui valori assoluti}, cioè in $\mathbb{N}$.
+
+\begin{osservazione}
+\label{oss:divisibilita-non-ordine}
+In $\mathbb{Z}$ \textbf{la divisibilità non è più una relazione d'ordine}, perché non è antisimmetrica: $2\mid -2$ e $-2\mid 2$, ma $2\neq -2$. Per la \cref{prop:divisibilita-valore-assoluto} e l'antisimmetria in $\mathbb{N}$, da $x\mid y$ e $y\mid x$ si può dedurre soltanto $\lvert x\rvert=\lvert y\rvert$, cioè $x=\pm y$.
+\end{osservazione}
+
+\subsection*{Divisione con resto}
+
+\begin{teorema}[Divisione con resto negli interi]
+\label{teo:interi-divisione-resto}
+Siano $x,y\in\mathbb{Z}$ con $y\neq 0$. Esistono e sono unici $q\in\mathbb{Z}$ e $r\in\mathbb{N}$ tali che
+\[
+x=y\cdot q+r\qquad\text{e}\qquad 0\le r<\lvert y\rvert.
+\]
+\end{teorema}
+
+\begin{dimostrazione}
+Omessa.
+\end{dimostrazione}
+
+\begin{esempio}
+Dividendo $-7$ per $3$ si ottiene
+\[
+-7=3\cdot(-3)+2,
+\]
+con quoziente $-3$ e resto $2$. Alle elementari la divisione rispondeva alla domanda ``quante volte il $3$ sta nel $7$?''. Questa domanda non ha più senso: il $3$ non ``sta'' $-3$ volte nel $-7$. Quoziente e resto sono soltanto i due numeri che rendono vera l'uguaglianza, con il resto naturale e minore del divisore.
+\end{esempio}
+
+\subsection*{Fattorizzazione, MCD e mcm}
+
+Anche in $\mathbb{Z}$ un intero si può scrivere come prodotto di fattori in più modi, per esempio $6=2\cdot 3=(-2)\cdot(-3)$. Per avere unicità teniamo come primi i soli naturali della \cref{def:primo} e mettiamo il segno a parte.
+
+\begin{teorema}[Fattorizzazione degli interi]
+\label{teo:interi-fattorizzazione}
+Ogni $x\in\mathbb{Z}$ con $\lvert x\rvert\ge 2$ si scrive in uno e un solo modo come
+\[
+x=p_1^{k_1}\cdots p_r^{k_r}\qquad\text{oppure}\qquad x=(-1)\cdot p_1^{k_1}\cdots p_r^{k_r},
+\]
+con $p_1<\dots<p_r$ primi e $k_1,\dots,k_r\ge 1$. La prima forma vale se $x>0$, la seconda se $x<0$.
+\end{teorema}
+
+\begin{dimostrazione}
+Si ha $x=\lvert x\rvert$ oppure $x=(-1)\cdot\lvert x\rvert$, a seconda del segno. Basta allora applicare il \cref{teo:fondamentale} a $\lvert x\rvert$. Il segno è determinato da $x$, e il prodotto dei primi è uguale a $\lvert x\rvert$ in entrambe le forme: quindi la scrittura è unica.
+\end{dimostrazione}
+
+In $\mathbb{Z}$ i divisori e i multipli comuni di $x$ e $y$ si presentano a coppie di opposti: se $6$ divide $-12$ e $18$, lo divide anche $-6$. Come candidati per il MCD avremmo quindi sia $6$ sia $-6$, e nulla ci dice quale scegliere: il fattore $-1$ si può tenere o togliere. Per conservare l'unicità lo ignoriamo, e riconduciamo tutto ai valori assoluti, che hanno gli stessi divisori e multipli per la \cref{prop:divisibilita-valore-assoluto}.
+
+\begin{definizione}[MCD e mcm negli interi]
+\label{def:interi-mcd-mcm}
+Per $x,y\in\mathbb{Z}$ diversi da $0$:
+\[
+\mathrm{MCD}(x,y)\coloneqq\mathrm{MCD}(\lvert x\rvert,\lvert y\rvert),\qquad
+\mathrm{mcm}(x,y)\coloneqq\mathrm{mcm}(\lvert x\rvert,\lvert y\rvert).
+\]
+\end{definizione}
+
+\begin{esercizio}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item Esegui la divisione con resto di $-23$ per $5$, di $-20$ per $5$ e di $23$ per $5$.
+\item Dimostra che, se $d\mid x$ e $d\mid y$, allora $d\mid a\cdot x+b\cdot y$ per ogni $a,b\in\mathbb{Z}$.
+\item Scomponi $-84$ e $126$, e calcola $\mathrm{MCD}(-84,126)$ e $\mathrm{mcm}(-84,126)$.
+\end{enumerate}
+\end{esercizio}
+
+
+% ============================================================
+
+
+\section{Cardinalità}
+\label{sec:interi-cardinalita}
+% ============================================================
+
+$\mathbb{Z}$ contiene $\mathbb{N}$ e in più tutti gli opposti. Viene spontaneo pensare che abbia più elementi. Per capire se è vero dobbiamo prima dire che cosa significa che due insiemi infiniti hanno ``lo stesso numero'' di elementi.
+
+\subsection*{Confrontare insiemi mediante biiezioni}
+
+\begin{definizione}[Equipotenza]
+\label{def:equipotenza}
+Due insiemi $A$ e $B$ sono \emph{equipotenti}, e si scrive $|A|=|B|$, se esiste una \textbf{funzione biiettiva} 
+\[f:A\to B.\]
+\end{definizione}
+
+La scrittura $|A|=|B|$ va letta tutta insieme: non abbiamo definito che cosa sia $|A|$ da solo. Il simbolo $=$ è giustificato dalla proposizione seguente, che gli attribuisce le proprietà dell'uguaglianza.
+
+\begin{proposizione}[Riflessività, simmetria e transitività dell'equipotenza]
+\label{prop:equipotenza}
+Per ogni insieme $A$, $B$, $C$:
+\begin{gather*}
+|A|=|A|,\\
+|A|=|B| \;\Rightarrow\; |B|=|A|,\\
+|A|=|B| \text{ e } |B|=|C| \;\Rightarrow\; |A|=|C|.
+\end{gather*}
+\end{proposizione}
+
+\graffito{Non diciamo che l'equipotenza è una relazione di equivalenza: non esiste un insieme di tutti gli insiemi su cui definirla (\cref{sec:insiemi-naive}).}
+
+\begin{dimostrazione}
+\begin{description}[style=nextline,leftmargin=1.5em,itemsep=8pt]
+  \item[Riflessiva] L'identità di $A$ (\cref{def:identita}) è biiettiva.
+  \item[Simmetrica] Se $f:A\to B$ è biiettiva, per il \cref{teo:inversa-biiettiva} ha un'inversa $f^{-1}:B\to A$, che è a sua volta biiettiva.
+  \item[Transitiva] Se $f:A\to B$ e $g:B\to C$ sono biiettive, anche la composta $g\circ f:A\to C$ lo è (\cref{es:composta-biiettiva}).
+\end{description}
+\end{dimostrazione}
+
+\subsection*{La cardinalità}
+
+Nella \cref{sec:naturali} ogni naturale è un insieme, che ha per elementi i naturali che lo precedono:
+\[
+n=\{0,1,\dots,n-1\}.
+\]
+Usiamo questi insiemi come campioni con cui confrontare gli altri.
+
+\begin{definizione}[Cardinalità]
+\label{def:cardinalita}
+Sia $A$ un insieme. Se esiste $n\in\mathbb{N}$ tale che $|A|=|n|$, diciamo che $A$ ha \emph{cardinalità} finita $n$, e scriviamo $|A|=n$.
+\end{definizione}
+
+\begin{lemma}[Unicità della cardinalità]
+\label{lem:cardinalita-unica}
+Se $|A|=|n|$ e $|A|=|m|$, con $n,m\in\mathbb{N}$, allora $n=m$.
+\end{lemma}
+
+\begin{dimostrazione}
+Per la \cref{prop:equipotenza}, $|n|=|m|$. Fra due naturali diversi non esiste una biiezione: si dimostra per induzione su $n$, e omettiamo i dettagli. La scrittura $|A|=n$ è quindi ben definita: se la cardinalità esiste, è unica.
+\end{dimostrazione}
+
+
+\begin{proposizione}[La parte è più piccola del tutto (insiemi finiti)]
+\label{prop:cardinalita-sottoinsieme}
+Se $A$ ha cardinalità finita e $B\subset A$, allora $|B|<|A|$.
+\end{proposizione}
+
+\begin{dimostrazione}
+Per induzione sulla cardinalità di $A$: togliendo da $A$ un elemento che non sta in $B$ si ottiene un insieme con un elemento in meno, che contiene ancora $B$. La dimostrazione completa è nella \cref{app:dim-interi}.
+\end{dimostrazione}
+
+\subsection*{Insiemi infiniti}
+
+\begin{definizione}[Insieme infinito e insieme finito]
+\label{def:infinito}
+Un insieme $A$ è \emph{infinito} se esiste un sottoinsieme $B\subset A$ tale che $|A|=|B|$. È \emph{finito} se non è infinito.
+\end{definizione}
+
+\begin{corollario}
+\label{cor:cardinalita-finito}
+Ogni insieme che ha cardinalità è finito.
+\end{corollario}
+
+\begin{dimostrazione}
+Per la \cref{prop:cardinalita-sottoinsieme}, un insieme con cardinalità non è equipotente a nessun suo sottoinsieme proprio.
+\end{dimostrazione}
+
+\begin{approfondimento}[L'infinito nel senso di Dedekind]
+La \cref{def:infinito} è stata proposta da Richard Dedekind nel 1888. Sembra più naturale chiamare finiti gli insiemi che hanno cardinalità, e il \cref{cor:cardinalita-finito} dice che questi sono finiti anche secondo Dedekind. Il viceversa è vero, cioè ogni insieme finito ha una cardinalità, ma la dimostrazione richiede un assioma della teoria degli insiemi che non abbiamo introdotto, l'\emph{assioma della scelta}.
+\end{approfondimento}
+
+\subsection*{Tanti naturali quanti numeri pari}
+
+Sia $P=\{2k : k\in\mathbb{N}\}$ l'insieme dei naturali pari.
+
+\begin{proposizione}[Equipotenza fra i naturali e i naturali pari]
+\label{prop:naturali-pari}
+\[|\mathbb{N}|=|P|.\]
+\end{proposizione}
+
+\begin{dimostrazione}
+Sia $f:\mathbb{N}\to P$, $f(k)=2k$.
+\begin{description}[style=nextline,leftmargin=1.5em,itemsep=8pt]
+  \item[Iniettiva] Se $2k=2h$, allora $k=h$ per la \eqref{eq:canc-prodotto}.
+  \item[Suriettiva] Ogni elemento di $P$ è della forma $2k$, per definizione di $P$.
+\end{description}
+\end{dimostrazione}
+
+Poiché $1\notin P$, si ha $P\subset\mathbb{N}$. Per la \cref{def:infinito}, quindi, \textbf{$\mathbb{N}$ è infinito}. I pari sono ``la metà'' dei naturali, eppure sono equipotenti a $\mathbb{N}$: in un insieme infinito \textbf{la parte può essere grande quanto il tutto.}
+
+\subsection*{Tanti naturali quanti interi}
+
+\begin{teorema}[Equipotenza fra naturali e interi]
+\label{teo:naturali-interi}
+\[|\mathbb{N}|=|\mathbb{Z}|.\]
+\end{teorema}
+
+\begin{dimostrazione}
+Contiamo gli interi alternando i segni:
+\[
+f:\mathbb{N}\to\mathbb{Z},\qquad
+f(n)\coloneqq\begin{cases} \dfrac{n}{2} & \text{se $n$ è pari,}\\[8pt] -\dfrac{n+1}{2} & \text{se $n$ è dispari.}\end{cases}
+\]
+\begin{center}
+\begin{tabular}{c|ccccccc}
+$n$ & $0$ & $1$ & $2$ & $3$ & $4$ & $5$ & $\cdots$\\ \hline
+$f(n)$ & $0$ & $-1$ & $1$ & $-2$ & $2$ & $-3$ & $\cdots$
+\end{tabular}
+\end{center}
+La funzione $f$ è invertibile, con inversa
+\[
+g:\mathbb{Z}\to\mathbb{N},\qquad
+g(x)\coloneqq\begin{cases} 2x & \text{se } x\ge 0,\\ -2x-1 & \text{se } x<0.\end{cases}
+\]
+Infatti $f$ manda i pari sui non negativi e i dispari sui negativi, e $g$ fa il contrario. Nei due casi si verifica direttamente che $g(f(n))=n$ e $f(g(x))=x$. Per il \cref{teo:inversa-biiettiva}, $f$ è biiettiva.
+\end{dimostrazione}
+
+\begin{definizione}[Insieme infinito numerabile]
+\label{def:numerabile}
+Un insieme $A$ è \emph{infinito numerabile} se $|A|=|\mathbb{N}|$. In tal caso scriviamo
+\[
+|A|=\aleph_0,
+\]
+e diciamo che $A$ ha cardinalità \emph{aleph-zero}.
+\end{definizione}
+
+\begin{approfondimento}[Perché ``numerabile'']
+Il nome viene da una domanda più concreta della ricerca di una biiezione: \emph{possiamo numerare gli elementi di $A$?} Vuol dire metterli in fila uno dopo l'altro, assegnando a ciascuno un posto $0,1,2,\dots$, senza saltarne nessuno e senza ripeterne nessuno. La fila non ha un ultimo elemento, ma ogni elemento deve occupare un posto preciso, a cui si arriva contando.
+
+Prendiamo $\mathbb{Z}^2=\mathbb{Z}\times\mathbb{Z}$, cioè i punti del piano a coordinate intere. Sembra molto più grande di $\mathbb{N}$: si estende in quattro direzioni, e già ogni sua riga è una copia di $\mathbb{Z}$. Eppure i suoi punti si possono mettere in fila. Partiamo dall'origine e percorriamo una spirale quadrata.
+
+\def\spirale{(0,0),(1,0),(1,1),(0,1),(-1,1),(-1,0),(-1,-1),(0,-1),(1,-1),
+  (2,-1),(2,0),(2,1),(2,2),(1,2),(0,2),(-1,2),(-2,2),(-2,1),(-2,0),(-2,-1),
+  (-2,-2),(-1,-2),(0,-2),(1,-2),(2,-2),(3,-2),(3,-1),(3,0),(3,1),(3,2),(3,3),
+  (2,3),(1,3),(0,3),(-1,3),(-2,3),(-3,3),(-3,2),(-3,1),(-3,0),(-3,-1),(-3,-2),
+  (-3,-3),(-2,-3),(-1,-3),(0,-3),(1,-3),(2,-3),(3,-3)}
+\begin{center}
+\begin{tikzpicture}[scale=0.75]
+  \foreach \x in {-3,...,3} \foreach \y in {-3,...,3} \fill[black!25] (\x,\y) circle (2pt);
+  \draw[->, black!60] (-3.7,0) -- (3.9,0) node[right] {$a$};
+  \draw[->, black!60] (0,-3.7) -- (0,3.9) node[above] {$b$};
+  \draw[lapislazuli, line width=1pt] (0,0) \foreach \p in \spirale { -- \p };
+  \draw[lapislazuli, line width=1pt, dashed, -{Stealth[length=5pt]}] (3,-3) -- (3.9,-3);
+  \foreach [count=\n from 0] \p in \spirale {
+    \fill[lapislazuli] \p circle (2.4pt);
+    \node[font=\tiny, fill=white, inner sep=0.5pt, text=lapislazuli!70!black,
+          above right=0pt] at \p {$\n$};}
+\end{tikzpicture}
+\end{center}
+
+La spirale percorre uno dopo l'altro i quadrati concentrici attorno all'origine. Prima l'origine stessa, poi gli $8$ punti del primo quadrato, poi i $16$ del secondo, e così via. Ogni quadrato contiene un numero finito di punti, quindi ogni punto viene raggiunto dopo un numero finito di passi. I punti del quadrato $k$-esimo ricevono i numeri da $(2k-1)^2$ a $(2k+1)^2-1$.
+
+Mettere in fila i punti significa definire una funzione $f:\mathbb{N}\to\mathbb{Z}^2$, dove $f(n)$ è il punto che occupa il posto $n$. Se nessun punto viene saltato, $f$ è suriettiva. Se nessun punto viene ripetuto, $f$ è iniettiva. Una fila è quindi esattamente una biiezione con $\mathbb{N}$, e la spirale mostra che $|\mathbb{Z}^2|=\aleph_0$. La domanda ``possiamo numerarli?'' coincide con la \cref{def:numerabile}.
+
+\begin{corollario}
+\label{cor:zk-numerabile}
+Per ogni $k\ge 1$, $|\mathbb{Z}^k|=\aleph_0$.
+\end{corollario}
+\begin{dimostrazione}
+Per induzione su $k$: una biiezione fra $\mathbb{Z}^k$ e $\mathbb{Z}$ trasforma gli elementi di $\mathbb{Z}^{k+1}$ in coppie di interi, che si mettono in fila con la spirale. La dimostrazione completa è nella \cref{app:dim-interi}.
+\end{dimostrazione}
+\end{approfondimento}
+
+% ============================================================
+\section{Esercizi}
+\label{sec:interi-esercizi}
+% ============================================================
+
+\subsection*{Coppie, equivalenza e rappresentanti}
+
+\begin{esercizio}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item Stabilisci se $(5,2)\simp(7,4)$ e se $(3,8)\simp(8,3)$.
+\item Scrivi tre coppie della classe di $-3$ e il suo rappresentante con una componente nulla.
+\item A quale intero corrisponde la classe di $(a,a)$, per qualunque $a\in\mathbb{N}$? Dove si trova nella griglia dell'\cref{es:classi-rette}?
+\end{enumerate}
+\end{esercizio}
+
+\subsection*{Operazioni e proprietà}
+
+\begin{esercizio}
+Calcola sulle coppie, e poi riduci al rappresentante con una componente nulla:
+\quad $[(3,5)]+[(4,1)]$,\quad $[(3,5)]\cdot[(4,1)]$,\quad $[(0,2)]\cdot[(0,3)]+[(1,0)]$.
+\end{esercizio}
+
+\begin{esercizio}
+Completa la dimostrazione del \cref{teo:proprieta-interi}: dimostra l'associatività della somma, l'elemento assorbente del prodotto e la distributività.
+\end{esercizio}
+
+\subsection*{Opposti, differenze e regole dei segni}
+
+\begin{esercizio}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item Calcola $(-2)^5$, $(-3)^4$ e $-3^4$.
+\item Dimostra che $x^2\ge 0$ per ogni $x\in\mathbb{Z}$.
+\item Dimostra che, se $x\cdot y=0$, allora $x=0$ oppure $y=0$. \emph{Suggerimento}: usa la \eqref{eq:tabella-prodotto}.
+\end{enumerate}
+\end{esercizio}
+
+\subsection*{Ordine e valore assoluto}
+
+\begin{esercizio}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item Elenca gli interi $x$ tali che $\lvert x-2\rvert\le 3$.
+\item Dimostra che $-\lvert x\rvert\le x\le\lvert x\rvert$ per ogni $x\in\mathbb{Z}$.
+\item Trova un sottoinsieme di $\mathbb{Z}$ non vuoto e privo di minimo, e uno non vuoto e privo di massimo.
+\end{enumerate}
+\end{esercizio}
+
+\subsection*{Divisibilità e divisione con resto}
+
+\begin{esercizio}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item Elenca tutti i divisori di $-12$ in $\mathbb{Z}$. Quanti sono, rispetto ai divisori di $12$ in $\mathbb{N}$?
+\item Esegui la divisione con resto di $23$ per $-5$ e di $-23$ per $-5$.
+\item Dimostra che il resto della divisione di $x$ per $y$ è uguale a quello della divisione di $x$ per $-y$.
+\end{enumerate}
+\end{esercizio}
+
+\subsection*{Biiezioni e cardinalità}
+
+\begin{esercizio}
+\label{es:composta-biiettiva}
+Dimostra che, se $f:A\to B$ e $g:B\to C$ sono biiettive, anche $g\circ f:A\to C$ è biiettiva.
+\end{esercizio}
+
+\begin{esercizio}
+Sia $f:\mathbb{N}\to\mathbb{Z}$ la biiezione del \cref{teo:naturali-interi}.
+\begin{enumerate}[label=(\alph*)]
+\item Calcola $f(10)$ e $f(11)$, e trova $n$ tale che $f(n)=-7$.
+\item Scrivi la funzione inversa $f^{-1}:\mathbb{Z}\to\mathbb{N}$.
+\end{enumerate}
+\end{esercizio}
+
+\begin{esercizio}[L'albergo di Hilbert]
+Un albergo ha infinite stanze, numerate $0,1,2,\dots$, tutte occupate. Arriva un nuovo ospite.
+\begin{enumerate}[label=(\alph*)]
+\item Come si può sistemarlo, spostando gli altri ospiti ma senza mandare via nessuno? Quale biiezione fra $\mathbb{N}$ e $\mathbb{N}\setminus\{0\}$ hai usato?
+\item E se arrivano infiniti nuovi ospiti, numerati $0,1,2,\dots$?
+\end{enumerate}
+\end{esercizio}
+
+\begin{esercizio}
+Dimostra che l'insieme dei naturali dispari e l'insieme $\{3k : k\in\mathbb{Z}\}$ dei multipli interi di $3$ sono infiniti numerabili.
+\end{esercizio}
+
+\subsection*{Quali proprietà dei naturali continuano a valere?}
+
+\begin{esercizio}
+Per ciascuna proprietà, stabilisci se vale in $\mathbb{N}$ e se vale in $\mathbb{Z}$. Quando non vale, trova un controesempio.
+\begin{enumerate}[label=(\alph*)]
+\item $0\le x$ per ogni $x$.
+\item Se $x+y=0$, allora $x=y=0$.
+\item Se $x\cdot y=1$, allora $x=y=1$.
+\item Se $x\le y$, allora $x\cdot z\le y\cdot z$.
+\item Se $x\mid y$ e $y\mid x$, allora $x=y$.
+\item L'equazione $x+z=y$ ha sempre soluzione.
+\item L'equazione $x\cdot z=y$, con $x\neq 0$, ha sempre soluzione.
+\item Ogni sottoinsieme non vuoto ha un minimo.
+\end{enumerate}
+\end{esercizio}
+
+
+% ============================================================
+\section*{A che punto siamo}
+% ============================================================
+
+Con $\mathbb{Z}$ la differenza è diventata un'operazione: l'equazione $x+z=y$ ha sempre una e una sola soluzione. Somma e prodotto si comportano come in $\mathbb{N}$, e le regole dei segni sono una conseguenza delle definizioni, non una convenzione.
+
+Il prezzo è stato perdere qualcosa: $\mathbb{Z}$ non ha un minimo e la divisibilità non è più un ordine. Il quoziente, invece, è rimasto dov'era: $x:y$ esiste solo se $y\mid x$. Per sistemarlo serve un nuovo ampliamento, i razionali $\mathbb{Q}$, che costruiremo con la stessa idea usata qui: coppie di numeri già noti, identificate con una relazione di equivalenza.
+
+\TabellaNumeri{\RigaN\RigaZ\Sfuma\RigaQ\RigaR}

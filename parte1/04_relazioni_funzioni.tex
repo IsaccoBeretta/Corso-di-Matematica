@@ -1,0 +1,2227 @@
+\Egg{$=\{$Beatles, stagioni, moschettieri, Vangeli, \dots$\}$}
+\chapter{Relazioni e funzioni}
+\label{cap:relazioni}
+
+Nel capitolo sulla logica del prim'ordine un simbolo di proprietà era interpretato da un insieme di oggetti, quelli che la rendevano vera. Con la teoria degli insiemi possiamo
+dirlo con precisione: una relazione \emph{è} un insieme. Da questa idea discendono le relazioni di equivalenza, le relazioni d'ordine e le funzioni.
+
+% ============================================================
+\section{Relazioni unarie}
+\label{sec:relazioni}
+% ============================================================
+
+Una proprietà $P(x)$, che chiamiamo anche \textbf{relazione unaria}, determina l'insieme
+$\{x : P(x)\}$ degli oggetti che la soddisfano. La proprietà è la forma intensiva di questo insieme,
+l'elenco dei suoi elementi la forma estensiva. Per estensionalità possiamo identificare le due forme:
+un insieme è determinato dai suoi elementi, quindi due proprietà soddisfatte dagli stessi oggetti sono
+la stessa relazione, anche se le descriviamo in modo diverso. Per esempio, sui numeri naturali le proprietà
+``$x$ è divisibile per $2$ e per $3$'' e ``$x$ è divisibile per $6$'' sono la stessa relazione, perché
+entrambe sono soddisfatte da $0,6,12,18,\dots$
+
+\begin{definizione}[Relazione Unaria]
+\label{def:relazione-unaria}
+Dato un insieme $A$, una \emph{relazione unaria} su $A$ è un sottoinsieme $P\subseteq A$. Se $x\in P$
+scriviamo $P(x)$, e diciamo che $x$ soddisfa $P$.
+\end{definizione}
+
+Le relazioni unarie su $A$ sono quindi esattamente i sottoinsiemi di $A$, cioè gli elementi di
+$\mathcal P(A)$. Possiamo leggere la corrispondenza anche al contrario: ogni sottoinsieme $B\subseteq A$
+determina una relazione unaria, anche quando non sappiamo descriverla in altro modo. In particolare, se $A$
+ha $n$ elementi, le relazioni unarie su $A$ sono $2^n$.
+
+\begin{proposizione}
+Siano $\varphi(x)$ e $\psi(x)$ due formule, e siano $P=\{x\in A:\varphi(x)\}$ e $Q=\{x\in A:\psi(x)\}$ le
+relazioni unarie su $A$ che esse determinano. Allora $P=Q$ se e solo se $\varphi(x)$ e $\psi(x)$ sono
+equivalenti su $A$:
+\[
+P=Q \iff \forall x\in A\,\bigl(\varphi(x)\leftrightarrow \psi(x)\bigr).
+\]
+\end{proposizione}
+
+\begin{dimostrazione}
+Per separazione, per ogni $x\in A$ si ha $x\in P\leftrightarrow\varphi(x)$ e $x\in Q\leftrightarrow\psi(x)$. Quindi
+\[
+\forall x\in A\,\bigl(\varphi(x)\leftrightarrow \psi(x)\bigr)
+\iff
+\forall x\in A\,(x\in P\leftrightarrow x\in Q),
+\]
+e per estensionalità il secondo membro equivale a $P=Q$.
+\end{dimostrazione}
+
+
+% ============================================================
+\section{Coppie ordinate e prodotto cartesiano}
+\label{sec:prodotto-cartesiano}
+% ============================================================
+
+Vogliamo estendere la definizione alle relazioni binarie, come $\relazione{Padre}(x,y)$. Una relazione binaria non è soddisfatta da singoli oggetti, ma da coppie di oggetti, e l'ordine conta: se $\relazione{Padre}(\mathit{bruno},\mathit{carlo})$ è vera, $\relazione{Padre}(\mathit{carlo},\mathit{bruno})$ è falsa. Serve quindi un oggetto che distingua il primo elemento dal secondo.
+
+\begin{principio}[Coppia ordinata]
+Per ogni $a$ e $b$ esiste la \textbf{coppia ordinata} $(a,b)$, e due coppie sono uguali se e solo se hanno
+le stesse componenti nello stesso ordine:
+\[
+(a,b)=(c,d) \iff a=c \land b=d.
+\]
+\end{principio}
+
+\begin{definizione}[Prodotto Cartesiano]
+Dati due insiemi $A$ e $B$, il \emph{prodotto cartesiano} $A\times B$ è l'insieme delle coppie ordinate con
+prima componente in $A$ e seconda componente in $B$:
+\[A\times B=\{(a,b) : a\in A\land b\in B\}.\]
+\end{definizione}
+
+\begin{esempio}
+Se $A=\{1,2\}$ e $B=\{a,b\}$:
+\[
+A\times B=\{(1,a),(1,b),(2,a),(2,b)\},
+\qquad
+B\times A=\{(a,1),(a,2),(b,1),(b,2)\}.
+\]
+I due insiemi hanno elementi diversi, quindi $A\times B\neq B\times A$: il prodotto cartesiano  \textbf{non è commutativo}.
+\end{esempio}
+
+\begin{esempio}[La scacchiera]
+Sulla scacchiera le colonne sono indicate dalle lettere da $a$ a $h$ e le righe dai numeri da $1$ a $8$:
+\[
+C=\{a,\dots,h\},\qquad R=\{1,\dots,8\}.
+\]
+\begin{minipage}[c]{0.56\linewidth}
+Ogni casella è individuata da una colonna e da una riga, cioè da una coppia di $C\times R$: quella
+evidenziata, che gli scacchisti chiamano $e4$, è la coppia $(e,4)$. L'ordine conta: $(e,4)\in C\times R$, mentre $(4,e)\notin C\times R$, perché $4$ non è una colonna. Gli scacchisti scrivono sempre prima la colonna e poi la riga.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.4\linewidth}
+\centering
+\begin{tikzpicture}[scale=0.45]
+  \foreach \i in {1,...,8}
+    \foreach \j in {1,...,8}{
+      \pgfmathtruncatemacro{\s}{mod(\i+\j,2)}%
+      \ifnum\s=0 \def\colore{scacchiScuro}\else\def\colore{scacchiChiaro}\fi
+      \fill[\colore] (\i-1,\j-1) rectangle (\i,\j);}
+  \draw (0,0) rectangle (8,8);
+  \foreach \l [count=\i] in {a,...,h} \node[font=\small] at (\i-0.5,-0.5) {$\l$};
+  \foreach \j in {1,...,8} \node[font=\small] at (-0.5,\j-0.5) {$\j$};
+  \draw[lapislazuli, line width=1.4pt] (4,3) rectangle (5,4);
+\end{tikzpicture}
+\end{minipage}
+\end{esempio}
+
+\begin{approfondimento}Nella Teoria ZF ogni oggetto è un insieme, e la coppia ordinata non fa eccezione. Serve allora un insieme che si comporti come una coppia, cioè che distingua la prima componente dalla seconda. Kuratowski (1921) propose
+\[
+(x,y)\coloneqq\bigl\{\{x\},\{x,y\}\bigr\}.
+\]
+La coppia scambiata $(y,x)=\bigl\{\{y\},\{x,y\}\bigr\}$ ha elementi diversi, e quindi è un insieme diverso:
+l'elemento $\{x\}$ indica quale componente viene prima.
+\end{approfondimento}
+
+\begin{osservazione}
+Se $x=y$, la coppia si riduce a $\bigl\{\{x\},\{x,x\}\bigr\}=\bigl\{\{x\}\bigr\}$: ha un solo elemento, e
+in effetti non c'è nulla da ordinare, perché le due componenti coincidono.
+\end{osservazione}
+
+\subsection*{Il piano cartesiano}
+
+Nulla vieta che i fattori di un prodotto cartesiano siano uguali.
+
+\begin{definizione}[Quadrato cartesiano]\label{def:quadrato-cartesiano}
+Dato un insieme $A$, scriviamo $A^2\coloneqq A\times A$.
+\end{definizione}
+
+\begin{esempio}
+Se $A=\{0,1\}$, allora $A^2=\{(0,0),(0,1),(1,0),(1,1)\}$.
+\end{esempio}
+
+Il quadrato cartesiano più importante della matematica è $\mathbb R^2$, dove $\mathbb R$ è l'insieme dei
+\textbf{numeri reali}, che costruiremo in un capitolo successivo. Per ora basta pensarli in modo intuitivo come tutti i numeri, positivi e negativi, anche con la virgola. Possiamo disporli su una
+retta: lo zero occupa un punto $O$, detto \textbf{origine}, i numeri positivi stanno da una parte e i
+negativi dall'altra, ciascuno a una distanza da $O$ pari al suo valore, preso senza segno.
+
+\begin{definizione}[Piano cartesiano]\label{def:piano-cartesiano}
+Un \emph{sistema di riferimento cartesiano} nel piano è formato da due rette perpendicolari, l'\emph{asse
+$x$} e l'\emph{asse $y$}, che si incontrano nell'origine $O$, ciascuna con un verso e la stessa unità di
+misura. A ogni punto $P$ associamo la coppia $(x,y)\in\mathbb R^2$, dove l'\emph{ascissa} $x$ e
+l'\emph{ordinata} $y$ si leggono proiettando $P$ sui due assi. Il piano dotato di un sistema di
+riferimento cartesiano si chiama \emph{piano cartesiano}.
+\end{definizione}
+
+\begin{esempio}
+Nella figura sono rappresentati il piano cartesiano e tre punti, con le loro proiezioni sugli assi
+(tratteggiate):
+\[
+P=(3,\ 2),\qquad Q=(-2.5,\ 3),\qquad S=(-3,\ -1.5).
+\]
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+  \draw[paynesgray!20] (-4.5,-3.5) grid (4.5,4.5);
+  \draw[line width=0.8pt, -{Stealth[length=2.5mm]}] (-4.6,0) -- (4.8,0) node[right] {$x$};
+  \draw[line width=0.8pt, -{Stealth[length=2.5mm]}] (0,-3.6) -- (0,4.8) node[above] {$y$};
+  \foreach \k in {-4,-3,-2,-1,1,2,3,4}
+    \node[below, font=\small, fill=white, inner sep=1pt, yshift=-2pt] at (\k,0) {$\k$};
+  \foreach \k in {-3,-2,-1,1,2,3,4}
+    \node[left, font=\small, fill=white, inner sep=1pt, xshift=-2pt] at (0,\k) {$\k$};
+  \fill (0,0) circle (2pt) node[below left, font=\small] {$O$};
+  \draw[dashed, line width=0.8pt, lapislazuli] (3,0) -- (3,2) -- (0,2);
+  \fill[lapislazuli] (3,2) circle (3.5pt) node[above right, font=\large] {$P$};
+  \draw[dashed, line width=0.8pt, colorfalso] (-2.5,0) -- (-2.5,3) -- (0,3);
+  \fill[colorfalso] (-2.5,3) circle (3.5pt) node[above left, font=\large] {$Q$};
+  \draw[dashed, line width=0.8pt, paynesgray] (-3,0) -- (-3,-1.5) -- (0,-1.5);
+  \fill[paynesgray] (-3,-1.5) circle (3.5pt) node[below left, font=\large] {$S$};
+\end{tikzpicture}
+\end{center}
+\end{esempio}
+
+\begin{osservazione}
+I sistemi di coordinate si usano ovunque serva individuare una posizione. Sulla Terra ogni luogo è individuato da una coppia di numeri, la \emph{latitudine} e la \emph{longitudine}: Monza, per esempio, si
+trova a circa $45{.}6^\circ$ di latitudine nord e $9{.}3^\circ$ di longitudine est. Gli assi non sono rette
+perpendicolari ma paralleli e meridiani, e il principio è lo stesso: due coordinate individuano un punto. Una carta geografica fa esattamente questo: associa a ogni punto di una regione della Terra una coppia di
+numeri.
+
+Nulla vieta di aggiungere una terza coordinata. Le \emph{terne ordinate} $(x,y,z)$ formano
+$\mathbb R^3=\mathbb R\times\mathbb R\times\mathbb R$, e ciascuna individua un punto dello spazio
+tridimensionale: la terza coordinata, la \emph{quota}, misura l'altezza. È il modo in cui un GPS
+individua un aereo in volo, o in cui un videogioco posiziona gli oggetti in una scena.
+\end{osservazione}
+
+La corrispondenza fra punti e coppie è biunivoca, quindi possiamo identificare il piano cartesiano con
+$\mathbb R^2$. \textbf{Il nome viene da René Descartes (Cartesio)}, che nel 1637 usò questa corrispondenza per tradurre la geometria in algebra: una figura diventa un sottoinsieme di $\mathbb R^2$, e le sue proprietà si studiano con i numeri. Il piano cartesiano e le figure che vi si rappresentano sono l'oggetto della \textit{geometria analitica},
+a cui dedicheremo un capitolo.
+
+
+\begin{esercizio}[Coppie e prodotti]\label{es:prodotto-cartesiano}
+Siano $A=\{1,2,3\}$ e $B=\{a,b\}$.
+\begin{enumerate}[label=(\alph*)]
+  \item Elenca gli elementi di $A\times B$ e di $B\times A$. I due insiemi sono uguali? Hanno lo stesso numero di elementi?
+  \item Elenca gli elementi di $B^2$.
+  \item Se $A$ ha $m$ elementi e $B$ ne ha $n$, quanti elementi ha $A\times B$? Che cosa succede se $B=\emptyset$?
+  \item Trova $x$ e $y$ tali che $(x+1,\,3)=(5,\,y-2)$.
+  \item Disegna nel piano cartesiano l'insieme $\{1,2,3\}\times\{1,2\}$. Poi descrivi a parole l'insieme delle coppie $(x,y)\in\mathbb{R}^2$ con $x=y$.
+  \item Vero o falso? $\{1,2\}=\{2,1\}$; \quad $(1,2)=(2,1)$; \quad $\{1,1\}=\{1\}$.
+\end{enumerate}
+\end{esercizio}
+
+
+% ============================================================
+\section{Relazioni binarie}
+\label{sec:relazioni-binarie}
+% ============================================================
+
+Come una relazione unaria su $A$ è un sottoinsieme di $A$, \textbf{una relazione binaria è un sottoinsieme di un prodotto cartesiano}: l'insieme delle coppie che la soddisfano.
+
+\begin{definizione}[Relazione Binaria]
+Dati due insiemi $A$ e $B$, una \emph{relazione binaria} tra $A$ e $B$ è un sottoinsieme
+$R\subseteq A\times B$. Se $(a,b)\in R$ scriviamo $aRb$, e diciamo che $a$ è in relazione con $b$. Per
+indicare che $R$ è una relazione da $A$ verso $B$ scriviamo anche
+\[
+R : A \rightharpoonup B.
+\]
+\end{definizione}
+
+\begin{esempio}
+Siano $A=\{\mathit{alice},\mathit{bruno},\mathit{carlo}\}$ e
+$B=\{\text{calcio},\text{nuoto},\text{tennis},\text{vela}\}$ un insieme di studenti e un insieme di sport, e
+sia
+\[
+R=\{(x,y)\in A\times B : x \text{ pratica } y\}.
+\]
+Se alice nuota e gioca a tennis, bruno gioca a tennis e carlo non pratica nessuno di questi sport:
+\[
+R=\{(\mathit{alice},\text{nuoto}),\ (\mathit{alice},\text{tennis}),\ (\mathit{bruno},\text{tennis})\}.
+\]
+Possiamo rappresentare una relazione disegnando i due insiemi e tracciando una freccia da $x$ a $y$ per ogni
+coppia $(x,y)\in R$.
+\begin{center}
+\begin{tikzpicture}
+  \Insieme[left][1.25]{A}{(0,0)}{A}{\mathit{alice},\mathit{bruno},\mathit{carlo}}
+  \Insieme[right][1.25]{B}{(3.8,0)}{B}{\text{calcio},\text{nuoto},\text{tennis},\text{vela}}
+  \draw[freccia] (A-1) -- (B-3);
+  \draw[freccia] (A-1) -- (B-2);
+  \draw[freccia] (A-2) -- (B-3);
+\end{tikzpicture}
+\end{center}
+\end{esempio}
+
+\begin{definizione}[Dominio e codominio]\label{def:dominio-codominio}
+Sia $R : A \rightharpoonup B$ una relazione. L'insieme di partenza $A$ è il \emph{dominio} di $R$, e
+l'insieme di arrivo $B$ è il \emph{codominio}.
+\end{definizione}
+
+Non è detto che tutti gli elementi partecipino alla relazione: nel diagramma degli sport da carlo non parte nessuna freccia, e nel calcio o nella vela non ne arriva nessuna. Gli elementi effettivamente coinvolti formano due sottoinsiemi del dominio e del codominio.
+
+\begin{definizione}[Dominio effettivo e immagine]\label{def:domeff-immagine}
+Sia $R : A \rightharpoonup B$ una relazione.
+\begin{itemize}
+  \item Il \emph{dominio effettivo} di $R$ è l'insieme degli elementi di $A$ in relazione con almeno un
+  elemento di $B$:
+  \[
+  \Domeff(R)\coloneqq\{x\in A : \exists y\,(xRy)\}.
+  \]
+  \item L'\emph{immagine} di $R$ è l'insieme degli elementi di $B$ con cui almeno un elemento di $A$ è in
+  relazione:
+  \[
+  \operatorname{Im}(R)\coloneqq\{y\in B : \exists x\,(xRy)\}.
+  \]
+\end{itemize}
+\begin{center}
+\begin{tikzpicture}
+  \draw[insieme] (0,0) ellipse (1.9 and 2.4);
+  \draw[insieme] (6.2,0) ellipse (1.9 and 2.4);
+  \draw[draw=lapislazuli, fill=lapislazuli!12, line width=0.6pt, dashed] (0,0) ellipse (1.3 and 1.65);
+  \draw[draw=lapislazuli, fill=lapislazuli!12, line width=0.6pt, dashed] (6.2,0) ellipse (1.3 and 1.65);
+  \node[above, paynesgray] at (0,2.4) {$A$ (dominio)};
+  \node[above, paynesgray] at (6.2,2.4) {$B$ (codominio)};
+  \node[lapislazuli, font=\small] at (0,-0.95) {$\Domeff(R)$};
+  \node[lapislazuli, font=\small] at (6.2,-0.95) {$\operatorname{Im}(R)$};
+  \node[elem] (a1) at (0.2,0.75) {}; \node[elem] (a2) at (0.3,-0.25) {};
+  \node[elem] at (-1.25,1.5) {}; \node[elem] at (-1.45,-1.1) {};
+  \node[elem] (b1) at (5.9,0.85) {}; \node[elem] (b2) at (6.0,0.2) {}; \node[elem] (b3) at (5.9,-0.45) {};
+  \node[elem] at (7.45,1.3) {};
+  \draw[freccia] (a1) -- (b1); \draw[freccia] (a1) -- (b2); \draw[freccia] (a2) -- (b3);
+\end{tikzpicture}
+\end{center}
+\end{definizione}
+
+\begin{esempio}
+Per la relazione dell'esempio precedente:
+\[
+\Domeff(R)=\{\mathit{alice},\mathit{bruno}\},\qquad
+\operatorname{Im}(R)=\{\text{nuoto},\text{tennis}\}.
+\]
+Carlo non sta nel dominio effettivo perché non pratica nessuno sport. Il calcio e la vela non stanno nell'immagine
+perché nessuno li pratica.
+\end{esempio}
+
+Nel diagramma ogni freccia ha un verso, da $A$ verso $B$. Leggendo le frecce al contrario si ottiene una nuova
+relazione, che va da $B$ verso $A$.
+
+\begin{definizione}[Relazione inversa]\label{def:relazione-inversa}
+Sia $R : A \rightharpoonup B$ una relazione. La \emph{relazione inversa} di $R$ è la relazione
+$R^{-1} : B \rightharpoonup A$ ottenuta scambiando le componenti di ogni coppia:
+\[
+R^{-1}\coloneqq\{(y,x) : (x,y)\in R\}.
+\]
+\end{definizione}
+
+Quindi $yR^{-1}x$ se e solo se $xRy$, e tutto si ribalta: il dominio di $R^{-1}$ è $B$ e il codominio è $A$,
+il dominio effettivo di $R$ diventa l'immagine di $R^{-1}$, e l'immagine di $R$ diventa il dominio effettivo
+di $R^{-1}$.
+
+\begin{esempio}
+La relazione inversa di ``$x$ pratica $y$'' è ``$y$ è praticato da $x$'':
+\[
+R^{-1}=\{(\text{nuoto},\mathit{alice}),\ (\text{tennis},\mathit{alice}),\ (\text{tennis},\mathit{bruno})\}.
+\]
+\end{esempio}
+
+Spesso interessa sapere dove porta la relazione partendo non da tutto il dominio, ma da un gruppo di
+elementi: per esempio, quali sport praticano alcuni studenti, o quali studenti praticano alcuni sport.
+
+\begin{definizione}[Immagine e controimmagine di un sottoinsieme]\label{def:immagine-controimmagine}
+Sia $R : A \rightharpoonup B$ una relazione.
+\begin{itemize}
+  \item L'\emph{immagine} di un sottoinsieme $C\subseteq A$ è l'insieme degli elementi di $B$ con cui almeno
+  un elemento di $C$ è in relazione:
+  \[
+  R(C)\coloneqq\{y\in B : \exists x\in C\,(xRy)\}.
+  \]
+  \item La \emph{controimmagine} di un sottoinsieme $D\subseteq B$ è l'immagine di $D$ tramite la relazione
+  inversa, cioè l'insieme degli elementi di $A$ in relazione con almeno un elemento di $D$:
+  \[
+  R^{-1}(D)\coloneqq\{x\in A : \exists y\in D\,(xRy)\}.
+  \]
+\end{itemize}
+\begin{center}
+\begin{tikzpicture}[
+  sorgente/.style={draw=#1, dashed, line width=0.8pt, fill=#1!6},
+  bersaglio/.style={draw=#1, line width=0.8pt, fill=#1!22},
+  mappa/.style={-{Stealth[length=3mm]}, line width=1.4pt, #1}]
+  \draw[insieme] (0,0) ellipse (1.6 and 2.5);
+  \draw[insieme] (6,0) ellipse (1.6 and 2.5);
+  \node[above, paynesgray] at (0,2.5) {$A$};
+  \node[above, paynesgray] at (6,2.5) {$B$};
+  % immagine
+  \draw[sorgente=lapislazuli] (0,1.05) circle (0.85);
+  \draw[bersaglio=lapislazuli] (6,1.05) circle (0.85);
+  \node[lapislazuli] at (0,1.05) {$C$};
+  \node[lapislazuli] at (6,1.05) {$R(C)$};
+  \draw[mappa=lapislazuli] (0.95,1.05) -- node[above] {$R$} (5.05,1.05);
+  % controimmagine
+  \draw[sorgente=colorfalso] (6,-1.05) circle (0.85);
+  \draw[bersaglio=colorfalso] (0,-1.05) circle (0.85);
+  \node[colorfalso] at (6,-1.05) {$D$};
+  \node[colorfalso] at (0,-1.05) {$R^{-1}(D)$};
+  \draw[mappa=colorfalso] (5.05,-1.05) -- node[below] {$R^{-1}$} (0.95,-1.05);
+\end{tikzpicture}
+\end{center}
+\end{definizione}
+
+\begin{esempio}
+Gli sport praticati da alice sono $R(\{\mathit{alice}\})=\{\text{nuoto},\text{tennis}\}$, e gli studenti
+che giocano a tennis sono $R^{-1}(\{\text{tennis}\})=\{\mathit{alice},\mathit{bruno}\}$.
+\end{esempio}
+
+\begin{osservazione}
+Prendendo tutto il dominio e tutto il codominio si ritrovano gli insiemi della \cref{def:domeff-immagine}:
+\[
+R(A)=\operatorname{Im}(R),\qquad R^{-1}(B)=\Domeff(R).
+\]
+\end{osservazione}
+
+\subsection*{Rappresentazione matriciale di una relazione binaria}
+
+Una relazione tra due insiemi finiti si può anche rappresentare con una tabella: le righe corrispondono agli
+elementi dell'insieme di partenza, le colonne a quelli dell'insieme di arrivo. Nella casella all'incrocio fra la riga di $x$ e la colonna di $y$ scriviamo $1$ se $(x,y)\in R$, e $0$ altrimenti. La tabella si
+chiama \textbf{matrice di incidenza} della relazione.
+
+\begin{esempio}
+Riprendiamo la relazione ``$x$ pratica $y$'' fra gli studenti
+$A=\{\mathit{alice},\mathit{bruno},\mathit{carlo}\}$ e gli sport $B=\{\text{calcio},\text{nuoto},\text{tennis},\text{vela}\}$:
+\[
+R=\{(\mathit{alice},\text{nuoto}),\ (\mathit{alice},\text{tennis}),\ (\mathit{bruno},\text{tennis})\}.
+\]
+La sua matrice di incidenza è
+\begin{center}
+\MatriceRelazione[1.3]{A}{\mathit{alice},\mathit{bruno},\mathit{carlo}}%
+  {B}{\text{calcio},\text{nuoto},\text{tennis},\text{vela}}%
+  {{0,1,1,0},{0,0,1,0},{0,0,0,0}}
+\end{center}
+Ogni $1$ indica una coppia che appartiene a $R$, cioè una freccia del diagramma; ogni $0$ indica una coppia
+che non vi appartiene. Si noti che carlo ha una riga di soli $0$, quindi non è nel dominio effettivo; allo
+stesso modo il calcio e la vela hanno una colonna di soli $0$, quindi non sono nell'immagine.
+\end{esempio}
+
+\begin{osservazione}[Scambiare righe, scambiare colonne]
+Gli elementi di un insieme non hanno un ordine prestabilito, quindi possiamo disporre le righe e le colonne
+della matrice nell'ordine che preferiamo. La matrice cambia aspetto, perché gli $1$ si spostano insieme alla
+loro riga o alla loro colonna, ma la relazione rappresentata resta la stessa.
+\end{osservazione}
+
+\begin{esempio}
+La stessa relazione, con gli studenti e gli sport in un ordine diverso:
+\begin{center}
+\MatriceRelazione[1.3]{A}{\mathit{bruno},\mathit{carlo},\mathit{alice}}%
+  {B}{\text{tennis},\text{vela},\text{calcio},\text{nuoto}}%
+  {{1,0,0,0},{0,0,0,0},{1,0,0,1}}
+\end{center}
+La matrice è diversa dalla precedente, ma gli $1$ indicano ancora le coppie $(\mathit{alice},\text{nuoto})$,
+$(\mathit{alice},\text{tennis})$ e $(\mathit{bruno},\text{tennis})$.
+\end{esempio}
+
+\begin{esercizio}[Gli insiemi di una relazione]\label{es:rel-insiemi}
+Per ciascuna relazione $R : A\rightharpoonup B$ scrivi il dominio, il codominio, il dominio effettivo e
+l'immagine, disegna la matrice di incidenza e scrivi la relazione inversa $R^{-1}$.
+\begin{enumerate}[label=(\alph*)]
+  \item $xRy$ se ``$x$ parla $y$'', con
+  \begin{align*}
+  A&=\{\mathit{anna},\mathit{ben},\mathit{ciro},\mathit{dora}\},\\
+  B&=\{\text{inglese},\text{francese},\text{tedesco},\text{spagnolo}\},\\
+  R&=\{(\mathit{anna},\text{inglese}),\ (\mathit{anna},\text{francese}),\\
+   &\phantom{{}=\{}(\mathit{ben},\text{inglese}),\ (\mathit{dora},\text{francese})\}.
+  \end{align*}
+  \item $xRy$ se $y=2x$, con $A=\{1,2,3,4,5,6\}$ e $B=\{1,2,\dots,10\}$.
+\end{enumerate}
+\end{esercizio}
+
+\begin{esercizio}[Immagini e controimmagini]\label{es:rel-immagini}
+Con le relazioni dell'\cref{es:rel-insiemi}, calcola le seguenti immagini e controimmagini.
+\begin{enumerate}[label=(\alph*)]
+  \item Per la relazione (a):
+  \begin{align*}
+  &R(\{\mathit{anna},\mathit{ben}\}), && R(\{\mathit{ciro}\}),\\
+  &R^{-1}(\{\text{francese}\}), && R^{-1}(\{\text{tedesco},\text{spagnolo}\}).
+  \end{align*}
+  \item Per la relazione (b):
+  \begin{align*}
+  &R(\{1,2,3\}), && R(\{6\}),\\
+  &R^{-1}(\{2,3,4,5\}), && R^{-1}(\{1,3,5,7,9\}).
+  \end{align*}
+\end{enumerate}
+In alcuni casi il risultato è l'insieme vuoto: che cosa hanno in comune?
+\end{esercizio}
+
+\begin{esercizio}[Quante relazioni?]\label{es:rel-contare}
+Quante relazioni diverse esistono da $A=\{1,2\}$ a $B=\{a,b,c\}$? E da un insieme con $m$ elementi a un
+insieme con $n$ elementi? Quante relazioni esistono su un insieme con $3$ elementi?
+
+\emph{Suggerimento:} una relazione è determinata dalla sua matrice di incidenza. Quante caselle ha, e in
+quanti modi si possono riempire?
+\end{esercizio}
+
+\begin{esercizio}[Dimostra o confuta]\label{es:rel-dimostra}
+Sia $R : A\rightharpoonup B$ una relazione e siano $C,D\subseteq A$. Per ciascuna affermazione,
+dimostrala oppure trova un controesempio.
+\begin{enumerate}[label=(\alph*)]
+  \item $R(C\cup D)=R(C)\cup R(D)$.
+  \item $R(C\cap D)=R(C)\cap R(D)$.
+  \item $R^{-1}(R(C))=C$.
+\end{enumerate}
+\emph{Suggerimento:} per i controesempi bastano relazioni piccole, come quella dell'\cref{es:rel-insiemi}(a).
+Pensa a due studenti diversi che parlano la stessa lingua.
+\end{esercizio}
+
+% ============================================================
+\section{Proprietà delle relazioni binarie su un insieme}
+\label{sec:proprieta-relazioni}
+
+\begin{definizione}[Relazione su un insieme]\label{def:relazione-su} Dato un insieme $A$, una \emph{relazione binaria su} $A$ è una relazione \[R : A \rightharpoonup A,\] cioè un sottoinsieme $R\subseteq A^2$.
+\end{definizione}
+
+Per una relazione su $A$ righe e colonne della matrice di incidenza corrispondono agli stessi elementi,
+quindi la matrice è \textbf{quadrata}: ha tante righe quante colonne.
+
+\begin{definizione}[Diagonale]
+Sia $R$ una relazione binaria su $A$, e scriviamo la sua matrice di incidenza elencando gli elementi di $A$
+nello stesso ordine sulle righe e sulle colonne. La \emph{diagonale} della matrice è formata dalle caselle
+all'incrocio fra la riga e la colonna dello stesso elemento, cioè quelle che corrispondono alle coppie
+$(x,x)$.
+\end{definizione}
+
+\begin{esempio}
+Sia $A=\{1,2,\dots,10\}$ e sia $R$ la relazione su $A$ definita da
+\[
+R=\{(x,y)\in A\times A : x \text{ è divisibile per } y\}.
+\]
+La sua matrice di incidenza è
+\begin{center}
+\scalebox{0.8}{
+\MatriceRelazione[0.7]{A}{1,...,10}{A}{1,...,10}%
+  {{1,0,0,0,0,0,0,0,0,0},{1,1,0,0,0,0,0,0,0,0},{1,0,1,0,0,0,0,0,0,0},%
+   {1,1,0,1,0,0,0,0,0,0},{1,0,0,0,1,0,0,0,0,0},{1,1,1,0,0,1,0,0,0,0},%
+   {1,0,0,0,0,0,1,0,0,0},{1,1,0,1,0,0,0,1,0,0},{1,0,1,0,0,0,0,0,1,0},%
+   {1,1,0,0,1,0,0,0,0,1}}}
+\end{center}
+La prima colonna è piena, perché ogni numero è divisibile per $1$, e anche \textbf{la diagonale è piena, perché ogni numero è divisibile per sé stesso}. Tutte le caselle sopra la diagonale valgono $0$, perché nessun numero è divisibile per un numero più grande di lui. Le righe di $2$, $3$, $5$ e $7$ contengono due soli $1$: sono i numeri divisibili soltanto per $1$ e per sé stessi, cioè i \emph{numeri primi}.
+\end{esempio}
+
+\begin{esempio}[Relazione vuota e relazione universale]
+Sia $A=\{1,2,3,4\}$. Fra le relazioni su $A$ ce ne sono due estreme: la \emph{relazione vuota}
+$\emptyset$, che non contiene nessuna coppia, e la \emph{relazione universale} $A^2$, che le contiene tutte.
+\begin{center}
+\begin{minipage}{0.45\linewidth}
+\centering
+\MatriceRelazione{A}{1,2,3,4}{A}{1,2,3,4}{{0,0,0,0},{0,0,0,0},{0,0,0,0},{0,0,0,0}}\\[4pt]
+Relazione vuota $\emptyset$
+\end{minipage}\hfill
+\begin{minipage}{0.45\linewidth}
+\centering
+\MatriceRelazione{A}{1,2,3,4}{A}{1,2,3,4}{{1,1,1,1},{1,1,1,1},{1,1,1,1},{1,1,1,1}}\\[4pt]
+Relazione universale $A^2$
+\end{minipage}
+\end{center}
+\vspace{5pt}
+Nella prima nessun elemento è in relazione con un altro, nella seconda ogni elemento è in relazione con
+tutti.
+\end{esempio}
+
+\begin{definizione}
+Sia $R$ una relazione su $A$. Diciamo che $R$ è:
+\begin{description}[style=nextline,leftmargin=1.5em,itemsep=6pt]
+  \item[riflessiva] se $\forall x\in A\,(xRx)$\\
+  Ogni elemento è in relazione con sé stesso.
+  \item[antiriflessiva] se $\forall x\in A\,\neg(xRx)$\\
+  Nessun elemento è in relazione con sé stesso.
+  \item[simmetrica] se $\forall x,y\in A\,(xRy\to yRx)$\\
+  Se $x$ è in relazione con $y$, anche $y$ è in relazione con $x$.
+  \item[antisimmetrica] se $\forall x,y\in A\,\bigl((xRy\land yRx)\to x=y\bigr)$\\
+  Se $x\neq y$, non valgono mai insieme $xRy$ e $yRx$.
+  \item[transitiva] se $\forall x,y,z\in A\,\bigl((xRy\land yRz)\to xRz\bigr)$\\
+  Se $x$ è in relazione con $y$ e $y$ con $z$, anche $x$ lo è con $z$.
+\end{description}
+\end{definizione}
+
+\begin{osservazione}[Convenzione]\label{conv:ordinare}
+D'ora in poi, nella matrice di incidenza di una relazione su $A$, elenchiamo gli elementi di $A$ nello stesso ordine sulle righe e sulle colonne. L'ordine conviene sceglierlo in modo che metta in evidenza la struttura della relazione: a volte basta un ordine naturale, come quello crescente per i numeri, altre volte va costruito apposta, per esempio raggruppando gli elementi che si comportano allo
+stesso modo. Per indicare un ordine scelto con questo criterio scriveremo \emph{"ordinando opportunamente
+gli elementi"}.
+\end{osservazione}
+
+\begin{esempio}[Relazione riflessiva]\label{es:relazione_riflessiva}
+Una relazione su $A$ è riflessiva se ogni elemento è in relazione con sé stesso, cioè se la diagonale della sua matrice di incidenza contiene solo $1$. Le altre caselle sono libere di fare quello che vogliono:
+\begin{center}
+\MatriceRelazione{A}{1,2,3,4}{A}{1,2,3,4}{{1,?,?,?},{?,1,?,?},{?,?,1,?},{?,?,?,1}}
+\end{center}
+Alcuni esempi: sulle persone, la relazione ``$x$ conosce $y$'' è riflessiva: ognuno conosce sé stesso. Sui numeri, la
+relazione ``$x$ e $y$ distano al più $1$'' su $A=\{1,2,3,4\}$ è riflessiva, perché ogni numero dista $0$ da
+sé stesso.
+
+\begin{flushright}
+\small\itshape
+Conosci te stesso.\\[2pt]
+\upshape\textsc{iscrizione del tempio di Apollo a Delfi}
+\end{flushright}
+\end{esempio}
+
+\begin{esempio}[Relazione antiriflessiva]\label{es:relazione_antiriflessiva}
+Una relazione su $A$ è antiriflessiva se nessun elemento è in relazione con sé stesso, cioè se la diagonale
+della sua matrice di incidenza contiene solo $0$. Le altre caselle sono libere di fare quello che vogliono:
+\begin{center}
+\MatriceRelazione{A}{1,2,3,4}{A}{1,2,3,4}{{0,?,?,?},{?,0,?,?},{?,?,0,?},{?,?,?,0}}
+\end{center}
+Alcuni esempi: sulle persone, la relazione ``$x$ è genitore di $y$'' è antiriflessiva: nessuno è genitore di
+sé stesso. Sui numeri, la relazione $x<y$ è antiriflessiva, perché nessun numero è minore di sé stesso.
+\end{esempio}
+
+\begin{esempio}[Relazione simmetrica]\label{es:relazione_simmetrica}
+Una relazione su $A$ è simmetrica se, ogni volta che $x$ è in relazione con $y$, anche $y$ è in relazione con
+$x$, cioè se la sua matrice di incidenza è speculare rispetto alla diagonale. La diagonale è libera:
+\begin{center}
+{\EvidenziaDiagonale%
+\MatriceRelazione{A}{1,2,3,4}{A}{1,2,3,4}{{?,1,0,1},{1,?,1,0},{0,1,?,1},{1,0,1,?}}}
+\end{center}
+Alcuni esempi: sulle persone, la relazione ``$x$ è amico di $y$'' è simmetrica: se $x$ è amico di $y$, anche
+$y$ è amico di $x$. Sui numeri, la relazione ``$x+y$ è dispari'' è simmetrica, perché $x+y=y+x$.
+\end{esempio}
+
+\begin{esempio}[Relazione antisimmetrica]\label{es:relazione_antisimmetrica}
+Una relazione su $A$ è antisimmetrica se due elementi distinti non sono mai in relazione in entrambi i
+versi, cioè se fuori dalla diagonale due caselle speculari non contengono mai entrambe $1$. Possono però
+contenere entrambe $0$: due elementi possono anche non essere in relazione in nessuno dei due versi. La
+diagonale è libera:
+\begin{center}
+{\EvidenziaDiagonale%
+\MatriceRelazione{A}{1,2,3,4}{A}{1,2,3,4}{{?,1,0,0},{0,?,0,0},{1,0,?,0},{0,1,0,?}}}
+\end{center}
+Le caselle $(1,2)$ e $(2,1)$ contengono un $1$ e uno $0$; le caselle $(1,4)$ e $(4,1)$ contengono due $0$.
+Entrambe le situazioni sono ammesse; è vietata soltanto quella con due $1$.
+
+Alcuni esempi: sulle persone, la relazione ``$x$ è genitore di $y$'' è antisimmetrica: due persone non possono essere ciascuna genitore dell'altra, ma possono benissimo non essere l'una genitore dell'altra in nessun verso. Sui numeri, la relazione $x=2y$ è antisimmetrica: se valgono sia $x=2y$ sia $y=2x$, allora $x=4x$, quindi
+$x=y=0$. L'unica coppia in relazione nei due versi è $(0,0)$, che sta sulla diagonale, dove l'antisimmetria
+non pone vincoli.
+\end{esempio}
+
+\begin{esempio}[Relazione transitiva]\label{es:relazione_transitiva}
+Una relazione su $A$ è transitiva se, ogni volta che $x$ è in relazione con $y$ e $y$ con $z$, anche $x$ è in
+relazione con $z$. A differenza delle proprietà precedenti, la transitività non corrisponde a una forma riconoscibile della matrice di incidenza: per capirla ci affidiamo agli esempi.
+
+Sulle persone, la relazione ``$x$ è antenato di $y$'' è transitiva: un antenato di un mio antenato è anche
+un mio antenato. Sui numeri, la relazione $x>y$ è transitiva: se $x>y$ e $y>z$, allora $x>z$. Anche la
+divisibilità lo è: se $x$ divide $y$ e $y$ divide $z$, allora $x$ divide $z$; per esempio $2$ divide $6$,
+$6$ divide $18$, e infatti $2$ divide $18$.
+\end{esempio}
+
+\begin{esercizio}[Riconoscere le proprietà]\label{es:proprieta-riconoscere}
+Per ciascuna relazione stabilisci se è riflessiva, antiriflessiva, simmetrica, antisimmetrica, transitiva. Quando una proprietà non vale, indica un controesempio.
+\begin{enumerate}[label=(\alph*)]
+  \item Sulle persone: ``$x$ è fratello o sorella di $y$''.
+  \item Sulle persone: ``$x$ è più alto di $y$''.
+  \item Sulle rette del piano: ``$x$ è perpendicolare a $y$''.
+  \item Su $\{1,2,3,4\}$: $R=\{(1,1),(2,2),(3,3),(4,4),(1,2),(2,1)\}$.
+  \item Su $\{1,2,3\}$: $R=\{(1,2),(2,3)\}$.
+  \item Su $\{1,2,3\}$: la relazione vuota, $R=\emptyset$.
+\end{enumerate}
+\end{esercizio}
+
+\begin{esercizio}[Proprietà e matrici]\label{es:proprieta-matrici}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item Su $A=\{1,2,3\}$ scrivi la matrice di incidenza di una relazione simmetrica ma non riflessiva, e di una relazione riflessiva ma non simmetrica.
+  \item Una relazione può essere insieme simmetrica e antisimmetrica? Se sì, com'è fatta la sua matrice?
+  \item Una relazione su un insieme non vuoto può essere insieme riflessiva e antiriflessiva?
+  \item Quante relazioni riflessive esistono su un insieme con $3$ elementi? E quante simmetriche?
+\end{enumerate}
+\end{esercizio}
+
+% ============================================================
+\section{Relazioni di equivalenza}
+\label{sec:equivalenza}
+% ============================================================
+
+Spesso di due oggetti ci interessa un solo aspetto, e sotto quell'aspetto li consideriamo uguali: due persone nate nello stesso anno, due libri dello stesso genere, due clienti con lo stesso numero di scarpe.
+Una relazione ``$x$ ha lo stesso \dots\ di $y$'' raggruppa gli oggetti che si somigliano per quell'aspetto, e ha sempre le seguenti tre proprietà:
+
+\begin{definizione}[Relazione di equivalenza]\label{def:equivalenza}
+Sia $R : A\rightharpoonup A$ una relazione. Diciamo che $R$ è una \emph{relazione di equivalenza} se è
+contemporaneamente:
+\begin{enumerate}[itemsep=0pt]
+  \item \textbf{riflessiva};
+  \item \textbf{simmetrica};
+  \item \textbf{transitiva}.
+\end{enumerate}
+\end{definizione}
+
+Una relazione di equivalenza si indica spesso con il simbolo $\sim$. Al posto di $xRy$ scriviamo
+\[
+x\sim y,
+\]
+e leggiamo ``$x$ è equivalente a $y$''.
+
+\begin{esempio}
+Sulle persone, la relazione ``$x$ è nato nello stesso anno di $y$'' è di equivalenza: ognuno è nato nello
+stesso anno di sé stesso; se $x$ è nato nello stesso anno di $y$, anche $y$ lo è di $x$; se $x$ e $y$ sono
+nati nello stesso anno, e così $y$ e $z$, anche $x$ e $z$ lo sono.
+\end{esempio}
+
+\begin{esempio}\label{es:ultima-cifra}
+Sia $A=\{3,8,11,13,18,23\}$ e sia $\sim$ la relazione su $A$ definita da
+\[
+x\sim y \;\!\iff\; \text{$x$ e $y$ hanno la stessa ultima cifra}.
+\]
+Verifichiamo che si tratta di un'equivalenza:
+\begin{description}[style=nextline,leftmargin=1.5em,itemsep=2pt]
+  \item[riflessiva] ogni numero \textit{finisce come} sé stesso;
+  \item[simmetrica] se $x$ \textit{finisce come} $y$, anche $y$ \textit{finisce come} $x$;
+  \item[transitiva] se $x$ \textit{finisce come} $y$ e $y$ come $z$, anche $x$ \textit{finisce come} $z$.
+\end{description}
+Con gli elementi in ordine crescente, la sua matrice di incidenza è
+\begin{center}
+\MatriceRelazione{A}{3,8,11,13,18,23}{A}{3,8,11,13,18,23}%
+  {{1,0,0,1,0,1},{0,1,0,0,1,0},{0,0,1,0,0,0},{1,0,0,1,0,1},{0,1,0,0,1,0},{1,0,0,1,0,1}}
+\end{center}
+Sulla matrice si riconoscono le proprietà già note: la diagonale è piena di $1$, perché la relazione è riflessiva, e la matrice è speculare rispetto alla diagonale, perché è simmetrica. Oltre a questo, però, gli $1$ appaiono sparsi, senza un disegno riconoscibile.
+
+Ordiniamo allora gli elementi in base alla relazione stessa, mettendo vicini quelli equivalenti: prima i numeri che finiscono con $3$, poi quelli che finiscono con $8$, infine l'$11$. È questo il senso di
+\emph{ordinare opportunamente gli elementi} (\cref{conv:ordinare}). La matrice diventa
+\begin{center}
+{\EvidenziaBlocchi{0/3,3/5,5/6}%
+\MatriceRelazione{A}{3,13,23,8,18,11}{A}{3,13,23,8,18,11}%
+  {{1,1,1,0,0,0},{1,1,1,0,0,0},{1,1,1,0,0,0},{0,0,0,1,1,0},{0,0,0,1,1,0},{0,0,0,0,0,1}}}
+\end{center}
+Ora gli $1$ formano tre blocchi quadrati lungo la diagonale, uno per ciascun gruppo di numeri equivalenti:
+quelli che finiscono con $3$, quelli che finiscono con $8$ e l'$11$, l'unico che finisce con $1$. Fuori dai
+blocchi ci sono solo $0$.
+\end{esempio}
+
+Ogni relazione di equivalenza, ordinando opportunamente gli elementi, ha una matrice di questo tipo, detta
+\textbf{diagonale a blocchi}: blocchi quadrati pieni di $1$ lungo la diagonale e $0$ altrove. I gruppi che
+formano i blocchi hanno un nome.
+
+\begin{definizione}[Classe di equivalenza]\label{def:classe}
+Sia $\sim$ una relazione di equivalenza su $A$. La \emph{classe di equivalenza} di $a\in A$ è l'insieme
+degli elementi equivalenti ad $a$:
+\[
+[a]\coloneqq\{x\in A : x\sim a\}.
+\]
+Ogni elemento di $[a]$ è un \emph{rappresentante} della classe. L'\emph{insieme quoziente} è l'insieme delle
+classi:
+\[
+A/{\sim}\coloneqq\{[a] : a\in A\}.
+\]
+\end{definizione}
+
+\begin{esempio}
+Nell'\cref{es:ultima-cifra} le classi sono $[3]=\{3,13,23\}$, $[8]=\{8,18\}$ e $[11]=\{11\}$. Una classe ha
+più rappresentanti: $[13]$ e $[23]$ sono la stessa classe di $[3]$. L'insieme quoziente ha tre elementi,
+uno per ciascun blocco della matrice:
+\[
+A/{\sim}=\bigl\{[3],\ [8],\ [11]\bigr\}=\bigl\{\{3,13,23\},\ \{8,18\},\ \{11\}\bigr\}.
+\]
+\end{esempio}
+
+\begin{esempio}
+\definecolor{biondo}{HTML}{C9A227}\definecolor{castano}{HTML}{8B5A2B}%
+\definecolor{moro}{HTML}{2E2E2E}\definecolor{rosso}{HTML}{C0442B}%
+\def\Bi#1{\textcolor{biondo}{\mathit{#1}}}\def\Ca#1{\textcolor{castano}{\mathit{#1}}}%
+\def\Mo#1{\textcolor{moro}{\mathit{#1}}}\def\Ro#1{\textcolor{rosso}{\mathit{#1}}}%
+Una classe è formata da dodici studenti; il colore di ciascun nome indica il colore dei suoi capelli:
+\[
+\begin{aligned}
+A=\bigl\{&\Bi{alice},\ \Ca{bruno},\ \Mo{carlo},\ \Ro{diana},\ \Bi{elena},\ \Ca{fabio},\\
+&\Ca{giulia},\ \Bi{luca},\ \Ca{marta},\ \Mo{nicola},\ \Bi{olga},\ \Ca{pietro}\bigr\}.
+\end{aligned}
+\]
+Consideriamo la relazione
+\[
+x\sim y \;:\!\iff\; \text{$x$ e $y$ hanno lo stesso colore di capelli}.
+\]
+Le classi di equivalenza sono i gruppi di studenti con lo stesso colore di capelli, e ciascun gruppo si può
+indicare con un suo rappresentante:
+\[
+\begin{aligned}
+[\Bi{alice}]&=\{\Bi{alice},\Bi{elena},\Bi{luca},\Bi{olga}\}, &
+[\Ca{bruno}]&=\{\Ca{bruno},\Ca{fabio},\Ca{giulia},\Ca{marta},\Ca{pietro}\},\\
+[\Mo{carlo}]&=\{\Mo{carlo},\Mo{nicola}\}, &
+[\Ro{diana}]&=\{\Ro{diana}\}.
+\end{aligned}
+\]
+L'insieme quoziente ha un elemento per ogni gruppo:
+\[
+A/{\sim}=\bigl\{[\Bi{alice}],\ [\Ca{bruno}],\ [\Mo{carlo}],\ [\Ro{diana}]\bigr\}.
+\]
+Passando al quoziente smettiamo di distinguere gli studenti e consideriamo soltanto il colore dei loro
+capelli: $A/{\sim}$ è, di fatto, l'insieme dei colori presenti nella classe.
+\end{esempio}
+
+\begin{proposizione}\label{prop:classi}
+Sia $\sim$ una relazione di equivalenza su $A$. Per ogni $a,b\in A$:
+\begin{enumerate}
+  \item $a\in[a]$;
+  \item se $a\sim b$, allora $[a]=[b]$;
+  \item se $[a]\neq[b]$, allora $[a]\cap[b]=\emptyset$.
+\end{enumerate}
+\end{proposizione}
+
+\begin{dimostrazione}
+
+\textbf{(1)} Per riflessività $a\sim a$, cioè $a\in[a]$.
+
+\textbf{(2)} Sia $x\in[a]$. Allora $x\sim a$ e, per ipotesi, $a\sim b$; per transitività $x\sim b$, cioè
+$x\in[b]$. Dunque $[a]\subseteq[b]$. Per simmetria vale anche $b\sim a$, e lo stesso ragionamento dà
+$[b]\subseteq[a]$. Per la \cref{prop:doppia-inclusione}, $[a]=[b]$.
+
+\textbf{(3)} Supponiamo per assurdo che $[a]\cap[b]$ contenga un elemento $c$. Allora $c\sim a$ e $c\sim b$.
+Per simmetria $a\sim c$, e per transitività $a\sim b$; per (2) segue $[a]=[b]$, contro l'ipotesi. Quindi
+$[a]\cap[b]=\emptyset$.
+\end{dimostrazione}
+
+Le due proprietà insieme dicono che le classi dividono $A$ in pezzi separati, come i blocchi della matrice:
+per la (1) ogni elemento $a$ appartiene almeno a una classe, la propria $[a]$, quindi le classi coprono tutto
+$A$; per la (3) due classi diverse non hanno elementi in comune, quindi ogni elemento appartiene a una sola
+classe.
+
+\begin{definizione}[Partizione]\label{def:partizione}
+Sia $\mathcal{P}$ un insieme di sottoinsiemi non vuoti di $A$. $\mathcal{P}$ è una \emph{partizione} di $A$, e i suoi elementi sono i \emph{blocchi}, se:
+\begin{enumerate}[label=(\roman*),itemsep=0pt]
+\item i blocchi sono disgiunti: se $B,C\in\mathcal{P}$ e $B\neq C$, allora $B\cap C=\emptyset$;
+\item i blocchi ricoprono $A$: ogni $a\in A$ appartiene a qualche $B\in\mathcal{P}$.
+\end{enumerate}
+In altre parole, ogni elemento dell'insieme $A$ appartiene a uno e un solo blocco.
+\end{definizione}
+
+\begin{esempio}
+Le classi di una scuola sono una partizione dei suoi studenti: ogni studente appartiene a una e una sola
+classe. In un diagramma di Venn una partizione si rappresenta come un insieme diviso in regioni che non si
+sovrappongono e che, insieme, lo ricoprono tutto:
+\begin{center}
+\begin{tikzpicture}
+  \coordinate (J1) at (-0.8,0.4);  \coordinate (J2) at (0.9,-0.3);
+  \coordinate (T1) at (-1.4,2.6);  \coordinate (L)  at (-3.6,-0.5);
+  \coordinate (T2) at (1.5,2.6);   \coordinate (B)  at (0.1,-2.6);
+  \coordinate (R)  at (3.6,-1.0);
+  \begin{scope}
+    \clip (0,0) ellipse (3 and 2);
+    \fill[lapislazuli!25] (J1) .. controls (-1.0,1.3) and (-1.3,2.0) .. (T1) -- (-4,2.6) -- (-4,-0.5)
+      -- (L) .. controls (-2.8,-0.4) and (-1.8,0.1) .. (J1);
+    \fill[saffron!40] (J1) .. controls (-1.0,1.3) and (-1.3,2.0) .. (T1) -- (T2)
+      .. controls (1.3,1.8) and (1.2,0.6) .. (J2) .. controls (0.4,-0.5) and (-0.1,-0.4) .. (J1);
+    \fill[zomp!30] (J2) .. controls (1.2,0.6) and (1.3,1.8) .. (T2) -- (4,2.6) -- (4,-1.0)
+      -- (R) .. controls (2.8,-0.8) and (1.8,-0.5) .. (J2);
+    \fill[imperialred!25] (J2) .. controls (1.8,-0.5) and (2.8,-0.8) .. (R) -- (4,-1.0) -- (4,-2.6)
+      -- (B) .. controls (0.3,-1.8) and (0.6,-1.0) .. (J2);
+    \fill[carrotorange!30] (J1) .. controls (-0.1,-0.4) and (0.4,-0.5) .. (J2)
+      .. controls (0.6,-1.0) and (0.3,-1.8) .. (B) -- (-4,-2.6) -- (-4,-0.5)
+      -- (L) .. controls (-2.8,-0.4) and (-1.8,0.1) .. (J1);
+    \draw[paynesgray, line width=0.8pt]
+      (J1) .. controls (-1.0,1.3) and (-1.3,2.0) .. (T1)
+      (J1) .. controls (-1.8,0.1) and (-2.8,-0.4) .. (L)
+      (J1) .. controls (-0.1,-0.4) and (0.4,-0.5) .. (J2)
+      (J2) .. controls (1.2,0.6) and (1.3,1.8) .. (T2)
+      (J2) .. controls (0.6,-1.0) and (0.3,-1.8) .. (B)
+      (J2) .. controls (1.8,-0.5) and (2.8,-0.8) .. (R);
+  \end{scope}
+  \draw[paynesgray, line width=1pt] (0,0) ellipse (3 and 2);
+  \node at (-1.9,0.8) {$A_1$}; \node at (0.2,1.2) {$A_2$}; \node at (2.1,0.7) {$A_3$};
+  \node at (1.8,-1.2) {$A_4$}; \node at (-1.2,-1.0) {$A_5$};
+  \node[above left, paynesgray] at (-2.1,1.45) {$A$};
+\end{tikzpicture}
+\end{center}
+\end{esempio}
+
+\begin{esercizio}[Equivalenza o no?]\label{es:equiv-riconoscere}
+Per ciascuna relazione stabilisci se è una relazione di equivalenza. Se lo è, descrivi le classi; se non
+lo è, indica quale proprietà manca e trova un controesempio.
+\begin{enumerate}[label=(\alph*)]
+  \item Sulle parole: ``$x$ ha lo stesso numero di lettere di $y$''.
+  \item Sui numeri naturali: ``$x\leq y$''.
+  \item Sui numeri naturali: $|x-y|\leq 1$.
+  \item Sugli elementi di un insieme $A$ qualsiasi: $x=y$.
+  \item Su un insieme $A$ qualsiasi: la relazione universale $A\times A$.
+\end{enumerate}
+\end{esercizio}
+
+\begin{esercizio}[Stesso resto]\label{es:equiv-resto}
+Sull'insieme $A=\{0,1,2,\dots,11\}$ consideriamo la relazione
+\[
+x\sim y \;:\!\iff\; \text{$x$ e $y$ danno lo stesso resto nella divisione per $3$}.
+\]
+Verifica che è una relazione di equivalenza, scrivi le classi e l'insieme quoziente $A/{\sim}$. Quante
+classi si ottengono se al posto di $3$ si usa $4$? E se si usa $1$?
+\end{esercizio}
+
+\begin{esercizio}[Dalla matrice alle classi]\label{es:equiv-matrici}
+Considera le due matrici di incidenza seguenti.
+\begin{enumerate}[label=(\alph*)]
+  \item La matrice seguente rappresenta una relazione di equivalenza. Trova le classi e riordina gli
+  elementi in modo che la matrice diventi diagonale a blocchi.
+  \begin{center}
+  \MatriceRelazione[0.6]{A}{a,b,c,d,e,f}{A}{a,b,c,d,e,f}%
+    {{1,0,0,1,0,1},{0,1,0,0,1,0},{0,0,1,0,0,0},{1,0,0,1,0,1},{0,1,0,0,1,0},{1,0,0,1,0,1}}
+  \end{center}
+  \item La matrice seguente non rappresenta una relazione di equivalenza. Aggiungi il minor numero
+  possibile di $1$ per renderla tale, e scrivi le classi che ottieni.
+  \begin{center}
+  \MatriceRelazione[0.6]{B}{1,2,3,4}{B}{1,2,3,4}%
+    {{1,1,0,0},{1,1,1,0},{0,0,1,0},{0,0,0,1}}
+  \end{center}
+\end{enumerate}
+\emph{Suggerimento:} per (b), controlla prima la simmetria, poi la transitività. Ogni $1$ aggiunto può
+richiederne altri.
+\end{esercizio}
+
+\begin{esercizio}[Dalla partizione alla relazione]\label{es:equiv-partizione}
+Considera la partizione $\bigl\{\{1,4\},\{2\},\{3,5,6\}\bigr\}$ dell'insieme $\{1,2,3,4,5,6\}$. Definisci
+$x\sim y$ quando $x$ e $y$ stanno nello stesso blocco. Verifica che $\sim$ è una relazione di
+equivalenza, scrivi la sua matrice di incidenza diagonale a blocchi e conta le coppie che la formano.
+Quali sono le sue classi?
+\end{esercizio}
+
+\begin{esercizio}[Contare le equivalenze]\label{es:equiv-contare}
+Quante relazioni di equivalenza esistono sull'insieme $\{a,b,c\}$? E su $\{a,b,c,d\}$?
+
+\emph{Suggerimento:} per l'\cref{es:equiv-partizione}, ogni partizione dà una relazione di equivalenza,
+e le classi di ogni equivalenza formano una partizione. Basta quindi contare le partizioni.
+\end{esercizio}
+
+\begin{esercizio}[Intersezione e unione]\label{es:equiv-intersezione}
+Siano $R$ e $S$ due relazioni di equivalenza sullo stesso insieme $A$. Ricorda che una relazione è un
+insieme di coppie, quindi ha senso considerare $R\cap S$ e $R\cup S$.
+\begin{enumerate}[label=(\alph*)]
+  \item Dimostra che $R\cap S$ è ancora una relazione di equivalenza.
+  \item Mostra con un controesempio che $R\cup S$ può non esserlo.
+\end{enumerate}
+\emph{Suggerimento:} per (b), prova su $A=\{1,2,3\}$ con due relazioni che hanno classi diverse.
+Quale proprietà rischia di non valere?
+\end{esercizio}
+
+\begin{esercizio}[Dov'è l'errore?]\label{es:equiv-errore}
+Uno studente sostiene che la riflessività è inutile nella definizione di relazione di equivalenza,
+perché segue dalle altre due proprietà: ``Se $x\sim y$, per simmetria $y\sim x$; allora, per
+transitività, da $x\sim y$ e $y\sim x$ segue $x\sim x$.'' Dove sta l'errore? Trova una relazione simmetrica
+e transitiva che non è riflessiva.
+
+\emph{Suggerimento:} il ragionamento parte da $x\sim y$. Che cosa succede se $x$ non è in relazione con
+nessun elemento? 
+\end{esercizio}
+
+% ============================================================
+\section{Relazioni d'ordine}
+\label{sec:ordine}
+% ============================================================
+
+Altre relazioni non dicono che due oggetti si somigliano, ma che uno ``viene prima'' dell'altro: un numero
+è minore di un altro, un insieme è contenuto in un altro, un numero ne divide un altro. A seconda che un
+oggetto possa o no ``venire prima'' di sé stesso, si distinguono due tipi di ordine.
+
+\begin{definizione}[Relazione d'ordine]\label{def:ordine}
+Sia $R : A\rightharpoonup A$ una relazione. Diciamo che $R$ è:
+\begin{itemize}
+  \item un \emph{ordine largo} se è \textbf{riflessiva}, \textbf{antisimmetrica} e \textbf{transitiva};
+  \item un \emph{ordine stretto} se è \textbf{antiriflessiva}, \textbf{antisimmetrica} e \textbf{transitiva}.
+\end{itemize}
+\end{definizione}
+
+\begin{esercizio}\label{es:stretto-antisimmetrica}
+Dimostra che una relazione antiriflessiva e transitiva è anche antisimmetrica. Nella definizione di
+ordine stretto, quindi, \textbf{l'antisimmetria si potrebbe omettere}.
+
+\emph{Suggerimento:} supponi che valgano sia $aRb$ sia $bRa$ e usa la transitività per ottenere un assurdo.
+\end{esercizio}
+
+Un ordine largo si indica spesso con $\preceq$, uno stretto con $\prec$: al posto di $xRy$ scriviamo
+$x\preceq y$, ``$x$ precede o è uguale a $y$'', oppure $x\prec y$, ``$x$ precede $y$''.
+
+Gli esempi tipici sono $\leq$ e $<$ sui numeri. Ecco le loro matrici di incidenza su $A=\{1,2,3,4\}$:
+\begin{center}
+\begin{minipage}{0.48\linewidth}
+\centering
+\MatriceRelazione{A}{1,2,3,4}{A}{1,2,3,4}{{1,1,1,1},{0,1,1,1},{0,0,1,1},{0,0,0,1}}\\[4pt]
+ordine largo $\leq$
+\end{minipage}\hfill
+\begin{minipage}{0.48\linewidth}
+\centering
+\MatriceRelazione{A}{1,2,3,4}{A}{1,2,3,4}{{0,1,1,1},{0,0,1,1},{0,0,0,1},{0,0,0,0}}\\[4pt]
+ordine stretto $<$
+\end{minipage}
+\end{center}
+Le due matrici hanno la stessa forma: da una parte della diagonale ci sono solo $0$. Diciamo che una
+matrice quadrata è \textbf{triangolare} se tutte le caselle sotto la diagonale valgono $0$, oppure se tutte
+quelle sopra la diagonale valgono $0$. Le due matrici differiscono soltanto sulla diagonale, e questo
+suggerisce due nomi:
+\begin{itemize}
+  \item una matrice triangolare è \textbf{larga} se la diagonale è piena di $1$, come quella di $\leq$;
+  \item una matrice triangolare è \textbf{stretta} se anche la diagonale è piena di $0$, come quella di $<$.
+\end{itemize}
+I nomi richiamano quelli degli ordini: un ordine largo ha una matrice triangolare larga, un ordine stretto
+una matrice triangolare stretta, se gli elementi sono ordinati opportunamente.
+
+Anche $\geq$ e $>$ sono relazioni d'ordine, larga la prima e stretta la seconda. Le loro matrici si
+ottengono da quelle di $\leq$ e $<$ ribaltandole rispetto alla diagonale, perché $\geq$ è la relazione inversa di $\leq$, e $>$ di $<$:
+\begin{center}
+\begin{minipage}{0.48\linewidth}
+\centering
+\MatriceRelazione{A}{1,2,3,4}{A}{1,2,3,4}{{1,0,0,0},{1,1,0,0},{1,1,1,0},{1,1,1,1}}\\[4pt]
+ordine largo $\geq$
+\end{minipage}\hfill
+\begin{minipage}{0.48\linewidth}
+\centering
+\MatriceRelazione{A}{1,2,3,4}{A}{1,2,3,4}{{0,0,0,0},{1,0,0,0},{1,1,0,0},{1,1,1,0}}\\[4pt]
+ordine stretto $>$
+\end{minipage}
+\end{center}
+Gli $0$ ora stanno sopra la diagonale. Per distinguere i due casi, una matrice triangolare si dice
+\textbf{superiore} se gli $0$ stanno sotto la diagonale, e quindi gli eventuali $1$ sopra, come per $\leq$ e
+$<$; si dice \textbf{inferiore} se gli $0$ stanno sopra la diagonale, come per $\geq$ e $>$.
+
+\begin{esempio}
+Sono ordini larghi:
+\begin{itemize}
+  \item $x\leq y$ sui numeri;
+  \item $X\subseteq Y$ sugli insiemi;
+  \item ``$x$ divide $y$'' sui numeri naturali diversi da $0$.
+\end{itemize}
+Sono ordini stretti:
+\begin{itemize}
+  \item $x<y$ sui numeri;
+  \item $X\subset Y$ sugli insiemi, dove $X\subset Y$ significa $X\subseteq Y$ e
+  $X\neq Y$, e si legge ``$X$ è contenuto \emph{propriamente} in $Y$'';
+  \item ``$x$ è antenato di $y$'' sulle persone.
+\end{itemize}
+La somiglianza fra i simboli non è casuale. In $\leq$ e $\subseteq$ il trattino in basso ricorda il segno $=$, e indica che l'uguaglianza è ammessa; in $<$ e $\subset$ manca, e indica che è esclusa. Lo stesso vale per $\preceq$ e $\prec$. Sono ordini anche tutte le relazioni inverse: $\geq$, $\supseteq$ e $\succeq$ sono
+ordini larghi, $>$, $\supset$ e $\succ$ sono ordini stretti, e così ``$x$ è multiplo di $y$'' e ``$x$ è discendente di $y$''.
+\end{esempio}
+
+\begin{osservazione}\label{oss:largo-stretto}
+Come suggeriscono le matrici, da un ordine largo si ottiene un ordine stretto togliendo la diagonale, e
+viceversa aggiungendola:
+\[
+x\prec y \iff x\preceq y\land x\neq y,\qquad\qquad x\preceq y \iff x\prec y\lor x=y.
+\]
+I due tipi di ordine sono quindi due modi di descrivere la stessa cosa. D'ora in poi lavoreremo soprattutto
+con gli ordini larghi, sapendo che ogni risultato si traduce subito per quelli stretti.
+\end{osservazione}
+
+\begin{esempio}\label{es:divisori-12}
+Sia $A=\{1,2,\dots,12\}$, con l'ordine largo ``$x$ divide $y$''. Elencando gli elementi in ordine
+crescente, la matrice di incidenza è
+\begin{center}
+\scalebox{0.8}{\MatriceRelazione[0.7]{A}{1,...,12}{A}{1,...,12}%
+  {{1,1,1,1,1,1,1,1,1,1,1,1},{0,1,0,1,0,1,0,1,0,1,0,1},{0,0,1,0,0,1,0,0,1,0,0,1},%
+   {0,0,0,1,0,0,0,1,0,0,0,1},{0,0,0,0,1,0,0,0,0,1,0,0},{0,0,0,0,0,1,0,0,0,0,0,1},%
+   {0,0,0,0,0,0,1,0,0,0,0,0},{0,0,0,0,0,0,0,1,0,0,0,0},{0,0,0,0,0,0,0,0,1,0,0,0},%
+   {0,0,0,0,0,0,0,0,0,1,0,0},{0,0,0,0,0,0,0,0,0,0,1,0},{0,0,0,0,0,0,0,0,0,0,0,1}}}
+\end{center}
+È una matrice triangolare superiore larga: la diagonale è piena, perché ogni numero divide sé stesso, e
+sotto la diagonale ci sono solo $0$, perché un numero divide soltanto numeri maggiori o uguali a lui. A
+differenza di $\leq$, però, anche sopra la diagonale compaiono molti $0$: per esempio né $2$ divide $3$, né
+$3$ divide $2$. La definizione di matrice triangolare \textbf{non chiede che una parte sia piena di} $1$, ma soltanto
+che l'altra sia piena di $0$.
+\end{esempio}
+
+Per un ordine su un insieme finito esiste una rappresentazione più leggera della matrice di incidenza: il \textbf{diagramma di Hasse}. Gli elementi si dispongono su più livelli, in modo che chi precede stia sempre più in alto di chi segue, e si collegano con una linea solo le coppie \emph{immediate}, cioè quelle fra cui non c'è nessun altro elemento. Tutte le altre coppie non si disegnano, perché non serve: grazie alla transitività, se $a$ precede $b$ e $b$ precede $c$, allora $a$ precede $c$, e per scoprirlo basta passare attraverso $b$ seguendo le linee. Anche la diagonale si omette: nell'ordine largo ogni elemento precede sé stesso, nell'ordine stretto mai, e in entrambi i casi non c'è bisogno di disegnarlo.
+
+\begin{esempio}[Un albero genealogico]
+Consideriamo la famiglia di una persona $x$ e la relazione d'ordine stretto ``$a$ è antenato di $b$''.
+L'albero è volutamente semplificato: contiene soltanto alcuni parenti di sangue di $x$. Mancano quindi i
+parenti acquisiti, come i cognati, i suoceri o il coniuge di $x$, e mancano i parenti più lontani, come i
+bisnonni o i prozii. Disegnando gli antenati in alto, nello stile tipico degli alberi genealogici, si
+ottiene il diagramma seguente; indichiamo con $\mathit{cugino}'_1$ e $\mathit{cugino}'_2$ i figli dei due
+cugini.
+\vspace{8pt}
+\begin{center}
+\begin{tikzpicture}[x=1.05cm, y=1.4cm,
+  persona/.style={rounded corners=3pt, draw=paynesgray, fill=paynesgray!8, inner sep=3pt,
+    font=\small, minimum height=5mm},
+  io/.style={persona, draw=lapislazuli, fill=lapislazuli!20, line width=0.8pt},
+  linea/.style={lapislazuli, line width=0.7pt}]
+  % nonni
+  \node[persona] (n1) at (-3.9,3) {$\mathit{nonno}_1$};
+  \node[persona] (m1) at (-1.7,3) {$\mathit{nonna}_1$};
+  \node[persona] (n2) at (1.7,3)  {$\mathit{nonno}_2$};
+  \node[persona] (m2) at (3.9,3)  {$\mathit{nonna}_2$};
+  % genitori e zii
+  \node[persona] (zia)   at (-4.2,2) {$\mathit{zia}$};
+  \node[persona] (padre) at (-1.4,2) {$\mathit{padre}$};
+  \node[persona] (madre) at (1.4,2)  {$\mathit{madre}$};
+  \node[persona] (zio)   at (4.2,2)  {$\mathit{zio}$};
+  % x, fratelli e cugini
+  \node[persona] (c1) at (-4.2,1) {$\mathit{cugino}_1$};
+  \node[persona] (f1) at (-1.8,1) {$\mathit{fratello}_1$};
+  \node[io]      (x)  at (0,1)    {$x$};
+  \node[persona] (f2) at (1.8,1)  {$\mathit{fratello}_2$};
+  \node[persona] (c2) at (4.2,1)  {$\mathit{cugino}_2$};
+  % figli
+  \node[persona] (c1f) at (-4.2,0) {$\mathit{cugino}'_1$};
+  \node[persona] (y1)  at (-0.8,0) {$\mathit{figlio}_1$};
+  \node[persona] (y2)  at (0.8,0)  {$\mathit{figlio}_2$};
+  \node[persona] (c2f) at (4.2,0)  {$\mathit{cugino}'_2$};
+  % nonni 1 -> zia, padre
+  \draw[linea] (n1.east) -- (m1.west);
+  \draw[linea] (-2.8,3) -- (-2.8,2.5) (-4.2,2.5) -- (-1.4,2.5)
+               (-4.2,2.5) -- (zia.north) (-1.4,2.5) -- (padre.north);
+  % nonni 2 -> madre, zio
+  \draw[linea] (n2.east) -- (m2.west);
+  \draw[linea] (2.8,3) -- (2.8,2.5) (1.4,2.5) -- (4.2,2.5)
+               (1.4,2.5) -- (madre.north) (4.2,2.5) -- (zio.north);
+  % padre, madre -> fratelli e x
+  \draw[linea] (padre.east) -- (madre.west);
+  \draw[linea] (0,2) -- (0,1.5) (-1.8,1.5) -- (1.8,1.5)
+               (-1.8,1.5) -- (f1.north) (0,1.5) -- (x.north) (1.8,1.5) -- (f2.north);
+  % zia -> cugino1, zio -> cugino2
+  \draw[linea] (zia.south) -- (c1.north) (zio.south) -- (c2.north);
+  % x -> figli
+  \draw[linea] (x.south) -- (0,0.5) (-0.8,0.5) -- (0.8,0.5)
+               (-0.8,0.5) -- (y1.north) (0.8,0.5) -- (y2.north);
+  % cugini -> figli
+  \draw[linea] (c1.south) -- (c1f.north) (c2.south) -- (c2f.north);
+\end{tikzpicture}
+\end{center}
+\vspace{8pt}
+Quando due linee si uniscono, come quelle che partono da $\mathit{padre}$ e da $\mathit{madre}$, il tratto
+che segue vale per entrambi: per esempio, sia $\mathit{padre}$ sia $\mathit{madre}$ sono antenati di $x$.
+Il diagramma si legge con una sola regola:
+\begin{center}
+$a$ è antenato di $b$ $\iff$ da $a$ si arriva a $b$ senza mai risalire.
+\end{center}
+C'è un'unica avvertenza: il tratto orizzontale che unisce due genitori si può percorrere solo per imboccare
+la linea che scende verso i figli, non per raggiungere l'altro genitore. Altrimenti $\mathit{padre}$
+risulterebbe antenato di $\mathit{madre}$, e $\mathit{nonno}_2$ di $\mathit{padre}$.
+
+Per esempio, $\mathit{nonno}_1$ è antenato di $\mathit{figlio}_1$: partendo da $\mathit{nonno}_1$ si scende
+a $\mathit{padre}$, poi a $x$, poi a $\mathit{figlio}_1$, sempre verso il basso. Invece $\mathit{zia}$ non è
+antenata di $x$. Un percorso da $\mathit{zia}$ a $x$ esiste, ma per seguirlo bisogna prima risalire fino alla
+linea dei nonni e solo dopo riscendere verso $\mathit{padre}$ e $x$: il percorso risale, quindi non conta.
+
+Non tutte le persone del diagramma sono confrontabili fra loro. Per esempio, né $x$ è antenato di
+$\mathit{cugino}_1$ né $\mathit{cugino}_1$ è antenato di $x$, e lo stesso vale per $\mathit{padre}$ e
+$\mathit{zio}$. Era già successo con la divisibilità dell'\cref{es:divisori-12}, dove $2$ non divide $3$ e
+$3$ non divide $2$. Nella matrice di incidenza questo fatto si vedeva così: sopra la diagonale non tutte
+le caselle devono valere $1$.
+\end{esempio}
+
+\begin{esempio}[Divisori di $12$]\label{es:hasse-divisori-12}
+Restringiamo la divisibilità dell'\cref{es:divisori-12} ai divisori di $12$, cioè all'insieme $D=\{1,2,3,4,6,12\}$. Come nell'albero genealogico, chi precede sta più in alto:
+\begin{center}
+\begin{tikzpicture}[yscale=1.1, nodo/.style={circle, draw=paynesgray, fill=paynesgray!8, inner sep=2pt,
+    minimum size=7mm}]
+  \node[nodo] (1) at (0,3) {$1$};
+  \node[nodo] (2) at (-1,2) {$2$};  \node[nodo] (3) at (1,2) {$3$};
+  \node[nodo] (4) at (-1,1) {$4$};  \node[nodo] (6) at (1,1) {$6$};
+  \node[nodo] (12) at (0,0) {$12$};
+  \draw[lapislazuli, line width=0.8pt]
+    (1)--(2) (1)--(3) (2)--(4) (2)--(6) (3)--(6) (4)--(12) (6)--(12);
+\end{tikzpicture}
+\end{center}
+Il diagramma si legge con una regola molto simile a prima:
+\begin{center}
+$a$ divide $b$ $\iff$ da $a$ si arriva a $b$ senza mai risalire.
+\end{center}
+Per esempio, $2$ divide $12$: non c'è una linea diretta, ma si arriva a $12$ passando per $4$, oppure per
+$6$, sempre verso il basso. Invece $4$ non divide $6$: per andare da $4$ a $6$ bisogna prima risalire fino
+a $2$. Anche qui non tutti gli elementi sono confrontabili: né $4$ e $6$, né $2$ e $3$.
+\end{esempio}
+
+\begin{osservazione}
+Nel leggere un diagramma di Hasse non conta se si va verso l'alto o verso il basso, ma che \textbf{si vada sempre nella stessa direzione}. Mettere in alto chi precede è solo una scelta. La relazione inversa ``è multiplo di'' ha lo stesso diagramma ribaltato, con $12$ in alto e $1$ in basso: lo si legge allora dal basso verso
+l'alto, senza mai scendere.
+\end{osservazione}
+
+\begin{esempio}[Sottoformule]\label{es:hasse-sottoformule}
+La relazione ``$\alpha$ è sottoformula di $\beta$'' è un ordine largo:
+\begin{itemize}
+  \item è riflessiva, perché ogni formula è sottoformula di sé stessa;
+  \item è antisimmetrica, perché una sottoformula diversa da $\beta$ è più corta di $\beta$, quindi due
+  formule che sono l'una sottoformula dell'altra coincidono;
+  \item è transitiva, perché una sottoformula di una sottoformula di $\beta$ è ancora una sottoformula di
+  $\beta$.
+\end{itemize}
+Il suo diagramma di Hasse è proprio l'albero delle sottoformule costruito nel
+\cref{cap:logica-proposizionale}. Qui chi precede sta in basso, quindi si continua a salire:
+\begin{center}
+$\alpha$ è sottoformula di $\beta$ $\iff$ da $\alpha$ si arriva a $\beta$ senza mai scendere.
+\end{center}
+
+Per esempio, l'albero delle sottoformule di $\alpha \coloneqq (p\wedge q)\to(\neg r\vee s)$ è
+\begin{center}
+\begin{forest} alberello
+[(p\wedge q)\to(\neg r\vee s)
+  [p\wedge q [p][q]]
+  [\neg r\vee s [\neg r [r]] [s]]
+]
+\end{forest}
+\end{center}
+La formula $r$ è sottoformula di $\alpha$: da $r$ si sale a $\neg r$, poi a $\neg r\vee s$ e infine ad
+$\alpha$. Invece $q$ non è sottoformula di $\neg r\vee s$: per arrivarci bisogna prima salire ad $\alpha$ e
+poi scendere. Anche questo ordine non è totale: per esempio, né $q$ e $\neg r$ né $p\wedge q$ e $s$ sono
+confrontabili.
+\end{esempio}
+
+\begin{esercizio}\label{es:hasse-albero-diversi}
+Nell'\cref{es:hasse-sottoformule} l'albero delle sottoformule e il diagramma di Hasse coincidono, ma non è
+sempre così. Trova una formula per cui i due disegni sono diversi. Che cosa deve succedere perché lo siano?\\
+
+\emph{Suggerimento:} guarda le foglie dell'albero. Che cosa succede se la stessa formula atomica compare più
+volte?
+\end{esercizio}
+
+\begin{approfondimento}\textbf{I numeri primi nel diagramma di Hasse}. Disegniamo il diagramma di Hasse della divisibilità su tutti i numeri da $1$ a $50$, con il numero $1$ in
+alto, dato che divide tutti gli altri.
+\begin{center}
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[y=1.3cm,
+  nodo/.style={circle, draw=paynesgray, fill=paynesgray!8, inner sep=0pt, minimum size=5.4mm,
+    font=\scriptsize},
+  primo/.style={nodo, draw=lapislazuli, fill=lapislazuli!22, line width=0.7pt}]
+  %% radice
+  \node[nodo] (n1) at (0.00,0) {$1$};
+  %% primi (livello 1)
+  \node[primo] (n43) at (-5.25,-1) {$43$}; \node[primo] (n37) at (-4.50,-1) {$37$};
+  \node[primo] (n29) at (-3.75,-1) {$29$}; \node[primo] (n19) at (-3.00,-1) {$19$};
+  \node[primo] (n13) at (-2.25,-1) {$13$}; \node[primo] (n7) at (-1.50,-1) {$7$};
+  \node[primo] (n3) at (-0.75,-1) {$3$}; \node[primo] (n2) at (0.00,-1) {$2$};
+  \node[primo] (n5) at (0.75,-1) {$5$}; \node[primo] (n11) at (1.50,-1) {$11$};
+  \node[primo] (n17) at (2.25,-1) {$17$}; \node[primo] (n23) at (3.00,-1) {$23$};
+  \node[primo] (n31) at (3.75,-1) {$31$}; \node[primo] (n41) at (4.50,-1) {$41$};
+  \node[primo] (n47) at (5.25,-1) {$47$};
+  %% livello 2
+  \node[nodo] (n38) at (-5.52,-2) {$38$}; \node[nodo] (n39) at (-4.86,-2) {$39$};
+  \node[nodo] (n49) at (-4.20,-2) {$49$}; \node[nodo] (n21) at (-3.54,-2) {$21$};
+  \node[nodo] (n26) at (-2.88,-2) {$26$}; \node[nodo] (n9) at (-2.22,-2) {$9$};
+  \node[nodo] (n14) at (-1.56,-2) {$14$}; \node[nodo] (n6) at (-0.90,-2) {$6$};
+  \node[nodo] (n35) at (-0.24,-2) {$35$}; \node[nodo] (n4) at (0.42,-2) {$4$};
+  \node[nodo] (n15) at (1.08,-2) {$15$}; \node[nodo] (n10) at (1.74,-2) {$10$};
+  \node[nodo] (n33) at (2.40,-2) {$33$}; \node[nodo] (n22) at (3.06,-2) {$22$};
+  \node[nodo] (n25) at (3.72,-2) {$25$}; \node[nodo] (n34) at (4.38,-2) {$34$};
+  \node[nodo] (n46) at (5.04,-2) {$46$};
+  %% livello 3
+  \node[nodo] (n27) at (-3.35,-3) {$27$}; \node[nodo] (n42) at (-2.69,-3) {$42$};
+  \node[nodo] (n18) at (-2.03,-3) {$18$}; \node[nodo] (n28) at (-1.37,-3) {$28$};
+  \node[nodo] (n45) at (-0.71,-3) {$45$}; \node[nodo] (n12) at (-0.05,-3) {$12$};
+  \node[nodo] (n8) at (0.61,-3) {$8$}; \node[nodo] (n30) at (1.27,-3) {$30$};
+  \node[nodo] (n20) at (1.93,-3) {$20$}; \node[nodo] (n44) at (2.59,-3) {$44$};
+  \node[nodo] (n50) at (3.25,-3) {$50$};
+  %% livello 4
+  \node[nodo] (n36) at (-1.04,-4) {$36$}; \node[nodo] (n24) at (0.06,-4) {$24$};
+  \node[nodo] (n16) at (0.72,-4) {$16$}; \node[nodo] (n40) at (1.38,-4) {$40$};
+  %% livello 5
+  \node[nodo] (n48) at (0.22,-5) {$48$}; \node[nodo] (n32) at (0.88,-5) {$32$};
+  \begin{scope}[on background layer]
+    \draw[lapislazuli!60, line width=0.4pt]
+      (n1)--(n2) (n1)--(n3) (n2)--(n4) (n1)--(n5) (n2)--(n6) (n3)--(n6) (n1)--(n7) (n4)--(n8)
+      (n3)--(n9) (n2)--(n10) (n5)--(n10) (n1)--(n11) (n4)--(n12) (n6)--(n12) (n1)--(n13) (n2)--(n14)
+      (n7)--(n14) (n3)--(n15) (n5)--(n15) (n8)--(n16) (n1)--(n17) (n6)--(n18) (n9)--(n18) (n1)--(n19)
+      (n4)--(n20) (n10)--(n20) (n3)--(n21) (n7)--(n21) (n2)--(n22) (n11)--(n22) (n1)--(n23) (n8)--(n24)
+      (n12)--(n24) (n5)--(n25) (n2)--(n26) (n13)--(n26) (n9)--(n27) (n4)--(n28) (n14)--(n28) (n1)--(n29)
+      (n6)--(n30) (n10)--(n30) (n15)--(n30) (n1)--(n31) (n16)--(n32) (n3)--(n33) (n11)--(n33) (n2)--(n34)
+      (n17)--(n34) (n5)--(n35) (n7)--(n35) (n12)--(n36) (n18)--(n36) (n1)--(n37) (n2)--(n38) (n19)--(n38)
+      (n3)--(n39) (n13)--(n39) (n8)--(n40) (n20)--(n40) (n1)--(n41) (n6)--(n42) (n14)--(n42) (n21)--(n42)
+      (n1)--(n43) (n4)--(n44) (n22)--(n44) (n9)--(n45) (n15)--(n45) (n2)--(n46) (n23)--(n46) (n1)--(n47)
+      (n16)--(n48) (n24)--(n48) (n7)--(n49) (n10)--(n50) (n25)--(n50);
+  \end{scope}
+\end{tikzpicture}}
+\end{center}
+Subito sotto la radice $1$ compaiono esattamente i numeri primi, evidenziati in figura. Non è un caso: un
+numero è collegato direttamente a $1$ quando fra i due non c'è nessun altro divisore, cioè quando è
+divisibile solo per $1$ e per sé stesso.\\
+
+C'è di più: ogni linea collega un numero $a$ a un numero $a\cdot p$, con $p$ primo. Per esempio $6$ è
+collegato a $12=6\cdot 2$ e a $30=6\cdot 5$. Ogni passo verso il basso moltiplica quindi per un numero primo, e qualsiasi percorso da $1$ a un numero $n$ scrive $n$ come prodotto di primi. Il percorso $1$, $2$, $4$, $12$ dà $12=2\cdot 2\cdot 3$. Anche il percorso $1$, $3$, $6$, $12$ dà
+$12=3\cdot 2\cdot 2$: i primi sono gli stessi, cambia solo l'ordine. Il livello di un numero conta i suoi fattori primi: $48=2\cdot 2\cdot 2\cdot 2\cdot 3$ sta al quinto livello.\\
+
+Il diagramma suggerisce quindi che \emph{ogni numero maggiore di $1$ si scrive come prodotto di numeri
+primi}. È un teorema che dimostreremo per tutti i numeri naturali. Il disegno non è una dimostrazione,
+perché si ferma a $50$, ma rende evidente a colpo d'occhio un fatto che non è affatto ovvio. Le
+rappresentazioni servono proprio a questo: rendere visibile ciò che a parole resterebbe nascosto.
+\end{approfondimento}
+
+Esistono però ordini in cui \textbf{due elementi distinti sono sempre confrontabili}, e sono anche i più comuni:
+$\leq$, $<$, $\geq$ e $>$. Dati due numeri diversi, uno dei due è sempre minore dell'altro. Nella matrice
+di incidenza questo si vede dal triangolo pieno: tutte le caselle sopra la diagonale valgono $1$. Questi ordini meritano un nome.
+
+\begin{definizione}[Ordine totale]\label{def:ordine-totale}
+Una relazione d'ordine su $A$ è \emph{totale} se due elementi distinti sono sempre confrontabili:
+\begin{itemize}
+  \item un ordine largo $\preceq$ è totale se
+  \[
+  \forall a,b\in A\,(a\preceq b\lor b\preceq a);
+  \]
+  \item un ordine stretto $\prec$ è totale se
+  \[
+  \forall a,b\in A\,\bigl(a\neq b\rightarrow a\prec b\lor b\prec a\bigr).
+  \]
+\end{itemize}
+Un ordine che non è necessariamente totale si dice \emph{parziale}.
+\end{definizione}
+
+\begin{osservazione}
+``Parziale'' significa \emph{non necessariamente} totale, non \emph{non} totale: ogni ordine totale è
+anche parziale. Per esempio, sui numeri $\leq$ e $<$ sono totali, mentre la divisibilità e l'inclusione
+sono parziali ma non totali.
+\begin{center}
+\scalebox{0.7}{%
+\begin{tikzpicture}
+  \draw[insieme] (0,0) circle (2.6);
+  \draw[draw=lapislazuli, fill=lapislazuli!12, line width=0.6pt] (0,0) circle (1.4);
+  \node[paynesgray] at (0,2.05) {ordini parziali};
+  \node[lapislazuli] at (0,0.6) {ordini totali};
+  \node at (0,-0.3) {$\leq$,\ $<$};
+  \node at (0,-1.95) {divisibilità,\ $\subseteq$};
+\end{tikzpicture}}
+\end{center}
+\end{osservazione}
+
+\begin{esempio}[Una catena]\label{es:catena}
+Consideriamo l'ordine totale $<$ sull'insieme $\{1,2,3,4,5\}$. Ogni numero è collegato solo al successivo, e il diagramma di Hasse è una sola colonna:
+\begin{center}
+\begin{tikzpicture}[y=0.9cm, nodo/.style={circle, draw=paynesgray, fill=paynesgray!8, inner sep=2pt,
+    minimum size=7mm}]
+  \node[nodo] (1) at (0,4) {$1$};
+  \node[nodo] (2) at (0,3) {$2$};
+  \node[nodo] (3) at (0,2) {$3$};
+  \node[nodo] (4) at (0,1) {$4$};
+  \node[nodo] (5) at (0,0) {$5$};
+  \draw[lapislazuli, line width=0.8pt] (1)--(2)--(3)--(4)--(5);
+\end{tikzpicture}
+\end{center}
+Un diagramma di questo tipo si chiama \emph{catena}. Fra due elementi qualsiasi c'è sempre un percorso
+che non cambia mai direzione, quindi tutti sono confrontabili. Il diagramma di Hasse di un ordine totale
+su un insieme finito è sempre una catena.
+\end{esempio}
+
+\begin{esercizio}[Dalla matrice all'ordine]\label{es:ordini-matrici}
+Per ciascuna matrice di incidenza, stabilisci se rappresenta un ordine largo, un ordine stretto o nessuno
+dei due. Quando è un ordine, riordina gli elementi in modo che la matrice diventi triangolare.
+\vspace{8pt}
+\begin{center}
+\scalebox{0.8}{
+\begin{tabular}{c@{\hspace{1.2cm}}c@{\hspace{1.2cm}}c}
+\MatriceRelazione[0.6]{A}{c,a,d,b}{A}{c,a,d,b}%
+  {{1,0,0,0},{1,1,1,1},{0,0,1,0},{1,0,0,1}}
+&
+\MatriceRelazione[0.6]{B}{3,1,2}{B}{3,1,2}%
+  {{1,0,0},{0,1,1},{1,0,1}}
+&
+\MatriceRelazione[0.6]{C}{p,q,r,s}{C}{p,q,r,s}%
+  {{0,1,1,0},{0,0,0,0},{0,1,0,0},{1,1,1,0}}
+\end{tabular}}
+\end{center}
+\vspace{8pt}
+\emph{Suggerimento:} per una matrice triangolare superiore, il primo elemento deve essere uno che non è
+preceduto da nessun altro: nella sua colonna non ci sono $1$, salvo al più quello sulla diagonale.
+\end{esercizio}
+
+\begin{esercizio}[Due cubi]\label{es:ordini-cubi}
+Disegna il diagramma di Hasse dell'inclusione $\subseteq$ sull'insieme delle parti $\mathcal P(\{a,b,c\})$ e
+quello della divisibilità sui divisori di $30$. Che cosa noti? Riesci ad associare a ogni sottoinsieme di
+$\{a,b,c\}$ un divisore di $30$, in modo che i due diagrammi diventino lo stesso disegno?
+
+\emph{Suggerimento:} $30=2\cdot3\cdot5$. Prova ad associare $a$ a $2$, $b$ a $3$ e $c$ a $5$.
+\end{esercizio}
+
+\begin{esercizio}[Diagrammi sbagliati]\label{es:hasse-sbagliati}
+Quali di questi disegni non sono diagrammi di Hasse corretti? Per ciascuno spiega perché e, quando è
+possibile, correggilo.
+\begin{center}
+\begin{tikzpicture}[y=1.1cm, nodo/.style={circle, draw=paynesgray, fill=paynesgray!8, inner sep=1pt,
+    minimum size=6mm}, linea/.style={lapislazuli, line width=0.8pt}]
+  % (a) scorciatoia
+  \begin{scope}
+    \node[nodo] (a) at (0,2) {$a$}; \node[nodo] (b) at (-0.6,1) {$b$}; \node[nodo] (c) at (0,0) {$c$};
+    \draw[linea] (a)--(b)--(c) (a)--(c);
+    \node at (0,-0.8) {(a)};
+  \end{scope}
+  % (b) linea orizzontale
+  \begin{scope}[xshift=2.6cm]
+    \node[nodo] (a) at (0,2) {$a$}; \node[nodo] (b) at (-0.6,1) {$b$}; \node[nodo] (c) at (0.6,1) {$c$};
+    \draw[linea] (a)--(b) (a)--(c) (b)--(c);
+    \node at (0,-0.8) {(b)};
+  \end{scope}
+  % (c) rombo
+  \begin{scope}[xshift=5.2cm]
+    \node[nodo] (a) at (0,2) {$a$}; \node[nodo] (b) at (-0.6,1) {$b$}; \node[nodo] (c) at (0.6,1) {$c$};
+    \node[nodo] (d) at (0,0) {$d$};
+    \draw[linea] (a)--(b)--(d) (a)--(c)--(d);
+    \node at (0,-0.8) {(c)};
+  \end{scope}
+  % (d) albero
+  \begin{scope}[xshift=7.8cm]
+    \node[nodo] (a) at (0,2) {$a$}; \node[nodo] (b) at (-0.6,1) {$b$}; \node[nodo] (c) at (0.6,1) {$c$};
+    \node[nodo] (d) at (-0.6,0) {$d$};
+    \draw[linea] (a)--(b)--(d) (a)--(c);
+    \node at (0,-0.8) {(d)};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+\end{esercizio}
+
+\begin{esercizio}[L'ordine inverso]\label{es:ordine-inverso}
+Sia $\preceq$ un ordine largo su $A$ e sia $\succeq$ la sua relazione inversa.
+\begin{enumerate}[label=(\alph*)]
+  \item Dimostra che anche $\succeq$ è un ordine largo.
+  \item Dimostra che $\succeq$ è totale se e solo se $\preceq$ è totale.
+  \item Come cambia il diagramma di Hasse passando da $\preceq$ a $\succeq$?
+\end{enumerate}
+\emph{Suggerimento:} $a\succeq b$ significa $b\preceq a$. Riscrivi ogni proprietà scambiando i ruoli di $a$
+e $b$.
+\end{esercizio}
+
+\begin{esercizio}[Contare gli ordini totali]\label{es:contare-totali}
+Quanti ordini totali stretti esistono sull'insieme $\{1,2,3\}$? E su $\{1,2,3,4\}$? E su un insieme con
+$n$ elementi?
+
+\emph{Suggerimento:} ogni ordine totale ha come diagramma di Hasse una catena. Conta in quanti modi puoi
+disporre gli elementi in una colonna.
+\end{esercizio}
+
+\begin{esercizio}[Un ordine sul piano]\label{es:ordine-piano}
+Sulle coppie di numeri naturali definiamo
+\[
+(a,b)\preceq(c,d) \;:\!\iff\; a\leq c \,\land\, b\leq d.
+\]
+\begin{enumerate}[label=(\alph*)]
+  \item Dimostra che $\preceq$ è un ordine largo su $\mathbb N\times\mathbb N$.
+  \item Trova due coppie che non sono confrontabili. L'ordine è totale?
+  \item Disegna il diagramma di Hasse di $\preceq$ sull'insieme $\{0,1,2\}\times\{0,1,2\}$.
+  \item Disegna gli stessi nove punti nel piano cartesiano. Che cosa noti, confrontandoli con il
+  diagramma?
+\end{enumerate}
+\emph{Suggerimento:} per il punto (c), due coppie sono immediate quando differiscono di $1$ in una sola
+componente.
+\end{esercizio}
+
+
+
+% ============================================================
+\section{Funzioni}
+\label{sec:funzioni}
+% ============================================================
+
+Le funzioni sono già comparse nella logica del prim'ordine (\cref{ssec:fol-funzioni}): un simbolo come
+$\funzione{il\_padre\_di}$ associa a ogni persona un'altra persona, il padre. Perché l'associazione
+funzioni servono due condizioni: \textbf{ogni persona deve avere un padre, e deve averne uno solo}. Lì le abbiamo date per scontate. Ora possiamo caratterizzarle in modo rigoroso: una funzione è una particolare relazione, in cui da ogni elemento del dominio parte \textbf{esattamente una freccia}.
+
+Per dire ``esattamente uno'' i quantificatori $\forall$ ed $\exists$ da soli non bastano: $\exists$ dice
+che c'è \emph{almeno} un elemento con una certa proprietà, ma non che ce n'è uno solo. Serve una nuova
+abbreviazione.
+
+\begin{definizione}[Esiste un unico]\label{def:esiste-unico}
+Sia $\varphi(x)$ una formula. Scriviamo
+\[
+\exists!\,x\,\varphi(x),
+\]
+e leggiamo ``esiste un unico $x$ tale che $\varphi(x)$'', come abbreviazione di
+\[
+\exists x\,\bigl(\varphi(x)\land\forall y\,(\varphi(y)\to y=x)\bigr).
+\]
+\end{definizione}
+
+La formula dice due cose: un $x$ con la proprietà $\varphi$ esiste (\emph{esistenza}), e ogni $y$ con la
+stessa proprietà coincide con $x$ (\emph{unicità}). Quando $x$ deve appartenere a un insieme $A$, scriviamo
+$\exists!\,x\in A\,\varphi(x)$ come abbreviazione di $\exists!\,x\,\bigl(x\in A\land\varphi(x)\bigr)$:
+esiste un unico elemento di $A$ con la proprietà $\varphi$.
+
+\begin{esempio}
+Un'affermazione con $\exists!$ può essere falsa in due modi diversi: perché non esiste nessun elemento
+con la proprietà, oppure perché ne esiste più di uno.
+\begin{itemize}
+  \item $\exists!\,x\in\mathbb N\,(x+3=5)$ è vera: l'unico numero è $2$.
+  \item $\exists!\,x\in\mathbb N\,(x+5=3)$ è falsa: nessun numero naturale soddisfa l'equazione.
+  \item $\exists!\,x\in\mathbb Z\,(x^2=4)$ è falsa: i numeri sono due, $2$ e $-2$.
+\end{itemize}
+\end{esempio}
+
+Possiamo ora definire le funzioni.
+
+\begin{definizione}[Funzione]\label{def:funzione}
+Una \emph{funzione} $f:A\to B$ è una relazione $f : A\rightharpoonup B$ tale che
+\[
+\forall x\in A\,\exists!\,y\in B\,(xfy).
+\]
+Come per ogni relazione, $A$ è il \emph{dominio} e $B$ il \emph{codominio} di $f$.
+\end{definizione}
+
+Per una funzione la notazione $xfy$ non si usa mai. Dato che da ogni $x$ parte una sola freccia, conviene
+dare un nome al punto in cui arriva.
+
+\begin{definizione}[Immagine di un elemento]\label{def:notazione-funzione}
+Sia $f:A\to B$ una funzione e sia $x\in A$. L'unico $y\in B$ tale che $xfy$ si chiama \emph{immagine} di $x$
+e si indica con $f(x)$:
+\[
+f(x)=y \;:\!\iff\; xfy.
+\]
+Per descrivere $f$ si scrive anche
+\[
+f:A\to B,\qquad x\mapsto f(x),
+\]
+che si legge ``$f$ manda $x$ in $f(x)$''. Per questo una funzione si chiama anche \emph{mappa} o
+\emph{applicazione}.
+\end{definizione}
+
+\begin{esempio}
+La funzione che raddoppia i numeri naturali si scrive
+\[
+f:\mathbb N\to\mathbb N,\qquad x\mapsto 2x.
+\]
+Quindi $f(3)=6$, mentre con la notazione delle relazioni avremmo scritto $3f6$.
+\end{esempio}
+
+La condizione della \cref{def:funzione} chiede due cose per ogni elemento di $A$: che da esso parta almeno
+una freccia, e che non ne parta più di una. La seconda è la vera caratteristica di una funzione: un elemento
+non può avere due immagini. La prima, invece, si può sempre ottenere. Se da alcuni elementi non parte
+nessuna freccia, tanto vale non considerarli fin dall'inizio, e \textbf{prendere come dominio soltanto il dominio
+effettivo}. Si dice allora che la funzione è \emph{definita} solo su quell'insieme.
+
+\begin{esempio}
+Sui numeri naturali, la funzione ``metà di $x$'' non è definita su tutti i numeri: la metà di $3$, per
+esempio, non è un numero naturale. È definita invece sull'insieme $P$ dei numeri pari:
+\[
+g:P\to\mathbb N,\qquad x\mapsto \tfrac{x}{2}.
+\]
+Allo stesso modo, sulle persone la funzione ``il primogenito di $x$'' non è definita su chi non ha figli, ma lo è su tutti gli altri.
+\end{esempio}
+
+\begin{osservazione}
+L'insieme su cui una funzione è effettivamente definita ha nomi diversi nei diversi manuali:
+\emph{dominio ristretto}, \emph{insieme di definizione}, \emph{campo di esistenza} o \emph{condizioni di esistenza} (abbreviato C.E.), soprattutto quando si studiano funzioni sui numeri. Alcuni lo chiamano semplicemente \emph{dominio}, e questo può creare confusione con il dominio $A$ della relazione da cui si parte.
+\end{osservazione}
+
+\begin{esempio}\label{es:funzioni-sagittali}
+Nei diagrammi seguenti, da $A=\{1,2,3\}$ a $B=\{a,b,c\}$, una relazione è una funzione quando da
+\emph{ogni} elemento di $A$ parte \emph{esattamente una} freccia.
+\begin{center}
+\begin{tabular}{c@{\hspace{1.5cm}}c}
+\begin{tikzpicture}
+  \Insieme[left]{A}{(0,0)}{A}{1,2,3}
+  \Insieme[right]{B}{(2.6,0)}{B}{a,b,c}
+  \draw[freccia] (A-1) -- (B-1);
+  \draw[freccia] (A-2) -- (B-1);
+  \draw[freccia] (A-3) -- (B-3);
+\end{tikzpicture}
+&
+\begin{tikzpicture}
+  \Insieme[left]{A}{(0,0)}{A}{1,2,3}
+  \Insieme[right]{B}{(2.6,0)}{B}{a,b,c}
+  \draw[freccia] (A-1) -- (B-2);
+  \draw[freccia] (A-2) -- (B-3);
+  \draw[freccia] (A-3) -- (B-1);
+\end{tikzpicture}
+\\[2pt]
+(a) funzione & (b) funzione
+\\[10pt]
+\begin{tikzpicture}
+  \Insieme[left]{A}{(0,0)}{A}{1,2,3}
+  \Insieme[right]{B}{(2.6,0)}{B}{a,b,c}
+  \draw[freccia] (A-1) -- (B-1);
+  \draw[freccia] (A-2) -- (B-2);
+  \draw[freccia] (A-2) -- (B-3);
+  \draw[freccia] (A-3) -- (B-3);
+\end{tikzpicture}
+&
+\begin{tikzpicture}
+  \Insieme[left]{A}{(0,0)}{A}{1,2,3}
+  \Insieme[right]{B}{(2.6,0)}{B}{a,b,c}
+  \draw[freccia] (A-1) -- (B-1);
+  \draw[freccia] (A-2) -- (B-2);
+\end{tikzpicture}
+\\[2pt]
+(c) non è una funzione & (d) non definita su tutto $A$
+\end{tabular}
+\end{center}
+\begin{itemize}
+    \item In (a) da ogni elemento parte una sola freccia. Non importa che in $a$ arrivino due frecce, e non
+  importa nemmeno che in $b$ non ne arrivi nessuna: la condizione riguarda solo le frecce che partono.
+  \item Anche (b) è una funzione, e qui in ogni elemento di $B$ arriva esattamente una freccia.
+  \item In (c) da $2$ partono due frecce: $2$ avrebbe due immagini, $b$ e $c$.
+  \item In (d) da $3$ non parte nessuna freccia: la funzione non è definita su tutto $A$, ma solo su
+  $\{1,2\}$.
+\end{itemize}
+\end{esempio}
+
+\begin{esercizio}[Esiste un unico]\label{es:esiste-unico}
+Stabilisci se ciascuna affermazione è vera o falsa. Quando è falsa, indica se manca l'esistenza o
+l'unicità.
+\begin{enumerate}[label=(\alph*)]
+  \item $\exists!\,x\in\mathbb N\,(2x=6)$
+  \item $\exists!\,x\in\mathbb N\,(\text{$x$ è pari e primo})$
+  \item $\exists!\,x\in\mathbb N\,(\text{$x$ divide $6$})$
+  \item $\exists!\,x\in\mathbb Z\,(x+x=x)$
+  \item $\exists!\,x\in\mathbb N\,(2x=7)$
+\end{enumerate}
+\end{esercizio}
+
+\begin{esercizio}[Funzione o no?]\label{es:funzione-o-no}
+Per ciascuna relazione stabilisci se è una funzione. Se non lo è, spiega se il problema è che da qualche elemento partono più frecce, oppure che da qualche elemento non ne parte nessuna; in questo secondo caso, indica su quale insieme è definita.
+\begin{enumerate}[label=(\alph*)]
+  \item $x$ è nato il giorno $y$.
+  \item $x$ è figlio di $y$.
+  \item Da $\mathbb N$ a $\mathbb N$: $y$ è il quadrato di $x$.
+  \item Da $\mathbb N$ a $\mathbb N$: $x$ è il quadrato di $y$.
+  \item Da $\mathbb N$ a $\mathbb N$: $y$ è divisore di $x$.
+\end{enumerate}
+\end{esercizio}
+
+\begin{esercizio}[Quante funzioni?]\label{es:contare-funzioni}
+Quante funzioni esistono da $A=\{1,2\}$ a $B=\{a,b,c\}$? Disegnale tutte con i diagrammi sagittali.
+Quante ne esistono da un insieme con $m$ elementi a un insieme con $n$ elementi? Confronta il risultato con
+il numero di relazioni trovato nell'\cref{es:rel-contare}.
+
+\emph{Suggerimento:} per ogni elemento di $A$ devi scegliere dove arriva la sua unica freccia.
+\end{esercizio}
+
+\begin{esercizio}[L'inversa di una funzione]\label{es:inversa-funzione}
+Ogni funzione è una relazione, quindi ha una relazione inversa. Disegna le inverse delle funzioni (a) e
+(b) dell'\cref{es:funzioni-sagittali}: quale delle due è ancora una funzione da $B$ ad $A$? Che cosa deve
+succedere alle frecce che arrivano in $B$ perché l'inversa sia una funzione?
+\end{esercizio}
+
+\begin{esercizio}[La matrice di una funzione]\label{es:matrice-funzione}
+Sia $A=\{1,2,3,4,5,6\}$ e sia $f:A\to A$ la funzione che a ogni numero associa il numero dei suoi
+divisori. Per esempio $f(4)=3$, perché i divisori di $4$ sono $1$, $2$ e $4$.
+\begin{enumerate}[label=(\alph*)]
+  \item Calcola $f(x)$ per ogni $x$ e rappresenta $f$ con la sua matrice di incidenza.
+  \item Quanti $1$ ci sono in ciascuna riga? E in ciascuna colonna?
+  \item Come si riconosce, guardando solo la matrice, che una relazione è una funzione?
+\end{enumerate}
+\end{esercizio}
+
+\subsection*{Iniettività e suriettività}
+
+La definizione di funzione riguarda solo le frecce che \emph{partono} dagli elementi di $A$: ne parte esattamente una. Sulle frecce che \emph{arrivano} negli elementi di $B$ non dice nulla, e infatti nell'\cref{es:funzioni-sagittali} in un elemento arrivavano due frecce e in un altro nessuna. Guardando gli arrivi, ci si può fare due domande: in ogni elemento di $B$ arriva \emph{al più} una freccia? E ne arriva \emph{almeno} una?
+
+\begin{definizione}[Funzione iniettiva, suriettiva, biiettiva]\label{def:iniettiva-suriettiva}
+Una funzione $f:A\to B$ è:
+\begin{itemize}
+\item \emph{iniettiva} se elementi diversi hanno immagini diverse:
+  \[
+  \forall x_1,x_2\in A\,\bigl(x_1\neq x_2\to f(x_1)\neq f(x_2)\bigr),
+  \]
+  o, equivalentemente, se due elementi con la stessa immagine sono lo stesso elemento:
+  \[
+  \forall x_1,x_2\in A\,\bigl(f(x_1)=f(x_2)\to x_1=x_2\bigr);
+  \]
+  \item \emph{suriettiva} se ogni elemento di $B$ è immagine di qualche elemento di $A$:
+  \[
+  \forall y\in B\,\exists x\in A\,\bigl(f(x)=y\bigr);
+  \]
+  \item \emph{biiettiva} se è sia iniettiva che suriettiva.
+\end{itemize}
+\end{definizione}
+
+\begin{osservazione}
+Le tre proprietà si possono descrivere anche contando gli elementi della controimmagine
+$f^{-1}(\{y\})$, cioè degli elementi di $A$ che $f$ manda in $y$. Una funzione $f:A\to B$ è:
+\begin{itemize}
+  \item \emph{iniettiva} se per ogni $y\in B$ la controimmagine $f^{-1}(\{y\})$ contiene \emph{al più} un
+  elemento;
+  \item \emph{suriettiva} se per ogni $y\in B$ la controimmagine $f^{-1}(\{y\})$ contiene \emph{almeno} un
+  elemento;
+  \item \emph{biiettiva} se per ogni $y\in B$ la controimmagine $f^{-1}(\{y\})$ contiene \emph{esattamente}
+  un elemento.
+\end{itemize}
+Nel diagramma sagittale, $f^{-1}(\{y\})$ è l'insieme degli elementi da cui partono le frecce che arrivano
+in $y$: si tratta quindi di \textbf{contare le frecce che arrivano in ogni elemento di $B$}.
+\end{osservazione}
+
+\begin{esempio}\label{es:iniettiva-suriettiva}
+Le quattro combinazioni possibili:
+\begin{center}
+\begin{tabular}{c@{\hspace{1.5cm}}c}
+\begin{tikzpicture}
+  \Insieme[left]{A}{(0,0)}{A}{1,2}
+  \Insieme[right]{B}{(2.6,0)}{B}{a,b,c}
+  \draw[freccia] (A-1) -- (B-1);
+  \draw[freccia] (A-2) -- (B-3);
+\end{tikzpicture}
+&
+\begin{tikzpicture}
+  \Insieme[left]{A}{(0,0)}{A}{1,2,3}
+  \Insieme[right]{B}{(2.6,0)}{B}{a,b}
+  \draw[freccia] (A-1) -- (B-1);
+  \draw[freccia] (A-2) -- (B-2);
+  \draw[freccia] (A-3) -- (B-2);
+\end{tikzpicture}
+\\[2pt]
+(a) iniettiva, non suriettiva & (b) suriettiva, non iniettiva
+\\[10pt]
+\begin{tikzpicture}
+  \Insieme[left]{A}{(0,0)}{A}{1,2,3}
+  \Insieme[right]{B}{(2.6,0)}{B}{a,b,c}
+  \draw[freccia] (A-1) -- (B-2);
+  \draw[freccia] (A-2) -- (B-3);
+  \draw[freccia] (A-3) -- (B-1);
+\end{tikzpicture}
+&
+\begin{tikzpicture}
+  \Insieme[left]{A}{(0,0)}{A}{1,2,3}
+  \Insieme[right]{B}{(2.6,0)}{B}{a,b,c}
+  \draw[freccia] (A-1) -- (B-1);
+  \draw[freccia] (A-2) -- (B-1);
+  \draw[freccia] (A-3) -- (B-3);
+\end{tikzpicture}
+\\[2pt]
+(c) biiettiva & (d) né iniettiva né suriettiva
+\end{tabular}
+\end{center}
+(a) in $b$ non arriva nessuna freccia; (b) in $b$ ne arrivano due; (c) in ogni elemento di $B$ ne
+arriva esattamente una; (d) in $a$ ne arrivano due e in $b$ nessuna.
+\end{esempio}
+
+\begin{esempio}
+Le stesse proprietà si controllano anche su insiemi infiniti, dove il diagramma non si può disegnare.
+Usiamo due insiemi di numeri che costruiremo con precisione più avanti, e che per ora prendiamo in modo
+intuitivo: i \emph{numeri naturali} $\mathbb N=\{0,1,2,3,\dots\}$ e i \emph{numeri interi}
+$\mathbb Z=\{\dots,-2,-1,0,1,2,\dots\}$.
+\begin{itemize}
+  \item $f:\mathbb N\to\mathbb N$, $x\mapsto 2x$ è iniettiva, perché da $2x_1=2x_2$ segue $x_1=x_2$. Non è
+  suriettiva: i numeri dispari non sono il doppio di nessun numero naturale.
+  \item $k:\mathbb N\to\mathbb N$, che a ogni $x$ associa il quoziente della divisione di $x$ per $2$, è
+  suriettiva, perché ogni $y\in\mathbb N$ è l'immagine di $2y$. Non è iniettiva, perché $k(2)=k(3)=1$.
+  \item $g:\mathbb Z\to\mathbb Z$, $x\mapsto x+3$ è biiettiva. È iniettiva, perché da $x_1+3=x_2+3$ segue
+  $x_1=x_2$, ed è suriettiva, perché ogni $y\in\mathbb Z$ è l'immagine di $y-3$.
+  \item $h:\mathbb Z\to\mathbb Z$, $x\mapsto x^2$ non è iniettiva, perché $h(2)=h(-2)$, e non è
+  suriettiva, perché nessun numero ha quadrato $-1$.
+  \item $p:\mathbb N\to P$, $x\mapsto 2x$, dove $P$ è l'insieme dei numeri pari, è biiettiva. La regola è la stessa di $f$, ma il codominio è cambiato: ora ogni numero pari $y$ è l'immagine di $\tfrac{y}{2}$. Ne segue una cosa sorprendente: i numeri naturali e i numeri pari si possono mettere in corrispondenza uno a uno, anche se i pari sono solo una parte dei naturali. 
+\end{itemize}
+\end{esempio}
+
+\begin{esempio}\label{es:matrici-iniettiva}
+Ecco le matrici di incidenza delle quattro funzioni dell'\cref{es:iniettiva-suriettiva}.
+\begin{center}
+\begin{tabular}{c@{\hspace{1.5cm}}c}
+\MatriceRelazione[0.6]{A}{1,2}{B}{a,b,c}{{1,0,0},{0,0,1}}
+&
+\MatriceRelazione[0.6]{A}{1,2,3}{B}{a,b}{{1,0},{0,1},{0,1}}
+\\[2pt]
+(a) iniettiva, non suriettiva & (b) suriettiva, non iniettiva
+\\[10pt]
+\MatriceRelazione[0.6]{A}{1,2,3}{B}{a,b,c}{{0,1,0},{0,0,1},{1,0,0}}
+&
+\MatriceRelazione[0.6]{A}{1,2,3}{B}{a,b,c}{{1,0,0},{1,0,0},{0,0,1}}
+\\[2pt]
+(c) biiettiva & (d) né iniettiva né suriettiva
+\end{tabular}
+\end{center}
+In tutte e quattro ogni riga contiene esattamente un $1$, perché sono funzioni. Le differenze stanno
+nelle colonne:
+\begin{itemize}
+  \item in (a) ogni colonna contiene al più un $1$, quindi la funzione è iniettiva; ma la colonna di $b$ è
+  vuota, quindi non è suriettiva;
+  \item in (b) ogni colonna contiene almeno un $1$, quindi la funzione è suriettiva; ma quella di $b$ ne
+  contiene due, quindi non è iniettiva;
+  \item in (c) ogni colonna contiene esattamente un $1$, quindi la funzione è biiettiva;
+  \item in (d) la colonna di $a$ contiene due $1$, quindi la funzione non è iniettiva; e quella di $b$
+  nessuno, quindi non è nemmeno suriettiva.
+\end{itemize}
+In generale, una funzione è iniettiva se ogni colonna contiene al più un $1$, suriettiva se ne contiene
+almeno uno, biiettiva se ne contiene esattamente uno.
+\end{esempio}
+
+Una funzione biiettiva mette in corrispondenza \emph{uno a uno} gli elementi di $A$ e quelli di $B$: a ogni elemento di $A$ corrisponde un solo elemento di $B$, e viceversa. Per questo si chiama anche \emph{corrispondenza biunivoca}.
+
+\begin{proposizione}\label{prop:biiezione-finiti}
+Siano $A$ e $B$ due insiemi finiti. Se esiste una funzione biiettiva $f:A\to B$, allora $A$ e $B$ hanno lo stesso numero di elementi.
+\end{proposizione}
+
+\begin{dimostrazione}
+Contiamo le frecce del diagramma sagittale di $f$ in due modi. Poiché $f$ è una funzione, da ogni elemento di $A$ parte esattamente una freccia, quindi le frecce sono tante quanti gli elementi di $A$. Poiché $f$ è biiettiva, in ogni elemento di $B$ arriva esattamente una freccia, quindi le frecce sono anche tante quanti gli elementi di $B$. Le frecce sono sempre le stesse, quindi $A$ e $B$ hanno lo stesso numero di elementi.
+\end{dimostrazione}
+
+\begin{osservazione}
+La \cref{prop:biiezione-finiti} si può usare per contare: invece di contare gli elementi di un insieme $A$, si cerca una funzione biiettiva da $A$ a un insieme $B$ più facile da contare.
+\end{osservazione}
+
+\begin{esempio}
+A un torneo di tennis a eliminazione diretta partecipano $64$ giocatori: a ogni partita chi perde viene
+eliminato, e il torneo prosegue finché resta un solo vincitore. Quante partite si giocano?
+
+Si potrebbero contare turno per turno: $32$ partite al primo turno, $16$ al secondo, e così via. Ma c'è
+un modo più rapido. Associamo a ogni partita il giocatore che la perde. Questa funzione è biiettiva: è
+iniettiva, perché chi perde viene eliminato e quindi non può perdere una seconda partita; è suriettiva,
+perché ogni giocatore tranne il vincitore perde prima o poi una partita. Le partite sono quindi tante
+quanti i giocatori eliminati, cioè $64-1=63$.
+
+Il ragionamento funziona con qualsiasi numero di partecipanti, anche quando non è una potenza di $2$ e
+qualche giocatore salta un turno: con $n$ giocatori si giocano sempre $n-1$ partite.
+\end{esempio}
+
+\subsection*{Composizione}
+
+Una funzione si può immaginare come una macchina: riceve un elemento, lo trasforma e restituisce il
+risultato. Due macchine si possono mettere in fila, in modo che ciò che esce dalla prima entri nella
+seconda. Per esempio, se la prima raddoppia un numero e la seconda gli aggiunge $1$:
+\begin{center}
+\begin{tikzpicture}[macchina/.style={draw=lapislazuli, fill=lapislazuli!12, rounded corners=3pt,
+    minimum height=8mm, inner sep=6pt}, ->, >=stealth, thick, paynesgray]
+  \node (x) at (0,0) {$3$};
+  \node[macchina] (f) at (2,0) {raddoppia};
+  \node (y) at (4,0) {$6$};
+  \node[macchina] (g) at (6,0) {aggiungi $1$};
+  \node (z) at (8,0) {$7$};
+  \draw (x) -- (f); \draw (f) -- (y); \draw (y) -- (g); \draw (g) -- (z);
+\end{tikzpicture}
+\end{center}
+Le due macchine in fila formano una nuova macchina, che riceve $3$ e restituisce $7$, riceve $5$ e
+restituisce $11$, e così via. Può però succedere che la seconda macchina non accetti tutto ciò che esce
+dalla prima: in quel caso la nuova macchina funziona solo per gli elementi il cui risultato intermedio
+viene accettato dalla seconda.
+
+\begin{definizione}[Composizione]\label{def:composizione}
+Siano $f:A\to B$ e $g:C\to D$ due funzioni. La \emph{composizione} di $g$ con $f$ è la funzione
+\[
+g\circ f,\qquad x\mapsto g(f(x)),
+\]
+definita sugli elementi $x\in A$ tali che $f(x)\in C$.
+\end{definizione}
+
+Nel diagramma seguente ogni elemento di $A$ segue un percorso di un colore diverso. Per semplicità $f$ è
+suriettiva, cioè la sua immagine è tutto $B$.
+\begin{center}
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[punto/.style={circle, fill=black, inner sep=1.1pt},
+  etich/.style={font=\small, paynesgray}, freccia/.style={->, >=stealth, line width=0.8pt}]
+  % insiemi
+  \fill[zomp!18] (0,0) ellipse (1.0 and 1.5);
+  \draw[paynesgray] (0,0) ellipse (1.0 and 1.5);
+  \fill[lapislazuli!14] (3.4,0) ellipse (1.0 and 1.5);
+  \fill[carrotorange!16] (4.6,0) ellipse (1.0 and 1.5);
+  \begin{scope}
+    \clip (3.4,0) ellipse (1.0 and 1.5);
+    \fill[lapislazuli!14!carrotorange!30] (4.6,0) ellipse (1.0 and 1.5);
+  \end{scope}
+  \draw[paynesgray] (3.4,0) ellipse (1.0 and 1.5);
+  \draw[paynesgray] (4.6,0) ellipse (1.0 and 1.5);
+  \fill[saffron!20] (8.2,0) ellipse (1.1 and 1.5);
+  \draw[paynesgray] (8.2,0) ellipse (1.1 and 1.5);
+  \draw[paynesgray, dashed] (8.2,-0.35) ellipse (0.55 and 0.85);
+  % nomi
+  \node at (0,1.8) {$A$}; \node at (3.1,1.8) {$B$}; \node at (4.9,1.8) {$C$}; \node at (8.2,1.8) {$D$};
+  % punti
+  \node[punto] (a0) at (0,0.9) {}; \node[punto] (a1) at (0,0.3) {};
+  \node[punto] (a2) at (0,-0.3) {}; \node[punto] (a3) at (0,-0.9) {};
+  \node[punto] (bx) at (2.9,0.75) {};
+  \node[punto] (b1) at (4.0,0.35) {}; \node[punto] (b2) at (4.0,-0.25) {}; \node[punto] (b3) at (4.0,-0.85) {};
+  \node[punto] (cx) at (5.1,0.95) {};
+  \node[punto] (d1) at (8.2,0.15) {}; \node[punto] (d2) at (8.2,-0.35) {}; \node[punto] (d3) at (8.2,-0.85) {};
+  \node[punto] (dx) at (8.5,1.05) {};
+  % percorsi
+  \draw[freccia, carrotorange!85!black] (a0) to[bend left=10] (bx);
+  \draw[freccia, lapislazuli]  (a1) to[bend left=6]  (b1);  \draw[freccia, lapislazuli]  (b1) to[bend left=8] (d1);
+  \draw[freccia, colorfalso]   (a2) to[bend right=4] (b2);  \draw[freccia, colorfalso]   (b2) to[bend right=3] (d2);
+  \draw[freccia, zomp]         (a3) to[bend right=10] (b3); \draw[freccia, zomp]         (b3) to[bend right=8] (d3);
+  \draw[freccia, paynesgray!50] (cx) to[bend left=8] (dx);
+  % nomi delle funzioni
+  \node at (1.5,1.4) {$f$}; \node at (6.4,1.45) {$g$};
+  % etichette
+  \node[etich, align=center] at (0,-2.0) {dominio di $f$};
+  \node[etich, align=center] at (2.6,-2.0) {codominio\\di $f$};
+  \node[etich, align=center] at (5.4,-2.0) {dominio\\di $g$};
+  \node[etich, align=center] at (8.2,-2.0) {codominio di $g$};
+  \draw[paynesgray, ->, >=stealth, thin] (4.0,2.4) node[above, etich] {$B\cap C$} -- (4.0,1.0);
+  \draw[paynesgray, ->, >=stealth, thin] (10.0,-0.35) node[right, etich, align=center] {immagine\\di $g\circ f$} -- (8.78,-0.35);
+\end{tikzpicture}}
+\end{center}
+I percorsi azzurro, rosso e verde arrivano fino in fondo: $f$ porta i loro elementi in $B\cap C$, dove
+$g$ è definita. Il percorso arancione, invece, si ferma in $B$: $f$ porta il suo elemento fuori da $C$,
+dove $g$ non è definita, quindi $g\circ f$ non è definita su quell'elemento. In generale, arrivano fino in
+fondo esattamente i percorsi che passano per $B\cap C$. Gli elementi di $C$ in cui $f$ non arriva, come
+quello da cui parte la freccia grigia, non entrano nella composizione.
+
+Il caso più comune è quello in cui il codominio di $f$ è contenuto nel dominio di $g$, in particolare
+quando $B=C$: allora ogni percorso arriva fino in fondo, e $g\circ f$ è definita su tutto $A$:
+\[
+g\circ f:A\to D.
+\]
+
+\begin{esempio}
+Consideriamo quattro persone, $A=\{\mathit{anna},\mathit{ben},\mathit{ciro},\mathit{dora}\}$, e sia $f$
+la funzione che associa a ciascuna la città in cui è nata:
+\begin{align*}
+f(\mathit{anna})&=\text{Monza},\\
+f(\mathit{ben})&=\text{Milano},\\
+f(\mathit{ciro})&=\text{Parigi},\\
+f(\mathit{dora})&=\text{Vimercate}.
+\end{align*}
+Sia poi $g$ la funzione che associa ad alcuni comuni italiani la sigla della loro provincia:
+\begin{align*}
+g(\text{Monza})&=\text{MB},\\
+g(\text{Vimercate})&=\text{MB},\\
+g(\text{Milano})&=\text{MI},\\
+g(\text{Merate})&=\text{LC}.
+\end{align*}
+$\mathit{anna}$ arriva fino in fondo: $(g\circ f)(\mathit{anna})=g(\text{Monza})=
+\text{MB}$. Lo stesso vale per $\mathit{ben}$ e $\mathit{dora}$. Il percorso di
+$\mathit{ciro}$, invece, si blocca dopo il primo passo: $f(\mathit{ciro})=\text{Parigi}$ non sta nel
+dominio di $g$, quindi $g\circ f$ non è definita su $\mathit{ciro}$. Infine, Merate sta nel dominio di
+$g$, ma nessuna delle quattro persone è nata lì: la freccia che parte da Lecco non entra nella
+composizione.
+\end{esempio}
+
+\begin{esempio}
+Quando due funzioni partono e arrivano nello stesso insieme, $f:A\to A$ e $g:A\to A$, ogni percorso arriva
+sempre fino in fondo, e si possono fare entrambe le composizioni, $g\circ f$ e $f\circ g$. Non è detto però
+che diano lo stesso risultato. Siano per esempio $f,g:\mathbb N\to\mathbb N$ con
+\[
+f(x)=x+1,\qquad g(x)=2x,
+\]
+cioè le due macchine ``aggiungi $1$'' e ``raddoppia''. Allora
+\begin{align*}
+(g\circ f)(x)&=g(x+1)= 2(x+1) = 2x+2,\\
+(f\circ g)(x)&=f(2x)= 2x+1.
+\end{align*}
+Per esempio $(g\circ f)(3)=8$, mentre $(f\circ g)(3)=7$: cambiando l'ordine delle macchine il risultato cambia. In generale la composizione non è \emph{commutativa}.
+\end{esempio}
+
+Anche se non è commutativa, la composizione è associativa: per comporre tre funzioni non importa da quali
+due si comincia.
+
+\begin{proposizione}\label{prop:composizione-associativa}
+Siano $f:A\to B$, $g:B\to C$ e $h:C\to D$. Allora
+\[
+(h\circ g)\circ f=h\circ(g\circ f).
+\]
+\end{proposizione}
+
+\begin{dimostrazione}
+Le due funzioni hanno lo stesso dominio $A$ e lo stesso codominio $D$, e per ogni $x\in A$
+\[
+\begin{aligned}
+\bigl((h\circ g)\circ f\bigr)(x)&=(h\circ g)(f(x))=h(g(f(x))),\\
+\bigl(h\circ(g\circ f)\bigr)(x)&=h\bigl((g\circ f)(x)\bigr)=h(g(f(x))).
+\end{aligned}
+\]
+\end{dimostrazione}
+
+\begin{osservazione}
+Pensando alle funzioni come macchine, il risultato è ovvio. Tre macchine in fila, $f$, poi $g$, poi $h$,
+fanno sempre lo stesso lavoro, comunque le si raggruppi: si può considerare $g$ e $h$ come un'unica
+macchina, oppure $f$ e $g$, ma l'elemento attraversa sempre le stesse tre macchine, nello stesso ordine.
+\begin{center}
+\begin{tikzpicture}[macchina/.style={draw=lapislazuli, fill=lapislazuli!12, rounded corners=3pt,
+    minimum height=7mm, minimum width=9mm}, gruppo/.style={draw=colorfalso, dashed, rounded corners=5pt},
+    ->, >=stealth, thick, paynesgray]
+  \foreach \y/\a/\b in {0/2/3, -1.3/1/2}{
+    \node (x) at (0,\y) {$x$};
+    \node[macchina] (m1) at (1.5,\y) {$f$};
+    \node[macchina] (m2) at (3,\y) {$g$};
+    \node[macchina] (m3) at (4.5,\y) {$h$};
+    \node (z) at (6.3,\y) {$h(g(f(x)))$};
+    \draw (x) -- (m1); \draw (m1) -- (m2); \draw (m2) -- (m3); \draw (m3) -- (z);
+    \draw[gruppo, -] ($(m\a.south west)+(-0.15,-0.15)$) rectangle ($(m\b.north east)+(0.15,0.15)$);
+  }
+  \node[left=4mm, black] at (0,0) {$(h\circ g)\circ f$};
+  \node[left=4mm, black] at (0,-1.3) {$h\circ(g\circ f)$};
+\end{tikzpicture}
+\end{center}
+\end{osservazione}
+
+\subsection*{Funzione inversa}
+
+Una funzione porta ogni $x$ in $f(x)$. Ci chiediamo se esiste una funzione che faccia il percorso
+contrario, riportando ogni $f(x)$ in $x$. Applicando prima $f$ e poi questa nuova funzione, ogni elemento
+tornerebbe al punto di partenza: in fila, le due macchine non farebbero nulla. Anche la macchina che non fa
+nulla è una funzione.
+
+\begin{definizione}[Identità]\label{def:identita}
+La \emph{funzione identità} su un insieme $A$ è una funzione che mappa ogni elemento in se stesso:
+\[
+\operatorname{id}_A:A\to A,\qquad x\mapsto x.
+\]
+\end{definizione}
+
+Come relazione, $\operatorname{id}_A$ è la diagonale di $A$: ogni elemento è in relazione solo con sé stesso. Su $A=\{1,2,3,4\}$, per esempio, la sua matrice di incidenza ha $1$ sulla diagonale e $0$ altrove:
+\begin{center}
+\MatriceRelazione[0.6]{A}{1,2,3,4}{A}{1,2,3,4}%
+  {{1,0,0,0},{0,1,0,0},{0,0,1,0},{0,0,0,1}}
+\end{center}
+Una matrice di questo tipo si chiama \emph{matrice identità}.
+
+Comporre con l'identità non cambia una funzione: per ogni $f:A\to B$ vale $f\circ\operatorname{id}_A=f$
+e $\operatorname{id}_B\circ f=f$.
+
+Con l'identità possiamo dire con precisione che cosa significa \emph{annullare} una funzione. Mettiamo in fila la macchina ``aggiungi $3$'' e la macchina ``togli $3$'':
+\[
+x\;\longmapsto\;x+3\;\longmapsto\;(x+3)-3=x.
+\]
+Le due macchine insieme non fanno nulla: la loro composizione è l'identità. Lo stesso succede nell'ordine opposto, perché togliere $3$ e poi aggiungere $3$ riporta ancora a $x$. Si dice che ciascuna delle due macchine è l'\emph{inversa} dell'altra: una disfa quello che fa l'altra.
+
+\begin{definizione}[Funzione inversa]\label{def:funzione-inversa}
+Sia $f:A\to B$ una funzione. Una funzione $g:B\to A$ è \emph{inversa} di $f$ se
+\[
+g\circ f=\operatorname{id}_A
+\qquad\text{e}\qquad
+f\circ g=\operatorname{id}_B.
+\]
+In tal caso scriviamo $g=f^{-1}$, e le due condizioni diventano
+\[
+f^{-1}\circ f=\operatorname{id}_A
+\qquad\text{e}\qquad
+f\circ f^{-1}=\operatorname{id}_B.
+\]
+Una funzione che ammette inversa si dice \emph{invertibile}.
+\end{definizione}
+
+La prima condizione dice che applicando $f$ e poi $g$ si torna al punto di partenza in $A$; la seconda
+dice lo stesso partendo da $B$. Nel diagramma sagittale, l'inversa si ottiene rovesciando tutte le frecce:
+\begin{center}
+\begin{tabular}{c@{\hspace{1.5cm}}c}
+\begin{tikzpicture}
+  \Insieme[left]{A}{(0,0)}{A}{1,2,3}
+  \Insieme[right]{B}{(2.6,0)}{B}{a,b,c}
+  \draw[freccia] (A-1) -- (B-2);
+  \draw[freccia] (A-2) -- (B-3);
+  \draw[freccia] (A-3) -- (B-1);
+\end{tikzpicture}
+&
+\begin{tikzpicture}
+  \Insieme[left]{A}{(0,0)}{A}{1,2,3}
+  \Insieme[right]{B}{(2.6,0)}{B}{a,b,c}
+  \draw[freccia] (B-2) -- (A-1);
+  \draw[freccia] (B-3) -- (A-2);
+  \draw[freccia] (B-1) -- (A-3);
+\end{tikzpicture}
+\\[2pt]
+$f$ & $f^{-1}$
+\end{tabular}
+\end{center}
+La notazione è coerente con quella della relazione inversa (\cref{def:relazione-inversa}): rovesciare le
+frecce è proprio ciò che fa la relazione inversa. Però la relazione inversa esiste sempre, mentre non è detto che sia una funzione. Rovesciando le frecce, quelle che \emph{arrivavano} in $B$
+diventano frecce che \emph{partono} da $B$. Perché la relazione inversa sia una funzione, \textbf{da ogni elemento
+di $B$ deve partire esattamente una freccia}: quindi \textbf{in ogni elemento di $B$ doveva arrivare esattamente
+una freccia di $f$}, cioè $f$ doveva essere biiettiva. Nella funzione (d) dell'\cref{es:iniettiva-suriettiva},
+per esempio, rovesciando le frecce da $a$ ne partono due e da $b$ nessuna.
+
+\begin{teorema}\label{teo:inversa-biiettiva}
+Una funzione è invertibile se e solo se è biiettiva.
+\end{teorema}
+
+\begin{dimostrazione}
+
+\textbf{($\Leftarrow$)} Sia $f$ biiettiva e rovesciamo tutte le sue frecce, ottenendo la relazione
+inversa. In ogni elemento di $B$ arriva esattamente una freccia di $f$, quindi da ogni elemento di $B$
+parte esattamente una freccia rovesciata: la relazione inversa è una funzione da $B$ ad $A$. È proprio
+l'inversa di $f$, perché seguire una freccia e poi la stessa freccia rovesciata riporta al punto di
+partenza.
+
+\textbf{($\Rightarrow$)} Sia $g$ inversa di $f$. Allora $g$ rovescia esattamente le frecce di $f$: se
+$f(x)=y$, allora $g(y)=g(f(x))=x$, e se $g(y)=x$, allora $f(x)=f(g(y))=y$. Poiché $g$ è una funzione, da
+ogni elemento di $B$ parte esattamente una freccia rovesciata, quindi in ogni elemento di $B$ arriva
+esattamente una freccia di $f$: $f$ è biiettiva.
+\end{dimostrazione}
+
+\begin{esempio}
+Sia $I$ l'insieme dei giorni della settimana in italiano e $E$ quello dei giorni in inglese, e sia
+$t:I\to E$ la funzione che traduce ogni giorno:
+\begin{align*}
+t(\text{lunedì})&=\text{Monday},\\
+t(\text{martedì})&=\text{Tuesday},\\
+&\;\;\vdots\\
+t(\text{domenica})&=\text{Sunday}.
+\end{align*}
+La funzione $t$ è biiettiva: giorni diversi hanno traduzioni diverse, e ogni giorno inglese è la
+traduzione di qualche giorno italiano. Per il \cref{teo:inversa-biiettiva} è quindi invertibile, e la sua
+inversa $t^{-1}:E\to I$ traduce dall'inglese all'italiano: $t^{-1}(\text{Monday})=\text{lunedì}$, e così
+via. Tradurre e poi ritradurre riporta alla parola di partenza, in entrambi i versi:
+\begin{align*}
+(t^{-1}\circ t)(\text{lunedì})&=t^{-1}(\text{Monday})=\text{lunedì},\\
+(t\circ t^{-1})(\text{Monday})&=t(\text{lunedì})=\text{Monday},
+\end{align*}
+e lo stesso vale per ogni altro giorno. Tradurre parole qualsiasi, invece, non è invertibile: ``time'' e
+``weather'' si traducono entrambe con ``tempo'', e ritraducendo ``tempo'' non si saprebbe da quale delle
+due parole si era partiti.
+\end{esempio}
+
+\subsection*{Funzioni con più argomenti}
+
+Tutte le funzioni viste finora hanno arietà $1$: ricevono un elemento e ne restituiscono un altro. Molte
+funzioni importanti, però, ricevono più elementi. L'addizione, per esempio, riceve due numeri e restituisce la loro somma, e infatti nella logica del prim'ordine $+$ era un simbolo di funzione di arietà $2$. Per trattare questi casi non serve una nuova definizione. Basta considerare come elementi di partenza coppie ordinate: 
+
+\begin{definizione}[Funzione di arietà 2]\label{def:funzione-due-argomenti}
+Una funzione di \emph{arietà $2$} è una funzione $f:A\times B\to C$. Invece di $f((a,b))$ si scrive
+semplicemente $f(a,b)$.
+\end{definizione}
+
+Allo stesso modo, una funzione di arietà $n$ riceve una sequenza ordinata di $n$ elementi, uno per
+ciascun argomento.
+
+\begin{esempio}
+La funzione che calcola l'area di un rettangolo a partire dalla sua base e dalla sua altezza ha arietà
+$2$:
+\[
+\mathit{area}:\mathbb N\times\mathbb N\to\mathbb N,\qquad (b,h)\mapsto b\cdot h.
+\]
+Per esempio, per un rettangolo di base $3$ e altezza $5$, $\mathit{area}(3,5)=15$.
+\end{esempio}
+
+I due argomenti e il risultato possono stare in insiemi diversi. Quando invece stanno tutti nello stesso insieme, come per l'addizione e la moltiplicazione, la funzione ha un nome particolare:
+
+\begin{definizione}[Operazione]\label{def:operazione}
+Un'\emph{operazione} su un insieme $A$ è una funzione
+\[
+\ast:A\times A\to A.
+\]
+Invece di $\ast(a,b)$ si scrive $a\ast b$, mettendo il simbolo dell'operazione fra i due argomenti.
+\end{definizione}
+
+\begin{esempio}\label{es:operazioni}
+\begin{itemize}
+  \item L'addizione e la moltiplicazione sono operazioni su $\mathbb N$: per esempio $+(3,5)$, che si
+  scrive $3+5$, vale $8$.
+  \item L'unione e l'intersezione sono operazioni sull'insieme delle parti $\mathcal P(X)$: se $C$ e $D$
+  sono sottoinsiemi di $X$, anche $C\cup D$ e $C\cap D$ lo sono.
+  \item La sottrazione \emph{non} è un'operazione su $\mathbb N$: $3-5$ non è un numero naturale. È
+  definita solo sulle coppie $(a,b)$ con $a\geq b$.
+\end{itemize}
+\end{esempio}
+
+\subsection*{Restrizione ed estensione}
+
+Abbiamo già ristretto il dominio di una funzione più volte: la funzione ``metà'' è definita solo sui
+numeri pari, e una composizione $g\circ f$ è definita solo sugli elementi il cui percorso arriva fino in
+fondo. Spesso serve anche l'operazione opposta: allargare il dominio di una funzione, senza cambiare
+quello che fa sugli elementi su cui era già definita.
+
+\begin{definizione}[Restrizione ed estensione]\label{def:restrizione}
+Siano $A\subseteq A^*$ due insiemi e siano $f:A\to B$ e $f^*:A^*\to B$ due funzioni tali che
+\[
+f^*(x)=f(x)\qquad\text{per ogni }x\in A.
+\]
+Si dice allora che $f$ è la \emph{restrizione} di $f^*$ ad $A$, e si scrive $f=f^*|_A$; e che $f^*$ è
+un'\emph{estensione} di $f$ ad $A^*$.
+\end{definizione}
+
+La restrizione fa la stessa cosa di $f^*$, ma su meno elementi. L'estensione fa la stessa cosa di $f$ su
+$A$, e qualcosa in più fuori da $A$. C'è però una differenza: la restrizione di $f^*$ ad $A$ è una sola,
+mentre le estensioni di $f$ ad $A^*$ sono in generale molte, perché fuori da $A$ si può decidere
+liberamente dove mandare gli elementi.
+
+\begin{esempio}
+Nel diagramma, $A=\{1,2\}$ è contenuto in $A^*=\{1,2,3,4\}$.
+\begin{center}
+\begin{tikzpicture}[punto/.style={circle, fill=black, inner sep=1.1pt},
+  freccia/.style={->, >=stealth, line width=0.8pt}]
+  \fill[paynesgray!8] (0,0) ellipse (1.1 and 1.9);
+  \draw[paynesgray] (0,0) ellipse (1.1 and 1.9);
+  \draw[lapislazuli, dashed, fill=lapislazuli!10] (0,0.75) ellipse (0.7 and 0.85);
+  \node[paynesgray] at (0,2.15) {$A^*$};
+  \draw[lapislazuli, thin] (-1.6,1.75) node[left] {$A$} -- (-0.45,1.4);
+  \node[punto, label={left:$1$}] (a1) at (0,1.1) {};
+  \node[punto, label={left:$2$}] (a2) at (0,0.4) {};
+  \node[punto, label={left:$3$}] (a3) at (0,-0.4) {};
+  \node[punto, label={left:$4$}] (a4) at (0,-1.1) {};
+  \fill[paynesgray!8] (4,0) ellipse (0.9 and 1.5);
+  \draw[paynesgray] (4,0) ellipse (0.9 and 1.5);
+  \node[paynesgray] at (4,1.75) {$B$};
+  \node[punto, label={right:$a$}] (b1) at (4,0.7) {};
+  \node[punto, label={right:$b$}] (b2) at (4,0) {};
+  \node[punto, label={right:$c$}] (b3) at (4,-0.7) {};
+  \draw[freccia, lapislazuli] (a1) -- (b2);
+  \draw[freccia, lapislazuli] (a2) -- (b1);
+  \draw[freccia, carrotorange] (a3) -- (b3);
+  \draw[freccia, carrotorange] (a4) -- (b2);
+\end{tikzpicture}
+\end{center}
+Tutte le frecce insieme formano una funzione $f^*:A^*\to B$. Le sole frecce blu, che partono da $A$,
+formano la sua restrizione $f=f^*|_A$. Viceversa, $f^*$ è un'estensione di $f$: aggiunge le frecce
+arancioni, che partono dagli elementi nuovi $3$ e $4$, senza toccare quelle blu. Mandando $3$ e $4$
+altrove si otterrebbero altre estensioni di $f$.
+\end{esempio}
+
+\begin{esempio}
+La rubrica del telefono è una funzione che associa a ogni contatto il suo numero. Quando aggiungiamo un
+nuovo contatto, la rubrica diventa un'estensione di quella di prima: il dominio si allarga, ma i vecchi
+contatti mantengono lo stesso numero. La lista dei ``preferiti'', invece, è una restrizione della rubrica: contiene solo alcuni contatti, ognuno con il suo numero di sempre.
+\end{esempio}
+
+L'estensione è il filo conduttore dei capitoli sui numeri. Ogni volta che costruiremo un nuovo insieme di
+numeri, estenderemo le operazioni che già conosciamo, in modo che sui vecchi numeri diano gli stessi
+risultati di prima.
+
+\begin{esempio}
+L'addizione sui naturali è un'operazione $+:\mathbb N\times\mathbb N\to\mathbb N$. Più avanti
+costruiremo i numeri razionali $\mathbb Q$, cioè le frazioni, e definiremo un'addizione anche su di
+essi. Sarà un'estensione dell'addizione sui naturali: sulle coppie di numeri naturali dà gli stessi
+risultati, per esempio $2+3=5$, e in più permette di calcolare somme come $\tfrac12+\tfrac13=\tfrac56$.
+\end{esempio}
+
+\begin{esempio}
+La funzione $h:\mathbb Z\to\mathbb Z$, $x\mapsto x^2$ non è iniettiva, perché $h(2)=h(-2)$. La sua
+restrizione ai numeri naturali, $h|_{\mathbb N}$, è invece iniettiva: togliendo i numeri negativi, in ogni
+quadrato arriva una sola freccia. Restringere il dominio è quindi un modo per rendere iniettiva una
+funzione, e vedremo che è proprio così che si definisce la radice quadrata.
+\end{esempio}
+
+\begin{esercizio}[Iniettiva, suriettiva, biiettiva]\label{es:classifica-funzioni}
+Per ciascuna funzione stabilisci se è iniettiva, suriettiva, biiettiva o nessuna delle tre.
+\begin{enumerate}[label=(\alph*)]
+  \item Dagli $n$ studenti di una classe ai numeri $\{1,\dots,n\}$:
+  a ogni studente il suo numero sul registro.
+  \item Dalle persone ai giorni della settimana: a ogni persona il giorno della settimana in cui è nata.
+  \item $f:\mathbb N\to\mathbb N$, $x\mapsto x+1$.
+  \item $g:\mathbb Z\to\mathbb Z$, $x\mapsto x+1$.
+  \item $h:\mathbb N\to\mathbb N$, $x\mapsto x^2$.
+  \item $k:\mathbb Z\to\mathbb N$, $x\mapsto |x|$, cioè il valore assoluto.
+\end{enumerate}
+\emph{Suggerimento:} per (c) e (d) la regola è la stessa, ma cambiano gli insiemi. C'è un numero che ha come immagine $0$?
+\end{esercizio}
+
+\begin{esercizio}[Calcolare composizioni]\label{es:calcola-composizioni}
+Siano $f,g:\mathbb N\to\mathbb N$ con $f(x)=x+2$ e $g(x)=3x$.
+\begin{enumerate}[label=(\alph*)]
+  \item Calcola $(g\circ f)(1)$, $(f\circ g)(1)$ e $(f\circ f)(1)$.
+  \item Scrivi una formula per $g\circ f$, $f\circ g$, $f\circ f$ e $g\circ g$.
+  \item Esiste un $x$ per cui $(g\circ f)(x)=(f\circ g)(x)$?
+\end{enumerate}
+\end{esercizio}
+
+\begin{esercizio}[Operazione o no?]\label{es:operazione-o-no}
+Stabilisci quali delle seguenti funzioni sono operazioni sull'insieme indicato. Per quelle che non lo
+sono, trova una coppia su cui il risultato esce dall'insieme.
+\begin{enumerate}[label=(\alph*)]
+  \item La sottrazione su $\mathbb Z$.
+  \item La divisione su $\mathbb N$.
+  \item La media $\tfrac{a+b}{2}$ su $\mathbb N$.
+  \item Il massimo fra due numeri, su $\mathbb N$.
+  \item La differenza insiemistica $C\setminus D$ su $\mathcal P(X)$.
+\end{enumerate}
+\end{esercizio}
+
+\begin{esercizio}[Trovare l'inversa]\label{es:trova-inversa}
+Stabilisci quali funzioni sono invertibili e, per quelle che lo sono, scrivi l'inversa e verifica che
+le due composizioni danno l'identità.
+\begin{enumerate}[label=(\alph*)]
+  \item $f:\mathbb Z\to\mathbb Z$, $x\mapsto x-7$.
+  \item $g:\mathbb Z\to\mathbb Z$, $x\mapsto -x$.
+  \item $h:\mathbb N\to\mathbb N$, $x\mapsto x+1$.
+  \item Sui giorni della settimana, la funzione che a ogni giorno associa il giorno successivo, con
+  $\text{domenica}\mapsto\text{lunedì}$.
+\end{enumerate}
+Che cosa ha di particolare l'inversa di (b)?
+\end{esercizio}
+
+\begin{esercizio}[Restringere per rendere iniettiva]\label{es:restringi-iniettiva}
+La funzione $f:\mathbb Z\to\mathbb Z$, $x\mapsto x^2$ non è iniettiva. Trova due sottoinsiemi diversi
+$C\subseteq\mathbb Z$ tali che la restrizione $f|_C$ sia iniettiva, e in modo che non si possa
+aggiungere a $C$ nessun altro elemento senza perdere l'iniettività.
+\end{esercizio}
+
+\begin{esercizio}[Quante estensioni?]\label{es:contare-estensioni}
+Sia $f:\{1,2\}\to\{a,b,c\}$ con $f(1)=a$ e $f(2)=b$. Quante estensioni di $f$ all'insieme $\{1,2,3,4\}$
+esistono? Quante di queste sono suriettive? Quante iniettive? \emph{Suggerimento:} le frecce che partono da $1$ e $2$ sono già fissate. Restano da scegliere quelle che
+partono da $3$ e $4$.
+\end{esercizio}
+
+\begin{esercizio}[Composizione e proprietà]\label{es:composizione-proprieta}
+Siano $f:A\to B$ e $g:B\to C$ due funzioni. Dimostra che:
+\begin{enumerate}[label=(\alph*)]
+  \item se $f$ e $g$ sono iniettive, anche $g\circ f$ è iniettiva;
+  \item se $f$ e $g$ sono suriettive, anche $g\circ f$ è suriettiva;
+  \item se $f$ e $g$ sono biiettive, anche $g\circ f$ è biiettiva.
+\end{enumerate}
+\emph{Suggerimento:} per (a), parti da $g(f(x_1))=g(f(x_2))$ e usa prima l'iniettività di $g$, poi
+quella di $f$. Per (c) non serve fare nulla di nuovo.
+\end{esercizio}
+
+\begin{esercizio}[Al contrario]\label{es:composizione-al-contrario}
+Siano $f:A\to B$ e $g:B\to C$ due funzioni tali che $g\circ f$ è iniettiva.
+\begin{enumerate}[label=(\alph*)]
+  \item Dimostra che $f$ è iniettiva.
+  \item Mostra con un esempio che $g$ può non essere iniettiva.
+\end{enumerate}
+\emph{Suggerimento:} per (a), se $f(x_1)=f(x_2)$, applica $g$ a entrambi i membri. Per (b), prova con
+insiemi piccoli e con un elemento di $B$ in cui $f$ non arriva.
+\end{esercizio}
+
+\begin{esercizio}[Calze e scarpe]\label{es:inversa-composizione}
+Siano $f:A\to B$ e $g:B\to C$ due funzioni biiettive. Dimostra che l'inversa di $g\circ f$ è
+\[
+(g\circ f)^{-1}=f^{-1}\circ g^{-1}.
+\]
+\emph{Suggerimento:} la mattina si mettono prima le calze e poi le scarpe; la sera, per tornare come
+prima, si tolgono prima le scarpe e poi le calze. Verifica che $f^{-1}\circ g^{-1}$, composta con $g\circ f$ in entrambi gli ordini, dà l'identità.
+\end{esercizio}

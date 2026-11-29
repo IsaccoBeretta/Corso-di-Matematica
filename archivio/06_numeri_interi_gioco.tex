@@ -1,0 +1,564 @@
+\chapter{Numeri interi}
+\label{cap:interi}
+
+% ------------------------------------------------------------
+%  Macro locali del capitolo (solo sezione esplorativa)
+% ------------------------------------------------------------
+
+% Box di sosta prima di una risposta
+\newcommand{\fermati}{%
+  \par\medskip\noindent
+  \begin{tikzpicture}
+  \node[inner xsep=12pt, inner ysep=8pt, text width=\linewidth-24pt, align=center,
+        left color=violet!12, right color=orange!14, rounded corners=3pt]
+  {{\bfseries Fermati qui.}\par\smallskip
+   Se vuoi trovare la soluzione da solo, non andare oltre questo punto.\\
+   Quando sei pronto, continua con la dispensa.};
+  \end{tikzpicture}\par\medskip}
+
+% Traguardo: la regola trovata, in evidenza, e la stessa idea a parole.
+% \traguardo{formula}{frase}
+\newcounter{traguardo}
+\newcommand{\traguardo}[2]{%
+  \stepcounter{traguardo}%
+  \par\medskip\noindent
+  \begin{tikzpicture}
+  \node[inner xsep=12pt, inner ysep=8pt, text width=\linewidth-24pt,
+        left color=teal!16, right color=cyan!5, rounded corners=3pt]
+  {{\bfseries Traguardo \thetraguardo}\par\smallskip
+   {\centering$\displaystyle\begin{gathered}#1\end{gathered}$\par}\smallskip
+   {\centering\small\color{black!55}#2\par}};
+  \end{tikzpicture}\par\medskip}
+
+% Scene: \personaggio[y]{x}{file} mette lo sprite img/omino/<file>.png
+% centrato nel punto x, con i piedi all'altezza y (default: sulla retta).
+% Gli sprite hanno la stessa scala: le dimensioni vengono dai png.
+\newcommand{\personaggio}[3][0.05]{%
+  \node[anchor=south, inner sep=0pt] at (#2,#1)
+    {\includegraphics[interpolate=false]{img/omino/#3.png}};}
+% \fantasma[y]{x}{file}: come \personaggio, ma trasparente
+% (segna dove parte un movimento successivo al primo)
+\newcommand{\fantasma}[3][0.05]{%
+  \begin{scope}[transparency group, opacity=0.35]\personaggio[#1]{#2}{#3}\end{scope}}
+\newcommand{\tacche}[2]{\foreach \k in {#1,...,#2} \draw (\k,0.07) -- (\k,-0.07);}
+\newenvironment{scena}
+  {\par\medskip\begin{center}\begin{tikzpicture}[x=0.6cm, y=1cm,
+     passo/.style={-{Stealth[length=7pt,width=10pt]}, line width=2.5pt,
+       teal!70, opacity=0.5},
+     tratto/.style={->, thick, black!70}]}
+  {\end{tikzpicture}\end{center}\medskip}
+
+\noindent
+\begin{tikzpicture}
+\node[
+  inner xsep=12pt, inner ysep=10pt,
+  text width=\linewidth-24pt,
+  left color=orange!14, right color=violet!12,
+  rounded corners=3pt
+] {%
+  {\large\bfseries Un capitolo eccezionale}\par\smallskip
+  Per una volta procediamo al contrario. Non partiamo dagli assiomi: i numeri interi li inventiamo noi, a partire da ciò che sappiamo già dei negativi. Proviamo regole, le mettiamo alla prova, scartiamo quelle che non funzionano, finché tutto si riduce a formule sulle differenze $a-b$. Quelle formule diventeranno le definizioni della costruzione.\par\smallskip
+  Il nostro ragionamento sarà circolare: useremo i negativi per scoprire come definirli. Per questo, alla fine, dovremo costruirli davvero. La storia è andata allo stesso modo: con i negativi si calcolava già nel VII secolo (Brahmagupta), ma sono stati costruiti solo nell'Ottocento.
+};
+\end{tikzpicture}
+% ============================================================
+\section{Perché estendere i naturali}
+\label{sec:interi-motivazione}
+% ============================================================
+
+In $\mathbb{N}$ somma e prodotto si possono sempre calcolare, la differenza no. $7-3$ vale $4$, perché $3+4=7$; $3-7$ invece non esiste, perché nessun naturale sommato a $7$ dà $3$.
+
+Vogliamo nuovi numeri che rendano possibile ogni differenza, senza cambiare i conti che in $\mathbb{N}$ già funzionano: $3+4$ deve restare $7$, e somma e prodotto devono conservare le loro proprietà. Li chiamiamo \emph{numeri interi} e indichiamo il loro insieme con $\mathbb{Z}$.
+
+
+% ============================================================
+\section{Proviamo a inventare i numeri interi}
+\label{sec:interi-esplorazione}
+% ============================================================
+
+Per inventare i numeri interi ci serve un banco di prova: una situazione concreta in cui le operazioni dei naturali abbiano un significato preciso, e in cui la differenza impossibile possa diventare un'azione possibile.
+
+Lo troviamo in un videogioco a scorrimento orizzontale, di quelli in cui un personaggio si muove lungo un percorso verso destra o verso sinistra. Il gioco fa al caso nostro per due ragioni. Ogni posizione del personaggio è un numero: la distanza in metri dal punto di partenza, che chiamiamo $0$. E ogni mossa trasforma una posizione in un'altra, proprio come un'operazione trasforma dei numeri in un numero. Scrivere un gioco significa stabilire quali mosse sono ammesse e dove portano. È quello che facciamo ora.
+
+Finché il gioco non è finito ragioniamo soltanto con le sue regole: quali mosse fa il personaggio e dove arriva. Nelle domande $a,b,c,d$ sono numeri naturali.
+
+\subsection*{Le regole del gioco}
+
+Il personaggio può:
+\begin{enumerate}
+    \item camminare verso destra per $a$ metri, oppure fare un salto verso destra lungo $a$ metri: le due mosse portano nello stesso punto, e per il gioco conta solo il punto di arrivo;
+    \item camminare o saltare verso sinistra per $a$ metri;
+    \item camminare nella direzione in cui guarda;
+    \item voltarsi. Si volta solo un attimo prima di muoversi: quando la mossa è finita, torna a guardare verso destra.
+\end{enumerate}
+Fra una mossa e l'altra, quindi, il personaggio guarda sempre verso destra, e il suo stato è descritto da un solo numero: la posizione.
+
+\begin{center}
+\begin{tikzpicture}
+  \node (d1) at (0,0) {\includegraphics[interpolate=false]{img/omino/cammina_dx.png}};
+  \node[anchor=west] (d2) at (d1.east) {\includegraphics[interpolate=false]{img/omino/salto_dx.png}};
+  \node[below=2pt, font=\small, align=center] at ($(d1.south)!0.5!(d2.south)$) {verso destra};
+  \node[anchor=west] (s1) at ([xshift=0.8cm]d2.east) {\includegraphics[interpolate=false]{img/omino/cammina_sx.png}};
+  \node[anchor=west] (s2) at (s1.east) {\includegraphics[interpolate=false]{img/omino/salto_sx.png}};
+  \node[below=2pt, font=\small, align=center] at ($(s1.south)!0.5!(s2.south)$) {verso sinistra};
+  \node[anchor=west] (v1) at ([xshift=0.8cm]s2.east) {\includegraphics[interpolate=false]{img/omino/fermo_dx.png}};
+  \node[anchor=west] (v2) at ([xshift=0.5cm]v1.east) {\includegraphics[interpolate=false]{img/omino/fermo_sx.png}};
+  \draw[-{Stealth[length=5pt,width=7pt]}, line width=2pt, teal!70, opacity=0.5]
+    ([yshift=-0.1cm]v1.north east) to[bend left=60] ([yshift=-0.1cm]v2.north west);
+  \node[below=2pt, font=\small, align=center] at ($(v1.south)!0.5!(v2.south)$) {voltarsi};
+\end{tikzpicture}
+\end{center}
+
+\subsection*{Che cosa sappiamo già}
+
+Le operazioni dei naturali si traducono in mosse del personaggio.
+
+\parhead{Somma.} $a+b$ significa partire da $a$ e camminare verso destra per $b$ metri. Oppure, partendo da $0$: fare $a$ metri verso destra, poi altri $b$.
+
+\begin{scena}
+  \draw[->] (0,0) -- (10.6,0); \tacche{0}{10}
+  \node[below] at (0,-0.07) {\small $0$};
+  \node[below] at (3,-0.07) {\small $a$};
+  \node[below] at (8,-0.07) {\small $a+b$};
+  \draw[passo] (0,0.15) to[bend left=35] (3,0.15);
+  \draw[passo] (3,0.15) to[bend left=25] (8,0.15);
+  \fantasma{3}{cammina_dx}
+  \personaggio{8}{fermo_dx}
+\end{scena}
+
+\parhead{Prodotto.} $a\cdot b$ significa partire da $0$ e fare $a$ salti verso destra, ciascuno lungo $b$ metri.
+
+\begin{scena}
+  \draw[->] (0,0) -- (10.6,0); \tacche{0}{10}
+  \node[below] at (0,-0.07) {\small $0$};
+  \node[below] at (3,-0.07) {\small $b$};
+  \node[below] at (9,-0.07) {\small $ab$};
+  \foreach \s in {0,3,6} \draw[passo] (\s,0.15) to[bend left=50] (\s+3,0.15);
+  \fantasma[0.10]{3.5}{salto_dx}
+  \personaggio{9}{fermo_dx}
+\end{scena}
+
+Somma e prodotto sono le operazioni che conosciamo, con tutte le loro proprietà: commutativa, associativa, distributiva.
+
+\parhead{Differenza.} $a-b$ significa partire da $0$, fare $a$ metri verso destra, voltarsi e fare $b$ metri verso sinistra. Appena la mossa finisce, il personaggio torna a guardare verso destra. Se $b\le a$, arriva nel punto in cui sarebbe arrivato camminando $a-b$ metri verso destra. Siamo ancora nei naturali: il percorso comincia in $0$.
+
+\begin{scena}
+  \draw[->] (0,0) -- (10.6,0); \tacche{0}{10}
+  \node[below] at (0,-0.07) {\small $0$};
+  \node[below] at (3,-0.07) {\small $a-b$};
+  \node[below] at (8,-0.07) {\small $a$};
+  \draw[passo] (0,0.15) to[bend left=25] (8,0.15);
+  \draw[passo] (8,0.15) to[bend right=35] (3,0.15);
+  \fantasma{8}{cammina_sx}
+  \personaggio{3}{fermo_dx}
+\end{scena}
+
+\subsection*{Una differenza fatta di somme}
+
+La somma si può fare sempre, la differenza no. Le due mosse, però, si somigliano: sommare $b$ e sottrarre $b$ sono entrambe camminate di $b$ metri, che differiscono solo per la direzione. Se riuscissimo a scrivere la differenza come una somma, potremmo sperare di farla sempre.
+
+Possiamo scrivere la differenza come una somma? Che cosa dovremmo sommare ad $a$, al posto di $b$, per ottenere lo stesso effetto di $a-b$?
+
+\fermati
+
+Sottrarre $b$ significa camminare per $b$ metri verso sinistra. Per scriverlo come una somma ci serve un elemento nuovo, che rappresenti proprio questa mossa: lo chiamiamo $-b$. Sommare $-b$ ad $a$ significa partire da $a$ e fare $b$ metri verso sinistra, cioè sottrarre $b$. Ci serve un elemento nuovo per ogni naturale $b$.
+
+\traguardo{a-b=a+(-b)}{Sottrarre $b$ significa sommare un elemento nuovo, $-b$: la camminata di $b$ metri verso sinistra.}
+
+\begin{scena}
+  \draw[->] (0,0) -- (10.6,0); \tacche{0}{10}
+  \node[below] at (0,-0.07) {\small $0$};
+  \node[below] at (3,-0.07) {\small $a+(-b)$};
+  \node[below] at (8,-0.07) {\small $a$};
+  \draw[passo] (8,0.15) to[bend right=30] (3,0.15);
+  \personaggio{8}{corre_sx}
+\end{scena}
+
+\subsection*{Oltre lo zero}
+
+Il nuovo elemento, da solo, non basta. Se $b$ è più grande di $a$, il personaggio che parte da $a$ e fa $b$ metri verso sinistra arriva in $0$ prima di averli percorsi tutti, e lì il percorso finisce.
+
+\begin{scena}
+  \draw[->] (0,0) -- (10.6,0); \tacche{0}{10}
+  \node[below] at (0,-0.07) {\small $0$};
+  \node[below] at (4,-0.07) {\small $a$};
+  \personaggio{0.1}{si_sporge_sx}
+  \node[font=\Huge, black!30] at (-2,0.6) {?};
+\end{scena}
+
+\textbf{Supponiamo allora che il percorso continui anche a sinistra dello zero.} Il personaggio può partire da $0$, voltarsi e fare $b$ metri verso sinistra: arriva in un punto che prima non esisteva.
+
+\textbf{Che cosa rappresenta $-b$? Dove arriva il personaggio se fa $b$ metri verso destra e poi $-b$?}
+
+\fermati
+
+Il numero $-b$ è il punto in cui arriva il personaggio partendo da $0$ con $b$ metri verso sinistra: per ogni naturale $b$ c'è un punto nuovo, a sinistra dello zero. Se fa prima $b$ metri verso destra e poi $b$ verso sinistra, torna al punto di partenza. Per questo chiamiamo $-b$ l'\emph{opposto} di $b$: è l'elemento che, sommato a $b$, dà zero.
+
+\traguardo{b+(-b)=0}{Il numero $-b$ è l'opposto di $b$: la mossa che annulla $b$ e riporta allo zero.}
+
+\begin{scena}
+  \draw[dashed] (-6.6,0) -- (0,0); \draw[->] (0,0) -- (6.6,0); \tacche{-6}{6}
+  \node[below] at (0,-0.07) {\small $0$};
+  \node[below] at (-5,-0.07) {\small $-b$};
+  \node[below] at (5,-0.07) {\small $b$};
+  \draw[passo] (0,0.15) to[bend right=25] (-5,0.15);
+  \draw[passo] (0,0.15) to[bend left=25] (5,0.15);
+  \personaggio{-5}{fermo_sx}
+  \personaggio{5}{fermo_dx}
+\end{scena}
+
+\subsection*{Prodotti con il segno}
+
+Il prodotto $a\cdot b$ sono $a$ salti verso destra, ciascuno lungo $b$ metri. Ora però fra i numeri ci sono anche $-a$ e $-b$, e il prodotto deve avere un significato anche per loro: $a\cdot(-b)$, $(-a)\cdot b$ e $(-a)\cdot(-b)$ devono corrispondere a mosse del personaggio. Per trovarle possiamo usare soltanto le regole del gioco.
+
+\textbf{Come possiamo interpretare un prodotto con un segno meno? A quale mossa corrisponde? E un prodotto con due segni meno?}
+
+\fermati
+
+Nel prodotto ogni segno meno significa: voltati. Il personaggio si volta tante volte quanti sono i segni meno, poi fa $a$ salti lunghi $b$ nella direzione in cui guarda. Finita la mossa, torna a guardare verso destra.
+\begin{itemize}
+    \item Nessun segno meno: $a\cdot b$. Non si volta, salta verso destra e arriva in $ab$.
+    \item Un segno meno: $a\cdot(-b)$ oppure $(-a)\cdot b$. Si volta una volta, salta verso sinistra e arriva in $-(ab)$.
+    \item Due segni meno: $(-a)\cdot(-b)$. Si volta due volte, quindi guarda di nuovo verso destra: salta verso destra e arriva in $ab$.
+\end{itemize}
+
+\traguardo{a\cdot(-b)=(-a)\cdot b=-(ab)\\ (-a)\cdot(-b)=ab}{Ogni segno meno nel prodotto è un voltarsi; voltarsi due volte è come non voltarsi affatto.}
+
+\begin{scena}
+  \draw[dashed] (-6.6,0) -- (0,0); \draw[->] (0,0) -- (6.6,0); \tacche{-6}{6}
+  \node[below] at (0,-0.07) {\small $0$};
+  \node[below] at (-6,-0.07) {\small $-(ab)$};
+  \node[below] at (6,-0.07) {\small $ab$};
+  \foreach \s in {0,-2,-4} \draw[passo] (\s,0.15) to[bend right=50] (\s-2,0.15);
+  \foreach \s in {0,2,4} \draw[passo, opacity=0.25] (\s,0.15) to[bend left=50] (\s+2,0.15);
+  \fantasma[0.10]{-2.5}{salto_sx}
+  \personaggio{-6}{fermo_dx}
+  \begin{scope}[opacity=0.4, transparency group]\personaggio{6}{fermo_dx}\end{scope}
+\end{scena}
+
+\subsection*{Due differenze}
+
+Ogni numero che abbiamo incontrato si può scrivere come una differenza $a-b$ di due naturali: $a$ metri verso destra, poi $b$ verso sinistra. Per finire mettiamo insieme tutto ciò che abbiamo: le proprietà di somma e prodotto che già conosciamo e le regole trovate nel gioco.
+
+Ogni numero che abbiamo incontrato si scrive come una differenza di due naturali: $a-b$ è la mossa di $a$ metri verso destra seguita da $b$ metri verso sinistra. Prendiamo due numeri scritti così, $a-b$ e $c-d$.
+
+\begin{enumerate}
+    \item Quale mossa fa il personaggio per calcolare $(a-b)+(c-d)$? E per $(a-b)\cdot(c-d)$?
+    \item In ciascuna delle due mosse, quanti metri percorre in tutto verso destra e quanti verso sinistra? Per rispondere, scrivi ogni differenza come una somma e tratta i termini uno alla volta.
+    \item Che cosa ottieni quando i due numeri sono naturali? E quando sono entrambi negativi? E quando uno è naturale e l'altro negativo?
+\end{enumerate}
+
+\fermati
+
+\begin{enumerate}
+    \item \emph{Le mosse.} La somma è associativa, quindi, scritte le differenze come somme, possiamo togliere tutte le parentesi:
+\[
+(a-b)+(c-d)=a+(-b)+c+(-d).
+\]
+Il personaggio fa le quattro mosse una dopo l'altra: $a$ metri verso destra, $b$ verso sinistra, $c$ verso destra, $d$ verso sinistra.
+
+    Per il prodotto scriviamo $a-b$ come $a+(-b)$ e usiamo la proprietà distributiva:
+    \[
+    (a-b)\cdot(c-d)=a\cdot(c-d)+(-b)\cdot(c-d).
+    \]
+    Il personaggio ripete la mossa $c-d$ per $a$ volte; poi, per il segno meno di $-b$, si volta e la ripete $b$ volte al contrario.
+
+    \item \emph{I metri percorsi.} Nella somma l'ordine delle camminate non conta: in tutto il personaggio fa $a+c$ metri verso destra e $b+d$ verso sinistra.
+
+    Nel prodotto, le $a$ ripetizioni di $c-d$ fanno $ac$ metri verso destra e $ad$ verso sinistra. Le $b$ ripetizioni al contrario scambiano le direzioni: fanno $bd$ metri verso destra e $bc$ verso sinistra. In tutto: $ac+bd$ verso destra, $ad+bc$ verso sinistra.
+
+    \traguardo{(a-b)+(c-d)=(a+c)-(b+d)\\ (a-b)\cdot(c-d)=(ac+bd)-(ad+bc)}{\textbf{Somma e prodotto di due differenze sono ancora differenze}, calcolate con i soli naturali.}
+
+    \item \emph{I casi speciali.}
+    \begin{itemize}
+        \item Due naturali, cioè $b=d=0$: la somma dà $a+c$ e il prodotto $ac$. \textbf{Ritroviamo le operazioni dei naturali}.
+        \item Due negativi, $-b$ e $-d$, cioè $a=c=0$: la somma dà $-(b+d)$, due camminate verso sinistra; il prodotto dà $bd$, come vuole il traguardo~3 con due segni meno.
+        \item Un naturale $a$ e un negativo $-d$, cioè $b=c=0$: la somma dà $a-d$, come nel traguardo~1; il prodotto dà $-(ad)$, come vuole il traguardo~3 con un segno meno.
+    \end{itemize}
+\end{enumerate}
+
+\subsection*{Fine del gioco}
+
+Il gioco è finito, e torniamo alla matematica. Dai traguardi raccolti emergono due osservazioni.
+
+\begin{enumerate}
+    \item \emph{La differenza è una somma.} Ogni differenza si scrive come una somma, $a-b=a+(-b)$, \textit{a patto di creare numeri nuovi: i numeri negativi}.
+    \item \emph{Le differenze come nuovi oggetti.} Se prendiamo come numeri le differenze $a-b$, \textbf{somma e prodotto di due differenze sono ancora differenze}, ossia sono operazioni chiuse. Per la prima osservazione, \textbf{ora anche la differenza lo è}: sottrarre $c-d$ significa sommare il suo opposto $d-c$.
+\end{enumerate}
+
+Per arrivare fin qui, però, abbiamo usato i negativi e le loro regole, cioè proprio ciò che volevamo costruire. Ora rovesciamo il percorso e partiamo dai soli naturali.
+
+\textbf{Come possiamo costruire, a partire dai naturali, un insieme di oggetti che si comportino come le differenze $a-b$?}
+
+% ============================================================
+\section{La costruzione dei numeri interi}
+\label{sec:interi-costruzione}
+% ============================================================
+
+\subsection*{Rappresentare una differenza con una coppia}
+
+\subsection*{Quando due coppie rappresentano lo stesso numero}
+
+\begin{definizione}[Equivalenza fra coppie di naturali]
+\end{definizione}
+
+\begin{proposizione}[La relazione definita è un'equivalenza]
+\end{proposizione}
+
+\subsection*{Dalle coppie alle classi}
+
+\begin{definizione}[Insieme dei numeri interi]
+\end{definizione}
+
+\begin{proposizione}[Rappresentante con almeno una componente nulla]
+\end{proposizione}
+
+
+% ============================================================
+\section{Le operazioni e l'estensione dei naturali}
+\label{sec:interi-operazioni}
+% ============================================================
+
+\subsection*{Addizione e moltiplicazione}
+
+\begin{definizione}[Addizione negli interi]
+\end{definizione}
+
+\begin{proposizione}[L'addizione non dipende dai rappresentanti]
+\end{proposizione}
+
+\begin{definizione}[Moltiplicazione negli interi]
+\end{definizione}
+
+\begin{proposizione}[La moltiplicazione non dipende dai rappresentanti]
+\end{proposizione}
+
+\subsection*{Ritrovare i numeri naturali}
+
+\begin{definizione}[Immersione dei naturali negli interi]
+\end{definizione}
+
+\begin{proposizione}[L'immersione è iniettiva e conserva le operazioni]
+\end{proposizione}
+
+\subsection*{Le proprietà delle operazioni}
+
+\begin{teorema}[Proprietà di somma e prodotto negli interi]
+\end{teorema}
+
+\subsection*{La costruzione realizza l'opposto}
+
+\begin{definizione}[Opposto di un intero]
+\end{definizione}
+
+\begin{proposizione}[Esistenza e unicità dell'opposto]
+\end{proposizione}
+
+\begin{proposizione}[Proprietà dell'opposto]
+\end{proposizione}
+
+
+% ============================================================
+\section{Differenza e regole di calcolo}
+\label{sec:interi-differenza}
+% ============================================================
+
+\subsection*{La sottrazione diventa un'operazione}
+
+\begin{definizione}[Differenza negli interi]
+\end{definizione}
+
+\begin{teorema}[Esistenza e unicità della soluzione di un'equazione additiva]
+\end{teorema}
+
+\subsection*{Le proprietà della differenza}
+
+\begin{proposizione}[Proprietà della differenza]
+\end{proposizione}
+
+\subsection*{Le regole dei segni}
+
+\begin{proposizione}[Prodotto e opposti]
+\end{proposizione}
+
+\begin{proposizione}[Potenze con base negativa ed esponente naturale]
+\end{proposizione}
+
+\subsection*{Le proprietà di cancellazione}
+
+\begin{proposizione}[Cancellazione nella somma e nel prodotto]
+\end{proposizione}
+
+\subsection*{Che cosa si conserva e che cosa cambia}
+
+
+% ============================================================
+\section{Ordine e valore assoluto}
+\label{sec:interi-ordine}
+% ============================================================
+
+\subsection*{Estendere l'ordine dei naturali}
+
+\begin{definizione}[Ordine negli interi]
+\end{definizione}
+
+\begin{teorema}[L'ordine degli interi è totale ed estende quello dei naturali]
+\end{teorema}
+
+\begin{definizione}[Interi positivi e negativi]
+\end{definizione}
+
+\subsection*{La retta degli interi}
+
+\begin{proposizione}[Predecessore, successore e assenza di estremi]
+\end{proposizione}
+
+\subsection*{Ordine e operazioni}
+
+\begin{proposizione}[Compatibilità dell'ordine con l'addizione]
+\end{proposizione}
+
+\begin{proposizione}[Opposto e inversione dell'ordine]
+\end{proposizione}
+
+\begin{proposizione}[Moltiplicazione e verso delle disuguaglianze]
+\end{proposizione}
+
+\subsection*{Valore assoluto e distanza}
+
+\begin{definizione}[Valore assoluto]
+\end{definizione}
+
+\begin{proposizione}[Proprietà del valore assoluto]
+\end{proposizione}
+
+\begin{proposizione}[Disuguaglianza triangolare]
+\end{proposizione}
+
+\begin{definizione}[Distanza fra due interi]
+\end{definizione}
+
+
+% ============================================================
+\section{Divisibilità negli interi}
+\label{sec:interi-divisibilita}
+% ============================================================
+
+\subsection*{Divisori, multipli e segni}
+
+\begin{definizione}[Divisibilità negli interi]
+\end{definizione}
+
+\begin{proposizione}[Divisibilità e opposti]
+\end{proposizione}
+
+\begin{proposizione}[Divisibilità di somme, differenze e combinazioni intere]
+\end{proposizione}
+
+\subsection*{La divisibilità non è più un ordine}
+
+\begin{proposizione}[Divisibilità reciproca e uguaglianza a meno del segno]
+\end{proposizione}
+
+\subsection*{Divisione esatta e interi invertibili}
+
+\begin{definizione}[Quoziente esatto negli interi]
+\end{definizione}
+
+\begin{definizione}[Intero invertibile]
+\end{definizione}
+
+\begin{proposizione}[Gli interi invertibili]
+\end{proposizione}
+
+\subsection*{Divisione con resto}
+
+\begin{teorema}[Divisione di un intero per un naturale positivo]
+\end{teorema}
+
+\subsection*{Fattorizzazione, MCD e mcm}
+
+\begin{teorema}[Fattorizzazione degli interi non nulli]
+\end{teorema}
+
+\begin{definizione}[MCD e mcm negli interi]
+\end{definizione}
+
+\begin{proposizione}[Riduzione del MCD e del mcm ai valori assoluti]
+\end{proposizione}
+
+
+% ============================================================
+\section{Cardinalità}
+\label{sec:interi-cardinalita}
+% ============================================================
+
+\subsection*{Confrontare insiemi mediante biiezioni}
+
+\begin{definizione}[Equipotenza]
+\end{definizione}
+
+\begin{proposizione}[Riflessività, simmetria e transitività dell'equipotenza]
+\end{proposizione}
+
+\subsection*{Insiemi finiti}
+
+\begin{definizione}[Insieme finito e cardinalità finita]
+\end{definizione}
+
+\begin{teorema}[Unicità della cardinalità finita]
+\end{teorema}
+
+\begin{proposizione}[Un insieme finito non è equipotente a un proprio sottoinsieme]
+\end{proposizione}
+
+\subsection*{Insiemi infiniti}
+
+\begin{definizione}[Insieme infinito]
+\end{definizione}
+
+\begin{proposizione}[Equipotenza con un proprio sottoinsieme e infinità]
+\end{proposizione}
+
+\begin{approfondimento}[L'infinito nel senso di Dedekind]
+\end{approfondimento}
+
+\subsection*{Tanti naturali quanti numeri pari}
+
+\begin{proposizione}[Equipotenza fra i naturali e i naturali pari]
+\end{proposizione}
+
+\subsection*{Tanti naturali quanti interi}
+
+\begin{teorema}[Equipotenza fra naturali e interi]
+\end{teorema}
+
+\begin{definizione}[Insieme infinito numerabile]
+\end{definizione}
+
+\subsection*{Inclusione, cardinalità e struttura}
+
+
+% ============================================================
+\section{Esercizi}
+\label{sec:interi-esercizi}
+% ============================================================
+
+\subsection*{Coppie, equivalenza e rappresentanti}
+
+\subsection*{Operazioni e proprietà}
+
+\subsection*{Opposti, differenze e regole dei segni}
+
+\subsection*{Ordine e valore assoluto}
+
+\subsection*{Divisibilità e divisione con resto}
+
+\subsection*{Biiezioni e cardinalità}
+
+\subsection*{Quali proprietà dei naturali continuano a valere?}
+
+
+% ============================================================
+\section*{A che punto siamo}
+% ============================================================

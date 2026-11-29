@@ -1,0 +1,1415 @@
+\Egg{$=s(s(s(s(s(0)))))$}
+\chapter{Numeri naturali}
+\label{cap:naturali}
+
+Nei capitoli precedenti abbiamo costruito gli strumenti per parlare con precisione di oggetti matematici:
+un linguaggio formale con la sua semantica, un sistema di deduzione, gli insiemi, le relazioni e le
+funzioni. Con questi strumenti costruiamo ora una ``teoria dei numeri'': definiamo gli insiemi numerici e
+ne ricaviamo le proprietà.
+
+Partiamo dalla struttura più semplice, quella dei numeri naturali $0, 1, 2, 3, \dots$. Li conosciamo
+dall'uso quotidiano; qui li descriviamo con assiomi, come abbiamo fatto per gli insiemi con ZF. Elenchiamo
+poche proprietà che li caratterizzano e da queste deduciamo tutto il resto, comprese la somma e il prodotto.
+Interi, razionali e reali si ottengono poi estendendo i naturali un passo alla volta.
+
+% ============================================================
+\section{Gli assiomi di Peano}
+\label{sec:peano}
+% ============================================================
+
+Restiamo all'interno della teoria degli insiemi: gli assiomi di ZF continuano a valere. Gli assiomi di
+Peano, formulati da Giuseppe Peano nel 1889, descrivono una struttura $(\PN, \Pz, s)$ formata da un
+insieme $\PN$, un elemento $\Pz$ e una funzione $s$, detta \textbf{successore}. L'elemento $s(x)$ si legge
+``il successore di $x$''.
+
+\begin{definizione}[Struttura di Peano]
+\label{def:peano}
+Una struttura $(\PN, \Pz, s)$ è una \emph{struttura di Peano} se soddisfa gli assiomi seguenti.
+\begin{description}[style=nextline,leftmargin=1.5em,itemsep=10pt]
+  \item[P1 (Zero)] $\Pz\in \PN$\\
+  L'elemento $\Pz$ appartiene a $\PN$.
+  \item[P2 (Successore)] $s:\PN\to\PN$\\
+  $s$ è una funzione da $\PN$ in $\PN$: ogni elemento di $\PN$ ha uno e un solo successore, che appartiene ancora a $\PN$.
+  \item[P3 (Zero non è un successore)] $\forall x\in\PN\,\bigl(s(x)\neq \Pz\bigr)$\\
+  L'elemento $\Pz$ non è il successore di alcun elemento.
+  \item[P4 (Iniettività)] $\forall x,y\in\PN\,\bigl(s(x)=s(y)\to x=y\bigr)$\\
+  Elementi diversi hanno successori diversi.
+  \item[P5 (Induzione)] $\forall A\subseteq \PN\,\Bigl(\bigl(\Pz\in A\land\forall x\in A\,(s(x)\in A)\bigr)\to A=\PN\Bigr)$\\
+  Un sottoinsieme di $\PN$ che contiene $\Pz$ e, con ogni suo elemento, anche il successore, è tutto $\PN$.
+\end{description}
+\vspace{8pt}
+Indichiamo con $\mathrm{PA}^*$ l'insieme degli assiomi P1--P5.
+\end{definizione}
+\graffito{Scriviamo $\mathrm{PA}^*$ e non $\mathrm{PA}$: la sigla $\mathrm{PA}$ indica la teoria intera, che contiene anche gli assiomi per somma e prodotto. Si ottiene arricchendo la struttura $(\PN,\Pz,s)$ con le sue operazioni.}
+
+\subsection*{Il significato degli assiomi}
+
+Rappresentiamo una struttura $(\PN,\Pz,s)$ con un diagramma: ogni elemento di $\PN$ è un punto, e una
+freccia va da ogni elemento $x$ al suo successore $s(x)$. Per ogni assioma confrontiamo un diagramma che
+lo rispetta con uno che lo viola.
+
+\parhead{P1.} $\PN$ non è vuoto: contiene almeno l'elemento $\Pz$, il punto di partenza del diagramma.
+\begin{center}
+\begin{tikzpicture}
+  \node[pzero] at (0,0) {};
+\end{tikzpicture}
+\end{center}
+
+\parhead{P2.} Ogni elemento di $\PN$ ha uno e un solo successore, che sta ancora in $\PN$. Nel
+diagramma: da ogni punto esce esattamente una freccia. Esce almeno una freccia, quindi la catena non si interrompe mai: anche l'ultimo punto disegnato ha una freccia uscente, e la catena prosegue. Ne esce al più una, quindi il diagramma non si biforca.
+\ConfrontoPeano{P2}{%
+\begin{tikzpicture}\PCatena\end{tikzpicture}}{%
+\begin{tikzpicture}
+  \node[pzero] (z) at (0,0) {};
+  \node[pnodo] (a1) at (0.9,0) {};
+  \node[pnodoviola] (a2) at (1.8,0) {};
+  \node[pnodo] (b) at (2.7,0.45) {};
+  \node[pnodo] (c) at (2.7,-0.45) {};
+  \node (bd) at (3.5,0.45) {$\cdots$};
+  \node (cd) at (3.5,-0.45) {$\cdots$};
+  \draw[pfreccia] (z) -- (a1);
+  \draw[pfreccia] (a1) -- (a2);
+  \draw[pviola] (a2) -- (b);
+  \draw[pviola] (a2) -- (c);
+  \draw[pfreccia] (b) -- (bd);
+  \draw[pfreccia] (c) -- (cd);
+\end{tikzpicture}}
+
+\parhead{P3.} In $\Pz$ non entra alcuna freccia: $\Pz$ è il primo elemento del diagramma. L'assioma
+esclude che la catena torni a $\Pz$ chiudendosi in un ciclo.
+\ConfrontoPeano{P3}{%
+\begin{tikzpicture}\PCatena\end{tikzpicture}}{%
+\begin{tikzpicture}
+  \node[pzero] (z) at (0,0) {};
+  \node[pnodo] (a1) at (0.9,0) {};
+  \node[pnodo] (a2) at (0.9,0.9) {};
+  \node[pnodo] (a3) at (0,0.9) {};
+  \draw[pfreccia] (z) -- (a1);
+  \draw[pfreccia] (a1) -- (a2);
+  \draw[pfreccia] (a2) -- (a3);
+  \draw[pviola] (a3) -- (z);
+\end{tikzpicture}}
+
+\parhead{P4.} Elementi diversi hanno successori diversi: in ogni punto entra al più una freccia.
+L'assioma esclude che la catena si richiuda su un punto diverso da $\Pz$: in quel punto entrerebbero due
+frecce.
+\ConfrontoPeano{P4}{%
+\begin{tikzpicture}\PCatena\end{tikzpicture}}{%
+\begin{tikzpicture}
+  \node[pzero] (z) at (0,0) {};
+  \node[pnodoviola] (a1) at (0.9,0) {};
+  \node[pnodo] (a2) at (1.8,0) {};
+  \node[pnodo] (a3) at (1.8,0.9) {};
+  \node[pnodo] (a4) at (0.9,0.9) {};
+  \draw[pfreccia] (z) -- (a1);
+  \draw[pfreccia] (a1) -- (a2);
+  \draw[pfreccia] (a2) -- (a3);
+  \draw[pfreccia] (a3) -- (a4);
+  \draw[pviola] (a4) -- (a1);
+\end{tikzpicture}}
+
+P3 e P4 insieme garantiscono che la catena non si richiuda mai: gli elementi
+$\Pz,\ s(\Pz),\ s(s(\Pz)),\ \dots$ sono tutti distinti, e $\PN$ ha infiniti elementi.
+
+\parhead{P5.} I primi quattro assiomi non escludono che $\PN$ contenga, oltre alla catena che parte da
+$\Pz$, dei pezzi staccati: una seconda catena con un proprio punto di partenza, un ciclo, una catena
+infinita in entrambe le direzioni, come quella dei numeri interi. In ciascun caso l'insieme $A$ dei punti della catena che parte da $\Pz$ contiene $\Pz$ e, con ogni suo elemento, anche il successore, ma non è tutto $\PN$: P5 esclude questa situazione. Nel diagramma non ci sono pezzi staccati: \textbf{ogni elemento di
+$\PN$ deve potersi raggiungere da $\Pz$ seguendo le frecce}.
+
+\par\medskip\noindent
+\PDiag{colorvero}{rispetta P5}{%
+\begin{tikzpicture}
+  \path[use as bounding box] (-0.4,0.3) rectangle (3.9,-1.4);
+  \PCatena
+\end{tikzpicture}}\hfill
+\PDiag{colorfalso}{viola P5}{%
+\begin{tikzpicture}
+  \path[use as bounding box] (-0.4,0.3) rectangle (3.9,-1.4);
+  \PCatena
+  \node[pnodoviola, inner sep=2.2pt] (c0) at (0,-1.1) {};
+  \foreach \i in {1,2,3} \node[pnodoviola] (c\i) at (0.9*\i,-1.1) {};
+  \node[colorfalso] (cd) at (3.6,-1.1) {$\cdots$};
+  \draw[pviola] (c0) -- (c1);
+  \draw[pviola] (c1) -- (c2);
+  \draw[pviola] (c2) -- (c3);
+  \draw[pviola] (c3) -- (cd);
+\end{tikzpicture}}
+\par\medskip\noindent
+\PDiag{colorfalso}{viola P5}{%
+\begin{tikzpicture}
+  \path[use as bounding box] (-0.4,0.3) rectangle (3.9,-1.4);
+  \PCatena
+  \node[pnodoviola] (b1) at (0.9,-1.1) {};
+  \node[pnodoviola] (b2) at (1.8,-1.1) {};
+  \node[pnodoviola] (b3) at (1.35,-0.5) {};
+  \draw[pviola] (b1) -- (b2);
+  \draw[pviola] (b2) -- (b3);
+  \draw[pviola] (b3) -- (b1);
+\end{tikzpicture}}\hfill
+\PDiag{colorfalso}{viola P5}{%
+\begin{tikzpicture}
+  \path[use as bounding box] (-0.4,0.3) rectangle (3.9,-1.4);
+  \PCatena
+  \node[colorfalso] (dl) at (0,-1.1) {$\cdots$};
+  \foreach \i in {1,2,3} \node[pnodoviola] (d\i) at (0.9*\i,-1.1) {};
+  \node[colorfalso] (dr) at (3.6,-1.1) {$\cdots$};
+  \draw[pviola] (dl) -- (d1);
+  \draw[pviola] (d1) -- (d2);
+  \draw[pviola] (d2) -- (d3);
+  \draw[pviola] (d3) -- (dr);
+\end{tikzpicture}}
+\par\medskip
+
+\subsection*{Esercizi}
+
+\begin{esercizio}[Il diavoletto di Peano]
+\label{es:nat-diavoletto}
+Un diavoletto vuole costruire strutture che rispettino alcuni assiomi di Peano, ma che non si comportino come i numeri naturali. Comincia studiando alcuni esempi presi dalla vita quotidiana. Per ciascuno, disegna il diagramma della struttura $(\PN,\Pz,s)$, stabilisci quali assiomi valgono e indica quale fallisce.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{I papi}. $\PN$ è l'insieme dei papi, $\Pz$ è Pietro, $s(x)$ è il papa eletto dopo $x$.
+\item \emph{L'orologio}. $\PN=\{0,1,\dots,11\}$ sono le ore segnate dalla lancetta, $\Pz=0$, $s(x)$ è l'ora che segue $x$ sul quadrante.
+\item \emph{I giorni della settimana}. $\PN$ è l'insieme dei giorni della settimana, $\Pz$ è lunedì, $s(x)$ è il giorno dopo $x$.
+\item \emph{La linea dell'autobus}. L'autobus parte dal deposito, percorre un tratto di strada e poi gira all'infinito su un percorso circolare. $\PN$ è l'insieme delle fermate, $\Pz$ è il deposito, $s(x)$ è la fermata dopo $x$.
+\item \emph{Gli anni del calendario}. $\PN$ è l'insieme di tutti gli anni, avanti e indietro nel tempo, $\Pz$ è l'anno $1$, $s(x)$ è l'anno dopo $x$.
+\item \emph{Due treni}. Su due binari diversi ci sono due treni, ciascuno formato da una locomotiva seguita da infinite carrozze. $\PN$ è l'insieme della locomotiva e delle carrozze di entrambi i treni, $\Pz$ è la locomotiva del primo treno, $s(x)$ è la carrozza agganciata subito dietro a $x$.
+\end{enumerate}
+Ora mettiti al posto del diavoletto. Per ciascuna lista disegna il diagramma di una struttura che soddisfa gli assiomi elencati e viola quello mancante. Puoi usare gli esempi precedenti o inventarne di nuovi.
+\begin{enumerate}[label=(\alph*),resume]
+\item P1, P2, P3, P4 \quad (manca P5)
+\item P1, P2, P4, P5 \quad (manca P3)
+\item P1, P2, P3, P5 \quad (manca P4)
+\item P1, P3, P4, P5 \quad (manca P2)
+\end{enumerate}
+Per ogni struttura, indica che cosa la distingue dalla catena dei numeri naturali. Che cosa concludi sui cinque assiomi?
+\end{esercizio}
+
+\begin{esercizio}
+Esiste una struttura con un numero finito di elementi che soddisfa P1--P4? Giustifica la risposta con il diagramma.
+\end{esercizio}
+
+\begin{esercizio}
+Il diavoletto prova anche a togliere P1, e propone come $\PN$ l'insieme vuoto. Verifica che questa scelta soddisfa P2--P5. \emph{Suggerimento}: che cosa afferma un enunciato della forma $\forall x\,(\dots)$ quando non c'è alcun $x$?
+\end{esercizio}
+
+
+% ============================================================
+\section{I numeri naturali}
+\label{sec:naturali}
+% ============================================================
+
+Gli assiomi di Peano dicono come deve comportarsi una struttura $(\PN,\Pz,s)$, ma non dicono che cosa siano i suoi elementi. Soprattutto, non garantiscono che una struttura del genere esista.
+
+Per escluderlo costruiamo esplicitamente un \emph{modello} degli assiomi: un insieme, un suo elemento e una funzione che soddisfano P1--P5. Lo costruiamo da zero, usando soltanto gli assiomi di ZF. Servono due ingredienti: un punto di partenza, che faccia da $\Pz$, e un modo di passare da un elemento al successivo, che faccia da $s$.
+
+\textbf{Come punto di partenza scegliamo l'insieme più semplice: $\emptyset$}.
+
+Il successore deve produrre, a ogni passo, un insieme diverso da tutti quelli già costruiti. Il modo più semplice è aggiungere ad ogni insieme un elemento che sicuramente non contiene, cioè l'insieme stesso:
+\[
+s(y) \coloneqq y\cup\{y\}.
+\]
+Così $s(y)$ ha tutti gli elementi di $y$ e uno in più: $y$ stesso.
+
+Applicando $s$ a $\emptyset$ una volta, due volte, tre volte, e così via, otteniamo una catena di insiemi. Ciascuno si raggiunge in un numero finito di passi, ma un modello richiede un \emph{insieme} che li contenga tutti. Lo fornisce l'assioma dell'infinito: esiste un insieme induttivo (\cref{def:insieme_induttivo}), cioè un insieme che contiene $\emptyset$ e, con ogni suo elemento $y$, anche $s(y)$.
+
+Un insieme induttivo contiene quindi tutta la catena che si ottiene applicando $s$ a partire da $\emptyset$, ma può contenere anche altro. È la situazione dei diagrammi che violano P5: oltre alla catena che parte da $\emptyset$, compaiono pezzi staccati. Per soddisfare P5 questi pezzi vanno eliminati.
+
+L'idea è considerare \emph{tutti} gli insiemi induttivi e tenere solo gli elementi che hanno in comune. Serve un'operazione che estenda l'intersezione da due insiemi a una famiglia qualsiasi di insiemi.
+
+\begin{definizione}[Intersezione di una famiglia]
+\label{def:intersezione_famiglia}
+Sia $\mathcal F$ una famiglia non vuota di insiemi, e sia $B$ uno qualsiasi dei suoi elementi. L'\emph{intersezione} di $\mathcal F$ è l'insieme degli elementi che appartengono a ogni insieme di $\mathcal F$:
+\[
+\bigcap_{A\in\mathcal F} A \coloneqq \{x\in B : \forall A\in\mathcal F\,(x\in A)\}.
+\]
+Esiste per l'assioma di separazione, e non dipende dalla scelta di $B$, perché un elemento comune a tutti gli insiemi di $\mathcal F$ sta comunque in $B$. La famiglia deve essere non vuota: altrimenti la condizione sarebbe soddisfatta da ogni oggetto, e torneremmo all'insieme di tutti gli insiemi.
+\end{definizione}
+
+\begin{esempio}
+Se $\mathcal F=\bigl\{\{a,b,c\},\{b,c,d\},\{b,c,e\}\bigr\}$, allora
+\[
+\bigcap_{A\in\mathcal F} A=\{a,b,c\}\cap\{b,c,d\}\cap\{b,c,e\}=\{b,c\},
+\]
+perché $b$ e $c$ sono gli unici elementi comuni ai tre insiemi. Con due soli insiemi si ritrova l'intersezione già nota: $\bigcap_{A\in\{B,C\}} A=B\cap C$.
+\end{esempio}
+
+Applichiamo questa nuova operazione alla famiglia di tutti gli insiemi induttivi, per eliminare gli eventuali pezzi staccati.
+
+\graffito{A rigore, gli insiemi induttivi sono troppi per formare un insieme, e la loro intersezione va definita con più cura. Si fissa un insieme induttivo $I$ e si definisce $\mathbb{N}$ come l'insieme degli elementi di $I$ che appartengono a ogni insieme induttivo: esiste per l'assioma di separazione e non dipende dalla scelta di $I$. Per questa volta, per ragioni didattiche, sorvoliamo su questa mancanza di rigore.}
+
+\begin{definizione}[Numeri naturali]
+\label{def:naturali}
+L'\textbf{insieme dei numeri naturali} è l'intersezione di tutti gli insiemi induttivi:
+\[
+\mathbb{N} \coloneqq \bigcap_{A\ \text{induttivo}} A .
+\]
+I suoi elementi si chiamano \emph{numeri naturali}. I primi sono
+\begin{align*}
+0 &\coloneqq \emptyset\\
+1 &\coloneqq s(0) = 0\cup\{0\} = \emptyset\cup\{0\} = \{0\}\\
+2 &\coloneqq s(1) = 1\cup\{1\} = \{0\}\cup\{1\} = \{0,1\}\\
+3 &\coloneqq s(2) = 2\cup\{2\} = \{0,1\}\cup\{2\} = \{0,1,2\}\\
+4 &\coloneqq s(3) = 3\cup\{3\} = \{0,1,2\}\cup\{3\} = \{0,1,2,3\}\\
+  &\;\;\vdots
+\end{align*}
+\end{definizione}
+
+La catena che parte da $0$ sta in tutti gli insiemi induttivi, quindi resta. Un pezzo staccato, invece, si può togliere senza che l'insieme smetta di essere induttivo. Esiste quindi un insieme induttivo che non lo contiene, e nell'intersezione il pezzo scompare.
+
+\begin{osservazione}
+L'insieme $\mathbb{N}$ è induttivo. Contiene $0$, perché $0$ sta in ogni insieme induttivo, e se $y$ sta in ogni insieme induttivo, anche $s(y)$ ci sta. Inoltre $\mathbb{N}$ è contenuto in ogni insieme induttivo, perché è la loro intersezione. È quindi il \textbf{più piccolo insieme induttivo}: l'insieme \emph{generato} da $0$ mediante $s$, che contiene $0$, i suoi successori, e nient'altro.
+\end{osservazione}
+
+Ogni numero è l'insieme dei numeri che lo precedono, e quindi il numero $n$ ha esattamente $n$ elementi. I numeri naturali formano una successione strettamente crescente di insiemi:
+\[
+0\subset 1\subset 2\subset 3\subset\cdots
+\]
+L'inclusione è propria. Passando da un numero al successivo si aggiunge un elemento, il numero stesso, e questo elemento è davvero nuovo: come mostra l'elenco della \cref{def:naturali}, ogni numero contiene soltanto i numeri che lo precedono, mai se stesso. Per esempio, $3=\{0,1,2\}$ non contiene $3$, mentre $4$ lo contiene: quindi $3\subset 4$.
+
+\begin{proposizione}
+\label{prop:naturali-peano}
+$(\mathbb{N},0,s)\Modello\mathrm{PA}^*$: la struttura $(\mathbb{N},0,s)$ è una struttura di Peano.
+\end{proposizione}
+
+\begin{dimostrazione}
+\begin{description}[style=nextline,leftmargin=1.5em]
+  \item[P1, P2] $\mathbb{N}$ è induttivo: contiene $0$ e, con ogni suo elemento $y$, anche $s(y)$. Il successore è unico perché $s$ è una funzione.
+  \item[P3] $y\in s(y)$, mentre $0=\emptyset$ non ha elementi. Dunque $s(y)\neq 0$.
+  \item[P4] Sia $s(x)=s(y)$, cioè $x\cup\{x\}=y\cup\{y\}$. Poiché $x\in x\cup\{x\}$, anche $x\in y\cup\{y\}$: quindi $x=y$ oppure $x\in y$. Allo stesso modo $y=x$ oppure $y\in x$. Se fosse $x\neq y$ avremmo insieme $x\in y$ e $y\in x$; ma allora l'insieme $\{x,y\}$ violerebbe l'assioma di regolarità, perché $x$ ha in comune con $\{x,y\}$ l'elemento $y$, e $y$ ha in comune con $\{x,y\}$ l'elemento $x$. Dunque $x=y$.
+  \item[P5] Sia $A\subseteq\mathbb{N}$ un insieme che contiene $0$ e, con ogni suo elemento, il successore. Allora $A$ è induttivo, e poiché $\mathbb{N}$ è il più piccolo insieme induttivo, $\mathbb{N}\subseteq A$. Con $A\subseteq\mathbb{N}$ si ottiene $A=\mathbb{N}$.
+\end{description}
+\end{dimostrazione}
+
+\begin{approfondimento}[La vacuità della matematica]
+
+Abbiamo aperto questa parte con una domanda, che cosa sono i numeri, e ne abbiamo dichiarato la serietà. La risposta che abbiamo dato è quantomeno curiosa. Scritto per esteso, il numero $3$ è
+\[
+3=\bigl\{\emptyset,\ \{\emptyset\},\ \{\emptyset,\{\emptyset\}\}\bigr\},
+\]
+un involucro di involucri che, alla fine, non contengono nulla. Chi cercava una risposta concreta non può che rimanere deluso.\\
+
+\textbf{Che cosa abbiamo fatto davvero.} La costruzione non afferma che i numeri \emph{sono} questi insiemi: mostra che una struttura di Peano esiste, e quindi che i suoi assiomi non si contraddicono. Il modello, del resto, non è l'unico possibile, e di un numero conta come si comporta, non di che cosa è fatto. La domanda ``che cosa sono i numeri'' non riceve una risposta, ma si trasforma in un'altra, a cui si può rispondere con precisione: quali proprietà li caratterizzano.\\
+
+\textbf{Un gioco senza senso?} Non è un caso isolato. Molte domande centrali della matematica trovano risposte così astratte da sembrare prive di significato. Bertrand Russell scrisse nel 1901 che \textit{la matematica è la disciplina in cui non sappiamo mai di che cosa stiamo parlando, né se ciò che diciamo sia vero}. Nei \emph{Principia Mathematica}, Russell e Whitehead arrivano a dimostrare $1+1=2$ dopo diverse centinaia di pagine. 
+\vspace{10pt}
+\begin{center}
+    \includegraphics[width=0.9\linewidth]{img/proof1+1=2.png}
+    \captionof{figure}{\emph{Principia Mathematica}, vol.~II, p.~83: $1+1=2$.}
+    \label{fig:principia-1+1}
+\end{center}
+\vspace{10pt}
+Chi osserva da fuori può concluderne che la matematica sia un gigantesco gioco di simboli, a cui alcune persone, inspiegabilmente, dedicano la vita. Chi conosce la storia della scienza vi riconosce invece il germoglio di un avanzamento: costruzioni apparentemente cervellotiche e vuote hanno portato, spesso molto tempo dopo, a risultati enormi.
+\begin{itemize}
+\item \textbf{Geometrie non euclidee.} Per più di duemila anni la geometria di Euclide era stata considerata la descrizione vera dello spazio. Nell'Ottocento alcuni matematici provarono a negarne le regole, per esempio ammettendo che per un punto esterno a una retta passasse più di una parallela, oppure nessuna. Gauss vi lavorò per anni, ma non pubblicò nulla, per timore di essere deriso. Riemann, nel 1854, andò oltre: descrisse spazi con un numero qualsiasi di dimensioni, curvi in modo diverso in ogni punto, che nessuno poteva immaginare né disegnare. Sessant'anni dopo, Einstein li usò per la relatività generale: lo spazio-tempo in cui viviamo è curvo, e la gravità è l'effetto di questa curvatura.
+\item \textbf{Numeri immaginari.} Nel Cinquecento i matematici italiani trovarono una formula per risolvere le equazioni di terzo grado. Talvolta, però, per arrivare a una soluzione del tutto ordinaria, la formula passava per la radice quadrata di un numero negativo: un'operazione priva di senso. Cardano chiamò queste radici ``sofistiche'' e le giudicò inutili. Bombelli, nel 1572, decise di trattarle come numeri e ne fissò le regole di calcolo: con quelle regole le soluzioni giuste uscivano davvero. Il nome stesso, ``immaginari'', nacque come un'offesa, e per secoli furono considerati una finzione. Nel 1926 comparvero nell'equazione di Schrödinger, il fondamento della meccanica quantistica: senza di essi non si descrive il comportamento degli atomi.
+\item \textbf{Teoria dei numeri.} Da Euclide in poi, i matematici studiarono i numeri primi per pura curiosità: quanti sono, come sono distribuiti, come si riconoscono. Nel 1940 G.\,H.\ Hardy scrisse con orgoglio che la teoria dei numeri non aveva alcuna applicazione pratica, e che proprio per questo nessuno l'avrebbe mai usata per fare la guerra. Nel 1977 tre ricercatori sfruttarono un fatto noto da secoli: moltiplicare due numeri primi molto grandi è facile, mentre risalire ai due primi partendo dal prodotto è praticamente impossibile. Nacque così il sistema RSA, che ancora oggi protegge i pagamenti online e le comunicazioni riservate, anche militari.
+\end{itemize}
+\vspace{8pt}
+Il fisico Eugene Wigner, premio Nobel nel 1963, dedicò al fenomeno un celebre saggio del 1960, \emph{L'irragionevole efficacia della matematica nelle scienze naturali}. La sua osservazione è semplice: strutture costruite dai matematici per ragioni interne alla disciplina, senza pensare al mondo, finiscono per descriverlo con una precisione sorprendente. Il perché resta un mistero. Wigner lo considerava un dono, che non comprendiamo e che non sappiamo di meritare.\\
+
+\textbf{Non tutte le bizzarrie funzionano.} Sarebbe disonesto raccontare solo i successi. Isaac Newton, forse il più grande scienziato della storia, dedicò all'alchimia e all'interpretazione delle profezie bibliche più anni e più pagine che alla fisica. Cercava la pietra filosofale e calcolava la data della fine del mondo, con lo stesso rigore con cui aveva scritto le leggi del moto e della gravitazione. Da quel lavoro non è uscito nulla. Quando, nel Novecento, i suoi manoscritti furono studiati, l'economista John Maynard Keynes lo definì \textit{non il primo degli scienziati, ma l'ultimo dei maghi}. Ciò che distingue una costruzione feconda da una vuota non è quanto appaia strana, ma il fatto di essere coerente e di reggere alla prova del tempo.\\
+
+\textbf{Una cosa è certa.} Le persone che hanno portato avanti questi studi hanno fatto fare passi enormi al sapere umano, e meritano grande rispetto. Questo non significa che, ogni volta che useremo i numeri, dovremo ricordarci di tutto ciò che c'è dietro. Possiamo non farlo, e farlo con sicurezza, proprio perché qualcuno lo ha fatto al posto nostro.\\
+
+\textbf{Per approfondire.}
+\begin{itemize}
+\item E.\ Wigner, \emph{The Unreasonable Effectiveness of Mathematics in the Natural Sciences} (1960).
+\end{itemize}
+
+\end{approfondimento}
+
+
+\subsection*{Esercizi}
+
+\begin{esercizio}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item Scrivi $2$ e $3$ usando soltanto i simboli $\emptyset$, $\{$, $\}$ e la virgola.
+\item Quanti elementi ha il numero $5$? Quali sono?
+\item Vero o falso? \quad $2\in 5$,\quad $2\subseteq 5$,\quad $5\in 2$,\quad $0\subseteq 3$,\quad $0\in 3$,\quad $3\in 3$.
+\end{enumerate}
+\end{esercizio}
+
+\begin{esercizio}[Un altro successore]
+\label{es:nat-zermelo}
+Zermelo propose un successore diverso: partendo sempre da $\emptyset$, poniamo $s(y)\coloneqq \{y\}$.
+\begin{enumerate}[label=(\alph*)]
+\item Scrivi i primi cinque elementi della catena.
+\item Quanti elementi ha ciascuno? Confronta con il successore $y\cup\{y\}$.
+\item Verifica P3 e P4 per questo successore.
+\item Il più piccolo insieme che contiene $\emptyset$ ed è chiuso rispetto a questo successore è una struttura di Peano. Che cosa ci dice questo sul modello della \cref{def:naturali}?
+\end{enumerate}
+\end{esercizio}
+
+\begin{esercizio}[Strutture fuori dai numeri]
+\label{es:nat-fuori-numeri}
+Per ciascuna scelta di zero e successore descrivi gli elementi che si ottengono a partire dallo zero ripetendo l'azione, e stabilisci se formano una struttura di Peano. Per le scelte che non funzionano, indica quale assioma fallisce.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{La torre}. Zero: il tavolo vuoto. Successore: appoggiare un blocco in cima alla torre.
+\item \emph{Il cesto}. Zero: un cesto vuoto. Successore: mettere nel cesto un'altra mela.
+\item \emph{La fila}. Zero: la cassa del supermercato, senza nessuno in fila. Successore: una nuova persona si mette in fondo alla fila.
+\item \emph{La famiglia}. Zero: una persona. Successore: il suo primogenito.
+\item \emph{Il foglio}. Zero: un foglio di carta. Successore: piegare il foglio.
+\item \emph{La filastrocca}. Nella canzone \emph{Alla fiera dell'est} di Angelo Branduardi (1976) ogni strofa ripete tutta la precedente e aggiunge un nuovo personaggio, che se la prende con l'ultimo arrivato:
+\begin{quote}
+\itshape E venne il macellaio, che uccise il toro, che bevve l'acqua
+Che spense il fuoco, che bruciò il bastone, che picchiò il cane
+Che morse il gatto, che si mangiò il topo, che al mercato mio padre comprò
+\end{quote}
+Zero: la prima strofa. Successore: la strofa seguente. Che cosa cambia se immaginiamo una filastrocca che non finisce mai?
+\end{enumerate}
+\end{esercizio}
+
+\begin{esercizio}
+Inventa una tua struttura di Peano: scegli un oggetto di partenza e una regola per passare al successivo, anche fuori dai numeri. Verifica uno per uno gli assiomi P1--P5 per l'insieme generato.
+\end{esercizio}
+
+% ============================================================
+\section{L'aritmetica di Peano}
+\label{sec:pa}
+% ============================================================
+
+La struttura $(\mathbb{N},0,s)$ sa fare una cosa sola: passare da un numero al successivo. Per fare aritmetica servono la somma e il prodotto. Arricchiamo quindi la struttura con due operazioni, $+$ e $\cdot$, e ne fissiamo il comportamento con nuovi assiomi.
+
+Gli assiomi non elencano le somme una per una, cosa impossibile perché sono infinite: dicono come calcolare $x+y$ riducendo $y$ di un passo alla volta, fino ad arrivare a $\Pz$.
+
+\begin{definizione}[Aritmetica di Peano]
+\label{def:pa}
+Una struttura $(\PN,\Pz,s,+,\cdot)$ è un modello dell'\emph{aritmetica di Peano} se $(\PN,\Pz,s)$ è una struttura di Peano e valgono gli assiomi seguenti.
+\vspace{8pt}
+\begin{description}[style=nextline,leftmargin=1.5em,itemsep=10pt]
+  \item[S1 (Somma con zero)] $\forall x\,(x+\Pz=x)$\\
+  Sommare $\Pz$ non cambia il numero.
+  \item[S2 (Somma con un successore)] $\forall x\,\forall y\,\bigl(x+s(y)=s(x+y)\bigr)$\\
+  Sommare $s(y)$ dà il successore di $x+y$.
+  \item[M1 (Prodotto per zero)] $\forall x\,(x\cdot\Pz=\Pz)$\\
+  Moltiplicare per $\Pz$ dà $\Pz$.
+  \item[M2 (Prodotto per un successore)] $\forall x\,\forall y\,\bigl(x\cdot s(y)=x\cdot y+x\bigr)$\\
+  Moltiplicare per $s(y)$ dà $x\cdot y$ più $x$.
+\end{description}
+\vspace{8pt}
+L'insieme di questi assiomi, insieme a quelli di $\mathrm{PA}^*$, si indica con $\mathrm{PA}$:
+\[
+\mathrm{PA} \coloneqq \mathrm{PA}^*\cup\{\mathrm{S1},\mathrm{S2},\mathrm{M1},\mathrm{M2}\}.
+\]
+\end{definizione}
+
+\subsection*{Il significato degli assiomi}
+
+S1 e S2 riducono ogni somma a successori: sommare $y$ a $x$ significa applicare $s$ a $x$ per $y$ volte. Per esempio, in $\mathbb{N}$, scrivendo ogni numero come successore del precedente ($4=s(3)$, $3=s(2)$, \dots):
+\begin{align*}
+2+4 &= s(2+3)          && \text{(S2)}\\
+    &= s(s(2+2))       && \text{(S2)}\\
+    &= s(s(s(2+1)))    && \text{(S2)}\\
+    &= s(s(s(s(2+0)))) && \text{(S2)}\\
+    &= s(s(s(s(2))))   && \text{(S1)}\\
+    &= 6.
+\end{align*}
+Sulla catena dei successori, $2+4$ si legge così: si parte da $2$ e si seguono $4$ frecce.
+\begin{center}
+\begin{tikzpicture}
+  \node[pzero] (n0) at (0,0) {};
+  \foreach \i in {1,...,8} \node[pnodo] (n\i) at (0.9*\i,0) {};
+  \node (nd) at (8.1,0) {$\cdots$};
+  \foreach \i/\j in {0/1,1/2,2/3,3/4,4/5,5/6,6/7,7/8,8/d} \draw[pfreccia] (n\i) -- (n\j);
+  \foreach \i in {1,...,8} \node[below=2pt] at (n\i) {\small $\i$};
+  \foreach \i/\j in {2/3,3/4,4/5,5/6}
+    \draw[pfreccia, thick, bend left=70] (n\i) to node[above] {\small $s$} (n\j);
+\end{tikzpicture}
+\end{center}
+
+M1 e M2 riducono ogni prodotto a somme: moltiplicare $x$ per $y$ significa sommare $x$ per $y$ volte. Per esempio, in $\mathbb{N}$:
+\begin{align*}
+3\cdot 4 &= 3\cdot 3+3                          && \text{(M2)}\\
+         &= (3\cdot 2+3)+3                      && \text{(M2)}\\
+         &= \bigl((3\cdot 1+3)+3\bigr)+3        && \text{(M2)}\\
+         &= \bigl(((3\cdot 0+3)+3)+3\bigr)+3    && \text{(M2)}\\
+         &= \bigl(((0+3)+3)+3\bigr)+3           && \text{(M1)}\\
+         &= 12,
+\end{align*}
+dove le somme si calcolano con S1 e S2, come sopra. Sulla catena dei successori, $3\cdot 4$ si legge così: si parte da $0$ e si fanno $4$ salti, ciascuno dei quali è un $+3$, cioè $3$ frecce.
+\begin{center}
+\begin{tikzpicture}
+  \node[pzero] (n0) at (0,0) {};
+  \foreach \i in {1,...,13} \node[pnodo] (n\i) at (0.6*\i,0) {};
+  \node (nd) at (8.4,0) {$\cdots$};
+  \foreach \i [count=\j from 1] in {0,...,12} \draw[pfreccia] (n\i) -- (n\j);
+  \draw[pfreccia] (n13) -- (nd);
+  \foreach \i in {1,...,13} \node[below=2pt] at (n\i) {\scriptsize $\i$};
+  \foreach \i/\j in {0/3,3/6,6/9,9/12}
+    \draw[pfreccia, thick, bend left=50] (n\i) to node[above] {\small $+3$} (n\j);
+\end{tikzpicture}
+\end{center}
+
+\subsection*{Il modello}
+
+La struttura $(\mathbb{N},0,s)$ non ha ancora né somma né prodotto: i suoi elementi sono insiemi come $\{0,1,2\}$. Per farne un modello di $\mathrm{PA}$ la arricchiamo con due operazioni, che definiamo a partire da $0$ e $s$.
+
+\begin{definizione}[Somma in $\mathbb{N}$]
+\label{def:somma}
+Per ogni $x,y\in\mathbb{N}$ poniamo
+\[
+x+0 \coloneqq x,\qquad x+s(y) \coloneqq s(x+y).
+\]
+\end{definizione}
+
+\begin{definizione}[Prodotto in $\mathbb{N}$]
+\label{def:prodotto}
+Per ogni $x,y\in\mathbb{N}$ poniamo
+\[
+x\cdot 0 \coloneqq 0,\qquad x\cdot s(y) \coloneqq x\cdot y+x.
+\]
+\end{definizione}\graffito{Le \cref{def:somma,def:prodotto} sono definizioni \emph{per ricorsione}: dicono come calcolare $x+s(y)$ sapendo $x+y$. Che regole del genere definiscano davvero una funzione su tutto $\mathbb{N}$, e una sola, è un teorema, il \emph{teorema di ricorsione}, la cui dimostrazione usa l'assioma di induzione P5. Qui lo assumiamo senza dimostrarlo.}
+
+Lasciamo al lettore il compito di convincersi che le quattro regole sono vere per la somma e il prodotto come li usiamo di solito: aggiungere zero non cambia nulla, aggiungere uno in più dà uno in più, moltiplicare per zero dà zero, moltiplicare per $y+1$ significa moltiplicare per $y$ e aggiungere ancora $x$.
+
+Le quattro regole sono gli assiomi S1, S2, M1, M2 scritti per $\mathbb{N}$. Abbiamo definito le operazioni proprio in modo che gli assiomi valgano.
+
+\begin{proposizione}
+\label{prop:naturali-pa}
+$(\mathbb{N},0,s,+,\cdot)\Modello\mathrm{PA}$.
+\end{proposizione}
+
+\begin{dimostrazione}
+P1--P5 valgono per la \cref{prop:naturali-peano}; S1, S2, M1, M2 coincidono con le \cref{def:somma,def:prodotto}.
+\end{dimostrazione}
+
+\begin{definizione}[Operazione chiusa]
+\label{def:operazione_chiusa}
+Sia $\circ$ un'operazione su un insieme $B$ e sia $A\subseteq B$. L'operazione si dice \emph{chiusa} in $A$ se, per ogni $x,y\in A$, il risultato $x\circ y$ appartiene ancora ad $A$.
+\end{definizione}
+
+\begin{proposizione}
+\label{prop:chiusura-somma-prodotto}
+Somma e prodotto sono operazioni chiuse su $\mathbb{N}$: per ogni $x,y\in\mathbb{N}$, anche $x+y$ e $x\cdot y$ sono numeri naturali.
+\end{proposizione}
+
+\begin{teorema}[Proprietà di somma e prodotto]\label{teo:proprieta-naturali}
+Le proprietà seguenti valgono per ogni scelta di $x,y,z\in\mathbb{N}$.
+\vspace{5pt}
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textsc{Nome} & \textsc{Proprietà}\\
+\midrule
+\multirow{2}{*}{Associatività}
+  & $(x+y)+z=x+(y+z)$\\[2pt]
+  & $(x\cdot y)\cdot z=x\cdot(y\cdot z)$\\[8pt]
+\multirow{2}{*}{Commutatività}
+  & $x+y=y+x$\\[2pt]
+  & $x\cdot y=y\cdot x$\\[8pt]
+\multirow{2}{*}{Elemento neutro}
+  & $x+0=x$\\[2pt]
+  & $x\cdot 1=x$\\[8pt]
+\multirow{2}{*}{Elemento assorbente}
+  & \textcolor{colorfalso}{$\times$}\\[2pt]
+  & $x\cdot 0=0$\\[8pt]
+\multirow{2}{*}{Distributività}
+  & \textcolor{colorfalso}{$\times$}\\[2pt]
+  & $x\cdot(y+z)=x\cdot y+x\cdot z$\\[8pt]
+\bottomrule
+\end{tabular}
+\end{center}
+\end{teorema}
+
+\begin{osservazione}[Una dimostrazione circolare]
+Le proprietà del \cref{teo:proprieta-naturali} le usiamo da sempre, e sembrano evidenti. Prendiamo la commutatività della somma. Partiamo da $0$ e facciamo $x$ passi in avanti, poi altri $y$: arriviamo in $x+y$. Se invece facciamo prima $y$ passi e poi $x$, arriviamo in $y+x$. I passi sono gli stessi, quindi il punto di arrivo è lo stesso: $x+y=y+x$.
+
+Questo ragionamento ci fa capire perché la proprietà è vera, ma non la dimostra. Contare ``$x$ passi'' significa usare i numeri come quantità, proprio mentre cerchiamo di dimostrarne una proprietà; e dire che ``gli stessi passi portano nello stesso punto'' significa dare per scontata la commutatività. Il ragionamento ci restituisce soltanto ciò che credevamo già.
+
+L'intuizione ci fa capire, ma talvolta la comprensione che ne segue è un inganno. La comprensione vera, a volte, chiede di metterla da parte. È ciò che facciamo nella dimostrazione seguente: più lunga, ma fondata soltanto sugli assiomi. Nel testo ne vediamo un caso; le altre sono in appendice.
+\end{osservazione}
+
+\begin{dimostrazione}
+Procediamo per induzione (Appendice~\ref{app:tecniche_di_dimostrazione}): verifichiamo il caso $0$ (\emph{base}) e mostriamo che, se la proprietà vale per un numero, vale anche per il suo successore (\emph{passo}). Abbreviamo con I.I. l'\emph{ipotesi induttiva}. Come esempio dimostriamo l'associatività della somma, per induzione su $z$.
+
+\emph{Base:}
+\[
+(x+y)+0=x+y=x+(y+0).
+\]
+
+\emph{Passo:}
+\[
+(x+y)+s(z)
+=s((x+y)+z)
+\overset{\text{I.I.}}{=}s(x+(y+z))
+=x+(y+s(z)).
+\]
+Ogni passaggio usa soltanto gli assiomi S1 e S2. Le altre proprietà si dimostrano con ragionamenti dello stesso tipo, a volte più lunghi: le dimostrazioni sono nella \cref{app:dim-naturali}.
+\end{dimostrazione}
+
+Le proprietà del \cref{teo:proprieta-naturali} somigliano agli assiomi dell'algebra di Boole (\cref{def:algebra_di_boole}): commutatività, elementi neutri e una delle due distributività si conservano. La somiglianza però non è un'uguaglianza, e le differenze sono due.
+
+\begin{itemize}
+\item In aritmetica non esiste un'operazione che corrisponda a $\lnot$. Tutte le equivalenze che contengono la negazione (De Morgan, Involuzione, Complemento) non hanno un corrispettivo tra i naturali.
+\item Elemento assorbente e distributività valgono solo per il prodotto. Somma e prodotto conservano quindi gran parte della dualità tra $\lor$ e $\land$, ma non tutta.
+\end{itemize}
+
+
+\subsection*{Esercizi}
+
+\begin{esercizio}[Srotolare le definizioni]
+Calcola srotolando le \cref{def:somma,def:prodotto}, e indica a ogni passaggio la regola usata (S1, S2, M1, M2).
+\begin{enumerate}[label=(\alph*)]
+\item $1+1$, e confronta il calcolo con la \cref{fig:principia-1+1}
+\item $3+2$
+\item $0+3$
+\item $2\cdot 3$ e $3\cdot 2$
+\item $(1+1)\cdot 2$
+\end{enumerate}
+Rappresenta poi $3+3$ e $2\cdot 3$ sulla catena dei successori.
+\end{esercizio}
+
+\begin{esercizio}[Somme e prodotti fuori dai numeri]
+Riprendi le strutture dell'\cref{es:nat-fuori-numeri}. Prendi S1 e S2 come definizione della somma, M1 e M2 come definizione del prodotto: al posto di $0$ e di $s$ metti lo zero e l'azione di ciascuna struttura.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{La torre}. Calcola passo per passo la somma di una torre di due blocchi e di una torre di tre blocchi. Descrivi a parole che cosa fa la somma di due torri.
+\item \emph{Il cesto}. Che cosa fa la somma di due cesti di mele?
+\end{enumerate}
+\end{esercizio}
+
+\begin{esercizio}[Conta solo il successore]
+Nelle \cref{def:somma,def:prodotto} non compare mai che cosa siano gli elementi di $\mathbb{N}$: compaiono solo $0$ e $s$.
+\begin{enumerate}[label=(\alph*)]
+\item Con il successore di Zermelo (\cref{es:nat-zermelo}), calcola $\{\{\emptyset\}\}+\{\emptyset\}$ usando S1 e S2. Quale numero naturale corrisponde al risultato?
+\item Spiega perché somma e prodotto si possono definire con le stesse regole in ogni struttura di Peano, e perché i calcoli danno sempre lo stesso schema di risultati, qualunque cosa siano gli elementi.
+\end{enumerate}
+\end{esercizio}
+
+\begin{esercizio}[Inventa la potenza]
+La somma ripete il successore, il prodotto ripete la somma. La \emph{potenza} $x^y$ ripete il prodotto: moltiplica $x$ per sé stesso $y$ volte. Definiscila sul modello delle \cref{def:somma,def:prodotto}: stabilisci quanto vale $x^0$ e come si ottiene $x^{s(y)}$ a partire da $x^y$. Calcola poi $2^3$ srotolando la tua definizione.
+
+\emph{Suggerimento}: in M1, moltiplicare per $0$ dà l'elemento neutro della somma.
+\end{esercizio}
+
+\begin{esercizio}[Chiusura]
+Stabilisci se somma e prodotto sono operazioni chiuse in ciascuno degli insiemi seguenti. Quando non lo sono, trova un controesempio.
+\begin{enumerate}[label=(\alph*)]
+\item i numeri pari
+\item i numeri dispari
+\item $\{0,1\}$
+\item i multipli di $3$
+\item $\{0\}$
+\end{enumerate}
+\end{esercizio}
+
+% ============================================================
+\section{Ordine}
+\label{sec:ordine_n}
+% ============================================================
+
+\begin{definizione}[Ordine in $\mathbb{N}$]
+\label{def:ordine-n}
+Per ogni $x,y\in\mathbb{N}$ poniamo
+\[
+x\le y \;:\Longleftrightarrow\; \exists z\,(x+z=y).
+\]
+Si legge ``$x$ è minore o uguale a $y$''. Scriviamo $x<y$ se $x\le y$ e $x\neq y$.
+\end{definizione}
+
+\begin{lemma}
+\label{lem:predecessore}
+Ogni $y\in\mathbb{N}$ diverso da $0$ è il successore di qualche numero: $y=s(y')$ per un $y'\in\mathbb{N}$.
+\end{lemma}
+
+\begin{dimostrazione}
+Sia $A$ l'insieme formato da $0$ e da tutti i numeri che sono successori di qualche numero. $A$ contiene $0$; e se $x\in A$, allora $s(x)$ è un successore, quindi $s(x)\in A$. Per P5, $A=\mathbb{N}$: ogni numero è $0$ oppure un successore.
+\end{dimostrazione}
+
+\begin{proposizione}[Cancellazione - somma]
+\label{prop:canc-somma}
+Per ogni $x,y,z\in\mathbb{N}$:
+\begin{alignat}{2}
+&x+z=y+z &\quad&\Rightarrow\quad x=y \label{eq:canc-somma}\\
+&x+y=0   &&\Rightarrow\quad x=0 \text{ e } y=0 \label{eq:somma-zero}
+\end{alignat}
+\end{proposizione}
+
+\begin{dimostrazione}
+\begin{description}[style=nextline,leftmargin=1.5em,itemsep=8pt]
+  \item[\eqref{eq:canc-somma}] Per induzione su $z$ (si veda l'Appendice~\ref{app:tecniche_di_dimostrazione}).
+  \item[\eqref{eq:somma-zero}] Se fosse $y\neq 0$, per il \cref{lem:predecessore} avremmo $y=s(y')$ e, per S2, $x+y=s(x+y')$, che per P3 è diverso da $0$. Quindi $y=0$, e per S1 $x=x+0=0$.
+\end{description}
+\end{dimostrazione}
+
+\begin{proposizione}
+\label{prop:ordine-totale}
+$\le$ è una relazione d'ordine totale su $\mathbb{N}$.
+\end{proposizione}
+
+\begin{dimostrazione}
+\begin{description}[style=nextline,leftmargin=1.5em,itemsep=8pt]
+  \item[Riflessiva] $x+0=x$, quindi $x\le x$.
+  \item[Transitiva] Se $x+m=y$ e $y+n=z$, allora $x+(m+n)=z$, quindi $x\le z$.
+  \item[Antisimmetrica] Se $x+m=y$ e $y+n=x$:
+  \begin{alignat*}{2}
+  x+(m+n)=x+0 &\;\Rightarrow\; m+n=0 &\qquad& \eqref{eq:canc-somma} \text{ e commutatività}\\
+              &\;\Rightarrow\; m=0   && \eqref{eq:somma-zero}
+  \end{alignat*}
+  Quindi $y=x+0=x$.
+  \item[Totale] Per induzione su $x$: per ogni $y$, vale $x\le y$ oppure $y\le x$. La dimostrazione è nella \cref{app:dim-naturali}.
+\end{description}
+\end{dimostrazione}
+
+\begin{principio}[Buon ordinamento]
+\label{princ:buon-ordinamento}
+Ogni sottoinsieme non vuoto di $\mathbb{N}$ ha un minimo.
+\end{principio}
+
+\begin{proposizione}[Compatibilità con le operazioni]
+\label{prop:compat-ordine}
+Per ogni $x,y,z\in\mathbb{N}$:
+\begin{alignat*}{2}
+&x\le y &\quad&\Rightarrow\quad x+z\le y+z\\
+&x\le y &&\Rightarrow\quad x\cdot z\le y\cdot z
+\end{alignat*}
+\end{proposizione}
+
+\begin{dimostrazione}
+Omessa.
+\end{dimostrazione}
+
+La relazione $\le$ permette di definire l'operazione inversa della somma.
+
+\begin{definizione}[Differenza]
+\label{def:differenza}
+Siano $x,y\in\mathbb{N}$ con $x\le y$. La \emph{differenza} $y-x$ è il numero $z$ tale che $x+z=y$:
+\[
+y-x=z \;:\Longleftrightarrow\; x+z=y.
+\]
+Un tale $z$ esiste per la \cref{def:ordine-n}, ed è unico per la \eqref{eq:canc-somma}.
+\end{definizione}
+
+\begin{esempio}
+A differenza di somma e prodotto, la differenza non è un'operazione su $\mathbb{N}$, perché non è chiusa: $0-1$ non esiste in $\mathbb{N}$. Per rendere chiusa anche la differenza dovremo estendere l'insieme dei numeri, passando dai naturali agli interi $\mathbb{Z}$.
+\end{esempio}
+
+
+\subsection*{Esercizi}
+
+\begin{esercizio}[Testimoni]
+Per ciascuna disuguaglianza trova il numero $z$ richiesto dalla \cref{def:ordine-n}:
+\quad $3\le 7$,\quad $5\le 5$,\quad $0\le 4$.
+Perché non esiste alcun $z$ per $7\le 3$?
+\end{esercizio}
+
+\begin{esercizio}
+Dimostra, usando la \cref{def:ordine-n} e le proprietà del \cref{teo:proprieta-naturali}:
+\begin{enumerate}[label=(\alph*)]
+\item $0\le x$ per ogni $x$: $0$ è il minimo di $\mathbb{N}$;
+\item $x<s(x)$ per ogni $x$;
+\item $\mathbb{N}$ non ha un massimo.
+\end{enumerate}
+\end{esercizio}
+
+\begin{esercizio}[Ordine e inclusione]
+Nel modello della \cref{sec:naturali} ogni numero è l'insieme dei numeri che lo precedono. Verifica con $x=2$, $y=4$ e con $x=y=3$ che
+\[
+x\le y \;\Longleftrightarrow\; x\subseteq y,
+\qquad\qquad
+x<y \;\Longleftrightarrow\; x\in y.
+\]
+Spiega perché le due equivalenze valgono per ogni coppia di numeri naturali.
+\end{esercizio}
+
+\begin{esercizio}[Compatibilità]
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item Dimostra la prima implicazione della \cref{prop:compat-ordine}: da $x+m=y$, trova il $z$ che serve per $x+z\le y+z$.
+\item Vale il viceversa della seconda, cioè $x\cdot z\le y\cdot z\Rightarrow x\le y$? Se no, trova un controesempio.
+\end{enumerate}
+\end{esercizio}
+
+\begin{esercizio}[La differenza]
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item Calcola $9-4$ e $7-7$ trovando il $z$ della \cref{def:differenza}.
+\item Mostra con un controesempio che la differenza non è commutativa e non è associativa.
+\item Verifica su qualche esempio che, quando entrambe esistono, $(x-y)-z=x-(y+z)$. Che condizione serve perché esistano?
+\end{enumerate}
+\end{esercizio}
+
+% ============================================================
+\section{Potenza}
+\label{sec:potenza}
+% ============================================================
+
+La somma ripete il successore, il prodotto ripete la somma. Allo stesso modo la potenza ripete il prodotto.
+
+\begin{definizione}[Potenza in $\mathbb{N}$]
+\label{def:potenza}
+Per ogni $x,y\in\mathbb{N}$ poniamo
+\[
+x^0 \coloneqq 1,\qquad x^{s(y)} \coloneqq x^y\cdot x.
+\]
+Il numero $x$ si chiama \emph{base}, il numero $y$ \emph{esponente}.
+\end{definizione}
+
+Per esempio:
+\[
+2^3=2^2\cdot 2=(2^1\cdot 2)\cdot 2=\bigl((2^0\cdot 2)\cdot 2\bigr)\cdot 2=\bigl((1\cdot 2)\cdot 2\bigr)\cdot 2=8.
+\]
+La definizione vale anche per $x=0$: in particolare $0^0=1$. Per ogni $x,y\in\mathbb{N}$ il numero $x^y$ esiste ed è naturale: la potenza è un'operazione su $\mathbb{N}$.
+
+\begin{proposizione}[Proprietà delle potenze]
+\label{prop:potenze}
+Per ogni $x,y,z\in\mathbb{N}$:
+\begin{align}
+x^1&=x \label{eq:pot-uno}\\
+x^{y+z}&=x^y\cdot x^z \label{eq:pot-somma}\\
+(x\cdot y)^z&=x^z\cdot y^z \label{eq:pot-prodotto}\\
+(x^y)^z&=x^{y\cdot z} \label{eq:pot-pot}
+\end{align}
+\end{proposizione}
+
+\begin{dimostrazione}
+Lasciata come esercizio al lettore.
+\end{dimostrazione}
+
+A differenza di somma e prodotto, la potenza \textbf{non è commutativa né associativa}: $2^3=8$ e $3^2=9$, mentre $(2^2)^3=64$ e $2^{(2^3)}=256$.
+
+
+\subsection*{Esercizi}
+
+\begin{esercizio}[Calcolo]
+Calcola usando le proprietà della \cref{prop:potenze}, indicando quale usi a ogni passaggio.
+\begin{enumerate}[label=(\alph*)]
+\item $2^3\cdot 2^4$
+\item $(3^2)^3$
+\item $2^5\cdot 5^5$
+\item $4^3\cdot 2^4$
+\item $(2\cdot 3)^2\cdot 2^3$
+\item $10^3\cdot 10^2\cdot 10^0$
+\end{enumerate}
+\end{esercizio}
+
+\begin{esercizio}[Perché funzionano]
+Scrivi le potenze come prodotti di fattori uguali e spiega a parole perché valgono le proprietà della \cref{prop:potenze}. Per esempio, $2^3\cdot 2^2=(2\cdot 2\cdot 2)\cdot(2\cdot 2)$: quanti fattori $2$ ci sono in tutto?
+\begin{enumerate}[label=(\alph*)]
+\item Fai lo stesso con $(2\cdot 3)^3$ e con $(2^2)^3$.
+\item Generalizza: perché $x^{y+z}=x^y\cdot x^z$, $(x\cdot y)^z=x^z\cdot y^z$ e $(x^y)^z=x^{y\cdot z}$?
+\item Perché $x^1=x$, e perché è ragionevole porre $x^0=1$?
+\end{enumerate}
+\end{esercizio}
+
+\begin{esercizio}[Dove sta l'errore]
+Le uguaglianze seguenti sono false. Per ciascuna trova l'errore, e indica quale proprietà è stata usata dove non vale.
+\begin{enumerate}[label=(\alph*)]
+\item $2^3\cdot 3^2=6^5$
+\item $2^3\cdot 3^3=6^9$
+\item $(2^3)^2=2^9$
+\item $2^3+2^3=2^6$
+\item $(2+3)^2=2^2+3^2$
+\item $3^0=0$
+\item $2^{(3^2)}=(2^3)^2$
+\end{enumerate}
+\end{esercizio}
+
+\begin{esercizio}[Basi diverse]
+La \eqref{eq:pot-somma} richiede la stessa base, la \eqref{eq:pot-prodotto} lo stesso esponente.
+\begin{enumerate}[label=(\alph*)]
+\item Calcola $2^3\cdot 3^2$ e mostra che il risultato non è una potenza di $6$.
+\item Scrivendo i fattori uno per uno, spiega perché in $2^3\cdot 3^2$ non si possono ``unire'' basi ed esponenti.
+\end{enumerate}
+\end{esercizio}
+
+\begin{esercizio}[Chiusura della potenza]
+Stabilisci se la potenza è un'operazione chiusa nei numeri pari, nei dispari, in $\{0,1\}$ e nei multipli di $3$. Attenzione all'esponente $0$.
+\end{esercizio}
+
+% ============================================================
+\section{Divisibilità}
+\label{sec:divisibilita}
+% ============================================================
+
+La divisibilità sta al prodotto come l'ordine sta alla somma: la sezione segue lo stesso schema della \cref{sec:ordine_n}.
+
+\begin{definizione}[Divisibilità]
+\label{def:divisibilita}
+Per ogni $x,y\in\mathbb{N}$ poniamo
+\[
+x\mid y \;:\Longleftrightarrow\; \exists z\,(x\cdot z=y).
+\]
+Si legge ``$x$ divide $y$''. Si dice anche che $x$ è un \emph{divisore} di $y$, o equivalentemente che $y$ è un \emph{multiplo} di $x$.
+\end{definizione}
+
+\begin{proposizione}[Cancellazione - prodotto]
+\label{prop:canc-prodotto}
+Per ogni $x,y,z\in\mathbb{N}$, con $z\neq 0$ nella prima:
+\begin{alignat}{2}
+&x\cdot z=y\cdot z &\quad&\Rightarrow\quad x=y \label{eq:canc-prodotto}\\
+&x\cdot y=1        &&\Rightarrow\quad x=1 \text{ e } y=1 \label{eq:prodotto-uno}
+\end{alignat}
+\end{proposizione}
+
+\begin{dimostrazione}
+Omessa.
+\end{dimostrazione}
+
+La \eqref{eq:canc-prodotto} richiede $z\neq 0$, perché $x\cdot 0=y\cdot 0$ vale per ogni $x$ e $y$. È l'effetto dello zero, elemento assorbente del prodotto, che non ha un corrispettivo nella somma: per questo la \eqref{eq:canc-somma} non ha bisogno di ipotesi aggiuntive.
+
+\begin{proposizione}
+\label{prop:divisibilita-ordine}
+$\mid$ è una relazione d'ordine su $\mathbb{N}$, ma non è totale.
+\end{proposizione}
+
+\begin{dimostrazione}
+\begin{description}[style=nextline,leftmargin=1.5em,itemsep=8pt]
+  \item[Riflessiva] $x\cdot 1=x$, quindi $x\mid x$.
+  \item[Transitiva] Se $x\cdot m=y$ e $y\cdot n=z$, allora $x\cdot(m\cdot n)=z$, quindi $x\mid z$.
+  \item[Antisimmetrica] Sia $x\cdot m=y$ e $y\cdot n=x$. Se $x=0$, allora $y=0\cdot m=0=x$. Se $x\neq 0$:
+\begin{alignat*}{2}
+x\cdot(m\cdot n)=x\cdot 1 &\;\Rightarrow\; m\cdot n=1 &\qquad& \eqref{eq:canc-prodotto} \text{ e commutatività}\\
+                          &\;\Rightarrow\; m=1        && \eqref{eq:prodotto-uno}
+\end{alignat*}
+Quindi $y=x\cdot 1=x$.
+  \item[Non totale] Basta un controesempio: $2\nmid 3$ e $3\nmid 2$.
+\end{description}
+\end{dimostrazione}
+
+\begin{proposizione}[Compatibilità con le operazioni]
+\label{prop:compat-divisibilita}
+Per ogni $x,y,z\in\mathbb{N}$:
+\begin{alignat*}{2}
+&x\mid y &\quad&\Rightarrow\quad x\cdot z\mid y\cdot z\\
+&x\mid y &&\Rightarrow\quad x^z\mid y^z
+\end{alignat*}
+\end{proposizione}
+
+\begin{dimostrazione}
+Sia $x\cdot m=y$.
+\begin{description}[style=nextline,leftmargin=1.5em,itemsep=8pt]
+  \item[Prodotto] $(x\cdot z)\cdot m=(x\cdot m)\cdot z=y\cdot z$, quindi $x\cdot z\mid y\cdot z$.
+  \item[Potenza] $y^z=(x\cdot m)^z=x^z\cdot m^z$ per la \eqref{eq:pot-prodotto}, quindi $x^z\mid y^z$.
+\end{description}
+\end{dimostrazione}
+
+\begin{proposizione}[Somma di multipli]
+\label{prop:somma-multipli}
+Per ogni $x,y,z\in\mathbb{N}$:
+\[
+x\mid y \text{ e } x\mid z \;\Rightarrow\; x\mid y+z.
+\]
+\end{proposizione}
+
+\begin{dimostrazione}
+Se $x\cdot m=y$ e $x\cdot n=z$, allora $x\cdot(m+n)=y+z$, quindi $x\mid y+z$.
+\end{dimostrazione}
+
+La relazione $\mid$ permette di definire l'operazione inversa del prodotto.
+
+\begin{definizione}[Quoziente]
+\label{def:quoziente}
+Siano $x,y\in\mathbb{N}$ con $x\mid y$ e $x\neq 0$. Il \emph{quoziente} $y:x$ è il numero $z$ tale che $x\cdot z=y$:
+\[
+y:x=z \;:\Longleftrightarrow\; x\cdot z=y.
+\]
+Un tale $z$ esiste per la \cref{def:divisibilita}, ed è unico per la \eqref{eq:canc-prodotto}.
+\end{definizione}
+
+\begin{esempio}
+Il quoziente non è un'operazione su $\mathbb{N}$, perché non è chiuso: $3:2$ non esiste in $\mathbb{N}$, perché $2\nmid 3$. Per rendere chiuso anche il quoziente dovremo estendere ancora l'insieme dei numeri, passando ai razionali $\mathbb{Q}$.
+\end{esempio}
+
+Le \cref{sec:ordine_n,sec:divisibilita} seguono lo stesso schema: da un'operazione si ricava una relazione d'ordine, e da questa l'operazione inversa. La tabella mette a confronto le due costruzioni.
+
+\vspace{8pt}
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{lcc}
+\toprule
+ & \textsc{Somma} & \textsc{Prodotto}\\
+\midrule
+\multicolumn{3}{l}{\emph{Operazione}}\\
+\quad Simbolo          & $+$   & $\cdot$\\
+\quad Elemento neutro  & $0$   & $1$\\
+\quad Inversa          & $-$   & $:$\\
+\midrule
+\multicolumn{3}{l}{\emph{Relazione associata}}\\
+\quad Simbolo          & $\le$ & $\mid$\\
+\quad Definizione      & $\exists z\,(x+z=y)$ & $\exists z\,(x\cdot z=y)$\\
+\quad Totale           & sì    & no\\
+\quad Minimo           & $0$   & $1$\\
+\quad Massimo          & ---   & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\vspace{8pt}
+
+\begin{osservazione}
+Perché $0$ è il massimo per la divisibilità? Ogni ordine permette di distinguere elementi ``piccoli'' ed elementi ``grandi'', e per $\mid$ la distinzione sembra coincidere con quella di $\le$: i numeri piccoli dividono quelli più grandi, e non viceversa. Per esempio $2\mid 6$ ma $6\nmid 2$, e in generale, se $y\neq 0$, un divisore di $y$ non supera mai $y$.
+
+Accettando questo principio, però, succede una cosa strana: $0$ è diviso da \emph{ogni} numero, perché $x\cdot 0=0$ per ogni $x$. Rispetto a $\mid$, quindi, $0$ sta sopra a tutti: il numero più piccolo per $\le$ diventa il più grande per $\mid$.
+
+Il paradosso si scioglie se si guarda a che cosa misura davvero $\mid$. Un numero è ``grande'' per la divisibilità non quando è grande come quantità, ma quando è multiplo di molti numeri. Da questo punto di vista $0$ batte tutti: è multiplo di qualunque numero.
+\end{osservazione}
+
+
+\subsection*{Esercizi}
+
+\begin{esercizio}[Lo zero nel diagramma di Hasse]
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item Riprendi il diagramma di Hasse dei divisori di $12$ (\cref{es:hasse-divisori-12}) e aggiungi il numero $0$. Dove va collocato? Con quali elementi va collegato?
+\item Disegna il diagramma di Hasse di $\mid$ sull'insieme $\{0,1,2,3,5,6,10,15,30\}$.
+\item In entrambi i diagrammi, dove si trovano $1$ e $0$? Spiega perché sono il minimo e il massimo per $\mid$.
+\item Disegna il diagramma di $\le$ sullo stesso insieme del punto (b) e confrontalo con quello di $\mid$.
+\end{enumerate}
+\end{esercizio}
+
+\begin{esercizio}[Vero o falso]
+Vero o falso? Se falso, trova un controesempio.
+\begin{enumerate}[label=(\alph*)]
+\item $x\mid y$ e $x\mid z\;\Rightarrow\;x\mid y\cdot z$
+\item $x\mid y+z\;\Rightarrow\;x\mid y$
+\item $x\mid y\cdot z\;\Rightarrow\;x\mid y$ oppure $x\mid z$
+\item $x\le y\;\Rightarrow\;x\mid y$
+\item $x\mid 0$ per ogni $x$
+\item $0\mid x\;\Rightarrow\;x=0$
+\end{enumerate}
+\end{esercizio}
+
+\begin{esercizio}[Dimostrazioni brevi]
+Dimostra le proprietà seguenti, per ogni $x,y,z\in\mathbb{N}$.
+\begin{enumerate}[label=(\alph*)]
+\item $x\mid y\;\Rightarrow\;x\mid y\cdot z$.
+\item Se $x\mid y$ e $y\neq 0$, allora $x\le y$: un divisore di un numero diverso da $0$ non lo supera. \emph{Suggerimento}: se $x\cdot m=y$ con $y\neq 0$, allora $m\neq 0$, cioè $m=s(m')$.
+\end{enumerate}
+\end{esercizio}
+
+\begin{esercizio}[Differenza di multipli]
+\label{es:nat-differenza-multipli}
+Dimostra che, per ogni $x,y,z\in\mathbb{N}$,
+\[
+x\mid y \text{ e } x\mid y+z\;\Rightarrow\;x\mid z.
+\]
+\emph{Suggerimento}: se $y=x\cdot m$ e $y+z=x\cdot n$, allora $z=x\cdot n-x\cdot m$.
+\end{esercizio}
+
+\begin{esercizio}[Il quoziente]
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item Calcola $24:6$ e $0:5$ trovando il $z$ della \cref{def:quoziente}. Perché $5:0$ non esiste?
+\item Vale $0\mid 0$, eppure la \cref{def:quoziente} esclude anche $0:0$. Perché? \emph{Suggerimento}: quali $z$ soddisfano $0\cdot z=0$?
+\item Mostra con un controesempio che il quoziente non è commutativo e non è associativo.
+\end{enumerate}
+\end{esercizio}
+
+% ============================================================
+\section{Divisione con resto, primi e radici}
+\label{sec:ulteriori_n}
+% ============================================================
+
+\subsection*{Divisione con resto}
+
+Il quoziente $x:y$ esiste solo se $y\mid x$. La divisione con resto, invece, si può fare sempre.
+
+\begin{teorema}[Divisione con resto]
+\label{teo:divisione-resto}
+Siano $x,y\in\mathbb{N}$ con $y\neq 0$. Esistono e sono unici $q,r\in\mathbb{N}$ tali che
+\[
+x=y\cdot q+r\qquad\text{e}\qquad r<y.
+\]
+Il numero $q$ si chiama \emph{quoziente}, il numero $r$ \emph{resto} della divisione di $x$ per $y$. Si scrive
+\[
+x:y=q\ \text{resto}\ r,
+\]
+e per il solo resto
+\[
+x\bmod y = r
+\]
+che si legge ``$x$ modulo $y$''.
+\end{teorema}
+
+\begin{dimostrazione}
+Lasciata come esercizio. Per l'esistenza si prenda come $q$ il più grande numero con $y\cdot q\le x$; per l'unicità si mostri che, se i quozienti fossero diversi, uno dei due resti sarebbe almeno $y$.
+\end{dimostrazione}
+
+\textbf{Il resto è $0$ esattamente quando} $y\mid x$, e in quel caso $q$ è il quoziente $x:y$ della \cref{def:quoziente}: la divisione con resto estende il quoziente a tutte le coppie con $y\neq 0$.
+
+\begin{esempio}
+Il quoziente $157:12$ non esiste in $\mathbb{N}$, perché $12\nmid 157$. La divisione con resto, invece, esiste:
+\[
+157=12\cdot 13+1,
+\]
+con quoziente $13$ e resto $1$. Si scrive
+\[
+157:12=13\ \text{resto}\ 1.
+\]
+\end{esempio}
+
+\subsection*{Numeri primi}
+
+\begin{definizione}[Numero primo]
+\label{def:primo}
+Un numero $p\in\mathbb{N}$ è \emph{primo} se $p\neq 1$ e i suoi unici divisori sono $1$ e $p$.
+\end{definizione}
+\graffito{Il numero $1$ è escluso perché, se fosse primo, la scomposizione del \cref{teo:fondamentale} non sarebbe unica: $6=2\cdot 3=1\cdot 2\cdot 3$.}
+
+I primi numeri primi sono $2, 3, 5, 7, 11, 13, \dots$. Il numero $4$ non è primo, perché $2\mid 4$. Nemmeno $0$ è primo: ogni numero lo divide.
+
+\begin{teorema}[Teorema fondamentale dell'aritmetica]
+\label{teo:fondamentale}
+Ogni $n\in\mathbb{N}$ con $n\ge 2$ si scrive in uno e un solo modo come
+\[
+n=p_1^{k_1}\cdot p_2^{k_2}\cdots p_r^{k_r},
+\]
+dove $p_1<p_2<\dots<p_r$ sono numeri primi e $k_1,k_2,\dots,k_r\ge 1$.
+\end{teorema}
+
+Il teorema afferma due cose. Una scrittura di questo tipo \textbf{esiste} sempre, e non ne possono esistere due diverse: la scrittura è \textbf{unica}.
+
+\begin{dimostrazione}
+\begin{description}[style=nextline,leftmargin=1.5em,itemsep=8pt]
+  \item[Esistenza] Per \textbf{induzione forte} su $n\ge 2$ (si veda l'Appendice~\ref{app:tecniche_di_dimostrazione}): nel passo supponiamo la tesi vera per tutti i numeri precedenti, non solo per l'ultimo.
+  \begin{itemize}
+  \item \emph{Base}: $2$ è primo.
+  \item \emph{Passo}: supponiamo che ogni numero compreso tra $2$ e $n-1$ sia prodotto di primi. Se $n$ è primo abbiamo finito. Altrimenti $n=a\cdot b$, con $a$ e $b$ diversi da $1$ e da $n$, quindi $2\le a,b\le n-1$. Per ipotesi induttiva $a$ e $b$ sono prodotti di primi, quindi lo è anche $n=a\cdot b$. Ordinando i fattori e raccogliendo quelli uguali in potenze si ottiene la forma del teorema.
+  \end{itemize}
+  \item[Unicità] Omessa. Richiede il \emph{lemma di Euclide}: se un primo divide un prodotto, divide almeno uno dei fattori.
+\end{description}
+\end{dimostrazione}
+
+La scrittura del \cref{teo:fondamentale} si chiama \emph{scomposizione in fattori primi} di $n$. L'esponente $k_i$ è la \emph{molteplicità} del primo $p_i$, cioè il numero di volte in cui $p_i$ compare come fattore. Per esempio
+\[
+360=2\cdot 2\cdot 2\cdot 3\cdot 3\cdot 5=2^3\cdot 3^2\cdot 5^1:
+\]
+$2$ ha molteplicità $3$, $3$ ha molteplicità $2$, $5$ ha molteplicità $1$.
+
+\begin{approfondimento}[i numeri primi sono infiniti]
+I numeri primi si diradano: tra $1$ e $100$ ce ne sono $25$, tra $9901$ e $10000$ solo $9$. Viene da chiedersi se a un certo punto finiscano. La risposta è no, e la dimostrazione risale a Euclide.
+
+\begin{teorema}[Euclide]
+\label{teo:euclide}
+I numeri primi sono infiniti.
+\end{teorema}
+
+\begin{dimostrazione}
+Per assurdo (\cref{sec:assurdo}). Supponiamo che i numeri primi siano finiti, e siano $p_1,p_2,\dots,p_k$. Consideriamo il numero
+\[
+N=p_1\cdot p_2\cdots p_k+1.
+\]
+Poiché $N\ge 2$, per il \cref{teo:fondamentale} $N$ ha almeno un fattore primo, che deve essere uno dei $p_i$. Ma dividendo $N$ per $p_i$ si ottiene
+\[
+N=p_i\cdot(\text{prodotto degli altri primi})+1,
+\]
+con $1<p_i$: per il \cref{teo:divisione-resto} il resto è $1$, non $0$. Quindi $p_i\nmid N$: contraddizione.
+\end{dimostrazione}
+
+In altre parole: qualunque lista finita di primi fissiamo, il numero $N$ costruito a partire da essa non si può scomporre usando solo i primi della lista. Il \cref{teo:fondamentale} garantisce però che ogni numero si scompone in fattori primi. L'unica via d'uscita è che \textbf{nessuna lista finita contenga tutti i numeri primi}.
+
+Il numero $N$ non è necessariamente primo: la dimostrazione dice solo che i suoi fattori primi non stanno nella lista. Per esempio $2\cdot 3\cdot 5\cdot 7\cdot 11\cdot 13+1=30031=59\cdot 509$.
+\end{approfondimento}
+
+\subsection*{MCD e mcm}
+
+\begin{definizione}[MCD e mcm]
+\label{def:mcd-mcm}
+Siano $x,y\in\mathbb{N}$ diversi da $0$.
+\begin{itemize}
+\item Il \emph{massimo comune divisore} $\mathrm{MCD}(x,y)$ è il più grande numero che divide sia $x$ sia $y$.
+\item Il \emph{minimo comune multiplo} $\mathrm{mcm}(x,y)$ è il più piccolo numero diverso da $0$ che è multiplo sia di $x$ sia di $y$.
+\end{itemize}
+\end{definizione}
+
+Entrambi esistono. I divisori comuni comprendono $1$ e sono in numero finito, perché nessun divisore di $x$ supera $x$. I multipli comuni diversi da $0$ comprendono $x\cdot y$, e quelli minori o uguali a $x\cdot y$ sono in numero finito.
+
+\begin{lemma}[Divisori e fattorizzazione]
+\label{lem:divisori}
+Sia $n=p_1^{k_1}\cdots p_r^{k_r}$. Allora $d\mid n$ se e solo se
+\[
+d=p_1^{j_1}\cdots p_r^{j_r}\qquad\text{con } 0\le j_i\le k_i \text{ per ogni } i.
+\]
+\end{lemma}
+
+\begin{dimostrazione}
+\textit{Lasciata come esercizio}. Si proceda in questo modo: le direzioni da dimostrare sono due, e in entrambe basta scrivere esplicitamente la scomposizione dei numeri coinvolti.
+\begin{description}[style=nextline,leftmargin=1.5em,itemsep=8pt]
+  \item[$\Leftarrow$] Partendo dalle scritture di $d$ e di $n$, si trovi un numero $m$ tale che $d\cdot m=n$.
+  \item[$\Rightarrow$] Si scriva $n=d\cdot m$, si scompongano $d$ e $m$ in fattori primi e si confronti il loro prodotto con la scomposizione di $n$, usando l'unicità del \cref{teo:fondamentale}.
+\end{description}
+\end{dimostrazione}
+
+\begin{proposizione}
+\label{prop:mcd-mcm}
+Siano $x,y\in\mathbb{N}$ diversi da $0$, scomposti in fattori primi.
+\begin{itemize}
+\item $\mathrm{MCD}(x,y)$ è il prodotto dei fattori primi comuni, ciascuno con l'esponente minore.
+\item $\mathrm{mcm}(x,y)$ è il prodotto di tutti i fattori primi, comuni e non comuni, ciascuno con l'esponente maggiore.
+\end{itemize}
+Inoltre $\mathrm{MCD}(x,y)\cdot\mathrm{mcm}(x,y)=x\cdot y$.
+\end{proposizione}
+
+\begin{dimostrazione}
+Scriviamo $x$ e $y$ con gli stessi primi $p_1<\dots<p_r$, quelli che compaiono in almeno uno dei due, e diamo esponente $0$ ai primi mancanti. Per ogni primo confrontiamo i due esponenti e coloriamo di blu il \textcolor{lapislazuli}{minimo} $\textcolor{lapislazuli}{m_i}$ e di rosso il \textcolor{imperialred}{massimo} $\textcolor{imperialred}{M_i}$. Se i due esponenti sono uguali, uno fa da \textcolor{lapislazuli}{minimo} e l'altro da \textcolor{imperialred}{massimo}. Nelle scritture di $x$ e $y$ i \textcolor{lapislazuli}{minimi} e i \textcolor{imperialred}{massimi} si trovano mischiati, per esempio
+\[
+x=p_1^{\textcolor{imperialred}{M_1}}\cdot p_2^{\textcolor{lapislazuli}{m_2}}\cdot p_3^{\textcolor{lapislazuli}{m_3}}\cdots p_r^{\textcolor{imperialred}{M_r}},
+\qquad
+y=p_1^{\textcolor{lapislazuli}{m_1}}\cdot p_2^{\textcolor{imperialred}{M_2}}\cdot p_3^{\textcolor{imperialred}{M_3}}\cdots p_r^{\textcolor{lapislazuli}{m_r}}.
+\]
+\begin{description}[style=nextline,leftmargin=1.5em,itemsep=8pt]
+  \item[MCD] Per il \cref{lem:divisori}, un divisore comune non può superare, per nessun primo, nessuno dei due esponenti, quindi nemmeno il \textcolor{lapislazuli}{minimo}. Il più grande divisore comune prende per ogni primo il \textcolor{lapislazuli}{minimo}:
+  \[
+  \mathrm{MCD}(x,y)=p_1^{\textcolor{lapislazuli}{m_1}}\cdots p_r^{\textcolor{lapislazuli}{m_r}}.
+  \]
+  \item[mcm] Per il \cref{lem:divisori}, un multiplo comune deve raggiungere, per ogni primo, entrambi gli esponenti, quindi anche il \textcolor{imperialred}{massimo}. Il più piccolo multiplo comune prende per ogni primo il \textcolor{imperialred}{massimo}:
+  \[
+  \mathrm{mcm}(x,y)=p_1^{\textcolor{imperialred}{M_1}}\cdots p_r^{\textcolor{imperialred}{M_r}}.
+  \]
+  \item[Prodotto] Moltiplicando, per la \eqref{eq:pot-somma} gli esponenti si sommano a coppie: per ogni primo, il \textcolor{lapislazuli}{minimo} più il \textcolor{imperialred}{massimo}.
+  \[
+  \mathrm{MCD}(x,y)\cdot\mathrm{mcm}(x,y)=p_1^{\textcolor{lapislazuli}{m_1}+\textcolor{imperialred}{M_1}}\cdots p_r^{\textcolor{lapislazuli}{m_r}+\textcolor{imperialred}{M_r}}.
+  \]
+  Il \textcolor{lapislazuli}{minimo} e il \textcolor{imperialred}{massimo} sono proprio i due esponenti del primo in $x$ e in $y$, quindi la loro somma è l'esponente del primo in $x\cdot y$.
+\end{description}
+\end{dimostrazione}
+
+Due numeri $x$ e $y$ si dicono \emph{coprimi}, o \emph{primi fra loro}, se $\mathrm{MCD}(x,y)=1$, cioè se non hanno fattori primi in comune.
+
+\begin{esercizio}
+Calcoliamo $\mathrm{MCD}(60,126)$ e $\mathrm{mcm}(60,126)$.\\
+
+\textit{1. \textbf{Scomporre} i due numeri in fattori primi.}
+
+Dividiamo ripetutamente per i primi, a partire dal più piccolo, finché non resta $1$:
+\[
+\begin{array}{r|l}
+60 & 2\\
+30 & 2\\
+15 & 3\\
+5  & 5\\
+1  &
+\end{array}
+\qquad\qquad
+\begin{array}{r|l}
+126 & 2\\
+63  & 3\\
+21  & 3\\
+7   & 7\\
+1   &
+\end{array}
+\]
+Quindi $60=2^2\cdot 3\cdot 5$ e $126=2\cdot 3^2\cdot 7$.\\
+
+\textit{2. \textbf{Scrivere} i due numeri con gli stessi primi.}
+
+I primi che compaiono in almeno uno dei due numeri sono $2,3,5,7$. Diamo esponente $0$ a quelli mancanti:
+\[
+60=2^2\cdot 3^1\cdot 5^1\cdot 7^0,\qquad 126=2^1\cdot 3^2\cdot 5^0\cdot 7^1.
+\]
+
+\textit{3. \textbf{Colorare} gli esponenti.}
+
+Per ogni primo confrontiamo i due esponenti: il \textcolor{lapislazuli}{minimo} in blu, il \textcolor{imperialred}{massimo} in rosso.
+\[
+60=2^{\textcolor{imperialred}{2}}\cdot 3^{\textcolor{lapislazuli}{1}}\cdot 5^{\textcolor{imperialred}{1}}\cdot 7^{\textcolor{lapislazuli}{0}},
+\qquad
+126=2^{\textcolor{lapislazuli}{1}}\cdot 3^{\textcolor{imperialred}{2}}\cdot 5^{\textcolor{lapislazuli}{0}}\cdot 7^{\textcolor{imperialred}{1}}.
+\]
+
+\textit{4. \textbf{Calcolare} MCD e mcm.}
+
+Il MCD prende per ogni primo il \textcolor{lapislazuli}{minimo}:
+\[
+\mathrm{MCD}(60,126)=2^{\textcolor{lapislazuli}{1}}\cdot 3^{\textcolor{lapislazuli}{1}}\cdot 5^{\textcolor{lapislazuli}{0}}\cdot 7^{\textcolor{lapislazuli}{0}}=2\cdot 3=6.
+\]
+Il mcm prende per ogni primo il \textcolor{imperialred}{massimo}:
+\[
+\mathrm{mcm}(60,126)=2^{\textcolor{imperialred}{2}}\cdot 3^{\textcolor{imperialred}{2}}\cdot 5^{\textcolor{imperialred}{1}}\cdot 7^{\textcolor{imperialred}{1}}=4\cdot 9\cdot 5\cdot 7=1260.
+\]
+
+\textit{5. \textbf{Verificare} con il prodotto.}
+
+Per ogni primo si sommano il \textcolor{lapislazuli}{minimo} e il \textcolor{imperialred}{massimo}:
+\[
+\mathrm{MCD}\cdot\mathrm{mcm}=2^{\textcolor{lapislazuli}{1}+\textcolor{imperialred}{2}}\cdot 3^{\textcolor{lapislazuli}{1}+\textcolor{imperialred}{2}}\cdot 5^{\textcolor{lapislazuli}{0}+\textcolor{imperialred}{1}}\cdot 7^{\textcolor{lapislazuli}{0}+\textcolor{imperialred}{1}}=2^3\cdot 3^3\cdot 5\cdot 7=7560.
+\]
+Infatti $60\cdot 126=7560$.\\
+
+I primi $5$ e $7$ non sono comuni: hanno \textcolor{lapislazuli}{minimo} $0$, e per questo nel MCD spariscono. \textbf{Gli esponenti nulli fanno da soli la distinzione tra primi comuni e non comuni.}
+\end{esercizio}
+
+\subsection*{Radice $n$-esima}
+
+\begin{proposizione}[Monotonia della potenza]
+\label{prop:monotonia-potenza}
+Per ogni $x,y,n\in\mathbb{N}$ con $n\neq 0$:
+\[
+x<y \;\Rightarrow\; x^n<y^n.
+\]
+\end{proposizione}
+
+\begin{dimostrazione}
+Per induzione su $n$ (si veda l'Appendice~\ref{app:tecniche_di_dimostrazione}).
+\end{dimostrazione}
+
+\begin{definizione}[Radice $n$-esima]
+\label{def:radice}
+Siano $x,n\in\mathbb{N}$ con $n\neq 0$. La \emph{radice $n$-esima} $\sqrt[n]{x}$, \textbf{se esiste}, è il numero $y$ tale che $y^n=x$:
+\[
+\sqrt[n]{x}=y \;:\Longleftrightarrow\; y^n=x.
+\]
+Il numero $n$ si chiama \emph{indice}, il numero $x$ \emph{radicando}. Per $n=2$ si scrive $\sqrt{x}$ e si parla di \emph{radice quadrata}; per $n=3$ di \emph{radice cubica}.
+\end{definizione}
+
+Se un tale $y$ esiste, è unico: per la \cref{prop:monotonia-potenza}, basi diverse hanno potenze $n$-esime diverse.
+
+\graffito{L'indice $0$ è escluso: $y^0=1$ per ogni $y$, quindi $\sqrt[0]{1}$ non sarebbe unica e $\sqrt[0]{x}$ non esisterebbe per $x\neq 1$.}
+
+\begin{esempio}
+La radice non è un'operazione su $\mathbb{N}$, perché non è chiusa: $\sqrt{2}$ non esiste in $\mathbb{N}$.
+
+Cerchiamo un $y$ con $y^2=2$. La \cref{prop:monotonia-potenza} dice che, \emph{al crescere della base, cresce anche la potenza}: i quadrati dei naturali vanno quindi in ordine,
+\[
+0^2=0,\quad 1^2=1,\quad 2^2=4,\quad 3^2=9,\quad\dots
+\]
+Il $2$ cade tra $1^2=1$ e $2^2=4$. Per avere $y^2=2$, la base $y$ dovrebbe quindi stare tra $1$ e $2$: se $y\le 1$ il quadrato non supera $1$, se $y\ge 2$ è almeno $4$. Ma tra $1$ e $2$ non c'è alcun numero naturale, perché $2$ è il successore di $1$. Il $y$ cercato non esiste.
+
+Per rendere chiusa la radice non basteranno $\mathbb{Z}$ e $\mathbb{Q}$: servirà passare ai reali $\mathbb{R}$, e anche lì la situazione sarà solo parzialmente risolta.
+\end{esempio}
+
+
+\subsection*{Esercizi}
+
+\begin{esercizio}[Quoziente e resto]
+Trova quoziente e resto della divisione di $x$ per $y$, e scrivi l'uguaglianza del \cref{teo:divisione-resto}.
+\begin{enumerate}[label=(\alph*)]
+\item $x=100$, $y=7$
+\item $x=7$, $y=100$
+\item $x=0$, $y=5$
+\item $x=365$, $y=7$
+\item $x=1000$, $y=1$
+\end{enumerate}
+\end{esercizio}
+
+\begin{esercizio}[Il calendario]
+Oggi è sabato. Che giorno della settimana sarà fra $100$ giorni? E fra $365$? Spiega il ruolo di $x\bmod 7$.
+\end{esercizio}
+
+\begin{esercizio}[Il crivello di Eratostene]
+Scrivi i numeri da $2$ a $50$. Cerchia il $2$ e cancella tutti i suoi multipli; poi cerchia il primo numero non cancellato e cancella i suoi multipli, e così via.
+\begin{enumerate}[label=(\alph*)]
+\item Perché i numeri cerchiati sono primi?
+\item Perché si può smettere dopo aver cancellato i multipli di $7$? \emph{Suggerimento}: quanto vale il prodotto di due numeri entrambi maggiori di $7$?
+\end{enumerate}
+\end{esercizio}
+
+\begin{esercizio}[Scomposizioni]
+Scomponi in fattori primi, nella forma del \cref{teo:fondamentale}:
+\quad $84$,\quad $360$,\quad $1001$,\quad $1024$,\quad $2310$.
+\end{esercizio}
+
+\begin{esercizio}[Contare i divisori]
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item Usa il \cref{lem:divisori} per elencare tutti i divisori di $72=2^3\cdot 3^2$. Quanti sono?
+\item Spiega perché un numero della forma $p^a\cdot q^b$, con $p$ e $q$ primi distinti, ha esattamente $(a+1)\cdot(b+1)$ divisori.
+\item Quanti divisori ha $360$?
+\end{enumerate}
+\end{esercizio}
+
+\begin{esercizio}[Euclide al lavoro]
+Ripeti la costruzione del \cref{teo:euclide} a partire da ciascuna lista di primi: calcola $N$, scomponilo e verifica che nessuno dei suoi fattori primi sta nella lista.
+\quad $\{2\}$,\quad $\{2,3\}$,\quad $\{2,3,5\}$,\quad $\{2,7\}$,\quad $\{3,5\}$.
+\end{esercizio}
+
+\begin{esercizio}[MCD e mcm]
+Calcola MCD e mcm come nell'esercizio svolto, e verifica che $\mathrm{MCD}(x,y)\cdot\mathrm{mcm}(x,y)=x\cdot y$.
+\begin{enumerate}[label=(\alph*)]
+\item $12$ e $18$
+\item $84$ e $90$
+\item $35$ e $64$
+\item $120$ e $252$
+\item $7$ e $21$
+\end{enumerate}
+\end{esercizio}
+
+\begin{esercizio}[Casi particolari]
+Usando i colori della dimostrazione della \cref{prop:mcd-mcm}, spiega quanto valgono:
+\begin{enumerate}[label=(\alph*)]
+\item $\mathrm{MCD}(x,y)$ e $\mathrm{mcm}(x,y)$ quando $x\mid y$;
+\item $\mathrm{MCD}(x,1)$ e $\mathrm{mcm}(x,1)$;
+\item $\mathrm{MCD}(x,x)$ e $\mathrm{mcm}(x,x)$.
+\end{enumerate}
+\end{esercizio}
+
+\begin{esercizio}[Coprimi]
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item Quali coppie sono formate da numeri coprimi? \quad $8$ e $15$,\quad $12$ e $35$,\quad $14$ e $21$,\quad $1$ e $100$.
+\item Vero o falso? Due primi distinti sono sempre coprimi. Due numeri coprimi sono sempre primi.
+\item Dimostra che due numeri consecutivi $x$ e $x+1$ sono sempre coprimi. \emph{Suggerimento}: usa l'\cref{es:nat-differenza-multipli}.
+\end{enumerate}
+\end{esercizio}
+
+\begin{esercizio}[Problemi]
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item Due luci lampeggiano una ogni $12$ secondi e l'altra ogni $18$. In questo istante lampeggiano insieme. Dopo quanti secondi lampeggeranno di nuovo insieme?
+\item Un fiorista ha $48$ rose e $60$ tulipani. Vuole comporre mazzi tutti uguali, senza avanzi. Quanti mazzi può comporre al massimo, e com'è fatto ciascuno?
+\end{enumerate}
+\end{esercizio}
+
+\begin{esercizio}[Criteri di divisibilità]
+La tabella riporta alcuni criteri di divisibilità per i numeri scritti in base dieci.
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}c p{0.72\linewidth}@{}}
+\toprule
+\textsc{Divisore} & \textsc{Criterio}\\
+\midrule
+$2$  & l'ultima cifra è pari\\
+$3$  & la somma delle cifre è multiplo di $3$\\
+$4$  & il numero formato dalle ultime due cifre è multiplo di $4$\\
+$5$  & l'ultima cifra è $0$ o $5$\\
+$9$  & la somma delle cifre è multiplo di $9$\\
+$10$ & l'ultima cifra è $0$\\
+$11$ & la differenza fra la maggiore e la minore fra la somma delle cifre di posto dispari e quella delle cifre di posto pari è multiplo di $11$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{enumerate}[label=(\alph*),itemsep=4pt]
+\item Stabilisci per quali divisori della tabella sono divisibili $1716$, $2340$ e $98765$.
+\item Sia $n=100a+10b+c$ un numero di tre cifre $a$, $b$, $c$. Verifica che
+\[
+n=(99a+9b)+(a+b+c).
+\]
+\item Usa la \cref{prop:somma-multipli} e l'\cref{es:nat-differenza-multipli} per mostrare che
+\[
+9\mid n \quad\text{se e solo se}\quad 9\mid a+b+c.
+\]
+\item Ripeti il ragionamento per il criterio del $3$.
+\end{enumerate}
+\end{esercizio}
+
+\begin{esercizio}[Radici in $\mathbb{N}$]
+Calcola, se esistono in $\mathbb{N}$:
+\quad $\sqrt{144}$,\quad $\sqrt[3]{125}$,\quad $\sqrt[5]{32}$,\quad $\sqrt[4]{81}$,\quad $\sqrt{50}$,\quad $\sqrt[3]{100}$,\quad $\sqrt{0}$,\quad $\sqrt[7]{1}$.
+\end{esercizio}
+
+\begin{esercizio}[Tra due potenze]
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item Tra quali numeri naturali consecutivi dovrebbe cadere $\sqrt{50}$? E $\sqrt[3]{100}$?
+\item Spiega perché $\sqrt{x}$ non esiste in $\mathbb{N}$ quando $x$ è strettamente compreso fra due quadrati consecutivi.
+\end{enumerate}
+\end{esercizio}
+
+\begin{esercizio}[Proprietà delle radici]
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item Verifica che $\sqrt{4\cdot 9}=\sqrt{4}\cdot\sqrt{9}$ e $\sqrt{16\cdot 25}=\sqrt{16}\cdot\sqrt{25}$.
+\item Usa la \eqref{eq:pot-prodotto} per mostrare che, se $\sqrt{x}$ e $\sqrt{y}$ esistono, allora $\sqrt{x\cdot y}=\sqrt{x}\cdot\sqrt{y}$.
+\item Vale $\sqrt{x+y}=\sqrt{x}+\sqrt{y}$? Trova un controesempio.
+\item Perché $\sqrt[n]{x^n}=x$ per ogni $x$ e ogni $n\neq 0$?
+\end{enumerate}
+\end{esercizio}
+
+\section*{A che punto siamo}
+
+Stiamo costruendo un sistema numerico in cui si possa calcolare senza ostacoli. Con $\mathbb{N}$ siamo a metà strada. Somma, prodotto e potenza funzionano sempre, ma appena proviamo a tornare indietro qualcosa si inceppa.
+
+L'obiettivo è un sistema in cui le operazioni inverse si possano sempre eseguire, e in cui le regole di calcolo già stabilite continuino a valere. Per arrivarci allarghiamo $\mathbb{N}$ un passo alla volta. Ogni passo aggiunge i numeri che mancano per sistemare un problema preciso: gli interi $\mathbb{Z}$ per la differenza, i razionali $\mathbb{Q}$ per il quoziente, i reali $\mathbb{R}$ per la radice.
+
+La tabella mostra il punto in cui ci troviamo e quello a cui vogliamo arrivare. Le righe sfumate sono i numeri che mancano: \textbf{dobbiamo ancora costruirli. Il lavoro è appena cominciato.}
+
+\TabellaNumeri{\RigaN\Sfuma\RigaZ\RigaQ\RigaR}

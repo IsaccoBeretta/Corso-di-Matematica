@@ -1,0 +1,698 @@
+% ============================================================
+%  macro.tex
+%  Comandi e disegni legati ai singoli argomenti della dispensa.
+%  Viene caricato da main.tex con \input{macro}, dopo setup.tex
+%  (ne usa pacchetti, colori e ambienti).
+%
+%  Indice
+%   1. Logica proposizionale
+%   2. Logica del prim'ordine
+%   3. Teoria degli insiemi, relazioni e funzioni
+%   4. Numeri naturali
+%   5. Numeri interi
+%   6. Numeri razionali
+%   7. Tabella riassuntiva degli insiemi numerici
+%   8. Mappa dei numeri
+% ============================================================
+
+% ============================================================
+%  COMANDI PER ARGOMENTO
+% ============================================================
+
+% ------------------------------------------------------------
+%  1. Logica proposizionale
+% ------------------------------------------------------------
+
+% --- Comandi abbreviati per la logica ---
+\newcommand{\Vero}{\top}
+\newcommand{\Falso}{\bot}
+\newcommand{\Neg}{\neg}
+\newcommand{\Modello}{\vDash} % cons semantica
+\newcommand{\nModello}{\nvDash}   % non cons semantica
+\newcommand{\Deduce}{\vdash}    % cons sintattica
+\newcommand{\eqv}{\equiv}
+\newcommand{\neqv}{\not\equiv}
+
+% --- Albero di formazione (forest) ---
+\forestset{
+  alberello/.style={
+    for tree={math content, parent anchor=south, child anchor=north,
+              l sep=7mm, s sep=7mm, inner sep=1pt}
+  }
+}
+
+% --- Deduzione naturale (bussproofs) ---
+\EnableBpAbbreviations
+\def\defaultHypSeparation{\hskip .15in}
+\def\extraVskip{6pt}
+\newcommand{\pfc}[1]{$\vcenter{\hbox{#1}}$\rule[-2.9em]{0pt}{6.4em}}
+
+% nomi delle regole, uniformi in tutto il documento
+\newcommand{\rlabel}[1]{\RightLabel{\scriptsize #1}}
+\newcommand{\andI}{$\wedge$I}
+\newcommand{\andE}{$\wedge$E}
+\newcommand{\orI}{$\vee$I}
+\newcommand{\orE}{$\vee$E}
+\newcommand{\toI}{$\to$I}
+\newcommand{\toE}{$\to$E}
+\newcommand{\notI}{$\neg$I}
+\newcommand{\notE}{$\neg$E}
+\newcommand{\botE}{$\bot$}
+
+% ipotesi scaricata: [A]^n
+\newcommand{\scarica}[2]{$[#1]^{#2}$}
+
+% ambiente numerato, per le poche derivazioni da richiamare altrove
+\newcounter{deduzione}[chapter]
+\renewcommand{\thededuzione}{\thechapter.\arabic{deduzione}}
+\newenvironment{deduzione}[1][]{%
+  \refstepcounter{deduzione}%
+  \def\deduzione@label{#1}%
+  \begin{prooftree}
+}{%
+  \end{prooftree}
+  \hfill(\thededuzione)%
+  \ifx\deduzione@label\@empty\else\label{\deduzione@label}\fi
+  \par\vspace{0.3\baselineskip}
+}
+\crefname{deduzione}{derivazione}{derivazioni}
+\Crefname{deduzione}{Derivazione}{Derivazioni}
+
+% ------------------------------------------------------------
+%  2. Logica del prim'ordine
+% ------------------------------------------------------------
+
+% --- Simboli del linguaggio del prim'ordine ---
+\newcommand{\relazione}[1]{\ensuremath{\mathrm{#1}}}
+\newcommand{\funzione}[1]{\ensuremath{\mathrm{#1}}}
+
+% --- Mondi interattivi (box con QR code e link) ---
+\NewDocumentEnvironment{mondo}{m m +b}{%
+  \begin{tcolorbox}[colback=white, colframe=black!60, boxrule=0.4pt, arc=0pt,
+                    left=6pt, right=6pt, fonttitle=\bfseries, title={#1}]
+    \begin{minipage}[c]{2cm}
+      \centering\qrcode[height=2cm]{#2}\par\smallskip
+      \href{#2}{\footnotesize\texttt{apri}}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{\dimexpr\linewidth-2cm-12pt\relax}
+      #3
+    \end{minipage}
+  \end{tcolorbox}}{}
+
+% ------------------------------------------------------------
+%  3. Teoria degli insiemi, relazioni e funzioni
+% ------------------------------------------------------------
+
+% --- Universo e dominio effettivo ---
+\DeclareSymbolFont{bbold}{U}{bbold}{m}{n}
+\DeclareSymbolFontAlphabet{\mathbbold}{bbold}
+\newcommand{\Uno}{\mathbbold{1}}
+\newcommand{\Domeff}{\operatorname{Dom}_{\mathrm{e}}}
+\newcommand{\diff}{-}   % differenza fra insiemi
+
+% --- Cornice e cerchi dei diagrammi di Venn ---
+\newcommand{\VennDue}[1]{%
+  \draw (-1.5,-1.4) rectangle (2.7,1.4);
+  \draw (0,0) circle (1) (1.2,0) circle (1);
+  \node at (-0.4,0) {$A$}; \node at (1.6,0) {$B$};
+  \node at (0.6,-1.9) {#1}}
+\newcommand{\VennTre}[1]{%
+  \draw (-1.4,-2.3) rectangle (2.5,1.3);
+  \draw (0,0) circle (1) (1.1,0) circle (1) (0.55,-0.95) circle (1);
+  \node at (-0.45,0.3) {$A$}; \node at (1.55,0.3) {$B$}; \node at (0.55,-1.6) {$C$};
+  \node at (0.55,-2.8) {#1}}
+
+% --- Diagrammi sagittali ---
+\tikzset{
+  insieme/.style={draw=paynesgray, fill=paynesgray!8, line width=0.6pt},
+  elem/.style={circle, fill=black, inner sep=1.1pt},
+  freccia/.style={-{Stealth[length=1.8mm]}, line width=0.55pt, lapislazuli,
+                  shorten >=2pt, shorten <=2pt},
+}
+% \Insieme[lato etichette][larghezza]{nome}{centro}{titolo}{elementi}
+% Gli elementi diventano nodi nome-1, nome-2, ... da collegare con \draw[freccia].
+% La larghezza (default 0.8) va aumentata per etichette lunghe.
+\NewDocumentCommand{\Insieme}{O{left} O{0.8} m m m m}{%
+  \foreach \e [count=\n] in {#6}{\xdef\InsiemeN{\n}}%
+  \pgfmathsetmacro{\InsiemeR}{0.32*\InsiemeN+0.35}%
+  \def\InsiemeTmp{#1}\def\InsiemeLeft{left}%
+  \ifx\InsiemeTmp\InsiemeLeft
+    \pgfmathsetmacro{\InsiemeX}{#2-0.8}\else
+    \pgfmathsetmacro{\InsiemeX}{0.8-#2}\fi
+  \begin{scope}[shift={#4}]
+    \draw[insieme] (0,0) ellipse ({#2} and \InsiemeR);
+    \node[above=2pt] at (0,\InsiemeR) {$#5$};
+    \foreach \e [count=\n] in {#6}{%
+      \node[elem, label={[font=\small]#1:$\e$}] (#3-\n) at (\InsiemeX,{0.32*(\InsiemeN+1)-0.64*\n}) {};}
+  \end{scope}}
+
+% \InsiemePoligono[angolo iniziale]{nome}{centro}{titolo}{elementi}
+% I punti stanno sui vertici di un poligono regolare, in senso orario.
+\newcommand{\InsiemePoligono}[5][90]{%
+  \foreach \e [count=\n] in {#5}{\xdef\InsiemeN{\n}}%
+  \begin{scope}[shift={#3}]
+    \draw[insieme] (0,0) circle (1.3);
+    \node[above=2pt] at (0,1.3) {$#4$};
+    \foreach \e [count=\n] in {#5}{%
+      \pgfmathsetmacro{\InsiemeA}{#1-360*(\n-1)/\InsiemeN}%
+      \node[elem, label={[font=\small]\InsiemeA:$\e$}] (#2-\n) at (\InsiemeA:0.75) {};}
+  \end{scope}}
+
+% --- Matrice di incidenza di una relazione ---
+% \MatriceRelazione[lato cella]{nome A}{elementi A}{nome B}{elementi B}{righe}
+% Righe = elementi di A (partenza), colonne = elementi di B (arrivo).
+% Valori: 1, 0, oppure ? (casella libera: può valere 0 o 1).
+% Le righe si scrivono {1,1,0},{1,0,?},... ; il lato cella (default 0.9) va aumentato per etichette lunghe.
+\def\MRqualsiasi{?}
+\NewDocumentCommand{\MatriceRelazione}{O{0.9} m m m m m}{%
+\begin{tikzpicture}[x=#1cm,y=-#1cm]
+  \foreach \e [count=\n] in {#3}{\xdef\MRrighe{\n}}%
+  \foreach \e [count=\n] in {#5}{\xdef\MRcolonne{\n}}%
+  % sfondo e griglia
+  \fill[paynesgray!6, rounded corners=3pt] (0,0) rectangle (\MRcolonne,\MRrighe);
+  \pgfmathtruncatemacro{\MRr}{\MRrighe-1}\pgfmathtruncatemacro{\MRc}{\MRcolonne-1}%
+  \ifnum\MRr>0 \foreach \i in {1,...,\MRr}{\draw[paynesgray!30] (0,\i) -- (\MRcolonne,\i);}\fi
+  \ifnum\MRc>0 \foreach \j in {1,...,\MRc}{\draw[paynesgray!30] (\j,0) -- (\j,\MRrighe);}\fi
+  \draw[paynesgray, line width=0.6pt, rounded corners=3pt] (0,0) rectangle (\MRcolonne,\MRrighe);
+  % etichette
+  \foreach \e [count=\i] in {#3} \node[left, font=\small] at (-0.05,\i-0.5) {$\e$};
+  \path (current bounding box.west |- 0,\MRrighe/2) node[left=2pt, paynesgray] {$#2$};
+  \foreach \e [count=\j] in {#5} \node[above, font=\small] at (\j-0.5,-0.05) {$\e$};
+  \path (\MRcolonne/2,0 |- current bounding box.north) node[above=1pt, paynesgray] {$#4$};
+  % valori
+  \foreach \riga [count=\i] in {#6}{
+    \foreach \v [count=\j] in \riga {
+      \edef\MRv{\v}%
+      \ifx\MRv\MRqualsiasi
+        \node[circle, draw=paynesgray!70, dashed, line width=0.6pt, text=paynesgray, inner sep=0pt,
+          minimum size=5.5mm, font=\small\bfseries] at (\j-0.5,\i-0.5) {?};
+      \else\ifnum\v=1
+        \node[circle, fill=lapislazuli, text=white, inner sep=0pt, minimum size=5.5mm, font=\small\bfseries]
+          at (\j-0.5,\i-0.5) {1};
+      \else
+        \node[text=paynesgray!60, font=\small] at (\j-0.5,\i-0.5) {0};
+      \fi\fi}}
+\end{tikzpicture}}
+
+% Evidenziazioni da premettere a \MatriceRelazione, dentro un gruppo:
+%   {\EvidenziaDiagonale\MatriceRelazione{...}}
+%   {\EvidenziaBlocchi{0/3,3/5,5/6}\MatriceRelazione{...}}
+% La prima barra la diagonale; la seconda incornicia i blocchi
+% quadrati sulla diagonale, dati come inizio/fine.
+\newcommand{\EvidenziaDiagonale}{%
+  \tikzset{every picture/.append style={execute at end picture={%
+    \draw[colorfalso, line width=1.2pt, opacity=0.6, shorten <=-3pt, shorten >=-3pt]
+      (0,0) -- (\MRcolonne,\MRrighe);}}}}
+\newcommand{\EvidenziaBlocchi}[1]{%
+  \tikzset{every picture/.append style={execute at end picture={%
+    \foreach \a/\b in {#1}
+      \draw[colorfalso, line width=1.2pt, opacity=0.7, rounded corners=2pt]
+        (\a+0.06,\a+0.06) rectangle (\b-0.06,\b-0.06);}}}}
+
+% ------------------------------------------------------------
+%  4. Numeri naturali
+% ------------------------------------------------------------
+
+% --- Diagrammi del successore (assiomi di Peano) ---
+\tikzset{
+  pnodo/.style={circle, fill=black, inner sep=1.5pt},
+  pzero/.style={circle, fill=lapislazuli, inner sep=2.2pt, label={below:$\Pz$}},
+  pfreccia/.style={-{Stealth[length=1.8mm]}, semithick, shorten <=1.5pt, shorten >=1.5pt},
+  pviola/.style={pfreccia, colorfalso, very thick},
+  pnodoviola/.style={pnodo, fill=colorfalso},
+}
+% Catena standard: z -> a1 -> a2 -> a3 -> ...
+\newcommand{\PCatena}{%
+  \node[pzero] (z) at (0,0) {};
+  \foreach \i in {1,2,3} \node[pnodo] (a\i) at (0.9*\i,0) {};
+  \node (dots) at (3.6,0) {$\cdots$};
+  \draw[pfreccia] (z) -- (a1);
+  \draw[pfreccia] (a1) -- (a2);
+  \draw[pfreccia] (a2) -- (a3);
+  \draw[pfreccia] (a3) -- (dots);}
+% \ConfrontoPeano{assioma}{diagramma che lo rispetta}{diagramma che lo viola}
+\newcommand{\ConfrontoPeano}[3]{%
+  \par\medskip\noindent
+  \begin{minipage}[b]{0.48\linewidth}\centering
+    #2\par\smallskip{\small\textcolor{colorvero}{rispetta #1}}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.48\linewidth}\centering
+    #3\par\smallskip{\small\textcolor{colorfalso}{viola #1}}
+  \end{minipage}\par\medskip}
+% Simboli generici di una struttura di Peano, distinti da N e 0
+\newcommand{\PN}{\mathcal{N}}
+\newcommand{\Pz}{\mathbf{0}}
+
+% \PDiag{colore}{didascalia}{diagramma}: mezza colonna con didascalia colorata
+\newcommand{\PDiag}[3]{%
+  \begin{minipage}[b]{0.48\linewidth}\centering
+    #3\par\smallskip{\small\textcolor{#1}{#2}}
+  \end{minipage}}
+
+% ------------------------------------------------------------
+%  5. Numeri interi
+% ------------------------------------------------------------
+
+% Equivalenza fra coppie che definisce gli interi:
+% a meno di sommare lo stesso naturale a entrambe le componenti
+\newcommand{\simp}{\mathrel{\sim_{+}}}
+% Immersione N -> Z (e Z -> Q): la "i" in carattere Euler
+\DeclareSymbolFont{eulerletters}{U}{eur}{m}{n}
+\DeclareMathSymbol{\imm}{\mathord}{eulerletters}{`i}
+
+% --- Diagrammi delle classi di equivalenza su N^2 ---
+% \satclassi: saturazione dei colori delle classi (100 = pieni, 0 = grigio)
+\newcommand{\satclassi}{65}
+% \classediag[opacità]{k}{colore}: classe di (k,0) se k>=0, di (0,-k) se k<0,
+% nella griglia 0..6, con il prolungamento tratteggiato oltre la griglia
+\newcommand{\classediag}[3][1]{%
+  \pgfmathtruncatemacro{\xa}{max(0,#2)}\pgfmathtruncatemacro{\ya}{max(0,-#2)}%
+  \pgfmathtruncatemacro{\xb}{min(6,6+#2)}\pgfmathtruncatemacro{\yb}{min(6,6-#2)}%
+  \begin{scope}[opacity=#1]
+  \draw[#3, line width=1.6pt] (\xa,\ya) -- (\xb,\yb);
+  \draw[#3, line width=1.3pt, dash pattern=on 3pt off 2.5pt] (\xb,\yb) -- ++(0.75,0.75);
+  \foreach \t in {\xa,...,\xb} {\pgfmathtruncatemacro{\s}{\t-#2}\fill[#3] (\t,\s) circle (2.8pt);}
+  \end{scope}}
+% classi disegnate a colori (k/colore) e classi sfumate (k/opacità)
+\def\listaclassi{-3/red, -2/orange, -1/yellow!90!orange, 0/green!75!black, 1/cyan!90!blue, 2/blue, 3/magenta}
+\def\listasfumate{4/0.45, 5/0.25, 6/0.12}
+\colorlet{classegrigia}{black!55}
+
+% ------------------------------------------------------------
+%  6. Numeri razionali
+% ------------------------------------------------------------
+
+% Equivalenza fra coppie che definisce i razionali (prodotto in croce)
+\newcommand{\simm}{\mathrel{\sim_{\cdot}}}
+
+% --- Le classi come rette per l'origine (esempio es:razionali-classi-rette) ---
+% Tutte le direzioni primitive nel disco; b>0 evita doppioni antipodali.
+% (\ra,\rb) e' il rappresentante canonico: il punto e' disegnato in (\rb,\ra).
+% \ratAngolo e' la direzione nel disegno; il colore dipende da essa.
+\newcommand{\ratRaggio}{7}
+\newcommand{\ratDirezioni}[1]{%
+  \foreach \ra in {-\ratRaggio,...,\ratRaggio}{%
+    \foreach \rb in {1,...,\ratRaggio}{%
+      \pgfmathtruncatemacro{\ratValida}{
+        (\ra*\ra+\rb*\rb<=\ratRaggio*\ratRaggio)
+        && (gcd(abs(\ra),\rb)==1)}%
+      \ifnum\ratValida=1
+        \pgfmathsetmacro{\ratAngolo}{atan2(\ra,\rb)}%
+        \pgfmathsetmacro{\ratHue}{0.84*(90+\ratAngolo)/180}%
+        \convertcolorspec{hsb}{\ratHue,0.82,0.85}{rgb}{\ratRGB}%
+        \definecolor{ratTinta}{rgb}{\ratRGB}%
+        \colorlet{ratColore}{ratTinta!65!gray}%
+        #1%
+      \fi
+    }%
+  }%
+}
+\newcommand{\ratEtichetta}{%
+  \ifnum\rb=1 \ra\else
+    \ifnum\ra<0 -\fi
+    \pgfmathtruncatemacro{\ratNum}{abs(\ra)}%
+    \frac{\ratNum}{\rb}%
+  \fi
+}
+% #1=1: etichette e rappresentanti canonici cerchiati.
+% Niente etichette per 5 e 6: le loro rette sono troppo vicine.
+\newcommand{\ratDisco}[1]{%
+  \draw[black!13,dashed] (0,0) circle (\ratRaggio);
+  \draw[->,black!35] ({-\ratRaggio-.5},0) -- ({\ratRaggio+.3},0) node[below] {$b$};
+  \draw[->,black!35] (0,{-\ratRaggio-.5}) -- (0,{\ratRaggio+.3}) node[left] {$a$};
+  \ratDirezioni{%
+    \draw[ratColore,line width=.65pt]
+      (\ratAngolo:\ratRaggio) -- ({\ratAngolo+180}:\ratRaggio);
+    \pgfmathtruncatemacro{\ratMultipli}{floor(\ratRaggio/sqrt(\ra*\ra+\rb*\rb))}%
+    \foreach \rk in {1,...,\ratMultipli}{%
+      \foreach \rs in {-1,1}{%
+        \fill[ratColore] ({\rs*\rk*\rb},{\rs*\rk*\ra}) circle (2.8pt);
+      }%
+    }%
+    \ifnum#1=1
+      \draw[ratColore,line width=.9pt,fill=white] (\rb,\ra) circle (4.5pt);
+      \fill[ratColore] (\rb,\ra) circle (2.8pt);
+      \pgfmathtruncatemacro{\ratMostra}{((abs(\ra)<=3)&&(\rb<=3))||((\rb==1)&&(abs(\ra)<=4))}%
+      \ifnum\ratMostra=1
+        \pgfmathsetmacro{\ratDist}{\ratRaggio+.9}%
+        \node[text=ratColore,font=\large] at (\ratAngolo:\ratDist) {$\ratEtichetta$};
+      \fi
+    \fi
+  }%
+  \draw[black!50,fill=white] (0,0) circle (3.5pt);
+}
+
+% --- Diagrammi dei resti (rappresentazione decimale) ---
+% Ogni colore indica un giro, insieme ai punti che vi finiscono dentro.
+% resto=colore: punto vuoto; toccato=colore: punto toccato dall'esempio;
+% giro=colore: freccia; anello: freccia di un punto su se stesso.
+\colorlet{giroA}{lapislazuli}
+\colorlet{giroB}{carrotorange}
+\colorlet{giroC}{zomp}
+\colorlet{giroD}{imperialred}
+\colorlet{giroE}{paynesgray}
+\colorlet{giroZero}{black!45}
+\tikzset{
+  resto/.style={circle,draw=#1,line width=.9pt,fill=white,inner sep=1.6pt,minimum size=17pt,font=\small},
+  resto/.default=giroZero,
+  toccato/.style={resto=#1,fill=#1!22},
+  toccato/.default=giroZero,
+  giro/.style={-{Stealth[length=6pt]},#1,line width=1.1pt},
+  anello/.style={out=120,in=60,looseness=6}
+}
+
+% --- Periodo e antiperiodo evidenziati (frazione generatrice) ---
+% Nota: \ap e' gia' definito da babel-italian (apici), quindi nomi diversi.
+\newcommand{\per}[1]{\textcolor{zomp}{#1}}
+\newcommand{\antiper}[1]{\textcolor{orangecrayola}{#1}}
+
+% ------------------------------------------------------------
+%  7. Tabella riassuntiva degli insiemi numerici
+%  Alla fine di ogni capitolo sui numeri:
+%    \TabellaNumeri{\RigaN}, poi \TabellaNumeri{\RigaN\RigaZ}, ...
+% ------------------------------------------------------------
+% Cinque livelli; l'argomento opzionale e' la condizione,
+% scritta in piccolo sotto il pallino.
+\newcommand{\OpacitaRiga}{1}
+\newcommand{\Sfuma}{\gdef\OpacitaRiga{0.5}}   % le righe successive sono sfumate
+\newcommand{\NomeRiga}[1]{\tikz[baseline=-0.6ex]\node[inner sep=0pt,opacity=\OpacitaRiga]{#1};}
+\newcommand{\Pallino}[1]{\tikz[baseline=-0.6ex]\fill[#1,opacity=\OpacitaRiga] (0,0) circle (3.4pt);}
+\newcommand{\Cella}[2]{\begin{tabular}[t]{@{}c@{}}\Pallino{#1}\ifx\\#2\\\else\\[-1pt]{\tiny\makebox[0pt]{#2}}\fi\end{tabular}}
+\newcommand{\Sempre}[1][]{\Cella{zomp}{#1}}            % sempre
+\newcommand{\Eccez}[1][]{\Cella{pistachio}{#1}}        % con un'eccezione
+\newcommand{\Parz}[1][]{\Cella{saffron}{#1}}           % in parte
+\newcommand{\Raro}[1][]{\Cella{carrotorange}{#1}}      % raramente
+\newcommand{\Mai}[1][]{\Cella{imperialred}{#1}}        % mai
+
+% Colonne: x+y, x-y | x.y, x:y | x^n, radice n-esima | ordine, densita'
+\newcommand{\RigaN}{$\mathbb{N}$ & \Sempre & \Parz[$y\le x$] & \Sempre & \Raro[$y\mid x$] & \Sempre & \Raro[$x=k^n$] & \Sempre & \Mai\\[24pt]}
+\newcommand{\RigaZ}{$\mathbb{Z}$ & \Sempre & \Sempre & \Sempre & \Raro[$y\mid x$] & \Sempre & \Raro[$x=k^n$] & \Sempre & \Mai\\[24pt]}
+\newcommand{\RigaQ}{$\mathbb{Q}$ & \Sempre & \Sempre & \Sempre & \Eccez[$y\neq 0$] & \Sempre & \Raro[$x=k^n$] & \Sempre & \Sempre\\[24pt]}
+\newcommand{\RigaR}{$\mathbb{R}$ & \Sempre & \Sempre & \Sempre & \Eccez[$y\neq 0$] & \Sempre & \Parz[$x\ge0$ se $n$ pari] & \Sempre & \Sempre\\[24pt]}
+\newcommand{\RigaC}{\NomeRiga{$\mathbb{C}$} & \Sempre & \Sempre & \Sempre & \Eccez[$y\neq 0$] & \Sempre & \Sempre & \Mai & \Sempre\\[24pt]}
+
+\newcolumntype{V}{!{\color{paynesgray!35}\vrule}}
+\newcommand{\TabellaNumeri}[1]{%
+\gdef\OpacitaRiga{1}%
+\vspace{10pt}%
+\begin{center}
+\renewcommand{\arraystretch}{1.3}\setlength{\tabcolsep}{4pt}
+\setlength{\aboverulesep}{0pt}\setlength{\belowrulesep}{0pt}
+\makebox[\linewidth][c]{%
+\begin{tabular}{@{}l *{2}{>{\centering\arraybackslash}p{1.4cm}}V *{2}{>{\centering\arraybackslash}p{1.4cm}}V *{2}{>{\centering\arraybackslash}p{1.4cm}}V *{2}{>{\centering\arraybackslash}p{1.4cm}}@{}}
+\toprule
+ & \multicolumn{2}{cV}{\rule{0pt}{13pt}\textsc{Somma}} & \multicolumn{2}{cV}{\textsc{Prodotto}} & \multicolumn{2}{cV}{\textsc{Potenza}} & \multicolumn{2}{c}{\textsc{Proprietà}}\\
+ & $x+y$ & $x-y$ & $x\cdot y$ & $x:y$ & $x^n$ & $\sqrt[n]{x}$ & {\small ordine} & {\small densità}\\[3pt]
+\midrule
+\rule{0pt}{20pt}#1
+\bottomrule
+\end{tabular}}
+\gdef\OpacitaRiga{1}%
+\smallskip
+{\footnotesize
+\Pallino{zomp}\,sempre\quad
+\Pallino{pistachio}\,con un'eccezione\quad
+\Pallino{saffron}\,in parte\quad
+\Pallino{carrotorange}\,raramente\quad
+\Pallino{imperialred}\,mai}
+\end{center}}
+
+
+% ------------------------------------------------------------
+%  8. Mappa dei numeri
+%  Figura a piena pagina che chiude la parte sui sistemi numerici:
+%    \MappaNumeri
+%  Colori e comandi interni restano locali alla figura.
+% ------------------------------------------------------------
+\newcommand{\MappaNumeri}{%
+\begingroup%
+\def\MappaEs##1{{\fontsize{10}{12}\selectfont\ensuremath{##1}}}%
+\definecolor{ink}{HTML}{263746}%
+\definecolor{muted}{HTML}{65727C}%
+\definecolor{trans}{HTML}{AC6834}%
+\definecolor{alg}{HTML}{77649C}%
+\definecolor{comp}{HTML}{287D72}%
+\definecolor{real}{HTML}{3C7198}%
+\definecolor{norm}{HTML}{AA4F76}%
+\begin{figure}[p]
+\centering
+\makebox[\textwidth][c]{%
+\resizebox{0.92\paperwidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm,text=ink,
+ edge/.style={line width=.85pt,rounded corners=22pt},
+ heading/.style={font=\fontsize{12}{14}\selectfont\bfseries,align=center},
+ desc/.style={font=\fontsize{8.5}{10.5}\selectfont,inner sep=0pt,yshift=-5pt},
+ note/.style={font=\fontsize{8.5}{10.5}\selectfont,align=center,inner sep=2pt},
+ num/.style={font=\fontsize{10}{12}\selectfont,align=center,inner sep=2pt},
+ bubble/.style={draw=norm,dash pattern=on 3pt off 2pt,line width=.8pt,fill=white,rounded corners=16pt},
+ foot/.style={font=\fontsize{8.5}{10.5}\selectfont,align=left,anchor=north west}]
+\def\Complessi{[rounded corners=50pt] (0,0) rectangle (18.5,21.5)}
+\def\Computabili{(6.6,10.6) ellipse (6.2 and 9.5)}
+\def\Algebrici{(5.8,11) ellipse (4.4 and 7.4)}
+\def\Reali{[rounded corners=55pt] (2.6,5.2) rectangle (17.5,16.65)}
+\def\Normali{(11.5,8.5) ellipse (4.8 and 2.1)}
+\filldraw[draw=ink!70,line width=.9pt,fill=trans!7] \Complessi;
+\fill[comp!5] \Computabili;
+\fill[alg!9] \Algebrici;
+\fill[real!8,fill opacity=.6] \Reali;
+\fill[norm!11] \Normali;
+\begin{scope}
+ \clip \Algebrici;
+ \fill[pattern=north east lines,pattern color=norm!30] \Normali;
+ \draw[norm,densely dashed,line width=.9pt] \Normali;
+\end{scope}
+\begin{scope}[overlay]
+ \pgfseteorule\clip (-1,-1) rectangle (20,23) \Algebrici;
+ \draw[norm,line width=.9pt] \Normali;
+\end{scope}
+\draw[real,line width=.9pt] \Reali;
+\draw[comp,line width=4pt] \Computabili;
+\draw[alg,line width=.9pt] \Algebrici;
+\node[heading] at (9.25,20.85) {Complessi $\mathbb C$};
+\node[heading,text=comp,inner sep=0pt] (computabili) at (6.6,19.6) {Computabili};
+\node[desc,text width=5cm,anchor=north,align=center] at (computabili.south)
+ {Cifre calcolabili con un algoritmo.};
+\node[note,text=comp,anchor=west] at (10.8,3.1) {Frontiera $\aleph_0$};
+\node[heading,text=alg,inner sep=0pt] (algebrici) at (5.8,17.94) {Algebrici};
+\node[desc,text width=4.3cm,anchor=north,align=center] at (algebrici.south)
+ {Zeri di polinomi non nulli\\a coefficienti interi.};
+\node[heading,text=trans,fill=trans!7,inner xsep=4pt,inner ysep=0pt]
+ (trascendenti) at (10.5,18.05) {Trascendenti};
+\node[desc,fill=trans!7,inner xsep=3pt,anchor=north,align=center] at (trascendenti.south)
+ {Non algebrici.};
+\node[heading,text=real] at (14.5,16.0) {Reali $\mathbb R$};
+\node[heading,font=\fontsize{10}{12}\selectfont\bfseries] at (15.3,18.6)
+ {Non computabili};
+\filldraw[draw=real!85!black,line width=.85pt,fill=real!12]
+ (5.4,12.3) ellipse (2.3 and 3);
+\node[heading] at (5.4,14.67) {Razionali $\mathbb Q$};
+\node[num] at (4.5,14.05) {$\tfrac12$};
+\node[num] at (6.25,13.9) {$-\tfrac73$};
+\node[num] at (3.6,12.8) {$0{,}\overline3$};
+\filldraw[draw=real!85!black,line width=.85pt,fill=real!5]
+ (5.4,11.6) ellipse (1.85 and 1.7);
+\node[heading] at (5.4,12.65) {Interi $\mathbb Z$};
+\node[num] at (5.4,12.13) {$-1,\quad-2,\quad-3,\ldots$};
+\filldraw[draw=real!85!black,line width=.85pt,fill=white]
+ (5.4,11.1) ellipse (1.35 and .75);
+\node[heading,font=\fontsize{10}{12}\selectfont\bfseries] at (5.4,11.34) {Naturali $\mathbb N$};
+\node[num] at (5.4,10.91) {$0,\;1,\;2,\;3,\ldots$};
+\node[num] at (4.2,15.8) {$\sqrt2$};
+\node[num] at (4.3,8.3) {$\sqrt[3]2$};
+\node[num] at (7,6) {$\alpha$};
+\node[num] at (5.1,7.1) {$\varphi=\tfrac{1+\sqrt5}{2}$};
+\node[note,text width=2.5cm] at (5.1,6.58) {Sezione aurea};
+\node[num] at (10.4,16) {$\pi$};
+\node[num] at (11.6,14.9) {$e$};
+\node[num] at (10.2,5.9) {$\log 2$};
+\node[num] at (12,13.6) {$e^\pi$};
+\node[num] at (11.5,6) {$2^{\sqrt2}$};
+\node[num] at (11.9,11.3) {$L$};
+\node[num] at (2.1,9) {$i$};
+\node[num] at (4.9,4.5) {$1+i$};
+\node[num] at (7.5,4.9) {$\sqrt2+i$};
+\node[num] at (9.3,4.5) {$\pi+i$};
+\node[num] at (8.7,3.2) {$ei$};
+\node[heading,font=\fontsize{10}{12}\selectfont\bfseries,text=norm,inner sep=0pt]
+ (normali) at (14.4,9.0) {Normali (base 10)};
+\node[desc,text width=3cm,anchor=north,align=center] at (normali.south)
+ {Blocchi di cifre\\uniformemente distribuiti.};
+\node[num] at (11.25,8) {$c_{10}$};
+\node[note,text width=2.1cm] at (11.25,7.47) {Champernowne};
+\node[num] at (14,7.3) {$\Omega_U$};
+\node[num,text=norm] at (8.8,8) {?};
+\node[bubble,note,text width=2.5cm,inner xsep=4pt,inner ysep=5pt] at (9.91,13.65)
+ {{\fontsize{10}{12}\selectfont\color{norm}$\pi^e$}\\[4pt]
+ Irrazionale?\\Trascendente?};
+\node[bubble,note,text width=2.5cm,inner xsep=4pt,inner ysep=5pt] at (10.16,12.0)
+ {{\fontsize{10}{12}\selectfont\color{norm}$e+\pi,\quad e\pi$}\\[4pt]
+ Almeno uno trascendente.\\Quale?};
+\node[bubble,note,text width=1.55cm,inner xsep=4pt,inner ysep=5pt] at (11.65,10.55)
+ {{\fontsize{10}{12}\selectfont\color{norm}$\pi,\ e$}\\[3pt]Normali?};
+\node[bubble,note,text width=1.25cm,inner xsep=4pt,inner ysep=5pt] at (8,9.94)
+ {{\fontsize{10}{12}\selectfont\color{norm}$\sqrt2$}\\[3pt]Normale?};
+\node[note,text width=14cm] at (9.25,.5)
+ {Tratteggio: intersezione non accertata.\\La posizione degli esempi non ne specifica la normalit\`a.};
+\node[foot,text width=8.4cm] at (.15,-.55)
+ {\textbf{Un algebrico di quinto grado}\\[3pt]
+ \MappaEs{\alpha} \`e l'unica radice reale di \MappaEs{x^5-x-1=0}.\\[9pt]
+ \textbf{Numero di Liouville}\\[3pt]
+ \MappaEs{L=\sum_{n=1}^{\infty}10^{-n!}}: la cifra 1 occupa le posizioni fattoriali, tutte le altre cifre sono 0.};
+\node[foot,text width=8.4cm] at (9.4,-.55)
+ {\textbf{Numero di Champernowne}\\[3pt]
+ \MappaEs{c_{10}=0{,}123456789101112\ldots}: si concatenano le scritture decimali degli interi positivi.\\[9pt]
+ \textbf{Probabilit\`a di arresto}\\[3pt]
+ \MappaEs{\Omega_U=\sum_{U(p)\,\mathrm{termina}}2^{-|p|}}:
+ probabilit\`a di arresto di una macchina universale fissata a programmi auto-delimitanti.};
+\end{tikzpicture}%
+}%
+}%
+\end{figure}
+\endgroup
+\clearpage}
+
+% ------------------------------------------------------------
+%  9. Geometria euclidea
+% ------------------------------------------------------------
+% (calc è già caricata in setup.tex)
+\usetikzlibrary{angles,quotes,decorations.markings}
+
+% --- Strumenti (Euclidea/GeoGebra) e strumenti sbloccati ---
+\newcommand{\strumento}[1]{\textsf{\small #1}}
+\newcommand{\sblocca}[1]{\graffito{\textbf{Sbloccato:} #1.}}
+
+% --- Dimostrazioni rimandate: conto aperto / conto chiuso (a margine) ---
+\newcommand{\contoaperto}[1]{\graffito{$\square$\ \textbf{Conto aperto:} #1.}}
+\newcommand{\contochiuso}[1]{\graffito{$\blacksquare$\ \textbf{Conto chiuso:} #1.}}
+
+% --- Nomi dei criteri di congruenza: \crit{LAL} ---
+\newcommand{\crit}[1]{\textsf{\upshape #1}}
+
+% --- Regole della geometria (box come i Principi) ---
+\NewEnunciato{regola}{Regola}{Regole}{principiobar}{fascia}
+
+\newcommand{\postulatonumero}{}
+\theoremstyle{plain}
+\newtheorem*{postulato@}{Postulato~\postulatonumero}
+\NewDocumentEnvironment{postulato}{m m}
+  {\renewcommand{\postulatonumero}{#1}\csname postulato@\endcsname[#2]}
+  {\csname endpostulato@\endcsname}
+\tcolorboxenvironment{postulato}{forma fascia=principiobar}
+
+% --- Postulato in evidenza (solo il quinto): \begin{postulato*}{5}{Parallele} ... \end{postulato*} ---
+\NewDocumentEnvironment{postulato*}{m m}
+  {\renewcommand{\postulatonumero}{#1}\csname postulato@\endcsname[#2]}
+  {\csname endpostulato@\endcsname}
+\tcolorboxenvironment{postulato*}{forma base, colback=principiobar!8, frame hidden,
+  borderline={1.4pt}{0pt}{principiobar}, borderline={0.4pt}{3.2pt}{principiobar},
+  left=16pt, right=16pt, top=14pt, bottom=12pt, before skip=24pt, after skip=18pt,
+  overlay unbroken and first={%
+    \foreach \c in {north west, north east, south west, south east}
+      \fill[principiobar] (frame.\c) +(0,3.2pt) -- +(3.2pt,0) -- +(0,-3.2pt) -- +(-3.2pt,0) -- cycle;
+    \node[fill=principiobar, text=white, font=\small\scshape, inner xsep=10pt, inner ysep=3pt]
+      at (frame.north) {$\diamond$\enspace il postulato delle parallele\enspace$\diamond$};}}
+
+% --- Nozioni comuni: \begin{nozione}{Nozioni comuni} ... \end{nozione} ---
+\newcommand{\nozionenome}{}
+\theoremstyle{definition}
+\newtheorem*{nozione@}{\nozionenome}
+\NewDocumentEnvironment{nozione}{m}
+  {\renewcommand{\nozionenome}{#1}\csname nozione@\endcsname}
+  {\csname endnozione@\endcsname}
+\tcolorboxenvironment{nozione}{forma fascia=principiobar}
+
+% --- Ripresa di un teorema già enunciato, prima della sua dimostrazione ---
+% \riprendi{etichetta}{enunciato}: stesso box dei teoremi, con il rimando
+% alla pagina in cui il teorema è stato enunciato.
+\newcommand{\riprendi}[2]{%
+  \begin{tcolorbox}[forma angoli=thmbar]
+  \textbf{\Cref{#1}} (ripreso da pagina~\pageref{#1}).\ \emph{#2}
+  \end{tcolorbox}}
+
+% --- Livello di Euclidea: \begin{livello}{$\alpha$1}{Titolo} consegna \end{livello} ---
+\newenvironment{livello}[2]{%
+  \begin{tcolorbox}[forma fascia=darkcyan]%
+  \textbf{\color{darkcyan!70!black}Livello #1} (#2).\quad\ignorespaces
+}{\end{tcolorbox}}
+
+% --- Testo e figura: \affianca[frazione]{testo}{figura} ---
+% Testo corto: testo a sinistra, figura a destra (larga circa 0.97-frazione).
+% Testo lungo: testo a tutta larghezza, figura centrata sotto.
+\newlength{\affiancaL}\setlength{\affiancaL}{\linewidth}
+\newsavebox{\affiancaFig}\newsavebox{\affiancaTxt}
+\newlength{\affiancaT}
+\newcommand{\affianca}[3][0.56]{%
+  \setlength{\affiancaL}{\dimexpr0.97\linewidth-#1\linewidth\relax}%
+  \sbox{\affiancaFig}{#3}%
+  \setlength{\affiancaT}{\dimexpr\linewidth-\wd\affiancaFig-1.2em\relax}%
+  \sbox{\affiancaTxt}{\parbox[t]{\affiancaT}{#2}}%
+  \par\nopagebreak\noindent
+  \ifdim\dimexpr\ht\affiancaTxt+\dp\affiancaTxt\relax>\dimexpr\ht\affiancaFig+\dp\affiancaFig+2\baselineskip\relax
+    #2\par\nopagebreak
+    {\centering\usebox{\affiancaFig}\par}\medskip
+  \else
+    \begin{minipage}[c]{\affiancaT}#2\end{minipage}\hfill
+    \begin{minipage}[c]{\wd\affiancaFig}\usebox{\affiancaFig}\end{minipage}\par\medskip
+  \fi}
+
+% --- Costruzione (come la dimostrazione, non numerata) ---
+\newenvironment{costruzione}{%
+  \par\medskip\noindent\textit{Costruzione.}\quad\ignorespaces
+}{\par\medskip}
+
+% --- Angoli e equivalenza fra figure ---
+\newcommand{\ang}[1]{\widehat{#1}}
+\newcommand{\equivalente}{\mathrel{\dot{=}}}
+
+% --- Stili delle figure ---
+% Dati del problema: glinea (nero); linee della costruzione: gcostr (grigio);
+% risultato: gnuovo (blu); segmenti di aiuto non costruiti: gaiuto (tratteggio).
+% \gp[posizione etichetta]{nome}: punto con etichetta, alla coordinata (nome)
+\newcommand{\gp}[2][above]{\fill (#2) circle (1.3pt) node[#1,font=\small,inner sep=2pt] {$#2$};}
+\colorlet{gsfondo}{black!3}
+\tikzset{
+  gcostr/.style={black!35, line width=0.45pt},
+  glinea/.style={line width=0.8pt},
+  gnuovo/.style={lapislazuli, line width=0.9pt},
+  gaiuto/.style={black!40, line width=0.4pt, dash pattern=on 2pt off 1.5pt},
+  gangolo/.style={draw=zomp, line width=0.7pt, angle radius=3.5mm},
+  gangolob/.style={draw=carrotorange, line width=0.7pt, angle radius=4.5mm},
+  gangoloc/.style={draw=imperialred, line width=0.7pt, angle radius=5.5mm},
+  gretto/.style={draw, line width=0.5pt, angle radius=2mm},
+  gtratto/.style={postaction={decorate}, decoration={markings,
+    mark=at position .5 with {\draw[line width=0.6pt] (0,-2.2pt) -- (0,2.2pt);}}},
+  gtratto2/.style={postaction={decorate}, decoration={markings,
+    mark=at position .5 with {\draw[line width=0.6pt] (-1pt,-2.2pt) -- (-1pt,2.2pt) (1pt,-2.2pt) -- (1pt,2.2pt);}}},
+  gtratto3/.style={postaction={decorate}, decoration={markings,
+    mark=at position .5 with {\draw[line width=0.6pt] (-2pt,-2.2pt) -- (-2pt,2.2pt) (0,-2.2pt) -- (0,2.2pt) (2pt,-2.2pt) -- (2pt,2.2pt);}}},
+  garea/.style={fill=lapislazuli!15},
+  gareab/.style={fill=carrotorange!20},
+  % numero del passo che ha inserito un oggetto
+  gpasso/.style={circle, draw=black!60, fill=white, line width=0.4pt, inner sep=0pt,
+                 minimum size=3.6mm, font=\sffamily\tiny\bfseries, text=black!75},
+  % figura affiancata: W unità occupano l'88% della colonna (\begin{tikzpicture}[glato=W])
+  glato/.code={\pgfmathsetlengthmacro\gunita{0.88\affiancaL/#1}\tikzset{x=\gunita,y=\gunita}},
+}
+% \archi[stile]{n}{raggio}{A--B--C}: angolo di vertice B segnato con n archetti concentrici.
+% Angoli congruenti hanno lo stesso numero di archetti (e lo stesso colore).
+\newcommand{\archi}[4][gangolo]{%
+  \foreach \k in {1,...,#2}{\pic[#1, angle radius={#3+(\k-1)*1.6pt}] {angle=#4};}}
+% Segmenti congruenti: stesso numero di trattini (gtratto, gtratto2, gtratto3).
+
+% \np{(coordinata)}{n}: numero del passo n accanto a un oggetto
+\newcommand{\np}[2]{\node[gpasso] at #1 {#2};}
+
+% --- Tela di una costruzione: larga quanto il testo; x da -6 a 6, y da #1 a #2 ---
+% \begin{figcostr}{ymin}{ymax} ... \end{figcostr}
+\newenvironment{figcostr}[2]{%
+  \par\smallskip\noindent
+  \pgfmathsetlengthmacro\gunita{\linewidth/12}%
+  \begin{tikzpicture}[x=\gunita,y=\gunita]
+  \fill[gsfondo] (-6,#1) rectangle (6,#2);
+  \clip (-6,#1) rectangle (6,#2);
+}{\end{tikzpicture}\par\smallskip}
+
+% --- Figura centrata: \figura{frazione della riga}{larghezza in unità}{disegno} ---
+\newcommand{\figura}[3]{\par\smallskip\begin{center}
+  \pgfmathsetlengthmacro\gunita{#1\linewidth/#2}%
+  \begin{tikzpicture}[x=\gunita,y=\gunita]#3\end{tikzpicture}\end{center}}

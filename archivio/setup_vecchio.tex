@@ -1,0 +1,553 @@
+% ============================================================
+%  setup.tex
+%  Struttura comune della dispensa, basata sullo stile
+%  classicthesis (A. Miede) su classe KOMA-Script scrbook.
+%  Viene caricato da main.tex con \input{setup}.
+%
+%  Indice
+%   1. Codifica e lingua
+%   2. Stile di pagina (classicthesis)
+%   3. Pacchetti
+%   4. Impostazioni generali
+%   5. Colori
+%   6. Ambienti e box
+%   7. Comandi per capitolo
+%      7.1 Logica proposizionale
+%      7.2 Logica del prim'ordine
+%      7.3 Teoria degli insiemi
+% ============================================================
+
+
+% ============================================================
+%  1. CODIFICA E LINGUA
+% ============================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[italian]{babel}
+
+
+% ============================================================
+%  2. STILE DI PAGINA (classicthesis)
+%  Opzioni scelte:
+%   - eulerchapternumbers: numeri di capitolo in stile Euler
+%   - linedheaders: linee sopra/sotto ai titoli di capitolo
+%   - floatperchapter: numerazione di figure/tabelle per capitolo
+%   - beramono (default true): font monospace per eventuale codice
+%   - palatino (default true): testo in Palatino/Pagella
+%  NON usiamo lo stile "arsclassica" (variante con look diverso
+%  per titoli/toc): se in futuro vogliamo provarlo basta aggiungere
+%  l'opzione style=arsclassica.
+% ============================================================
+\usepackage[eulerchapternumbers,linedheaders,floatperchapter,
+            beramono,pdfspacing,dottedtoc]{classicthesis}
+\usepackage{parskip}
+
+% L'header di classicthesis nasce molto vicino al bordo pagina:
+% lo abbassiamo leggermente.
+\addtolength{\topmargin}{1cm}
+% Allarghiamo leggermente il margine riservato ai \graffito
+\setlength{\marginparwidth}{9em}
+
+
+% ============================================================
+%  3. PACCHETTI
+%  booktabs, xcolor e hyperref sono già caricati da classicthesis.
+% ============================================================
+
+% --- Matematica ---
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{bm}
+\usepackage{stmaryrd}
+
+% --- Liste e tabelle ---
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{makecell}
+\usepackage{colortbl}
+\usepackage{tabularx}
+\usepackage{array}     % per l'allineamento b{...} nelle tabelle di alberi
+
+% --- Grafica e alberi ---
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{forest}
+\usetikzlibrary{backgrounds}
+\usetikzlibrary{calc}
+
+% --- Box colorati (enunciati, note didattiche) ---
+\usepackage[most,theorems]{tcolorbox}
+\usepackage{mdframed}
+\tcbuselibrary{breakable}
+
+% --- Riferimenti incrociati "intelligenti" (Definizione 1.2, ecc.) ---
+% Va caricato dopo hyperref, che classicthesis carica gia' da solo.
+\usepackage[capitalize,noabbrev]{cleveref}
+\usepackage{caption}
+
+% --- Logica e varie ---
+\usepackage{bussproofs}
+\usepackage{qrcode}
+
+% Note a piè di pagina sempre in fondo alla pagina
+\usepackage[bottom]{footmisc}
+
+% Spazio extra nell'indice prima di ogni capitolo
+\usepackage{etoolbox}
+\pretocmd{\chapter}{\addtocontents{toc}{\protect\addvspace{8pt}}}{}{}
+
+
+% ============================================================
+%  4. IMPOSTAZIONI GENERALI
+% ============================================================
+
+% --- Numerazione delle equazioni per capitolo ---
+\numberwithin{equation}{chapter}
+
+% --- Collegamenti ipertestuali ---
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  citecolor=blue!55!black,
+  urlcolor=blue!55!black
+}
+
+% --- Elenchi ---
+\setlist[enumerate]{leftmargin=*,labelsep=0.6em,itemsep=2pt,topsep=4pt}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=4pt}
+
+% --- Nomi cleveref per i contatori standard di LaTeX ---
+\crefname{equation}{equazione}{equazioni}
+\Crefname{equation}{Equazione}{Equazioni}
+\crefname{section}{sezione}{sezioni}
+\Crefname{section}{Sezione}{Sezioni}
+\crefname{chapter}{capitolo}{capitoli}
+\Crefname{chapter}{Capitolo}{Capitoli}
+
+
+% ============================================================
+%  5. COLORI
+% ============================================================
+
+% --- Palette (coolors.co: f94144-f3722c-f8961e-f9844a-f9c74f-
+%              90be6d-43aa8b-4d908e-577590-277da1) ---
+\definecolor{imperialred}{HTML}{F94144}
+\definecolor{orangecrayola}{HTML}{F3722C}
+\definecolor{carrotorange}{HTML}{F8961E}
+\definecolor{coral}{HTML}{F9844A}
+\definecolor{saffron}{HTML}{F9C74F}
+\definecolor{pistachio}{HTML}{90BE6D}
+\definecolor{zomp}{HTML}{43AA8B}
+\definecolor{darkcyan}{HTML}{4D908E}
+\definecolor{paynesgray}{HTML}{577590}
+\definecolor{lapislazuli}{HTML}{277DA1}
+
+% --- Box degli enunciati ---
+\colorlet{boxbg}{gray!12}             % sfondo dei box
+\colorlet{defbar}{lapislazuli}        % Definizione
+\colorlet{propbar}{zomp}              % Proposizione/Lemma/Corollario
+\colorlet{thmbar}{saffron}            % Teorema
+\colorlet{principiobar}{carrotorange} % Principio
+\colorlet{exbar}{coral}               % Esercizio
+\colorlet{esbg}{lapislazuli}          % Esempio (etichetta e riga)
+
+% --- Valori di verità ---
+\colorlet{colorvero}{lapislazuli}     % formule vere
+\colorlet{colorfalso}{imperialred}    % formule false
+
+% --- Diagrammi di Venn ---
+\colorlet{venn}{lapislazuli}          % colore unico, usato con trasparenza
+
+% --- Scacchiera (esempio del prodotto cartesiano) ---
+\definecolor{scacchiChiaro}{HTML}{F0D9B5}
+\definecolor{scacchiScuro}{HTML}{B58863}
+
+
+% ============================================================
+%  6. AMBIENTI E BOX
+% ============================================================
+
+% ------------------------------------------------------------
+%  Enunciati in box
+%  Ogni tipo di enunciato ha il proprio contatore, numerato per
+%  capitolo: Definizione 1.1, Definizione 1.2, Teorema 1.1, ecc.
+%  \NewEnunciato definisce in una riga sola un nuovo ambiente
+%  numerato, con box colorato a barra laterale e nome cleveref.
+% ------------------------------------------------------------
+
+% \NewEnunciato[stile]{ambiente}{Nome singolare}{Nome plurale}{colore barra}
+% stile: plain (corpo in corsivo, default) oppure definition (corpo in tondo)
+\newcommand{\NewEnunciato}[5][plain]{%
+  \theoremstyle{#1}%
+  \newtheorem{#2}{#3}[chapter]%
+  \tcolorboxenvironment{#2}{%
+    breakable, enhanced, sharp corners,
+    colback=boxbg, colframe=#5,
+    boxrule=0pt, leftrule=4pt,
+    left=10pt,right=10pt,top=6pt,bottom=6pt,
+    before skip=10pt, after skip=10pt,
+  }%
+  \crefname{#2}{\MakeLowercase{#3}}{\MakeLowercase{#4}}%
+  \Crefname{#2}{#3}{#4}%
+}
+
+% "definition": corpo in tondo -- necessario perche' il testo di
+% queste due sfrutta molto \emph{} per i termini tecnici, e \emph
+% dentro un corpo gia' corsivo (stile "plain") lo ribalterebbe in
+% tondo anziche' evidenziarlo.
+\NewEnunciato[definition]{definizione}{Definizione}{Definizioni}{defbar}
+\NewEnunciato[definition]{esercizio}{Esercizio}{Esercizi}{exbar}
+
+% "plain": corpo in corsivo, adatto a enunciati piu' simbolici
+\NewEnunciato{teorema}{Teorema}{Teoremi}{thmbar}
+\NewEnunciato{proposizione}{Proposizione}{Proposizioni}{propbar}
+\NewEnunciato{lemma}{Lemma}{Lemmi}{propbar}
+\NewEnunciato{corollario}{Corollario}{Corollari}{propbar}
+\NewEnunciato{principio}{Principio}{Principi}{principiobar}
+
+% ------------------------------------------------------------
+%  Esempio e Osservazione: niente box, troppo frequenti
+%  (stile "definition": corpo in tondo, non corsivo)
+% ------------------------------------------------------------
+\theoremstyle{definition}
+\newtheorem{esempio}{Esempio}[chapter]
+\newtheorem{osservazione}{Osservazione}[chapter]
+\crefname{esempio}{esempio}{esempi}
+\Crefname{esempio}{Esempio}{Esempi}
+\crefname{osservazione}{osservazione}{osservazioni}
+\Crefname{osservazione}{Osservazione}{Osservazioni}
+
+% --- Esempio: etichetta a margine + riga verticale colorata ---
+\mdfdefinestyle{esempiostyle}{
+  linecolor=esbg, linewidth=1.2pt,
+  leftline=true, rightline=false, topline=false, bottomline=false,
+  innerleftmargin=8pt, innerrightmargin=0pt,
+  innertopmargin=0pt, innerbottommargin=0pt,
+  skipabove=0pt, skipbelow=0pt,
+  needspace=2\baselineskip,
+}
+\renewenvironment{esempio}[1][]{%
+  \refstepcounter{esempio}\par\bigskip
+  \begin{list}{}{%
+     \setlength{\leftmargin}{0pt}\setlength{\rightmargin}{0pt}%
+     \setlength{\labelwidth}{2.3cm}\setlength{\labelsep}{0.3cm}%
+     \setlength{\itemindent}{0pt}\setlength{\listparindent}{0pt}%
+     \setlength{\topsep}{0pt}\setlength{\parsep}{4pt}}%
+  \item[{\colorbox{esbg}{\textcolor{white}{\sffamily\footnotesize Esempio~\theesempio}}}]%
+  \begin{mdframed}[style=esempiostyle]%
+  \ifx\\#1\\\else\textbf{#1.}\ \fi\ignorespaces
+}{%
+  \end{mdframed}%
+  \end{list}\medskip}
+
+% ------------------------------------------------------------
+%  Dimostrazione (non numerata)
+% ------------------------------------------------------------
+\newenvironment{dimostrazione}{%
+  \par\medskip\noindent\textit{Dimostrazione.}\quad\ignorespaces
+}{%
+  \hfill$\square$\par\medskip}
+
+% ------------------------------------------------------------
+%  Box didattici (non numerati)
+% ------------------------------------------------------------
+
+% Nota per il docente: commenti di natura metodologica/pedagogica,
+% NON destinati a essere letti dagli studenti.
+\newtcolorbox{notadocente}{
+  colback=yellow!8, colframe=yellow!60!black,
+  boxrule=0.6pt, arc=1mm,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,
+  fonttitle=\bfseries, title={Nota per il docente}
+}
+
+% Box di approfondimento facoltativo per lo studente (contenuti
+% extra, non essenziali al percorso principale)
+\newtcolorbox{approfondimento}[1][]{
+  breakable,
+  colback=blue!4, colframe=blue!40!black,
+  boxrule=0.6pt, arc=1mm,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,
+  fonttitle=\bfseries,
+  title={Approfondimento\if\relax\detokenize{#1}\relax\else: #1\fi}
+}
+
+% ------------------------------------------------------------
+%  Varie
+% ------------------------------------------------------------
+
+% --- Titoletto di paragrafo ---
+\newcommand{\parhead}[1]{\par\medskip\noindent{\small$\square$}\enspace\textbf{#1}\enspace\ignorespaces}
+
+% --- Marcatore per parti ancora da scrivere/completare ---
+\newcommand{\TODO}[1]{\textcolor{red}{\textbf{[DA COMPLETARE: #1]}}}
+
+
+% ============================================================
+%  7. COMANDI PER CAPITOLO
+% ============================================================
+
+% ------------------------------------------------------------
+%  7.1 Logica proposizionale
+% ------------------------------------------------------------
+
+% --- Comandi abbreviati per la logica ---
+\newcommand{\Vero}{\top}
+\newcommand{\Falso}{\bot}
+\newcommand{\Neg}{\neg}
+\newcommand{\Modello}{\vDash} % cons semantica
+\newcommand{\nModello}{\nvDash}   % non cons semantica
+\newcommand{\Deduce}{\vdash}    % cons sintattica
+\newcommand{\eqv}{\equiv}
+\newcommand{\neqv}{\not\equiv}
+
+% --- Albero di formazione (forest) ---
+\forestset{
+  alberello/.style={
+    for tree={math content, parent anchor=south, child anchor=north,
+              l sep=7mm, s sep=7mm, inner sep=1pt}
+  }
+}
+
+% --- Deduzione naturale (bussproofs) ---
+\EnableBpAbbreviations
+\def\defaultHypSeparation{\hskip .15in}
+\def\extraVskip{6pt}
+\newcommand{\pfc}[1]{$\vcenter{\hbox{#1}}$\rule[-2.9em]{0pt}{6.4em}}
+
+% nomi delle regole, uniformi in tutto il documento
+\newcommand{\rlabel}[1]{\RightLabel{\scriptsize #1}}
+\newcommand{\andI}{$\wedge$I}
+\newcommand{\andE}{$\wedge$E}
+\newcommand{\orI}{$\vee$I}
+\newcommand{\orE}{$\vee$E}
+\newcommand{\toI}{$\to$I}
+\newcommand{\toE}{$\to$E}
+\newcommand{\notI}{$\neg$I}
+\newcommand{\notE}{$\neg$E}
+\newcommand{\botE}{$\bot$}
+
+% ipotesi scaricata: [A]^n
+\newcommand{\scarica}[2]{$[#1]^{#2}$}
+
+% ambiente numerato, per le poche derivazioni da richiamare altrove
+\newcounter{deduzione}[chapter]
+\renewcommand{\thededuzione}{\thechapter.\arabic{deduzione}}
+\newenvironment{deduzione}[1][]{%
+  \refstepcounter{deduzione}%
+  \def\deduzione@label{#1}%
+  \begin{prooftree}
+}{%
+  \end{prooftree}
+  \hfill(\thededuzione)%
+  \ifx\deduzione@label\@empty\else\label{\deduzione@label}\fi
+  \par\vspace{0.3\baselineskip}
+}
+\crefname{deduzione}{derivazione}{derivazioni}
+\Crefname{deduzione}{Derivazione}{Derivazioni}
+
+% ------------------------------------------------------------
+%  7.2 Logica del prim'ordine
+% ------------------------------------------------------------
+
+% --- Simboli del linguaggio del prim'ordine ---
+\newcommand{\relazione}[1]{\ensuremath{\mathrm{#1}}}
+\newcommand{\funzione}[1]{\ensuremath{\mathrm{#1}}}
+
+% --- Mondi interattivi (box con QR code e link) ---
+\NewDocumentEnvironment{mondo}{m m +b}{%
+  \begin{tcolorbox}[colback=white, colframe=black!60, boxrule=0.4pt, arc=0pt,
+                    left=6pt, right=6pt, fonttitle=\bfseries, title={#1}]
+    \begin{minipage}[c]{2cm}
+      \centering\qrcode[height=2cm]{#2}\par\smallskip
+      \href{#2}{\footnotesize\texttt{apri}}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{\dimexpr\linewidth-2cm-12pt\relax}
+      #3
+    \end{minipage}
+  \end{tcolorbox}}{}
+
+% ------------------------------------------------------------
+%  7.3 Teoria degli insiemi
+% ------------------------------------------------------------
+
+% --- Universo e dominio effettivo ---
+\DeclareSymbolFont{bbold}{U}{bbold}{m}{n}
+\DeclareSymbolFontAlphabet{\mathbbold}{bbold}
+\newcommand{\Uno}{\mathbbold{1}}
+\newcommand{\Domeff}{\operatorname{Dom}_{\mathrm{e}}}
+\newcommand{\diff}{-}   % oppure: \newcommand{\diff}{-}
+
+% --- Cornice e cerchi dei diagrammi di Venn ---
+\newcommand{\VennDue}[1]{%
+  \draw (-1.5,-1.4) rectangle (2.7,1.4);
+  \draw (0,0) circle (1) (1.2,0) circle (1);
+  \node at (-0.4,0) {$A$}; \node at (1.6,0) {$B$};
+  \node at (0.6,-1.9) {#1}}
+\newcommand{\VennTre}[1]{%
+  \draw (-1.4,-2.3) rectangle (2.5,1.3);
+  \draw (0,0) circle (1) (1.1,0) circle (1) (0.55,-0.95) circle (1);
+  \node at (-0.45,0.3) {$A$}; \node at (1.55,0.3) {$B$}; \node at (0.55,-1.6) {$C$};
+  \node at (0.55,-2.8) {#1}}
+
+% --- Diagrammi sagittali ---
+\tikzset{
+  insieme/.style={draw=paynesgray, fill=paynesgray!8, line width=0.6pt},
+  elem/.style={circle, fill=black, inner sep=1.1pt},
+  freccia/.style={-{Stealth[length=1.8mm]}, line width=0.55pt, lapislazuli,
+                  shorten >=2pt, shorten <=2pt},
+}
+% \Insieme[lato etichette][larghezza]{nome}{centro}{titolo}{elementi}
+% Gli elementi diventano nodi nome-1, nome-2, ... da collegare con \draw[freccia].
+% La larghezza (default 0.8) va aumentata per etichette lunghe.
+\NewDocumentCommand{\Insieme}{O{left} O{0.8} m m m m}{%
+  \foreach \e [count=\n] in {#6}{\xdef\InsiemeN{\n}}%
+  \pgfmathsetmacro{\InsiemeR}{0.32*\InsiemeN+0.35}%
+  \def\InsiemeTmp{#1}\def\InsiemeLeft{left}%
+  \ifx\InsiemeTmp\InsiemeLeft
+    \pgfmathsetmacro{\InsiemeX}{#2-0.8}\else
+    \pgfmathsetmacro{\InsiemeX}{0.8-#2}\fi
+  \begin{scope}[shift={#4}]
+    \draw[insieme] (0,0) ellipse ({#2} and \InsiemeR);
+    \node[above=2pt] at (0,\InsiemeR) {$#5$};
+    \foreach \e [count=\n] in {#6}{%
+      \node[elem, label={[font=\small]#1:$\e$}] (#3-\n) at (\InsiemeX,{0.32*(\InsiemeN+1)-0.64*\n}) {};}
+  \end{scope}}
+
+% \InsiemePoligono[angolo iniziale]{nome}{centro}{titolo}{elementi}
+% I punti stanno sui vertici di un poligono regolare, in senso orario.
+\newcommand{\InsiemePoligono}[5][90]{%
+  \foreach \e [count=\n] in {#5}{\xdef\InsiemeN{\n}}%
+  \begin{scope}[shift={#3}]
+    \draw[insieme] (0,0) circle (1.3);
+    \node[above=2pt] at (0,1.3) {$#4$};
+    \foreach \e [count=\n] in {#5}{%
+      \pgfmathsetmacro{\InsiemeA}{#1-360*(\n-1)/\InsiemeN}%
+      \node[elem, label={[font=\small]\InsiemeA:$\e$}] (#2-\n) at (\InsiemeA:0.75) {};}
+  \end{scope}}
+
+% --- Matrice di incidenza di una relazione ---
+% \MatriceRelazione[lato cella]{nome A}{elementi A}{nome B}{elementi B}{righe}
+% Righe = elementi di A (partenza), colonne = elementi di B (arrivo).
+% Valori: 1, 0, oppure ? (casella libera: può valere 0 o 1).
+% Le righe si scrivono {1,1,0},{1,0,?},... ; il lato cella (default 0.9) va aumentato per etichette lunghe.
+\def\MRqualsiasi{?}
+\NewDocumentCommand{\MatriceRelazione}{O{0.9} m m m m m}{%
+\begin{tikzpicture}[x=#1cm,y=-#1cm]
+  \foreach \e [count=\n] in {#3}{\xdef\MRrighe{\n}}%
+  \foreach \e [count=\n] in {#5}{\xdef\MRcolonne{\n}}%
+  % sfondo e griglia
+  \fill[paynesgray!6, rounded corners=3pt] (0,0) rectangle (\MRcolonne,\MRrighe);
+  \pgfmathtruncatemacro{\MRr}{\MRrighe-1}\pgfmathtruncatemacro{\MRc}{\MRcolonne-1}%
+  \ifnum\MRr>0 \foreach \i in {1,...,\MRr}{\draw[paynesgray!30] (0,\i) -- (\MRcolonne,\i);}\fi
+  \ifnum\MRc>0 \foreach \j in {1,...,\MRc}{\draw[paynesgray!30] (\j,0) -- (\j,\MRrighe);}\fi
+  \draw[paynesgray, line width=0.6pt, rounded corners=3pt] (0,0) rectangle (\MRcolonne,\MRrighe);
+  % etichette
+  \foreach \e [count=\i] in {#3} \node[left, font=\small] at (-0.05,\i-0.5) {$\e$};
+  \path (current bounding box.west |- 0,\MRrighe/2) node[left=2pt, paynesgray] {$#2$};
+  \foreach \e [count=\j] in {#5} \node[above, font=\small] at (\j-0.5,-0.05) {$\e$};
+  \path (\MRcolonne/2,0 |- current bounding box.north) node[above=1pt, paynesgray] {$#4$};
+  % valori
+  \foreach \riga [count=\i] in {#6}{
+    \foreach \v [count=\j] in \riga {
+      \edef\MRv{\v}%
+      \ifx\MRv\MRqualsiasi
+        \node[circle, draw=paynesgray!70, dashed, line width=0.6pt, text=paynesgray, inner sep=0pt,
+          minimum size=5.5mm, font=\small\bfseries] at (\j-0.5,\i-0.5) {?};
+      \else\ifnum\v=1
+        \node[circle, fill=lapislazuli, text=white, inner sep=0pt, minimum size=5.5mm, font=\small\bfseries]
+          at (\j-0.5,\i-0.5) {1};
+      \else
+        \node[text=paynesgray!60, font=\small] at (\j-0.5,\i-0.5) {0};
+      \fi\fi}}
+\end{tikzpicture}}
+% ------------------------------------------------------------
+%  Capitolo: numeri naturali
+% ------------------------------------------------------------
+
+% --- Diagrammi del successore (assiomi di Peano) ---
+\tikzset{
+  pnodo/.style={circle, fill=black, inner sep=1.5pt},
+  pzero/.style={circle, fill=lapislazuli, inner sep=2.2pt, label={below:$\Pz$}},
+  pfreccia/.style={-{Stealth[length=1.8mm]}, semithick, shorten <=1.5pt, shorten >=1.5pt},
+  pviola/.style={pfreccia, colorfalso, very thick},
+  pnodoviola/.style={pnodo, fill=colorfalso},
+}
+% Catena standard: z -> a1 -> a2 -> a3 -> ...
+\newcommand{\PCatena}{%
+  \node[pzero] (z) at (0,0) {};
+  \foreach \i in {1,2,3} \node[pnodo] (a\i) at (0.9*\i,0) {};
+  \node (dots) at (3.6,0) {$\cdots$};
+  \draw[pfreccia] (z) -- (a1);
+  \draw[pfreccia] (a1) -- (a2);
+  \draw[pfreccia] (a2) -- (a3);
+  \draw[pfreccia] (a3) -- (dots);}
+% \ConfrontoPeano{assioma}{diagramma che lo rispetta}{diagramma che lo viola}
+\newcommand{\ConfrontoPeano}[3]{%
+  \par\medskip\noindent
+  \begin{minipage}[b]{0.48\linewidth}\centering
+    #2\par\smallskip{\small\textcolor{colorvero}{rispetta #1}}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.48\linewidth}\centering
+    #3\par\smallskip{\small\textcolor{colorfalso}{viola #1}}
+  \end{minipage}\par\medskip}
+% Simboli generici di una struttura di Peano, distinti da N e 0
+\newcommand{\PN}{\mathcal{N}}
+\newcommand{\Pz}{\mathbf{0}}
+
+% \PDiag{colore}{didascalia}{diagramma}: mezza colonna con didascalia colorata
+\newcommand{\PDiag}[3]{%
+  \begin{minipage}[b]{0.48\linewidth}\centering
+    #3\par\smallskip{\small\textcolor{#1}{#2}}
+  \end{minipage}}
+
+% ------------------------------------------------------------
+%  Tabella riassuntiva degli insiemi numerici
+%  Alla fine di ogni capitolo sui numeri:
+%    \TabellaNumeri{\RigaN}, poi \TabellaNumeri{\RigaN\RigaZ}, ...
+% ------------------------------------------------------------
+% Cinque livelli; l'argomento opzionale e' la condizione,
+% scritta in piccolo sotto il pallino.
+\newcommand{\OpacitaRiga}{1}
+\newcommand{\Sfuma}{\gdef\OpacitaRiga{0.5}}   % le righe successive sono sfumate
+\newcommand{\NomeRiga}[1]{\tikz[baseline=-0.6ex]\node[inner sep=0pt,opacity=\OpacitaRiga]{#1};}
+\newcommand{\Pallino}[1]{\tikz[baseline=-0.6ex]\fill[#1,opacity=\OpacitaRiga] (0,0) circle (3.4pt);}
+\newcommand{\Cella}[2]{\begin{tabular}[t]{@{}c@{}}\Pallino{#1}\ifx\\#2\\\else\\[-1pt]{\tiny\makebox[0pt]{#2}}\fi\end{tabular}}
+\newcommand{\Sempre}[1][]{\Cella{zomp}{#1}}            % sempre
+\newcommand{\Eccez}[1][]{\Cella{pistachio}{#1}}        % con un'eccezione
+\newcommand{\Parz}[1][]{\Cella{saffron}{#1}}           % in parte
+\newcommand{\Raro}[1][]{\Cella{carrotorange}{#1}}      % raramente
+\newcommand{\Mai}[1][]{\Cella{imperialred}{#1}}        % mai
+
+% Colonne: x+y, x-y | x.y, x:y | x^n, radice n-esima | ordine, densita'
+\newcommand{\RigaN}{$\mathbb{N}$ & \Sempre & \Parz[$y\le x$] & \Sempre & \Raro[$y\mid x$] & \Sempre & \Raro[$x=k^n$] & \Sempre & \Mai\\[24pt]}
+\newcommand{\RigaZ}{$\mathbb{Z}$ & \Sempre & \Sempre & \Sempre & \Raro[$y\mid x$] & \Sempre & \Raro[$x=k^n$] & \Sempre & \Mai\\[24pt]}
+\newcommand{\RigaQ}{$\mathbb{Q}$ & \Sempre & \Sempre & \Sempre & \Eccez[$y\neq 0$] & \Sempre & \Raro[$x=k^n$] & \Sempre & \Sempre\\[24pt]}
+\newcommand{\RigaR}{$\mathbb{R}$ & \Sempre & \Sempre & \Sempre & \Eccez[$y\neq 0$] & \Sempre & \Parz[$x\ge0$ se $n$ pari] & \Sempre & \Sempre\\[24pt]}
+
+\newcolumntype{V}{!{\color{paynesgray!35}\vrule}}
+\newcommand{\TabellaNumeri}[1]{%
+\vspace{10pt}%
+\begin{center}
+\renewcommand{\arraystretch}{1.3}\setlength{\tabcolsep}{4pt}
+\setlength{\aboverulesep}{0pt}\setlength{\belowrulesep}{0pt}
+\makebox[\linewidth][c]{%
+\begin{tabular}{@{}l *{2}{>{\centering\arraybackslash}p{1.4cm}}V *{2}{>{\centering\arraybackslash}p{1.4cm}}V *{2}{>{\centering\arraybackslash}p{1.4cm}}V *{2}{>{\centering\arraybackslash}p{1.4cm}}@{}}
+\toprule
+ & \multicolumn{2}{cV}{\rule{0pt}{13pt}\textsc{Somma}} & \multicolumn{2}{cV}{\textsc{Prodotto}} & \multicolumn{2}{cV}{\textsc{Potenza}} & \multicolumn{2}{c}{\textsc{Proprietà}}\\
+ & $x+y$ & $x-y$ & $x\cdot y$ & $x:y$ & $x^n$ & $\sqrt[n]{x}$ & {\small ordine} & {\small densità}\\[3pt]
+\midrule
+\rule{0pt}{20pt}#1
+\bottomrule
+\end{tabular}}
+
+\smallskip
+{\footnotesize
+\Pallino{zomp}\,sempre\quad
+\Pallino{pistachio}\,con un'eccezione\quad
+\Pallino{saffron}\,in parte\quad
+\Pallino{carrotorange}\,raramente\quad
+\Pallino{imperialred}\,mai}
+\end{center}}

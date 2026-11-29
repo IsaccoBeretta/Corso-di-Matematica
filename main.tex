@@ -1,0 +1,79 @@
+% ============================================================
+%  main.tex
+%  Dispensa di matematica per il biennio.
+%  Stile: classicthesis (A. Miede) su classe KOMA-Script scrbook.
+%
+%  Struttura delle cartelle
+%   setup.tex      pacchetti, stile di pagina, colori e ambienti
+%   macro.tex      comandi e disegni per argomento (logica, insiemi, numeri)
+%   iniziali/      frontespizio e premessa
+%   parte1/        logica e teoria degli insiemi
+%   parte2/        sistemi numerici
+%   parte3/        geometria
+%   appendici/     appendici
+%   img/           immagini
+%   archivio/      file non inclusi (versioni precedenti, materiale escluso)
+%
+%  Compilare un solo capitolo
+%   I capitoli sono caricati con \include. Per lavorare su uno solo,
+%   scrivere il suo percorso in \includeonly (sotto): il PDF conterrà
+%   solo quel capitolo, con numeri di pagina, numerazione e riferimenti
+%   incrociati presi dall'ultima compilazione completa.
+%   Per compilare tutto, commentare la riga \includeonly.
+%   Dopo "Recompile from scratch" serve prima una compilazione completa.
+% ============================================================
+\documentclass[a4paper,11pt,oneside]{scrbook}
+
+\input{setup}
+\input{macro}
+\title{Matematica}
+
+% Capitoli da compilare (separati da virgole, senza .tex)
+\includeonly{
+  parte3/01_geometria_euclidea,
+}
+
+\begin{document}
+\input{iniziali/frontespizio}
+
+\frontmatter
+\input{iniziali/premessa}
+\tableofcontents
+
+\mainmatter
+
+% ------------------------------------------------------------
+%  Parte I -- Logica e teoria degli insiemi
+% ------------------------------------------------------------
+\part{Logica e Teoria degli insiemi}
+\include{parte1/00_introduzione}
+\include{parte1/01_logica_proposizionale}
+\include{parte1/02_logica_primo_ordine}
+\include{parte1/03_teoria_insiemi}
+\include{parte1/04_relazioni_funzioni}
+
+% ------------------------------------------------------------
+%  Parte II -- Sistemi numerici
+% ------------------------------------------------------------
+\part{Sistemi numerici}
+\include{parte2/00_introduzione}
+\include{parte2/05_numeri_naturali}
+\include{parte2/06_numeri_interi}
+\include{parte2/07_numeri_razionali}
+\include{parte2/08_numeri_reali}
+
+% ------------------------------------------------------------
+%  Parte III -- Geometria
+% ------------------------------------------------------------
+\part{Geometria}
+\include{parte3/01_geometria_euclidea}
+
+% ------------------------------------------------------------
+%  Appendici
+% ------------------------------------------------------------
+\part{Appendici}
+\include{appendici/A_tecniche_dimostrazione}
+\include{appendici/B_deduzione_naturale_fol}
+\include{appendici/C_dimostrazioni}
+
+\end{document}
