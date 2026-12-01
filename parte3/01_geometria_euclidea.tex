@@ -422,31 +422,49 @@ Se due triangoli hanno i tre lati congruenti, allora sono congruenti.
   \draw[glinea, gtratto3] (B) -- (C);
   \gp[below left]{A} \gp[below right]{B} \gp[above]{C}
   \begin{scope}[shift={(4.3,0.2)}, rotate=15]
-    \coordinate (D) at (0,0); \coordinate (E) at (2.6,0); \coordinate (F) at (0.8,2);
-    \draw[glinea, gtratto] (D) -- (E);
-    \draw[glinea, gtratto2] (D) -- (F);
-    \draw[glinea, gtratto3] (E) -- (F);
-    \gp[below left]{D} \gp[below right]{E} \gp[above]{F}
+        \coordinate (A') at (0,0); \coordinate (B') at (2.6,0); \coordinate (C') at (0.8,2);
+    \draw[glinea, gtratto] (A') -- (B');
+    \draw[glinea, gtratto2] (A') -- (C');
+    \draw[glinea, gtratto3] (B') -- (C');
+    \gp[below left]{A'} \gp[below right]{B'} \gp[above]{C'}
   \end{scope}
 }
 \end{teorema}
 
 \begin{dimostrazione}
-\affianca[0.55]{Facciamo coincidere i lati più lunghi dei due triangoli
-come in figura (\cref{oss:spostare}). Abbiamo $ABC$ e $ABG$, con $AG=AC$ e $BG=BC$. I triangoli $ACG$ e $BCG$
-sono isosceli, quindi $\ang{ACG}=\ang{AGC}$ e $\ang{BCG}=\ang{BGC}$ (\cref{teo:isoscele}). Sommando,
-$\ang{ACB}=\ang{AGB}$, e per \crit{LAL} $ABC\cong ABG$.}{%
+Siano $ABC$ e $A'B'C'$ con $AB=A'B'$, $AC=A'C'$, $BC=B'C'$, e sia $AB$ il lato più lungo. Spostiamo
+$A'B'C'$ in modo che $A'$ cada su $A$ e $B'$ su $B$, con $C'$ dalla parte opposta di $C$
+(\cref{oss:spostare}). Ora $AC'=AC$ e $BC'=BC$. Tracciamo $CC'$.
+
+\affianca[0.55]{%
+\begin{enumerate}[nosep, itemsep=3pt]
+  \item[\color{zomp}\bfseries 1.] $\textcolor{zomp}{\ang{ACC'}}=\textcolor{zomp}{\ang{AC'C}}$
+    \hfill ($ACC'$ isoscele)
+  \item[\color{carrotorange}\bfseries 2.] $\textcolor{carrotorange}{\ang{C'CB}}=\textcolor{carrotorange}{\ang{CC'B}}$
+    \hfill ($BCC'$ isoscele)
+  \item[\color{imperialred}\bfseries 3.]
+    $\begin{aligned}[t]
+      \textcolor{imperialred}{\ang{ACB}}
+        &=\textcolor{zomp}{\ang{ACC'}}+\textcolor{carrotorange}{\ang{C'CB}}\\
+        &=\textcolor{zomp}{\ang{AC'C}}+\textcolor{carrotorange}{\ang{CC'B}}\\
+        &=\textcolor{imperialred}{\ang{AC'B}}
+    \end{aligned}$
+  \item[\bfseries 4.] $ABC\cong ABC'$ \hfill (\crit{L\textcolor{imperialred}{A}L})
+\end{enumerate}
+\smallskip
+Quindi $ABC\cong A'B'C'$.}{%
 \begin{tikzpicture}[glato=4]
-  \coordinate (A) at (0,0); \coordinate (B) at (3.4,0); \coordinate (C) at (1.2,1.7); \coordinate (G) at (1.2,-1.7);
-  \draw[gaiuto] (C) -- (G);
+  \coordinate (A) at (0,0); \coordinate (B) at (3.4,0); \coordinate (C) at (1.2,1.7); \coordinate (C') at (1.2,-1.7);
+  \draw[gaiuto] (C) -- (C');
   \draw[glinea] (A) -- (B);
-  \draw[glinea, gtratto] (A) -- (C);
-  \draw[glinea, gtratto2] (B) -- (C);
-  \draw[gnuovo, gtratto] (A) -- (G);
-  \draw[gnuovo, gtratto2] (B) -- (G);
-  \archi{1}{4mm}{A--C--G} \archi[gangolob]{2}{5mm}{G--C--B}
-  \archi{1}{4mm}{C--G--A} \archi[gangolob]{2}{5mm}{B--G--C}
-  \gp[left]{A} \gp[right]{B} \gp[above]{C} \gp[below]{G}
+  \draw[glinea, gtratto2] (A) -- (C);
+  \draw[glinea, gtratto3] (B) -- (C);
+  \draw[gnuovo, gtratto2] (A) -- (C');
+  \draw[gnuovo, gtratto3] (B) -- (C');
+  \archi{1}{4mm}{A--C--C'} \archi[gangolob]{2}{5mm}{C'--C--B}
+  \archi{1}{4mm}{C--C'--A} \archi[gangolob]{2}{5mm}{B--C'--C}
+  \archi[gangoloc]{1}{7.5mm}{A--C--B} \archi[gangoloc]{1}{7.5mm}{B--C'--A}
+  \gp[left]{A} \gp[right]{B} \gp[above]{C} \gp[below]{C'}
 \end{tikzpicture}}
 \end{dimostrazione}
 
@@ -461,32 +479,44 @@ Se due triangoli hanno congruenti due angoli e il lato fra essi compreso, allora
   \archi[gangolob]{2}{4mm}{A--C--B}
   \gp[above]{A} \gp[below left]{B} \gp[below right]{C}
   \begin{scope}[shift={(4.3,0.2)}, rotate=15]
-    \coordinate (D) at (1,2); \coordinate (E) at (0,0); \coordinate (F) at (2.8,0);
-    \draw[glinea] (E) -- (D) -- (F);
-    \draw[glinea, gtratto] (E) -- (F);
-    \archi{1}{4mm}{F--E--D}
-    \archi[gangolob]{2}{4mm}{D--F--E}
-    \gp[above]{D} \gp[below left]{E} \gp[below right]{F}
+        \coordinate (A') at (1,2); \coordinate (B') at (0,0); \coordinate (C') at (2.8,0);
+    \draw[glinea] (B') -- (A') -- (C');
+    \draw[glinea, gtratto] (B') -- (C');
+    \archi{1}{4mm}{C'--B'--A'}
+    \archi[gangolob]{2}{4mm}{A'--C'--B'}
+    \gp[above]{A'} \gp[below left]{B'} \gp[below right]{C'}
   \end{scope}
 }
 \end{teorema}
 
 \begin{dimostrazione}
-\affianca[0.55]{Facciamo coincidere i lati congruenti come in figura
-(\cref{oss:spostare}): il secondo triangolo diventa $GBC$. Poiché gli angoli in $B$ sono congruenti, $G$ sta
-sulla semiretta $BA$. Se $G$ fosse fra $B$ e $A$, come in figura, $\ang{GCB}$ sarebbe solo una parte di
-$\ang{ACB}$, mentre deve essergli congruente: impossibile. Lo stesso se $A$ fosse fra $B$ e $G$. Quindi
-$G=A$ e i triangoli coincidono.}{%
+Siano $ABC$ e $A'B'C'$ con $BC=B'C'$, $\ang{B}=\ang{B'}$, $\ang{C}=\ang{C'}$. Spostiamo $A'B'C'$ in modo che
+$B'$ cada su $B$ e $C'$ su $C$, con $A'$ dalla stessa parte di $A$ (\cref{oss:spostare}). Poiché
+$\ang{B'}=\ang{B}$, $A'$ sta sulla semiretta $BA$.
+
+\affianca[0.55]{%
+\textit{Per assurdo:} $A'\neq A$. Allora $A'$ sta fra $B$ e $A$, come in figura, oppure oltre $A$.
+
+\smallskip
+Nel primo caso $\textcolor{imperialred}{\ang{C'}}$ è una parte di $\textcolor{carrotorange}{\ang{C}}$,
+quindi $\textcolor{imperialred}{\ang{C'}}<\textcolor{carrotorange}{\ang{C}}$.
+
+\smallskip
+Ma per ipotesi $\textcolor{imperialred}{\ang{C'}}=\textcolor{carrotorange}{\ang{C}}$.
+\textit{Assurdo.}}{%
 \begin{tikzpicture}[glato=3.8]
   \coordinate (A) at (1,2.25); \coordinate (B) at (0,0); \coordinate (C) at (3.3,0);
-  \coordinate (G) at (0.6,1.35);
-  \draw[glinea] (A) -- (B) -- (C) -- cycle;
-  \draw[gnuovo] (G) -- (C);
-  \pic[gangolo, angle radius=5mm] {angle=C--B--A};
-  \pic[gangolob, angle radius=9mm] {angle=A--C--B};
-  \pic[gangoloc, angle radius=12mm] {angle=G--C--B};
-  \gp[above]{A} \gp[left]{B} \gp[right]{C} \gp[left]{G}
+  \coordinate (A') at (0.6,1.35);
+  \draw[glinea] (A') -- (A) -- (C);
+  \draw[glinea, gtratto] (B) -- (C);
+  \draw[gnuovo] (B) -- (A') -- (C);
+  \archi{1}{4mm}{C--B--A}
+  \archi[gangolob]{2}{11mm}{A--C--B}
+  \archi[gangoloc]{2}{7mm}{A'--C--B}
+  \gp[above]{A} \gp[left]{B} \gp[right]{C} \gp[left]{A'}
 \end{tikzpicture}}
+Se $A'$ sta oltre $A$ si ragiona allo stesso modo scambiando $A$ e $A'$: questa volta è
+$\ang{C}$ a essere una parte di $\ang{C'}$. Quindi $A'=A$ e i due triangoli coincidono.
 \end{dimostrazione}
 
 \subsection*{Esercizi}
@@ -535,8 +565,8 @@ Costruisci un triangolo equilatero che ha come lato il segmento $AB$.
 \begin{costruzione}
 \begin{enumerate}
   \item Traccia la circonferenza di centro $A$ passante per $B$.
-  \item Traccia la circonferenza di centro $B$ passante per $A$. Le due circonferenze si incontrano in due
-  punti: chiama $C$ quello sopra $AB$.
+  \item Traccia la circonferenza di centro $B$ passante per $A$. \textit{Le due circonferenze si incontrano in due
+  punti}: chiama $C$ quello sopra $AB$.
   \item Traccia i segmenti $AC$ e $BC$.
 \end{enumerate}
 \begin{figcostr}{-3.2}{2.35}
@@ -556,8 +586,16 @@ $C$ sta sulla prima circonferenza, quindi $AC=AB$. Sta sulla seconda, $BC=AB$. I
 stessa lunghezza.
 \end{dimostrazione}
 
-È la prima proposizione degli \emph{Elementi} (I.1). Euclide non si chiede se le due circonferenze si
-incontrano davvero: lo dà per scontato guardando la figura.
+\begin{osservazione}[Euclide, I.1]
+La costruzione del triangolo equilatero è la prima proposizione degli \emph{Elementi} (I.1). Nella
+dimostrazione Euclide usa il punto $C$ senza dimostrare che esiste: ricava dalla figura che le due
+circonferenze si incontrano. Nessun postulato degli \emph{Elementi} garantisce che due circonferenze abbiano
+punti in comune. Anche noi accettiamo questo fatto quando la figura lo mostra.
+
+Le assiomatizzazioni moderne della geometria colmano lacune come questa con assiomi aggiuntivi. Il contrasto
+fra la geometria di Euclide, fondata sulle costruzioni, e l'assiomatizzazione moderna è il tema del video
+\href{https://www.youtube.com/watch?v=M-MgQC6z3VU}{\emph{What was Euclid really doing?}}
+\end{osservazione}
 
 \begin{livello}{$\alpha$2}{Angolo di $60^\circ$}
 Costruisci un angolo di $60^\circ$ che ha come lato la semiretta data, di origine $A$.
@@ -592,7 +630,7 @@ $\alpha$8 (\cref{teo:somma}).
 \contoaperto{i $60^\circ$ di $\alpha$2, si chiude prima di $\alpha$8}
 
 \begin{definizione}[Punto medio]
-\leavevmode\par\affianca{Il \emph{punto medio} di $AB$ è il punto $M$ che lo divide in due parti
+\leavevmode\par\affianca{Il \emph{punto medio} di $AB$ è il punto $M$ che lo divide in due segmenti tra loro 
 congruenti: $AM=MB$.}{%
 \begin{tikzpicture}[glato=4]
   \coordinate (A) at (0.3,0); \coordinate (B) at (3.7,0); \coordinate (M) at (2,0);
@@ -640,29 +678,35 @@ Costruisci l'asse del segmento $AB$.
 \end{costruzione}
 
 \begin{dimostrazione}
-\affianca[0.55]{Dobbiamo dimostrare che la retta $CD$ è perpendicolare ad $AB$ e \textbf{passa per il suo punto medio}. Come in $\alpha$1, i triangoli $ABC$ e $ABD$ sono equilateri: $CA=CB$ e $DA=DB$.
-\begin{enumerate}
-  \item $ACD\cong BCD$ per \crit{LLL} ($CD$ in comune), quindi $\ang{ACD}=\ang{BCD}$.
-  \item Sia $M$ il punto in cui $CD$ taglia $AB$. $ACM\cong BCM$ per \crit{LAL}, quindi $AM=MB$ e gli
-  angoli in $M$ sono congruenti. Poiché sono adiacenti, sono retti.
+Sia $M$ il punto in cui la retta $CD$ taglia $AB$. Dobbiamo dimostrare due cose: che $M$ è il punto medio di
+$AB$ e che $CD$ è perpendicolare ad $AB$. Come in $\alpha$1, i triangoli $ABC$ e $ABD$ sono equilateri,
+quindi $CA=CB$ e $DA=DB$.
+
+\affianca[0.55]{%
+\begin{enumerate}[nosep, itemsep=3pt]
+  \item[\color{zomp}\bfseries 1.] $ACD\cong BCD$ \hfill (\crit{LLL})
+  \item[\bfseries 2.] $ACM\cong BCM$ \hfill (\crit{L\textcolor{zomp}{A}L})
+  \item[\color{lapislazuli}\bfseries 3.] $\textcolor{lapislazuli}{AM}=\textcolor{lapislazuli}{MB}$ \hfill (2)
+  \item[\color{imperialred}\bfseries 4.] $\textcolor{imperialred}{\ang{AMC}}=\textcolor{imperialred}{\ang{BMC}}$
+    \hfill (2)
 \end{enumerate}}{%
 \begin{tikzpicture}[glato=4]
   \coordinate (A) at (0.3,0); \coordinate (B) at (3.3,0); \coordinate (M) at (1.8,0);
   \coordinate (C) at (1.8,2.598); \coordinate (D) at (1.8,-2.598); \coordinate (T) at (1.8,1);
-  \fill[garea] (A) -- (M) -- (C) -- cycle;
-  \fill[gareab] (M) -- (B) -- (C) -- cycle;
-  \draw[glinea, gtratto2] (A) -- (M);
-  \draw[glinea, gtratto2] (M) -- (B);
+  \draw[glinea, lapislazuli, gtratto2] (A) -- (M);
+  \draw[glinea, lapislazuli, gtratto2] (M) -- (B);
   \draw[gcostr, gtratto] (A) -- (C);
   \draw[gcostr, gtratto] (B) -- (C);
   \draw[gcostr, gtratto] (A) -- (D);
   \draw[gcostr, gtratto] (B) -- (D);
   \draw[gnuovo] (C) -- (D);
   \archi{1}{6mm}{A--C--M} \archi{1}{6mm}{M--C--B}
-  \pic[gretto] {right angle=B--M--T};
-  \pic[gretto] {right angle=T--M--A};
+  \pic[gretto, imperialred] {right angle=B--M--T};
+  \pic[gretto, imperialred] {right angle=T--M--A};
   \gp[left]{A} \gp[right]{B} \gp[above]{C} \gp[below]{D} \gp[below left]{M}
 \end{tikzpicture}}
+Per 3, $M$ è il punto medio di $AB$. Per 4, gli angoli in $M$ sono congruenti e adiacenti, quindi retti:
+$CD$ è perpendicolare ad $AB$.
 \end{dimostrazione}
 \sblocca{\strumento{Asse}}
 
@@ -704,23 +748,33 @@ $PA=PB$ in figura.}{%
 \end{teorema}
 
 \begin{dimostrazione}
-\affianca[0.6]{Sia $M$ il punto medio di $AB$. Se $P$ sta sull'asse, i triangoli $PMA$ e $PMB$ hanno $PM$ in
-comune, $MA=MB$ e gli angoli in $M$ retti: per \crit{LAL} sono congruenti, quindi $PA=PB$.
+Sia $M$ il punto medio di $AB$. Dobbiamo dimostrare due cose: se $P$ sta sull'asse, allora $PA=PB$; se
+$PA=PB$, allora $P$ sta sull'asse.
 
-Viceversa, se $PA=PB$, i triangoli $PMA$ e $PMB$ hanno i tre lati congruenti, quindi sono congruenti. Gli angoli in
-$M$ sono congruenti e adiacenti, quindi di $90^\circ$: $PM$ è perpendicolare ad $AB$ nel punto medio, cioè è
-l'asse.}{%
+\affianca[0.6]{%
+\textit{Se $P$ sta sull'asse}, gli angoli in $M$ sono retti.
+\begin{enumerate}[nosep, itemsep=3pt]
+  \item[\bfseries 1.] $PMA\cong PMB$ \hfill (\crit{L\textcolor{imperialred}{A}L})
+  \item[\color{lapislazuli}\bfseries 2.] $\textcolor{lapislazuli}{PA}=\textcolor{lapislazuli}{PB}$ \hfill (1)
+\end{enumerate}
+
+\medskip
+\textit{Se $PA=PB$:}
+\begin{enumerate}[nosep, itemsep=3pt]
+  \item[\bfseries 1.] $PMA\cong PMB$ \hfill (\crit{LLL})
+  \item[\color{imperialred}\bfseries 2.] $\textcolor{imperialred}{\ang{PMA}}=\textcolor{imperialred}{\ang{PMB}}$
+    \hfill (1)
+\end{enumerate}
+Gli angoli in $M$ sono congruenti e adiacenti, quindi retti: $PM$ è l'asse di $AB$.}{%
 \begin{tikzpicture}[glato=4]
   \coordinate (A) at (0.3,0); \coordinate (B) at (3.7,0); \coordinate (M) at (2,0); \coordinate (P) at (2,2.3);
-  \fill[garea] (A) -- (M) -- (P) -- cycle;
-  \fill[gareab] (M) -- (B) -- (P) -- cycle;
   \draw[glinea, gtratto] (A) -- (M);
   \draw[glinea, gtratto] (M) -- (B);
   \draw[gcostr] (2,-0.5) -- (2,2.8);
   \draw[gnuovo, gtratto2] (A) -- (P);
   \draw[gnuovo, gtratto2] (P) -- (B);
-  \pic[gretto] {right angle=B--M--P};
-  \pic[gretto] {right angle=A--M--P};
+  \pic[gretto, imperialred] {right angle=B--M--P};
+  \pic[gretto, imperialred] {right angle=A--M--P};
   \gp[below]{A} \gp[below]{B} \gp[below left]{M} \gp[above right]{P}
 \end{tikzpicture}}
 \end{dimostrazione}
@@ -728,8 +782,6 @@ l'asse.}{%
 \textbf{L'asse è quindi il \emph{luogo} dei punti equidistanti da $A$ e $B$.}
 
 \subsection{Angolo esterno}
-
-Con il punto medio possiamo dimostrare il teorema dell'angolo esterno.
 
 \begin{teorema}[I.15 -- Angoli opposti al vertice]
 \label{teo:opposti}
@@ -772,54 +824,91 @@ Un angolo esterno di un triangolo è maggiore di ciascuno dei due angoli interni
 \end{proposizione}
 
 \begin{dimostrazione}
-\affianca[0.55]{Mostriamo che $\ang{ACD}>\ang{A}$. Sia $E$ il punto medio di $AC$; prolunghiamo $BE$ fino a
-$F$ con $EF=BE$. I triangoli $ABE$ e $CFE$ hanno $AE=EC$, $BE=EF$ e gli angoli in $E$ congruenti, perché opposti
-al vertice: per \crit{LAL} sono congruenti, e $\ang{A}=\ang{ECF}$. Ma $\ang{ECF}$ è una parte di $\ang{ACD}$. Per $\ang{B}$ si
-ragiona allo stesso modo con il punto medio di $BC$.}{%
+Dimostriamo che $\ang{ACD}>\ang{A}$. Sia $E$ il punto medio di $AC$. Tracciamo la semiretta $BE$ e prendiamo su
+di essa, oltre $E$, il punto $F$ con $EF=BE$. Tracciamo $CF$.
+
+\affianca[0.55]{%
+\begin{enumerate}[nosep, itemsep=3pt]
+  \item[\color{zomp}\bfseries 1.] $\textcolor{zomp}{\ang{AEB}}=\textcolor{zomp}{\ang{CEF}}$
+    \hfill (opposti al vertice)
+  \item[\bfseries 2.] $ABE\cong CFE$ \hfill (\crit{L\textcolor{zomp}{A}\textcolor{lapislazuli}{L}})
+  \item[\color{carrotorange}\bfseries 3.] $\textcolor{carrotorange}{\ang{A}}=\textcolor{carrotorange}{\ang{ECF}}$
+    \hfill (2)
+  \item[\color{imperialred}\bfseries 4.] $\textcolor{carrotorange}{\ang{ECF}}<\textcolor{imperialred}{\ang{ACD}}$
+    \hfill (è una sua parte)
+\end{enumerate}
+\smallskip
+Da 3 e 4, $\ang{A}<\ang{ACD}$.}{%
 \begin{tikzpicture}[glato=4.6]
   \coordinate (B) at (0,0); \coordinate (C) at (3,0); \coordinate (A) at (1,2);
-  \coordinate (D) at (4.4,0); \coordinate (E) at (2,1); \coordinate (F) at (4,2);
-  \fill[garea] (A) -- (B) -- (E) -- cycle;
-  \fill[gareab] (C) -- (F) -- (E) -- cycle;
+  \coordinate (D) at (4.6,0); \coordinate (E) at (2,1); \coordinate (F) at (4,2);
   \draw[glinea] (A) -- (B) -- (C) (C) -- (D);
   \draw[glinea, gtratto] (A) -- (E);
   \draw[glinea, gtratto] (E) -- (C);
   \draw[gnuovo, gtratto2] (B) -- (E);
   \draw[gnuovo, gtratto2] (E) -- (F);
   \draw[gnuovo] (F) -- (C);
-  \pic[gangolo] {angle=B--A--E};
-  \pic[gangolo] {angle=F--C--E};
-  \archi[gangolob]{2}{8mm}{D--C--A}
-  \gp[above]{A} \gp[below]{B} \gp[below]{C} \gp[below]{D} \gp[below right]{E} \gp[right]{F}
+  \archi{1}{3mm}{A--E--B} \archi{1}{3mm}{C--E--F}
+  \archi[gangolob]{2}{4mm}{B--A--E} \archi[gangolob]{2}{4mm}{F--C--E}
+  \archi[gangoloc]{1}{8mm}{D--C--A}
+  \gp[above]{A} \gp[below]{B} \gp[below]{C} \gp[below]{D} \gp[below=2pt]{E} \gp[right]{F}
 \end{tikzpicture}}
+Per $\ang{B}$ si ripete lo stesso ragionamento con il punto medio di $BC$ e il prolungamento di $AC$ oltre
+$C$: si ottiene che $\ang{B}$ è minore dell'angolo esterno $\ang{BCG}$, con $G$ sul prolungamento di $AC$. E
+$\ang{BCG}=\ang{ACD}$, perché sono opposti al vertice.
 \end{dimostrazione}
 
 \subsection{Lati, angoli e tangenti}
 
 \begin{proposizione}[I.18, I.19 -- Lati e angoli]
 \label{prop:I18}
-In un triangolo, a lato maggiore si oppone angolo maggiore, e viceversa.
+\leavevmode\par\affianca{In un triangolo, se un angolo è maggiore di un altro, anche il lato opposto al primo
+è maggiore del lato opposto al secondo, e viceversa.
+
+\smallskip
+Nel triangolo in figura $\ang{B}>\ang{A}>\ang{C}$, quindi $AC>BC>AB$.}{%
+\begin{tikzpicture}[glato=4.3]
+  \coordinate (A) at (0.35,2.1); \coordinate (B) at (0,0); \coordinate (C) at (3.5,0);
+  \draw[glinea, zomp] (B) -- (C);
+  \draw[glinea, imperialred] (A) -- (C);
+  \draw[glinea, carrotorange] (A) -- (B);
+  \archi{1}{4mm}{B--A--C}
+  \archi[gangoloc]{1}{4mm}{C--B--A}
+  \archi[gangolob]{2}{6mm}{A--C--B}
+  \gp[above]{A} \gp[left]{B} \gp[right]{C}
+\end{tikzpicture}}
 \end{proposizione}
 
 \begin{dimostrazione}
-\affianca[0.6]{Sia $AC>AB$, e sia $D$ il punto di $AC$ con $AD=AB$. Il triangolo $ABD$ è isoscele, quindi
-$\ang{ABD}=\ang{ADB}$. L'angolo $\ang{ADB}$ è esterno al triangolo $BDC$, quindi è maggiore di $\ang{C}$
-(\cref{prop:I16}). Allora $\ang{B}>\ang{ABD}=\ang{ADB}>\ang{C}$.
+Dimostriamo che se $AC>AB$ allora $\ang{B}>\ang{C}$. Poiché $AC>AB$, possiamo prendere su $AC$ il punto $D$
+con $AD=AB$. Tracciamo $BD$.
 
-Viceversa, se $\ang{B}>\ang{C}$, non può essere $AC=AB$ (gli angoli sarebbero congruenti) né $AC<AB$ (per la prima
-parte sarebbe $\ang{B}<\ang{C}$): quindi $AC>AB$.}{%
+\affianca[0.6]{%
+\begin{enumerate}[nosep, itemsep=3pt]
+  \item[\color{zomp}\bfseries 1.] $\textcolor{zomp}{\ang{ABD}}=\textcolor{zomp}{\ang{ADB}}$
+    \hfill ($ABD$ isoscele)
+  \item[\color{carrotorange}\bfseries 2.] $\textcolor{zomp}{\ang{ADB}}>\textcolor{carrotorange}{\ang{C}}$
+    \hfill (esterno a $BDC$)
+  \item[\color{imperialred}\bfseries 3.] $\textcolor{imperialred}{\ang{B}}>\textcolor{zomp}{\ang{ABD}}$
+    \hfill (è una sua parte)
+  \item[\bfseries 4.] $\textcolor{imperialred}{\ang{B}}>\textcolor{zomp}{\ang{ABD}}=\textcolor{zomp}{\ang{ADB}}
+    >\textcolor{carrotorange}{\ang{C}}$ \hfill (3, 1, 2)
+\end{enumerate}}{%
 \begin{tikzpicture}[glato=4.3]
   \coordinate (A) at (0.35,2.1); \coordinate (B) at (0,0); \coordinate (C) at (3.5,0);
   \coordinate (D) at ($(A)!0.5623!(C)$);
   \draw[glinea, gtratto] (A) -- (B);
   \draw[glinea] (B) -- (C) -- (D);
   \draw[gnuovo] (B) -- (D);
-  \draw[gnuovo, gtratto] (A) -- (D);
-  \pic[gangolo] {angle=D--B--A};
-  \pic[gangolo] {angle=A--D--B};
+  \draw[glinea, gtratto] (A) -- (D);
+  \archi{1}{4mm}{D--B--A} \archi{1}{4mm}{A--D--B}
   \archi[gangolob]{2}{7mm}{A--C--B}
+  \archi[gangoloc]{1}{7mm}{C--B--A}
   \gp[above]{A} \gp[left]{B} \gp[right]{C} \gp[above right]{D}
 \end{tikzpicture}}
+Viceversa, sia $\ang{B}>\ang{C}$. \textit{Per assurdo:} $AC\le AB$. Se $AC=AB$, il triangolo è isoscele e
+$\ang{B}=\ang{C}$ (\cref{teo:isoscele}); se $AC<AB$, per la prima parte $\ang{C}>\ang{B}$. In entrambi i casi
+\textit{assurdo}: quindi $AC>AB$.
 \end{dimostrazione}
 
 Il prossimo livello chiede una circonferenza che ``tocca'' i lati di un quadrato. Precisiamo che cosa vuol dire.
