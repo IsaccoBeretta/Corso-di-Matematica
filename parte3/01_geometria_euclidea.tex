@@ -199,12 +199,6 @@ sono equivalenti.}{%
 \end{tikzpicture}}
 \end{definizione}
 
-\begin{osservazione}[Prova del trascinamento]
-\label{oss:trascinamento}
-Una costruzione è corretta se resta corretta spostando i punti di partenza. Una figura che sembra giusta
-solo per come è disegnata non è una costruzione.
-\end{osservazione}
-
 % ============================================================
 \section{Triangoli congruenti}
 \label{sec:euclide-triangoli}
@@ -305,8 +299,6 @@ lo useremo per riportare un segmento o un triangolo dove ci serve. Con riga e co
 costruzione: per gli angoli la vedremo nel livello $\beta$4.
 \end{osservazione}
 
-La prima proposizione riguarda i triangoli isosceli.
-
 \begin{proposizione}[I.5 -- Ponte degli asini]
 \label{prop:I5}
 \leavevmode\par\affianca{Se un triangolo è isoscele, allora gli angoli alla base sono congruenti.}{%
@@ -335,69 +327,79 @@ $\ang{B}=\ang{C}$.}{%
   \gp[above]{A} \gp[left]{B} \gp[right]{C}
 \end{tikzpicture}}
 \end{dimostrazione}
+
 \begin{esercizio}[Il vero ponte degli asini]
 \label{es:ponte}
-La dimostrazione della I.5 che abbiamo visto è di Pappo di Alessandria (IV secolo). Quella di Euclide è più
-lunga: prolunga i due lati uguali e confronta due coppie di triangoli. Nel Medioevo era chiamata \emph{pons
-asinorum}, il ponte degli asini: chi non riusciva ad attraversarla non andava avanti con gli
-\emph{Elementi}. Euclide evita di confrontare un triangolo con sé stesso, anche nella proposizione
-successiva, la I.6, che è l'inversa della I.5.
+La dimostrazione della I.5 vista sopra è di Pappo di Alessandria (IV secolo). Euclide non confronta mai un
+triangolo con sé stesso: prolunga i lati uguali e confronta due coppie di triangoli. Nel Medioevo questa
+dimostrazione era detta \emph{pons asinorum}, il ponte degli asini: chi non la superava non andava avanti
+con gli \emph{Elementi}.
 
 \smallskip
-Dimostra senza confrontare un triangolo con sé stesso, che:
+Dimostra, senza confrontare un triangolo con sé stesso:
 \begin{enumerate}[label=(\alph*)]
-  \item se un triangolo è isoscele, allora gli angoli alla base sono congruenti (I.5);
-  \item se un triangolo ha due angoli congruenti, allora i lati opposti a quegli angoli sono congruenti (I.6).
+  \item se un triangolo è isoscele, gli angoli alla base sono congruenti (I.5);
+  \item se un triangolo ha due angoli congruenti, i lati opposti sono congruenti (I.6).
 \end{enumerate}
 
 \medskip\noindent\textit{Soluzione (a).}
-\affianca[0.6]{Sia $ABC$ con $AB=AC$. Prolunghiamo $AB$ oltre $B$ e $AC$ oltre $C$ (postulato 2), e prendiamo
-$F$ sul primo prolungamento e $G$ sul secondo, con $AF=AG$. Poiché $AB=AC$, anche $BF=CG$.}{%
+Sia $ABC$ con $AB=AC$. Prendiamo $F$ sul prolungamento di $AB$ e $G$ su quello di $AC$,
+con $AF=AG$.
+
+\affianca[0.55]{%
+\begin{enumerate}[nosep, itemsep=3pt]
+  \item[\color{carrotorange}\bfseries 1.] $AFC\cong AGB$ \hfill (\crit{LAL})
+  \item[\color{lapislazuli}\bfseries 2.] $BF=CG$
+  \item[\color{zomp}\bfseries 3.] $BFC\cong CGB$ \hfill
+    (\crit{\textcolor{lapislazuli}{L}\textcolor{carrotorange}{AL}})
+    \item[\color{imperialred}\bfseries 4.]
+    $\begin{aligned}[t]
+      \textcolor{imperialred}{\ang{ABC}}
+        &=\textcolor{carrotorange}{\ang{ABG}}-\textcolor{zomp}{\ang{CBG}}\\
+        &=\textcolor{carrotorange}{\ang{ACF}}-\textcolor{zomp}{\ang{BCF}}\\
+        &=\textcolor{imperialred}{\ang{ACB}}
+    \end{aligned}$
+\end{enumerate}}{%
 \begin{tikzpicture}[glato=3.2]
   \coordinate (A) at (1.5,3.6); \coordinate (B) at (0.8,2); \coordinate (C) at (2.2,2);
   \coordinate (F) at (-0.04,0.08); \coordinate (G) at (3.04,0.08);
   \draw[glinea, gtratto] (A) -- (B); \draw[glinea, gtratto] (A) -- (C);
-  \draw[glinea, gtratto2] (B) -- (F); \draw[glinea, gtratto2] (C) -- (G);
   \draw[glinea] (B) -- (C);
-  \draw[gnuovo] (F) -- (C) (G) -- (B);
-  \pic[gangolo] {angle=C--B--A};
-  \pic[gangolo] {angle=A--C--B};
-  \pic[gangolob] {angle=F--B--C};
-  \pic[gangolob] {angle=B--C--G};
+  \draw[glinea, lapislazuli, gtratto2] (B) -- (F); \draw[glinea, lapislazuli, gtratto2] (C) -- (G);
+  \draw[glinea, carrotorange, gtratto3] (F) -- (C); \draw[glinea, carrotorange, gtratto3] (G) -- (B);
+  \archi[gangolob]{1}{5mm}{C--F--A}  \archi[gangolob]{1}{5mm}{A--G--B}
+  \archi[gangolob]{2}{7mm}{G--B--A}  \archi[gangolob]{2}{7mm}{A--C--F}
+  \archi[gangolo]{1}{3mm}{G--B--C}   \archi[gangolo]{1}{3mm}{B--C--F}
+  \archi[gangoloc]{1}{4.5mm}{C--B--A} \archi[gangoloc]{1}{4.5mm}{A--C--B}
   \gp[above]{A} \gp[left]{B} \gp[right]{C} \gp[below left]{F} \gp[below right]{G}
 \end{tikzpicture}}
-I triangoli $AFC$ e $AGB$ hanno $AF=AG$, $AC=AB$ e l'angolo in $A$ in comune: per \crit{LAL} sono congruenti,
-quindi $FC=GB$, $\ang{AFC}=\ang{AGB}$ e $\ang{ACF}=\ang{ABG}$.
-
-\smallskip
-I triangoli $BFC$ e $CGB$ hanno allora $BF=CG$, $FC=GB$ e $\ang{BFC}=\ang{CGB}$: per \crit{LAL} sono
-congruenti, quindi $\ang{FBC}=\ang{GCB}$ e $\ang{BCF}=\ang{CBG}$.
-
-\smallskip
-Infine $\ang{ABC}$ è ciò che resta di $\ang{ABG}$ togliendo $\ang{CBG}$, e $\ang{ACB}$ è ciò che resta di
-$\ang{ACF}$ togliendo $\ang{BCF}$. Da angoli congruenti togliamo angoli congruenti, quindi
-$\ang{ABC}=\ang{ACB}$. Di passaggio abbiamo dimostrato anche che sono congruenti gli angoli \emph{sotto} la
-base, $\ang{FBC}$ e $\ang{GCB}$, in arancione.
 
 \medskip\noindent\textit{Soluzione (b).}
-\affianca[0.6]{Sia $ABC$ con $\ang{B}=\ang{C}$, e supponiamo per assurdo che $AB$ e $AC$ non siano
-congruenti, per esempio $AB>AC$. Sia $D$ il punto di $AB$ con $DB=AC$: poiché $DB<AB$, $D$ sta fra $A$ e
-$B$.}{%
+
+\noindent\textit{Ipotesi:} $\ang{B}=\ang{C}$. \quad \textit{Tesi:} $AB=AC$.\\
+\textit{Per assurdo:} $AB>AC$. Prendiamo $D$ su $AB$ con $DB=AC$: $D$ sta fra $A$ e $B$.
+
+\affianca[0.55]{%
+\begin{enumerate}[nosep, itemsep=3pt]
+  \item[\color{lapislazuli}\bfseries 1.] $DBC\cong ACB$ \hfill (\crit{LAL})
+  \item[\bfseries 2.] $\textcolor{lapislazuli}{\ang{DCB}}=\ang{ABC}=\ang{ACB}$ \hfill (1)
+  \item[\bfseries 3.] $\textcolor{lapislazuli}{\ang{DCB}}<\ang{ACB}$
+\end{enumerate}
+\smallskip
+\textit{Assurdo} (2, 3): quindi $AB\le AC$.}{%
 \begin{tikzpicture}[glato=3.3]
   \coordinate (A) at (2,2.2); \coordinate (B) at (0,0); \coordinate (C) at (2.8,0);
   \coordinate (D) at (1.575,1.732);
+  \fill[garea] (D) -- (B) -- (C) -- cycle;
   \draw[glinea] (A) -- (D); \draw[glinea, gtratto] (D) -- (B);
   \draw[glinea] (B) -- (C); \draw[glinea, gtratto] (C) -- (A);
-  \draw[gnuovo] (D) -- (C);
-  \pic[gangolo] {angle=C--B--D};
-  \pic[gangolo, angle radius=6.5mm] {angle=A--C--B};
-  \pic[gangolob, angle radius=4mm] {angle=D--C--B};
+  \draw[glinea, lapislazuli] (D) -- (C);
+  \pic[gangolo, draw=black] {angle=C--B--D};
+  \pic[gangolo, draw=black, angle radius=6.5mm] {angle=A--C--B};
+  \pic[gangolo, draw=lapislazuli, angle radius=4.5mm] {angle=D--C--B};
   \gp[above]{A} \gp[below left]{B} \gp[below right]{C} \gp[above left]{D}
 \end{tikzpicture}}
-I triangoli $DBC$ e $ACB$ hanno $DB=AC$, il lato $BC$ in comune e $\ang{DBC}=\ang{ACB}$ per ipotesi: per
-\crit{LAL} sono congruenti, quindi $\ang{DCB}=\ang{ABC}=\ang{ACB}$. Ma è impossibile: $D$ sta fra $A$ e $B$,
-quindi $\ang{DCB}$ è solo una parte di $\ang{ACB}$. Allo stesso modo, scambiando $B$ e $C$, si esclude
-$AB<AC$. Quindi $AB=AC$.
+Scambiando $B$ e $C$ si ottiene $AB\ge AC$. Quindi $AB=AC$.
 \end{esercizio}
 
 \begin{teorema}[Triangolo isoscele]
@@ -2062,7 +2064,7 @@ circonferenza con centro in quel punto passa per i tre vertici.
 
 \begin{esercizio}[Mediana, altezza, bisettrice]
 Dimostra che, se un triangolo è isoscele, allora la mediana relativa alla base (il segmento che unisce il
-vertice al punto medio della base) è anche altezza e bisettrice. ciao
+vertice al punto medio della base) è anche altezza e bisettrice. 
 \end{esercizio}
 
 \begin{esercizio}[Angoli da costruire]
