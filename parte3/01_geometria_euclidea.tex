@@ -84,6 +84,18 @@ posizione, e \strumento{Intersezione}, che segna i punti comuni a due rette, a d
 retta e una circonferenza. Per le intersezioni Euclide non scrive un postulato: dà per scontato che due linee
 che si attraversano abbiano un punto in comune.
 
+\begin{nozione}{Nozioni comuni}
+\label{noz:comuni}
+Euclide chiama \emph{nozioni comuni} le regole valide per tutte le grandezze: segmenti, angoli, aree.
+I postulati riguardano solo la geometria; le nozioni comuni sono \emph{comuni} a ogni scienza che misura grandezze, e per Euclide non hanno bisogno di essere giustificate.
+\begin{enumerate}
+  \item grandezze uguali a una stessa grandezza sono uguali fra loro;
+  \item sommando grandezze uguali a grandezze uguali si ottengono grandezze uguali;
+  \item togliendo grandezze uguali da grandezze uguali si ottengono grandezze uguali;
+  \item figure congruenti sono uguali;
+  \item il tutto è maggiore della parte.
+\end{enumerate}
+\end{nozione}
 \begin{definizione}[Congruenza]
 \label{def:congruenza}
 Due figure sono \emph{congruenti}, $\mathcal{F}\cong\mathcal{G}$, se si possono sovrapporre facendole
@@ -126,19 +138,6 @@ come $OX$ e $OX'$. I raggi sono tutti congruenti.}{%
 \end{tikzpicture}}
 \end{definizione}
 
-\begin{definizione}[Punti interni ed esterni]
-\leavevmode\par\affianca{Un punto è \emph{interno} alla circonferenza se dista dal centro meno del raggio,
-\emph{esterno} se dista di più.}{%
-\begin{tikzpicture}[glato=4.2]
-  \coordinate (O) at (1.6,0); \coordinate (I) at ($(O)+(-60:0.8)$); \coordinate (E) at ($(O)+(10:2.4)$);
-  \draw[glinea] (O) circle (1.5);
-  \draw[gaiuto] (O) -- (I) (O) -- (E);
-  \fill (O) circle (1.3pt) node[left,font=\small] {$O$};
-  \fill (I) circle (1.4pt) node[right,font=\scriptsize] {interno};
-  \fill (E) circle (1.4pt) node[below,font=\scriptsize] {esterno};
-\end{tikzpicture}}
-\end{definizione}
-
 Gli angoli si misurano in gradi. Se una semiretta divide un angolo in due parti, l'angolo è la somma
 delle parti.
 
@@ -166,13 +165,16 @@ $\alpha$ e $\beta$: $\alpha+\beta=180^\circ$.}{%
 \end{definizione}
 
 \begin{definizione}[Rette perpendicolari]
-\leavevmode\par\affianca{Un angolo di $90^\circ$ è \emph{retto}. Due rette sono \emph{perpendicolari} se
-formano angoli retti.}{%
+\leavevmode\par\affianca{Un angolo di $90^\circ$ è \emph{retto}. Due rette $r$ e $s$ sono \emph{perpendicolari}
+se formano angoli retti.}{%
 \begin{tikzpicture}[glato=4]
   \coordinate (O) at (0,0); \coordinate (X) at (1,0); \coordinate (Y) at (0,1);
-  \draw[glinea] (-2,0) -- (2,0) (0,-1.1) -- (0,1.4);
+  \draw[glinea] (-2,0) -- (2,0) node[above left, font=\small] {$r$};
+  \draw[glinea] (0,-1.1) -- (0,1.4) node[below right, font=\small] {$s$};
   \pic[gretto] {right angle=X--O--Y};
 \end{tikzpicture}}
+Per indicare che due rette sono perpendicolari, scriviamo $r\perp s$. Diciamo che due segmenti sono perpendicolari, e scriviamo $AB\perp CD$, quando sono perpendicolari
+le rette che li contengono.
 \end{definizione}
 
 \begin{postulato}{4}{Angoli retti}
@@ -370,12 +372,11 @@ con $AF=AG$.
 
 \affianca[0.55]{%
 \begin{enumerate}[nosep, itemsep=3pt]
-  \item[\color{lapislazuli}\bfseries 1.] $DBC\cong ACB$ \hfill (\crit{LAL})
-  \item[\bfseries 2.] $\textcolor{lapislazuli}{\ang{DCB}}=\ang{ABC}=\ang{ACB}$ \hfill (1)
-  \item[\bfseries 3.] $\textcolor{lapislazuli}{\ang{DCB}}<\ang{ACB}$
+  \item[\bfseries 1.] $DBC\cong ACB$ \hfill (\crit{LAL})
 \end{enumerate}
 \smallskip
-\textit{Assurdo} (2, 3): quindi $AB\le AC$.}{%
+Ma $DBC$ è una parte di $ABC$: il tutto sarebbe congruente a una sua parte. \textit{Assurdo}: quindi
+$AB\le AC$.}{%{%
 \begin{tikzpicture}[glato=3.3]
   \coordinate (A) at (2,2.2); \coordinate (B) at (0,0); \coordinate (C) at (2.8,0);
   \coordinate (D) at (1.575,1.732);
@@ -509,6 +510,56 @@ $\ang{C}$ a essere una parte di $\ang{C'}$. Quindi $A'=A$ e i due triangoli coin
 \end{dimostrazione}
 
 \subsection*{Esercizi}
+
+\begin{esercizio}[Equilatero ed equiangolo]
+Dimostra che un triangolo equilatero ha i tre angoli congruenti e, viceversa, che un triangolo con i tre
+angoli congruenti è equilatero.
+\end{esercizio}
+
+\begin{esercizio}[Segmenti incrociati]
+Nel triangolo isoscele $ABC$, con $AB=AC$, prendi $D$ su $AB$ ed $E$ su $AC$ con $AD=AE$. Dimostra che
+$BE=CD$ e che $\ang{ABE}=\ang{ACD}$.
+\end{esercizio}
+
+\begin{esercizio}[La mediana dell'isoscele]
+Nel triangolo isoscele $ABC$, con $AB=AC$, sia $M$ il punto di $BC$ con $BM=MC$. Dimostra che
+$\ang{BAM}=\ang{CAM}$ e che $AM$ è perpendicolare a $BC$.
+\end{esercizio}
+
+\begin{esercizio}[Prolungare la base]
+Nel triangolo isoscele $ABC$, con $AB=AC$, prolunga la base oltre $B$ fino a $D$ e oltre $C$ fino a $E$, con $BD=CE$. Dimostra che il triangolo $ADE$ è isoscele.
+\end{esercizio}
+
+\begin{esercizio}[Con \crit{ALA}]
+Nel triangolo isoscele $ABC$, con $AB=AC$, prendi $D$ su $AB$ ed $E$ su $AC$ in modo che
+$\ang{BCD}=\ang{CBE}$. Dimostra che $BE=CD$.
+\end{esercizio}
+
+\begin{esercizio}[L'aquilone]
+Il quadrilatero $ABCD$ ha $AB=AD$ e $CB=CD$. Dimostra che $\ang{B}=\ang{D}$ e che la diagonale $AC$ divide a
+metà gli angoli in $A$ e in $C$.
+\end{esercizio}
+
+\begin{esercizio}[Lati opposti congruenti]
+Disegna due segmenti $AB$ e $AD$ con un estremo in comune. Traccia la circonferenza di centro $D$ con raggio
+$AB$ e quella di centro $B$ con raggio $AD$, e chiama $C$ il punto in cui si incontrano dalla parte opposta di
+$A$ rispetto a $BD$. Il quadrilatero $ABCD$ ha $AB=CD$ e $AD=BC$: dimostra che $\ang{A}=\ang{C}$.
+\end{esercizio}
+
+\begin{esercizio}[Mediane di triangoli congruenti]
+I triangoli $ABC$ e $A'B'C'$ sono congruenti. Siano $M$ su $BC$ con $BM=MC$ e $M'$ su $B'C'$ con $B'M'=M'C'$.
+Dimostra che $AM=A'M'$.
+\end{esercizio}
+
+\begin{esercizio}[Due circonferenze]
+Due circonferenze di centri $O$ e $O'$ si incontrano nei punti $P$ e $Q$. Dimostra che
+$\ang{OPO'}=\ang{OQO'}$.
+\end{esercizio}
+
+\begin{esercizio}[Un triangolo dentro un equilatero]
+Nel triangolo equilatero $ABC$ prendi un punto all'interno di ciascun lato, cioè fra i suoi estremi: $D$ su
+$AB$, $E$ su $BC$, $F$ su $CA$, tali che $AD=BE=CF$. Dimostra che il triangolo $DEF$ è equilatero.
+\end{esercizio}
 
 \begin{esercizio}[I.6 con \crit{ALA}]
 Dimostra la I.6 (parte (b) dell'\cref{es:ponte}) in modo più semplice, usando \crit{ALA}. Suggerimento: ricorda come Pappo
@@ -770,7 +821,7 @@ Gli angoli in $M$ sono congruenti e adiacenti, quindi retti: $PM$ è l'asse di $
 
 \textbf{L'asse è quindi il \emph{luogo} dei punti equidistanti da $A$ e $B$.}
 
-\subsection{Angolo esterno}
+\subsection*{Angolo esterno}
 
 Nel livello $\alpha$5 dovremo dimostrare che una retta tocca una circonferenza in un solo punto. Per
 farlo serve l'angolo esterno di un triangolo.
@@ -892,8 +943,7 @@ punto $P$. Sia $Q$ un punto di $r$ dalla parte opposta di $P$ rispetto ad $A$.
     \hfill (esterno a $OAP$, \cref{prop:I16})
 \end{enumerate}
 \smallskip
-Da 1, 2 e 3 si ottiene $90^\circ>90^\circ$. \textit{Assurdo}: $r$ ha in comune con la circonferenza solo il
-punto $A$.}{%
+Da 1, 2 e 3 si ottiene $90^\circ>90^\circ$. \textit{Assurdo}: $r$ ha in comune con la circonferenza solo $A$.}{%
 \begin{tikzpicture}[glato=4.2]
   \coordinate (O) at (1.6,1.3); \coordinate (A) at (1.6,0); \coordinate (P) at (3.2,0); \coordinate (Q) at (0.3,0);
   \draw[glinea] (O) circle (1.3);
@@ -907,9 +957,25 @@ punto $A$.}{%
 \end{tikzpicture}}
 \end{dimostrazione}
 
-\subsection*{Quadrilateri}
+\begin{definizione}[Circonferenza inscritta e circoscritta]
+\label{def:inscritta-circoscritta}
+Una circonferenza è \emph{inscritta} in un poligono se è tangente a tutti i suoi lati; è \emph{circoscritta}
+al poligono se passa per tutti i suoi vertici.
+\figura{0.6}{7.2}{%
+  \draw[glinea] (90:1.4) \foreach \k in {1,...,4} { -- (90+72*\k:1.4) } -- cycle;
+  \draw[gnuovo] (0,0) circle ({1.4*cos(36)});
+  \fill (0,0) circle (1.3pt);
+  \node[font=\small] at (0,-1.75) {inscritta};
+  \begin{scope}[xshift=4.2*\gunita]
+    \draw[glinea] (90:1.4) \foreach \k in {1,...,4} { -- (90+72*\k:1.4) } -- cycle;
+    \draw[gnuovo] (0,0) circle (1.4);
+    \fill (0,0) circle (1.3pt);
+    \node[font=\small] at (0,-1.75) {circoscritta};
+  \end{scope}
+}
+\end{definizione}
 
-I prossimi livelli usano i quadrilateri e le loro diagonali.
+\subsection*{Quadrilateri}
 
 \begin{definizione}[Quadrilateri]
 \label{def:quadrilateri}
@@ -945,6 +1011,32 @@ Un quadrilatero si dice:
 }
 \end{definizione}
 
+\begin{osservazione}
+Non tutti i poligoni hanno una circonferenza inscritta o circoscritta: il rettangolo ha solo la circoscritta,
+il rombo solo l'inscritta. I poligoni regolari le hanno entrambe. Vedremo che ogni triangolo ha la circonferenza inscritta; che abbia
+anche la circoscritta è un esercizio dei livelli Beta.
+\figura{0.85}{9.8}{%
+  \begin{scope}
+    \draw[glinea] (-1.2,-0.7) rectangle (1.2,0.7);
+    \draw[gnuovo] (0,0) circle (1.389);
+    \draw[gnuovo, dashed] (0,0) circle (0.7);
+    \node[font=\small] at (0,-1.75) {rettangolo};
+  \end{scope}
+  \begin{scope}[xshift=3.6*\gunita]
+    \draw[glinea] (-1.3,0) -- (0,-0.8) -- (1.3,0) -- (0,0.8) -- cycle;
+    \draw[gnuovo] (0,0) circle (0.681);
+    \draw[gnuovo, dashed] (0,0) circle (1.3);
+    \node[font=\small] at (0,-1.75) {rombo};
+  \end{scope}
+  \begin{scope}[xshift=7*\gunita]
+    \draw[glinea] (0:1.15) \foreach \k in {1,...,5} { -- (60*\k:1.15) } -- cycle;
+    \draw[gnuovo] (0,0) circle (1.15);
+    \draw[gnuovo] (0,0) circle ({1.15*cos(30)});
+    \node[font=\small] at (0,-1.75) {esagono regolare};
+  \end{scope}
+}
+\end{osservazione}
+
 \begin{definizione}[Diagonale]
 \leavevmode\par\affianca{Una \emph{diagonale} di un quadrilatero è un segmento che unisce due vertici
 opposti.}{%
@@ -956,68 +1048,6 @@ opposti.}{%
 \end{tikzpicture}}
 \end{definizione}
 
-\begin{teorema}[Diagonali del quadrato]
-\label{teo:diag-quadrato}
-Se un quadrilatero è un quadrato, allora le diagonali sono congruenti, si incontrano nel loro punto medio, il
-\emph{centro}, e dividono a metà gli angoli; i punti medi dei lati sono equidistanti dal centro.
-\end{teorema}
-
-\begin{dimostrazione}
-Sia $ABCD$ il quadrato, e sia $O$ il punto in cui si incontrano le diagonali.
-
-\affianca[0.6]{%
-\begin{enumerate}[nosep, itemsep=3pt]
-  \item[\bfseries 1.] $ABD\cong CBD$ e $BAC\cong DAC$ \hfill (\crit{LLL})
-  \item[\color{zomp}\bfseries 2.] le diagonali dividono a metà gli angoli: ogni angolo verde misura $45^\circ$
-    \hfill (1)
-  \item[\bfseries 3.] $AOB\cong COD$ \hfill (\crit{\textcolor{zomp}{A}L\textcolor{zomp}{A}})
-  \item[\color{lapislazuli}\bfseries 4.] $\textcolor{lapislazuli}{OA}=\textcolor{lapislazuli}{OC}$,
-    $\textcolor{lapislazuli}{OB}=\textcolor{lapislazuli}{OD}$ \hfill (3)
-  \item[\bfseries 5.] $ABC\cong BAD$ \hfill (\crit{LAL})
-  \item[\color{lapislazuli}\bfseries 6.] $AC=BD$ \hfill (5)
-\end{enumerate}
-\smallskip
-Da 4 e 6, $OA=OB=OC=OD$: le diagonali sono congruenti e si incontrano nel loro punto medio.}{%
-\begin{tikzpicture}[glato=3.4]
-  \coordinate (A) at (0,0); \coordinate (B) at (2.6,0); \coordinate (C) at (2.6,2.6); \coordinate (D) at (0,2.6);
-  \coordinate (O) at (1.3,1.3);
-  \draw[glinea] (A) -- (B) -- (C) -- (D) -- cycle;
-  \foreach \v in {A,B,C,D} \draw[gnuovo, gtratto] (O) -- (\v);
-  \archi{1}{4mm}{B--A--O} \archi{1}{4mm}{O--A--D}
-  \archi{1}{4mm}{C--B--O} \archi{1}{4mm}{O--B--A}
-  \archi{1}{4mm}{D--C--O} \archi{1}{4mm}{O--C--B}
-  \archi{1}{4mm}{A--D--O} \archi{1}{4mm}{O--D--C}
-  \gp[below left]{A} \gp[below right]{B} \gp[above right]{C} \gp[above left]{D}
-  \node[font=\small, below=3pt] at (O) {$O$}; \fill (O) circle (1.3pt);
-\end{tikzpicture}}
-\textit{Punti medi dei lati.} Siano $E$ ed $E'$ i punti medi di $AB$ e $BC$.
-
-\affianca[0.6]{%
-\begin{enumerate}[nosep, itemsep=3pt]
-  \item[\bfseries 1.] $OEB\cong OE'B$ \hfill (\crit{L\textcolor{zomp}{A}L})
-  \item[\color{lapislazuli}\bfseries 2.] $\textcolor{lapislazuli}{OE}=\textcolor{lapislazuli}{OE'}$ \hfill (1)
-\end{enumerate}
-\smallskip
-Lo stesso vale per gli altri lati.}{%
-\begin{tikzpicture}[glato=3.4]
-  \coordinate (A) at (0,0); \coordinate (B) at (2.6,0); \coordinate (C) at (2.6,2.6); \coordinate (D) at (0,2.6);
-  \coordinate (O) at (1.3,1.3); \coordinate (E) at (1.3,0); \coordinate (E') at (2.6,1.3);
-  \draw[glinea] (B) -- (C) -- (D) -- (A);
-  \draw[glinea, gtratto] (A) -- (E);
-  \draw[glinea, gtratto] (E) -- (B);
-  \draw[glinea, gtratto] (B) -- (E');
-  \draw[glinea, gtratto] (E') -- (C);
-  \draw[gcostr] (O) -- (B);
-  \draw[gnuovo, gtratto2] (O) -- (E);
-  \draw[gnuovo, gtratto2] (O) -- (E');
-  \archi{1}{5mm}{O--B--E} \archi{1}{5mm}{E'--B--O}
-  \gp[below left]{A} \gp[below right]{B} \gp[above right]{C} \gp[above left]{D}
-  \gp[above left]{O} \gp[below]{E} \gp[right]{E'}
-\end{tikzpicture}}
-\end{dimostrazione}
-
-Una circonferenza è
-\emph{inscritta} in un poligono se è tangente a tutti i suoi lati.
 
 \begin{livello}{$\alpha$5}{Cerchio nel quadrato}
 Inscrivi una circonferenza nel quadrato $ABCD$.
@@ -1044,40 +1074,69 @@ Inscrivi una circonferenza nel quadrato $ABCD$.
 \end{costruzione}
 
 \begin{dimostrazione}
-Sia $O$ il centro del quadrato. Poiché $OA=OB$ (\cref{teo:diag-quadrato}), $O$ sta sull'asse di $AB$
-(\cref{teo:asse}); sta anche sulla retta $AC$, quindi $O=F$. Allo stesso modo $F$ sta sugli assi di $BC$,
-$CD$ e $DA$. Siano $G$, $H$, $K$ i punti medi di $BC$, $CD$, $DA$.
+\textit{Tesi:} la circonferenza di centro $F$ passante per $E$ passa anche per i punti medi $G$, $H$, $K$ degli
+altri lati, ed è tangente ai lati in tutti e quattro i punti. Basta dimostrarlo per $G$: proveremo che $FB$
+divide a metà l'angolo retto in $B$, e da qui che $FGB\cong FEB$.
 
-\affianca[0.6]{%
+Per costruzione $FE\perp AB$ ed $E$ è il punto medio di $AB$. Sia $G$ il punto medio di $BC$ e
+tracciamo $FA$, $FB$, $FG$.
+
+\affianca[0.55]{%
 \begin{enumerate}[nosep, itemsep=3pt]
-  \item[\color{imperialred}\bfseries 1.] $FE\perp AB$, $FG\perp BC$, $FH\perp CD$, $FK\perp DA$
-    \hfill (assi)
-  \item[\color{lapislazuli}\bfseries 2.] $\textcolor{lapislazuli}{FE}=\textcolor{lapislazuli}{FG}
-    =\textcolor{lapislazuli}{FH}=\textcolor{lapislazuli}{FK}$ \hfill (\cref{teo:diag-quadrato})
-\end{enumerate}
-\smallskip
-Per 2, la circonferenza di centro $F$ passante per $E$ passa anche per $G$, $H$, $K$. Per 1, in ciascuno di
-questi punti il lato è perpendicolare al raggio, quindi è tangente (\cref{teo:tangente}).}{%
+  \item[\bfseries 1.] $ABC\cong ADC$ \hfill (\crit{LLL})
+  \item[\color{zomp}\bfseries 2.] $\textcolor{zomp}{\ang{BAC}}=\textcolor{zomp}{\ang{DAC}}$, metà di un retto
+    \hfill (1)
+  \item[\color{lapislazuli}\bfseries 3.] $\textcolor{lapislazuli}{FA}=\textcolor{lapislazuli}{FB}$
+    \hfill (asse, \cref{teo:asse})
+  \item[\color{zomp}\bfseries 4.] $\textcolor{zomp}{\ang{FBA}}=\textcolor{zomp}{\ang{FAB}}$
+    \hfill (3, \cref{teo:isoscele})
+  \item[\color{zomp}\bfseries 5.] $\textcolor{zomp}{\ang{FBC}}=\textcolor{zomp}{\ang{FBA}}$
+    \hfill (2, 4)
+  \item[\color{carrotorange}\bfseries 6.] $\textcolor{carrotorange}{EB}=\textcolor{carrotorange}{GB}$
+    \hfill (metà dei lati)
+  \item[\bfseries 7.] $FEB\cong FGB$
+    \hfill (\crit{L\textcolor{zomp}{A}\textcolor{carrotorange}{L}})
+  \item[\color{imperialred}\bfseries 8.] $\textcolor{imperialred}{FE}=\textcolor{imperialred}{FG}$,
+    $\textcolor{imperialred}{\ang{FGB}}=\textcolor{imperialred}{\ang{FEB}}$ retto \hfill (7)
+\end{enumerate}}{%
 \begin{tikzpicture}[glato=3.6]
   \coordinate (A) at (0,0); \coordinate (B) at (3,0); \coordinate (C) at (3,3); \coordinate (D) at (0,3);
   \coordinate (F) at (1.5,1.5); \coordinate (E) at (1.5,0); \coordinate (G) at (3,1.5);
-  \coordinate (H) at (1.5,3); \coordinate (K) at (0,1.5);
-  \draw[gcostr] (A) -- (C);
-  \draw[glinea] (A) -- (B) -- (C) -- (D) -- cycle;
-  \draw[gnuovo] (F) circle (1.5);
-  \foreach \v in {E,G,H,K} \draw[gnuovo, gtratto] (F) -- (\v);
+  \draw[gcostr] (F) -- (C);
+  \draw[glinea] (A) -- (E); \draw[glinea] (G) -- (C) -- (D) -- (A);
+  \draw[glinea, carrotorange, gtratto2] (E) -- (B);
+  \draw[glinea, carrotorange, gtratto2] (B) -- (G);
+  \draw[glinea, lapislazuli, gtratto] (F) -- (A);
+  \draw[glinea, lapislazuli, gtratto] (F) -- (B);
+  \draw[glinea, imperialred, gtratto3] (F) -- (E);
+  \draw[glinea, imperialred, gtratto3] (F) -- (G);
+  \archi{1}{5mm}{B--A--F} \archi{1}{5mm}{F--A--D}
+  \archi{1}{5mm}{F--B--A} \archi{1}{5mm}{C--B--F}
   \pic[gretto, imperialred] {right angle=B--E--F};
-  \pic[gretto, imperialred] {right angle=C--G--F};
-  \pic[gretto, imperialred] {right angle=D--H--F};
-  \pic[gretto, imperialred] {right angle=A--K--F};
+  \pic[gretto, imperialred] {right angle=F--G--B};
   \gp[below left]{A} \gp[below right]{B} \gp[above right]{C} \gp[above left]{D}
-  \gp[below]{E} \gp[right]{G} \gp[above]{H} \gp[left]{K}
-  \fill (F) circle (1.3pt) node[above left, font=\small] {$F$};
+  \gp[below]{E} \gp[right]{G}
+  \fill (F) circle (1.3pt) node[above, font=\small] {$F$};
 \end{tikzpicture}}
+\smallskip
+Lo stesso ragionamento, ripetuto sugli altri lati, dà $FE=FG=FH=FK$ e $FH\perp CD$, $FK\perp DA$: la
+circonferenza passa per $E$, $G$, $H$, $K$ e in ognuno di questi punti è tangente al lato (\cref{teo:tangente}).
 \end{dimostrazione}
 
-\subsection{Rette parallele}
-\label{sec:euclide-parallele}
+\begin{esercizio}[Diagonali del quadrato]
+Sia $ABCD$ un quadrato. Dimostra che:
+\begin{enumerate}[label=(\alph*)]
+  \item le diagonali dividono a metà gli angoli del quadrato (\crit{LLL});
+  \item le diagonali sono congruenti (\crit{LAL});
+  \item le diagonali si incontrano nel loro punto medio (\crit{ALA});
+  \item il punto $F$ costruito nel livello $\alpha$5 è il punto in cui si incontrano le diagonali.
+\end{enumerate}
+\end{esercizio}
+
+\subsection*{Rette parallele}
+
+Il livello $\alpha$6 si dimostra confrontando angoli formati da due rette parallele e da una
+trasversale.
 
 \begin{definizione}[Rette parallele]
 \leavevmode\par\affianca{Due rette sono \emph{parallele} se non hanno punti in comune.}{%
@@ -1085,6 +1144,8 @@ questi punti il lato è perpendicolare al raggio, quindi è tangente (\cref{teo:
   \draw[glinea] (0,1.1) -- (3.6,1.1) node[right,font=\small] {$r$};
   \draw[glinea] (0,0) -- (3.6,0) node[right,font=\small] {$r'$};
 \end{tikzpicture}}
+Scriviamo $r\parallel r'$ per indicare che due rette sono parallele. Allo stesso modo, scriviamo
+$AB\parallel CD$ e diciamo che due segmenti sono paralleli, quando sono parallele le rette che li contengono.
 \end{definizione}
 
 \begin{definizione}[Angoli formati da una trasversale]
@@ -1274,22 +1335,16 @@ Una trasversale che taglia due rette parallele forma
 \end{proposizione}
 
 \begin{dimostrazione}
-Siano $r$ e $r'$ parallele, tagliate da $t$ in $G$ e $H$. Per $G$ tracciamo la retta $s$ che forma con $t$ un
-angolo alterno interno congruente a $\beta'$.
+Basta il caso degli alterni interni: gli altri due si riconducono a questo con gli angoli opposti al vertice e
+gli adiacenti, come nella \cref{prop:I27}. Siano $r$ e $r'$ parallele, tagliate da $t$ in $G$ e $H$. Per $G$
+tracciamo \textbf{la retta $s$ che forma con $t$ un angolo alterno interno congruente a $\beta'$}.
 
 \affianca[0.58]{%
 \begin{enumerate}[nosep, itemsep=3pt]
   \item[\bfseries 1.] $s\parallel r'$ \hfill (\cref{prop:I27})
   \item[\bfseries 2.] $s=r$ \hfill (1, postulato 5)
   \item[\color{zomp}\bfseries 3.] $\textcolor{zomp}{\alpha}=\textcolor{zomp}{\beta'}$ \hfill (2)
-  \item[\color{zomp}\bfseries 4.] $\textcolor{zomp}{\gamma}=\textcolor{zomp}{\alpha}=\textcolor{zomp}{\beta'}$
-    \hfill (opposti al vertice, 3)
-  \item[\color{carrotorange}\bfseries 5.] $\textcolor{carrotorange}{\beta}+\textcolor{zomp}{\beta'}
-    =\textcolor{carrotorange}{\beta}+\textcolor{zomp}{\alpha}=180^\circ$ \hfill (3, adiacenti)
-\end{enumerate}
-\smallskip
-Per 3, 4 e 5 gli alterni interni e i corrispondenti sono congruenti, e i coniugati interni hanno somma
-$180^\circ$.}{%
+\end{enumerate}}{%
 \begin{tikzpicture}[glato=4.6]
   \coordinate (G) at (1.45,1.5); \coordinate (H) at (0.7,0);
   \coordinate (R1) at (-0.6,1.5); \coordinate (R2) at (3.4,1.5);
@@ -1298,8 +1353,6 @@ $180^\circ$.}{%
   \draw[glinea] (-0.6,0) -- (S2) node[right,font=\small] {$r'$};
   \draw[glinea] (T) -- (0.4,-0.6) node[left,font=\small] {$t$};
   \pic[gangolo, "$\alpha$", angle eccentricity=1.7, font=\scriptsize] {angle=R1--G--H};
-  \pic[gangolo, "$\gamma$", angle eccentricity=1.5, font=\scriptsize] {angle=R2--G--T};
-  \pic[gangolob, "$\beta$", angle eccentricity=1.6, font=\scriptsize] {angle=H--G--R2};
   \pic[gangolo, "$\beta'$", angle eccentricity=1.8, font=\scriptsize] {angle=S2--H--G};
   \gp[above left]{G} \gp[below right]{H}
 \end{tikzpicture}}
@@ -1317,49 +1370,58 @@ Nel rettangolo $ABCD$, con $AB>AD$, inscrivi un rombo che ha in comune con il re
 \end{enumerate}
 \begin{figcostr}{-2.3}{2.3}
   \coordinate (A) at (-3.6,-1.6); \coordinate (B) at (3.6,-1.6); \coordinate (C) at (3.6,1.6); \coordinate (D) at (-3.6,1.6);
-  \coordinate (O) at (0,0); \coordinate (E) at (1.138,-1.6); \coordinate (F) at (-1.138,1.6);
+  \coordinate (O) at (0,0); \coordinate (E) at (0.711,-1.6); \coordinate (F) at (-0.711,1.6);
   \draw[gaiuto] (A) -- (C);
-  \draw[gcostr] ($(O)!-1.45!(E)$) -- ($(O)!1.45!(E)$);
+  \draw[gcostr] ($(O)!-1.25!(E)$) -- ($(O)!1.25!(E)$);
   \draw[glinea] (A) -- (B) -- (C) -- (D) -- cycle;
   \draw[gnuovo] (A) -- (E) -- (C) -- (F) -- cycle;
   \gp[below left]{A} \gp[below right]{B} \gp[above right]{C} \gp[above left]{D}
-  \gp[below right]{E} \gp[above left]{F}
-  \np{($(O)!1.32!(F)+(0.3,0)$)}{1} \np{($(A)!0.5!(F)+(-0.3,0.15)$)}{2} \np{($(C)!0.5!(E)+(0.3,-0.15)$)}{2}
+  \gp[below left]{E} \gp[above right]{F}
+  \np{($(O)!1.2!(F)+(-0.35,0)$)}{1} \np{($(A)!0.5!(F)+(-0.3,0.15)$)}{2} \np{($(C)!0.5!(E)+(0.3,-0.15)$)}{2}
 \end{figcostr}
 \end{costruzione}
 
 \begin{dimostrazione}
-$E$ e $F$ stanno sull'asse di $AC$, quindi $EA=EC$ e $FA=FC$ (\cref{teo:asse}). Resta da vedere che $AE=CF$.
+\textit{Tesi:} $AECF$ è un rombo, cioè $AE=EC=CF=FA$. Confrontiamo i triangoli $AOE$ e $COF$ per avere
+$AE=CF$; gli altri due lati seguono dall'asse.
+
 Sia $O$ il punto medio di $AC$, per cui passa l'asse. I lati $AB$ e $CD$ sono perpendicolari a $BC$, quindi
 paralleli (\cref{prop:I27}).
 
-\affianca[0.55]{%
-\begin{enumerate}[nosep, itemsep=3pt]
-  \item[\color{imperialred}\bfseries 1.] $\textcolor{imperialred}{\ang{AOE}}=\textcolor{imperialred}{\ang{COF}}
-    =90^\circ$ \hfill (asse)
-  \item[\color{carrotorange}\bfseries 2.] $\textcolor{carrotorange}{\ang{OAE}}=\textcolor{carrotorange}{\ang{OCF}}$
-    \hfill (alterni interni, \cref{prop:I29})
-  \item[\bfseries 3.] $AOE\cong COF$ \hfill (\crit{\textcolor{carrotorange}{A}L\textcolor{imperialred}{A}})
-  \item[\color{lapislazuli}\bfseries 4.] $\textcolor{lapislazuli}{AE}=\textcolor{lapislazuli}{CF}$ \hfill (3)
-\end{enumerate}
-\smallskip
-Quindi $AE=EC=CF=FA$: i quattro lati di $AECF$ sono congruenti.}{%
-\begin{tikzpicture}[glato=8.4]
+\figura{0.6}{7.6}{%
   \coordinate (A) at (-3.6,-1.6); \coordinate (B) at (3.6,-1.6); \coordinate (C) at (3.6,1.6); \coordinate (D) at (-3.6,1.6);
-  \coordinate (O) at (0,0); \coordinate (E) at (1.138,-1.6); \coordinate (F) at (-1.138,1.6);
+  \coordinate (O) at (0,0); \coordinate (E) at (0.711,-1.6); \coordinate (F) at (-0.711,1.6);
   \draw[glinea] (A) -- (B) -- (C) -- (D) -- cycle;
-  \draw[gcostr, gtratto] (A) -- (O);
-  \draw[gcostr, gtratto] (O) -- (C);
+  \draw[glinea, zomp, gtratto] (A) -- (O);
+  \draw[glinea, zomp, gtratto] (O) -- (C);
   \draw[gcostr] (E) -- (F);
-  \draw[gnuovo, gtratto2] (A) -- (E);
-  \draw[gnuovo, gtratto2] (C) -- (F);
+  \foreach \p/\q in {A/E, E/C, C/F, F/A} \draw[gnuovo, gtratto2] (\p) -- (\q);
   \pic[gretto, imperialred] {right angle=A--O--E};
   \pic[gretto, imperialred] {right angle=C--O--F};
-  \archi[gangolob]{2}{8mm}{E--A--O} \archi[gangolob]{2}{8mm}{F--C--O}
+  \archi[gangolob]{1}{8mm}{E--A--O} \archi[gangolob]{1}{8mm}{F--C--O}
   \gp[below left]{A} \gp[below right]{B} \gp[above right]{C} \gp[above left]{D} \gp[below]{E}
   \gp[above]{F} \gp[above left]{O}
-\end{tikzpicture}}
+}
+\begin{enumerate}[nosep, itemsep=3pt]
+  \item[\color{zomp}\bfseries 1.] $\textcolor{zomp}{AO}=\textcolor{zomp}{OC}$ \hfill ($O$ punto medio)
+  \item[\color{imperialred}\bfseries 2.] $\textcolor{imperialred}{\ang{AOE}}=\textcolor{imperialred}{\ang{COF}}
+    =90^\circ$ \hfill (asse)
+  \item[\color{carrotorange}\bfseries 3.] $\textcolor{carrotorange}{\ang{OAE}}=\textcolor{carrotorange}{\ang{OCF}}$
+    \hfill (alterni interni, \cref{prop:I29})
+  \item[\bfseries 4.] $AOE\cong COF$
+    \hfill (\crit{\textcolor{carrotorange}{A}\textcolor{zomp}{L}\textcolor{imperialred}{A}})
+  \item[\color{lapislazuli}\bfseries 5.] $\textcolor{lapislazuli}{AE}=\textcolor{lapislazuli}{CF}$ \hfill (4)
+  \item[\color{lapislazuli}\bfseries 6.] $\textcolor{lapislazuli}{EC}=\textcolor{lapislazuli}{AE}$,
+    $\textcolor{lapislazuli}{FA}=\textcolor{lapislazuli}{CF}$ \hfill ($E$, $F$ sull'asse, \cref{teo:asse})
+\end{enumerate}
+\smallskip
+Da 5 e 6, $AE=EC=CF=FA$.
 \end{dimostrazione}
+
+\subsection*{Corde e diametri}
+
+I due livelli che seguono riguardano punti della circonferenza: servono nomi per i segmenti che li
+uniscono.
 
 \begin{definizione}[Corda]
 \label{def:corda}
@@ -1370,6 +1432,16 @@ Quindi $AE=EC=CF=FA$: i quattro lati di $AECF$ sono congruenti.}{%
   \draw[gnuovo] (P) -- (Q);
   \fill (O) circle (1.4pt);
   \gp[left]{P} \gp[above right]{Q}
+\end{tikzpicture}}
+\end{definizione}
+
+\begin{definizione}[Diametro]
+\leavevmode\par\affianca{Un \emph{diametro} è una corda che passa per il centro.}{%
+\begin{tikzpicture}[glato=3.6]
+  \coordinate (O) at (1.8,0); \coordinate (P) at ($(O)+(200:1.4)$); \coordinate (Q) at ($(O)+(20:1.4)$);
+  \draw[glinea] (O) circle (1.4);
+  \draw[gnuovo] (P) -- (Q);
+  \gp[below]{O} \gp[left]{P} \gp[right]{Q}
 \end{tikzpicture}}
 \end{definizione}
 
@@ -1396,11 +1468,39 @@ Costruisci il centro della circonferenza data.
 \end{costruzione}
 
 \begin{dimostrazione}
-Il centro ha la stessa distanza da tutti i punti della circonferenza, in particolare dagli estremi di ogni
-corda. Per il \cref{teo:asse} sta sull'asse di ogni corda, quindi nel punto in cui due assi si incontrano.
+\textit{Tesi:} il centro $O$ della circonferenza sta su entrambi gli assi, quindi è il punto in cui si
+incontrano.
+
+\affianca[0.6]{%
+\begin{enumerate}[nosep, itemsep=3pt]
+  \item[\color{lapislazuli}\bfseries 1.] $\textcolor{lapislazuli}{OP}=\textcolor{lapislazuli}{OQ}$
+    \hfill (raggi)
+  \item[\bfseries 2.] $O$ sta sull'asse di $PQ$ \hfill (1, \cref{teo:asse})
+  \item[\color{carrotorange}\bfseries 3.] $\textcolor{lapislazuli}{OQ}=\textcolor{carrotorange}{OR}$
+    \hfill (raggi)
+  \item[\bfseries 4.] $O$ sta sull'asse di $QR$ \hfill (3, \cref{teo:asse})
+\end{enumerate}
+\smallskip
+Da 2 e 4, $O$ è il punto in cui i due assi si incontrano.}{%
+\begin{tikzpicture}[glato=3.8]
+  \coordinate (O) at (1.9,1.6);
+  \coordinate (P) at ($(O)+(190:1.5)$); \coordinate (Q) at ($(O)+(270:1.5)$); \coordinate (R) at ($(O)+(350:1.5)$);
+  \draw[glinea] (O) circle (1.5);
+  \draw[gaiuto] (P) -- (Q) -- (R);
+  \draw[gcostr] ($(O)+(230:1.75)$) -- ($(O)+(50:1.75)$);
+  \draw[gcostr] ($(O)+(310:1.75)$) -- ($(O)+(130:1.75)$);
+  \draw[glinea, lapislazuli, gtratto] (O) -- (P);
+  \draw[glinea, lapislazuli, gtratto] (O) -- (Q);
+  \draw[glinea, carrotorange, gtratto] (O) -- (R);
+  \gp[left]{P} \gp[below]{Q} \gp[right]{R}
+  \fill (O) circle (1.4pt) node[above=2pt, font=\small] {$O$};
+\end{tikzpicture}}
 \end{dimostrazione}
 
-\subsection{Somma degli angoli}
+\subsection*{Somma degli angoli}
+
+Per il livello $\alpha$8, e per chiudere il conto aperto di $\alpha$2, serve la somma degli angoli di un
+triangolo.
 
 \begin{proposizione}[I.31 -- Parallela per un punto]
 \label{prop:I31}
@@ -1491,22 +1591,10 @@ Prolunghiamo $BC$ oltre $C$ fino a $D$ e tracciamo per $C$ la parallela $CE$ ad 
 \end{tikzpicture}}
 \end{dimostrazione}
 
-Il teorema sembra evidente, ma dipende dal postulato 5: è falso, per esempio, per i triangoli disegnati su
-una sfera.
-
 Ora possiamo completare $\alpha$2: i tre angoli del triangolo equilatero sono congruenti e hanno somma
 $180^\circ$, quindi ciascuno misura $60^\circ$.
 \contochiuso{$\alpha$2}
 
-\begin{definizione}[Diametro]
-\leavevmode\par\affianca{Un \emph{diametro} è una corda che passa per il centro.}{%
-\begin{tikzpicture}[glato=3.6]
-  \coordinate (O) at (1.8,0); \coordinate (P) at ($(O)+(200:1.4)$); \coordinate (Q) at ($(O)+(20:1.4)$);
-  \draw[glinea] (O) circle (1.4);
-  \draw[gnuovo] (P) -- (Q);
-  \gp[below]{O} \gp[left]{P} \gp[right]{Q}
-\end{tikzpicture}}
-\end{definizione}
 
 \begin{livello}{$\alpha$8}{Quadrato inscritto}
 Inscrivi un quadrato nella circonferenza di centro $O$, dato un suo vertice $A$.
@@ -1533,20 +1621,19 @@ Inscrivi un quadrato nella circonferenza di centro $O$, dato un suo vertice $A$.
 \end{costruzione}
 
 \begin{dimostrazione}
-$AB$ e $CD$ sono diametri: si incontrano nel centro $O$, punto medio di entrambi, e sono perpendicolari,
-perché $CD$ è l'asse di $AB$.
+$AB$ e $CD$ sono diametri: si incontrano nel centro $O$, punto medio per entrambi, e sono perpendicolari ($CD$ è asse di $AB$).
 
 \affianca[0.6]{%
 \begin{enumerate}[nosep, itemsep=3pt]
-  \item[\bfseries 1.] $OAC\cong OCB\cong OBD\cong ODA$ \hfill (\crit{L\textcolor{imperialred}{A}L}, raggi)
-  \item[\color{lapislazuli}\bfseries 2.] $AC=CB=BD=DA$ \hfill (1)
-  \item[\color{zomp}\bfseries 3.] ogni angolo verde misura $45^\circ$
-    \hfill (\cref{teo:isoscele}, \cref{teo:somma})
-  \item[\bfseries 4.] ogni angolo di $ACBD$ misura $\textcolor{zomp}{45^\circ}+\textcolor{zomp}{45^\circ}=90^\circ$
+  \item[\bfseries 1.] $OAC\cong OCB\cong OBD\cong ODA$ \hfill (\crit{L\textcolor{imperialred}{A}L})
+  \item[\color{lapislazuli}\bfseries 2.] $\textcolor{lapislazuli}{AC}=\textcolor{lapislazuli}{CB}
+    =\textcolor{lapislazuli}{BD}=\textcolor{lapislazuli}{DA}$ \hfill (1)
+  \item[\color{zomp}\bfseries 3.] angoli verdi: $\textcolor{zomp}{45^\circ}$ \hfill (isosceli, I.32)
+  \item[\bfseries 4.] angoli di $ACBD$: $\textcolor{zomp}{45^\circ}+\textcolor{zomp}{45^\circ}=90^\circ$
     \hfill (3)
 \end{enumerate}
 \smallskip
-Per 2 e 4, $ACBD$ ha i quattro lati congruenti e i quattro angoli retti: è un quadrato.}{%
+Per 2 e 4, $ACBD$ è un quadrato.}{%{%
 \begin{tikzpicture}[glato=3.6]
   \coordinate (O) at (1.5,1.5); \coordinate (A) at (1.5,3); \coordinate (B) at (1.5,0);
   \coordinate (C) at (0,1.5); \coordinate (D) at (3,1.5);
@@ -1564,9 +1651,7 @@ Per 2 e 4, $ACBD$ ha i quattro lati congruenti e i quattro angoli retti: è un q
 \end{tikzpicture}}
 \end{dimostrazione}
 
-\subsection{Lati e angoli}
-
-Chiudiamo i livelli Alpha con due proprietà dei triangoli che confrontano lati e angoli.
+\subsection*{Lati e angoli}
 
 \begin{proposizione}[I.18, I.19 -- Lati e angoli]
 \label{prop:I18}
@@ -1588,23 +1673,13 @@ Nel triangolo in figura $\ang{B}>\ang{A}>\ang{C}$, quindi $AC>BC>AB$.}{%
 \end{proposizione}
 
 \begin{dimostrazione}
-Dimostriamo che se $AC>AB$ allora $\ang{B}>\ang{C}$. Poiché $AC>AB$, possiamo prendere su $AC$ il punto $D$
-con $AD=AB$. Tracciamo $BD$.
-
-\affianca[0.6]{%
-\begin{enumerate}[nosep, itemsep=3pt]
-  \item[\color{zomp}\bfseries 1.] $\textcolor{zomp}{\ang{ABD}}=\textcolor{zomp}{\ang{ADB}}$
-    \hfill ($ABD$ isoscele)
-  \item[\color{carrotorange}\bfseries 2.] $\textcolor{zomp}{\ang{ADB}}>\textcolor{carrotorange}{\ang{C}}$
-    \hfill (esterno a $BDC$)
-  \item[\color{imperialred}\bfseries 3.] $\textcolor{imperialred}{\ang{B}}>\textcolor{zomp}{\ang{ABD}}$
-    \hfill (è una sua parte)
-  \item[\bfseries 4.] $\textcolor{imperialred}{\ang{B}}>\textcolor{zomp}{\ang{ABD}}=\textcolor{zomp}{\ang{ADB}}
-    >\textcolor{carrotorange}{\ang{C}}$ \hfill (3, 1, 2)
-\end{enumerate}}{%
-\begin{tikzpicture}[glato=4.3]
+Dimostriamo che se $AC>AB$ allora $\ang{B}>\ang{C}$. Tracciamo la circonferenza di centro $A$ passante per
+$B$. Poiché $AC>AB$, il punto $C$ è esterno: la circonferenza incontra il lato $AC$ in un punto $D$, con
+$AD=AB$. Tracciamo $BD$.
+\figura{0.7}{4.6}{%
   \coordinate (A) at (0.35,2.1); \coordinate (B) at (0,0); \coordinate (C) at (3.5,0);
   \coordinate (D) at ($(A)!0.5623!(C)$);
+  \draw[gcostr] ([shift={(240:2.129)}]A) arc[start angle=240, end angle=345, radius=2.129];
   \draw[glinea, gtratto] (A) -- (B);
   \draw[glinea] (B) -- (C) -- (D);
   \draw[gnuovo] (B) -- (D);
@@ -1613,9 +1688,20 @@ con $AD=AB$. Tracciamo $BD$.
   \archi[gangolob]{2}{7mm}{A--C--B}
   \archi[gangoloc]{1}{7mm}{C--B--A}
   \gp[above]{A} \gp[left]{B} \gp[right]{C} \gp[above right]{D}
-\end{tikzpicture}}
+}
+\begin{enumerate}[nosep, itemsep=3pt]
+  \item[\color{zomp}\bfseries 1.] $\textcolor{zomp}{\ang{ABD}}=\textcolor{zomp}{\ang{ADB}}$
+    \hfill ($ABD$ isoscele)
+  \item[\color{carrotorange}\bfseries 2.] $\textcolor{zomp}{\ang{ADB}}>\textcolor{carrotorange}{\ang{C}}$
+    \hfill (esterno a $BDC$, \cref{prop:I16})
+  \item[\color{imperialred}\bfseries 3.] $\textcolor{imperialred}{\ang{B}}>\textcolor{zomp}{\ang{ABD}}$
+    \hfill (è una sua parte)
+  \item[\bfseries 4.] $\textcolor{imperialred}{\ang{B}}>\textcolor{zomp}{\ang{ABD}}=\textcolor{zomp}{\ang{ADB}}
+    >\textcolor{carrotorange}{\ang{C}}$ \hfill (3, 1, 2)
+\end{enumerate}
+\smallskip
 Viceversa, sia $\ang{B}>\ang{C}$. \textit{Per assurdo:} $AC\le AB$. Se $AC=AB$, il triangolo è isoscele e
-$\ang{B}=\ang{C}$ (\cref{teo:isoscele}); se $AC<AB$, per la prima parte $\ang{C}>\ang{B}$. In entrambi i casi
+$\ang{B}=\ang{C}$ (\cref{teo:isoscele}); se $AC<AB$, per la prima parte $\ang{B}<\ang{C}$. In entrambi i casi
 \textit{assurdo}: quindi $AC>AB$.
 \end{dimostrazione}
 
@@ -1625,9 +1711,21 @@ In ogni triangolo ciascun lato è minore della somma degli altri due.
 \end{proposizione}
 
 \begin{dimostrazione}
-Mostriamo che $BC<BA+AC$. Prolunghiamo $BA$ oltre $A$ fino a $D$ con $AD=AC$. Tracciamo $CD$.
-
-\affianca[0.6]{%
+Mostriamo che $BC<BA+AC$. Prolunghiamo $BA$ oltre $A$ e tracciamo la circonferenza di centro $A$ passante
+per $C$: chiamiamo $D$ il punto in cui incontra il prolungamento, così $AD=AC$. Tracciamo $CD$.
+\figura{0.7}{5.6}{%
+  \coordinate (A) at (1.6,1.2); \coordinate (B) at (0,0); \coordinate (C) at (5,0);
+  \coordinate (D) at (4.485,3.364);
+  \draw[gcostr] ([shift={(-30:3.606)}]A) arc[start angle=-30, end angle=50, radius=3.606];
+  \draw[glinea] (C) -- (B);
+  \draw[gnuovo] (B) -- (A);
+  \draw[glinea, gtratto] (A) -- (C);
+  \draw[gnuovo, gtratto] (A) -- (D);
+  \draw[glinea] (D) -- (C);
+  \archi{1}{5mm}{A--D--C} \archi{1}{5mm}{D--C--A}
+  \archi[gangoloc]{1}{8mm}{D--C--B}
+  \gp[above left]{A} \gp[below left]{B} \gp[below right]{C} \gp[above]{D}
+}
 \begin{enumerate}[nosep, itemsep=3pt]
   \item[\color{zomp}\bfseries 1.] $\textcolor{zomp}{\ang{ADC}}=\textcolor{zomp}{\ang{ACD}}$
     \hfill ($ACD$ isoscele)
@@ -1637,19 +1735,7 @@ Mostriamo che $BC<BA+AC$. Prolunghiamo $BA$ oltre $A$ fino a $D$ con $AD=AC$. Tr
   \item[\color{lapislazuli}\bfseries 4.] $\textcolor{lapislazuli}{BD}>BC$ \hfill (3, \cref{prop:I18})
 \end{enumerate}
 \smallskip
-Ma $\textcolor{lapislazuli}{BD}=BA+AD=BA+AC$, quindi $BC<BA+AC$.}{%
-\begin{tikzpicture}[glato=4.2]
-  \coordinate (A) at (1,1.2); \coordinate (B) at (0,0); \coordinate (C) at (3,0);
-  \coordinate (D) at (2.493,2.991);
-  \draw[glinea] (C) -- (B);
-  \draw[gnuovo] (B) -- (A);
-  \draw[glinea, gtratto] (A) -- (C);
-  \draw[gnuovo, gtratto] (A) -- (D);
-  \draw[glinea] (D) -- (C);
-  \archi{1}{4mm}{A--D--C} \archi{1}{4mm}{D--C--A}
-  \archi[gangoloc]{1}{7mm}{D--C--B}
-  \gp[left]{A} \gp[left]{B} \gp[right]{C} \gp[above]{D}
-\end{tikzpicture}}
+Ma $\textcolor{lapislazuli}{BD}=BA+AD=BA+AC$, quindi $BC<BA+AC$.
 \end{dimostrazione}
 
 \subsection*{Esercizi}
@@ -1842,6 +1928,8 @@ prima circonferenza, $BA=BD$ raggi della seconda. Per \crit{LLL} (\cref{teo:lll}
 $\ang{BOD}=\ang{AOB}$.
 \end{dimostrazione}
 
+\subsection*{Parallelogrammi e aree}
+
 Il prossimo livello chiede di dividere un rettangolo in due parti con la stessa area. Servono i
 parallelogrammi e il confronto fra aree.
 
@@ -1881,7 +1969,7 @@ Sia $ABDC$ il parallelogramma, con $AB\parallel CD$ e $AC\parallel BD$. Tracciam
     =\textcolor{zomp}{\ang{BCD}}+\textcolor{carrotorange}{\ang{ACB}}=\ang{ACD}$ \hfill (1, 2)
 \end{enumerate}
 \smallskip
-Gli alterni interni sono congruenti per la \cref{prop:I29}. Le diagonali: esercizio \ref{es:diagonali-par}.}{%
+Gli alterni interni sono congruenti per la \cref{prop:I29}.}{%
 \begin{tikzpicture}[glato=4.4]
   \coordinate (A) at (0.8,1.6); \coordinate (B) at (3.8,1.6);
   \coordinate (C) at (0,0); \coordinate (D) at (3,0);
@@ -1896,12 +1984,34 @@ Gli alterni interni sono congruenti per la \cref{prop:I29}. Le diagonali: eserci
   \archi[gangolob]{2}{4mm}{C--B--D}
   \gp[above]{A} \gp[above]{B} \gp[below]{C} \gp[below]{D}
 \end{tikzpicture}}
-\end{dimostrazione}
+\textit{Diagonali.} Sia $O$ il punto in cui la diagonale $AD$ incontra $BC$.
 
-\begin{esercizio}[Diagonali del parallelogramma]
-\label{es:diagonali-par}
-Dimostra che le diagonali di un parallelogramma si incontrano nel loro punto medio.
-\end{esercizio}
+\affianca[0.6]{%
+\begin{enumerate}[nosep, itemsep=3pt]
+  \item[\color{imperialred}\bfseries 6.] $\textcolor{imperialred}{\ang{BAD}}=\textcolor{imperialred}{\ang{CDA}}$
+    \hfill (alterni interni, $AB\parallel CD$)
+  \item[\bfseries 7.] $ABO\cong DCO$
+    \hfill (\crit{\textcolor{imperialred}{A}\textcolor{lapislazuli}{L}\textcolor{zomp}{A}}, 1, 4, 6)
+  \item[\color{carrotorange}\bfseries 8.] $\textcolor{carrotorange}{AO}=\textcolor{carrotorange}{OD}$,
+    $\textcolor{carrotorange}{BO}=\textcolor{carrotorange}{OC}$ \hfill (7)
+\end{enumerate}}{%
+\begin{tikzpicture}[glato=4.4]
+  \coordinate (A) at (0.8,1.6); \coordinate (B) at (3.8,1.6);
+  \coordinate (C) at (0,0); \coordinate (D) at (3,0); \coordinate (O) at (1.9,0.8);
+  \draw[glinea, lapislazuli, gtratto] (A) -- (B);
+  \draw[glinea, lapislazuli, gtratto] (C) -- (D);
+  \draw[glinea] (A) -- (C) (B) -- (D);
+  \draw[glinea, carrotorange, gtratto2] (A) -- (O);
+  \draw[glinea, carrotorange, gtratto2] (O) -- (D);
+  \draw[glinea, carrotorange, gtratto3] (B) -- (O);
+  \draw[glinea, carrotorange, gtratto3] (O) -- (C);
+  \pic[gangolo, angle radius=7mm] {angle=A--B--C};
+  \pic[gangolo, angle radius=7mm] {angle=D--C--B};
+  \archi[gangoloc]{1}{5mm}{D--A--B} \archi[gangoloc]{1}{5mm}{A--D--C}
+  \gp[above]{A} \gp[above]{B} \gp[below]{C} \gp[below]{D}
+  \fill (O) circle (1.3pt) node[above, font=\small] {$O$};
+\end{tikzpicture}}
+\end{dimostrazione}
 
 \begin{esercizio}[Il rombo è un parallelogramma]
 \label{es:rombo-par}
@@ -1946,6 +2056,51 @@ parallelogramma.}{%
   \gp[below left]{A} \gp[below right]{B} \gp[above right]{C} \gp[above left]{D}
 \end{tikzpicture}}
 \end{dimostrazione}
+
+\begin{teorema}[Diagonali del rombo]
+\label{teo:diag-rombo}
+Se un quadrilatero è un rombo, allora le diagonali si incontrano nel loro punto medio e sono
+perpendicolari.
+\figura{0.35}{3.8}{%
+  \draw[glinea] (0,1) -- (1.7,0) -- (3.4,1) -- (1.7,2) -- cycle;
+  \draw[gnuovo, gtratto] (1.7,1) -- (0,1);
+  \draw[gnuovo, gtratto] (1.7,1) -- (3.4,1);
+  \draw[gnuovo, gtratto2] (1.7,1) -- (1.7,0);
+  \draw[gnuovo, gtratto2] (1.7,1) -- (1.7,2);
+  \coordinate (S1) at (3.4,1); \coordinate (S0) at (1.7,1); \coordinate (S2) at (1.7,2);
+  \pic[gretto] {right angle=S1--S0--S2};
+  \fill (1.7,1) circle (1.6pt);
+}
+\end{teorema}
+
+\begin{dimostrazione}
+Sia $ABCD$ il rombo.
+
+\affianca[0.6]{%
+\begin{enumerate}[nosep, itemsep=3pt]
+  \item[\bfseries 1.] $ABCD$ è un parallelogramma \hfill (esercizio \ref{es:rombo-par})
+  \item[\color{lapislazuli}\bfseries 2.] le diagonali si incontrano nel loro punto medio $O$
+    \hfill (1, \cref{prop:I34})
+  \item[\bfseries 3.] $A$ sta sull'asse di $BD$ \hfill ($AB=AD$, \cref{teo:asse})
+  \item[\bfseries 4.] $O$ sta sull'asse di $BD$ \hfill (2)
+  \item[\color{imperialred}\bfseries 5.] $AC$ è l'asse di $BD$: $AC\perp BD$ \hfill (3, 4)
+\end{enumerate}}{%
+\begin{tikzpicture}[glato=4]
+  \coordinate (A) at (0,1); \coordinate (B) at (1.7,0); \coordinate (C) at (3.4,1); \coordinate (D) at (1.7,2);
+  \coordinate (O) at (1.7,1);
+  \draw[glinea, gtratto] (A) -- (B);
+  \draw[glinea, gtratto] (B) -- (C);
+  \draw[glinea, gtratto] (C) -- (D);
+  \draw[glinea, gtratto] (D) -- (A);
+  \draw[gnuovo, gtratto2] (B) -- (O);
+  \draw[gnuovo, gtratto2] (O) -- (D);
+  \draw[gnuovo, gtratto3] (A) -- (O);
+  \draw[gnuovo, gtratto3] (O) -- (C);
+  \pic[gretto, imperialred] {right angle=C--O--D};
+  \gp[left]{A} \gp[below]{B} \gp[right]{C} \gp[above]{D} \gp[below left]{O}
+\end{tikzpicture}}
+\end{dimostrazione}
+
 \begin{definizione}[Equivalenza]
 \label{def:equivalenza}
 \leavevmode\par\affianca{Due figure sono \emph{equivalenti}, $\mathcal{F}\equivalente\mathcal{G}$, se hanno
@@ -2079,9 +2234,6 @@ $\ang{AOB}$ è un angolo piatto, di $180^\circ$; la bisettrice lo divide in due 
 \end{dimostrazione}
 \sblocca{\strumento{Perpendicolare}}
 
-Con $\beta$6 e $\beta$7 Euclidea sblocca lo strumento \strumento{Perpendicolare}: si sceglie una retta e un
-punto, sulla retta o fuori.
-
 \begin{livello}{$\beta$8}{Tangente in un punto (III.16)}
 Traccia la tangente alla circonferenza di centro $O$ nel suo punto $A$.
 \end{livello}
@@ -2130,9 +2282,10 @@ Traccia la circonferenza di centro $O$ tangente alla retta data.
 La retta è perpendicolare al raggio $OA$ nel suo estremo $A$, quindi è tangente (\cref{teo:tangente}).
 \end{dimostrazione}
 
-\subsection{Distanze e bisettrici}
+\subsection*{Distanze e bisettrici}
 
-Con le perpendicolari possiamo misurare quanto un punto è lontano da una retta.
+Per risolvere $\beta$10, e per chiudere il conto aperto di $\beta$2, serve misurare quanto un punto è
+lontano da una retta.
 
 \begin{definizione}[Distanza da una retta]
 \label{def:distanza}
@@ -2273,49 +2426,6 @@ tangente (\cref{teo:tangente}).}{%
 Il punto $I$ è l'\emph{incentro} del triangolo, e la circonferenza è \emph{inscritta} nel triangolo.
 \contochiuso{$\beta$2}
 
-\begin{teorema}[Diagonali del rombo]
-\label{teo:diag-rombo}
-Se un quadrilatero è un rombo, allora le diagonali si incontrano nel loro punto medio e sono
-perpendicolari.
-\figura{0.35}{3.8}{%
-  \draw[glinea] (0,1) -- (1.7,0) -- (3.4,1) -- (1.7,2) -- cycle;
-  \draw[gnuovo, gtratto] (1.7,1) -- (0,1);
-  \draw[gnuovo, gtratto] (1.7,1) -- (3.4,1);
-  \draw[gnuovo, gtratto2] (1.7,1) -- (1.7,0);
-  \draw[gnuovo, gtratto2] (1.7,1) -- (1.7,2);
-  \coordinate (S1) at (3.4,1); \coordinate (S0) at (1.7,1); \coordinate (S2) at (1.7,2);
-  \pic[gretto] {right angle=S1--S0--S2};
-  \fill (1.7,1) circle (1.6pt);
-}
-\end{teorema}
-
-\begin{dimostrazione}
-Sia $ABCD$ il rombo.
-
-\affianca[0.6]{%
-\begin{enumerate}[nosep, itemsep=3pt]
-  \item[\bfseries 1.] $ABCD$ è un parallelogramma \hfill (esercizio \ref{es:rombo-par})
-  \item[\color{lapislazuli}\bfseries 2.] le diagonali si incontrano nel loro punto medio $O$
-    \hfill (1, \cref{prop:I34})
-  \item[\bfseries 3.] $A$ sta sull'asse di $BD$ \hfill ($AB=AD$, \cref{teo:asse})
-  \item[\bfseries 4.] $O$ sta sull'asse di $BD$ \hfill (2)
-  \item[\color{imperialred}\bfseries 5.] $AC$ è l'asse di $BD$: $AC\perp BD$ \hfill (3, 4)
-\end{enumerate}}{%
-\begin{tikzpicture}[glato=4]
-  \coordinate (A) at (0,1); \coordinate (B) at (1.7,0); \coordinate (C) at (3.4,1); \coordinate (D) at (1.7,2);
-  \coordinate (O) at (1.7,1);
-  \draw[glinea, gtratto] (A) -- (B);
-  \draw[glinea, gtratto] (B) -- (C);
-  \draw[glinea, gtratto] (C) -- (D);
-  \draw[glinea, gtratto] (D) -- (A);
-  \draw[gnuovo, gtratto2] (B) -- (O);
-  \draw[gnuovo, gtratto2] (O) -- (D);
-  \draw[gnuovo, gtratto3] (A) -- (O);
-  \draw[gnuovo, gtratto3] (O) -- (C);
-  \pic[gretto, imperialred] {right angle=C--O--D};
-  \gp[left]{A} \gp[below]{B} \gp[right]{C} \gp[above]{D} \gp[below left]{O}
-\end{tikzpicture}}
-\end{dimostrazione}
 
 \begin{livello}{$\beta$10}{Cerchio nel rombo}
 Inscrivi una circonferenza nel rombo $ABCD$.
@@ -2395,6 +2505,7 @@ Costruisci con riga e compasso angoli di $90^\circ$, $45^\circ$, $15^\circ$, $12
 \end{esercizio}
 
 \begin{esercizio}[Il quadrato su un lato]
+\label{es:quadrato-lato}
 Costruisci un quadrato che ha come lato il segmento $AB$, e spiega perché la figura è un quadrato.
 \end{esercizio}
 
@@ -2407,6 +2518,19 @@ segmento che unisce $P$ a un punto di $r$.
 \section{Circonferenza}
 \label{sec:euclide-circonferenza}
 % ============================================================
+
+\begin{definizione}[Punti interni ed esterni]
+\leavevmode\par\affianca{Un punto è \emph{interno} alla circonferenza se dista dal centro meno del raggio,
+\emph{esterno} se dista di più.}{%
+\begin{tikzpicture}[glato=4.2]
+  \coordinate (O) at (1.6,0); \coordinate (I) at ($(O)+(-60:0.8)$); \coordinate (E) at ($(O)+(10:2.4)$);
+  \draw[glinea] (O) circle (1.5);
+  \draw[gaiuto] (O) -- (I) (O) -- (E);
+  \fill (O) circle (1.3pt) node[left,font=\small] {$O$};
+  \fill (I) circle (1.4pt) node[right,font=\scriptsize] {interno};
+  \fill (E) circle (1.4pt) node[below,font=\scriptsize] {esterno};
+\end{tikzpicture}}
+\end{definizione}
 
 \begin{proposizione}[III.3 -- Diametro e corda]
 \label{prop:III3}
@@ -2468,36 +2592,36 @@ Da un punto esterno a una circonferenza si può tracciare una tangente.
 \end{proposizione}
 
 \begin{costruzione}
-Siano $E$ il centro e $A$ il punto esterno.
+Siano $O$ il centro e $A$ il punto esterno.
 \begin{enumerate}
-  \item Traccia la retta $EA$. Chiama $D$ il punto in cui incontra la circonferenza data, fra $E$ e $A$.
-  \item Traccia la circonferenza di centro $E$ passante per $A$.
-  \item Traccia la perpendicolare a $EA$ passante per $D$. Chiama $F$ uno dei punti in cui incontra la
+  \item Traccia la retta $OA$. Chiama $D$ il punto in cui incontra la circonferenza data, fra $O$ e $A$.
+  \item Traccia la circonferenza di centro $O$ passante per $A$.
+  \item Traccia la perpendicolare a $OA$ passante per $D$. Chiama $F$ uno dei punti in cui incontra la
   circonferenza grande.
-  \item Traccia la retta $EF$. Chiama $B$ il punto in cui incontra la circonferenza data.
+  \item Traccia la retta $OF$. Chiama $B$ il punto in cui incontra la circonferenza data.
   \item Traccia la retta $AB$. Si noti che tocca la circonferenza data solo in $B$.
 \end{enumerate}
 \begin{figcostr}{-2.8}{2.8}
-  \coordinate (E) at (-1,-1); \coordinate (A) at (2.4,-1); \coordinate (D) at (0.2,-1);
+  \coordinate (O) at (-1,-1); \coordinate (A) at (2.4,-1); \coordinate (D) at (0.2,-1);
   \coordinate (F) at (0.2,2.181); \coordinate (B) at (-0.5765,0.1228);
   \draw[gcostr] (-6.5,-1) -- (6.5,-1);
-  \draw[gcostr] (E) circle (3.4);
+  \draw[gcostr] (O) circle (3.4);
   \draw[gcostr] (0.2,-3) -- (0.2,3);
-  \draw[gcostr] ($(E)!-0.6!(F)$) -- ($(E)!1.25!(F)$);
-  \draw[glinea] (E) circle (1.2);
+  \draw[gcostr] ($(O)!-0.6!(F)$) -- ($(O)!1.25!(F)$);
+  \draw[glinea] (O) circle (1.2);
   \draw[gnuovo] ($(A)!-0.45!(B)$) -- ($(A)!1.8!(B)$);
   \pic[gretto] {right angle=A--D--F};
-  \pic[gretto] {right angle=E--B--A};
-  \gp[below left]{E} \gp[below right]{A} \gp[below right]{D} \gp[right=2pt]{F} \gp[above left]{B}
-  \np{(-5.3,-0.7)}{1} \np{($(E)+(200:3.75)$)}{2} \np{(0.55,-2.4)}{3} \np{($(E)!-0.45!(F)+(0.38,0)$)}{4}
+  \pic[gretto] {right angle=O--B--A};
+  \gp[below left]{O} \gp[below right]{A} \gp[below right]{D} \gp[right=2pt]{F} \gp[above left]{B}
+  \np{(-5.3,-0.7)}{1} \np{($(O)+(200:3.75)$)}{2} \np{(0.55,-2.4)}{3} \np{($(O)!-0.45!(F)+(0.38,0)$)}{4}
   \np{($(A)!-0.35!(B)+(0.1,0.38)$)}{5}
 \end{figcostr}
 \end{costruzione}
 
 \begin{dimostrazione}
 \begin{enumerate}[nosep, itemsep=3pt]
-  \item[\bfseries 1.] $EAB\cong EFD$ \hfill (\crit{LAL}: $EA=EF$, $EB=ED$ raggi, l'angolo in $E$ in comune)
-  \item[\color{imperialred}\bfseries 2.] $\textcolor{imperialred}{\ang{EBA}}=\textcolor{imperialred}{\ang{EDF}}=90^\circ$
+  \item[\bfseries 1.] $OAB\cong OFD$ \hfill (\crit{LAL}: $OA=OF$, $OB=OD$ raggi, l'angolo in $O$ in comune)
+  \item[\color{imperialred}\bfseries 2.] $\textcolor{imperialred}{\ang{OBA}}=\textcolor{imperialred}{\ang{ODF}}=90^\circ$
     \hfill (1)
   \item[\bfseries 3.] $AB$ è tangente \hfill (2, \cref{teo:tangente})
 \end{enumerate}
@@ -2507,9 +2631,9 @@ Siano $E$ il centro e $A$ il punto esterno.
 \leavevmode\par\affianca{Un \emph{angolo alla circonferenza} ha il vertice sulla circonferenza e i lati che
 la tagliano in altri due punti, come $\ang{BAC}$.}{%
 \begin{tikzpicture}[glato=3.8]
-  \coordinate (E) at (1.7,1.6);
-  \coordinate (A) at ($(E)+(110:1.5)$); \coordinate (B) at ($(E)+(215:1.5)$); \coordinate (C) at ($(E)+(325:1.5)$);
-  \draw[glinea] (E) circle (1.5);
+  \coordinate (O) at (1.7,1.6);
+  \coordinate (A) at ($(O)+(110:1.5)$); \coordinate (B) at ($(O)+(215:1.5)$); \coordinate (C) at ($(O)+(325:1.5)$);
+  \draw[glinea] (O) circle (1.5);
   \draw[gnuovo] (B) -- (A) -- (C);
   \pic[gangolo, angle radius=5mm] {angle=B--A--C};
   \gp[above]{A} \gp[left]{B} \gp[right]{C}
@@ -2517,58 +2641,58 @@ la tagliano in altri due punti, come $\ang{BAC}$.}{%
 \end{definizione}
 
 \begin{definizione}[Angolo al centro]
-\leavevmode\par\affianca{L'\emph{angolo al centro} corrispondente a $\ang{BAC}$ è $\ang{BEC}$, con il
-vertice nel centro $E$.}{%
+\leavevmode\par\affianca{L'\emph{angolo al centro} corrispondente a $\ang{BAC}$ è $\ang{BOC}$, con il
+vertice nel centro $O$.}{%
 \begin{tikzpicture}[glato=3.8]
-  \coordinate (E) at (1.7,1.6);
-  \coordinate (A) at ($(E)+(110:1.5)$); \coordinate (B) at ($(E)+(215:1.5)$); \coordinate (C) at ($(E)+(325:1.5)$);
-  \draw[glinea] (E) circle (1.5);
+  \coordinate (O) at (1.7,1.6);
+  \coordinate (A) at ($(O)+(110:1.5)$); \coordinate (B) at ($(O)+(215:1.5)$); \coordinate (C) at ($(O)+(325:1.5)$);
+  \draw[glinea] (O) circle (1.5);
   \draw[gcostr] (B) -- (A) -- (C);
-  \draw[gnuovo] (B) -- (E) -- (C);
-  \archi[gangolob]{2}{3.5mm}{B--E--C}
+  \draw[gnuovo] (B) -- (O) -- (C);
+  \archi[gangolob]{2}{3.5mm}{B--O--C}
   \gp[above]{A} \gp[left]{B} \gp[right]{C}
-  \node[above,font=\small] at (E) {$E$};
+  \node[above,font=\small] at (O) {$O$};
 \end{tikzpicture}}
 \end{definizione}
 
 \begin{proposizione}[III.20 -- Angolo al centro]
 \label{prop:III20}
-Se $A$ ed $E$ stanno dalla stessa parte della retta $BC$, allora l'angolo al centro è il doppio dell'angolo alla
-circonferenza: $\ang{BEC}=2\,\ang{BAC}$.
+Se $A$ ed $O$ stanno dalla stessa parte della retta $BC$, allora l'angolo al centro è il doppio dell'angolo alla
+circonferenza: $\ang{BOC}=2\,\ang{BAC}$.
 \end{proposizione}
 
 \begin{dimostrazione}
-Supponiamo che $E$ sia interno all'angolo $\ang{BAC}$, e sia $F$ il secondo punto in cui la retta $AE$ incontra
+Supponiamo che $O$ sia interno all'angolo $\ang{BAC}$, e sia $F$ il secondo punto in cui la retta $AO$ incontra
 la circonferenza.
 
 \affianca[0.6]{%
 \begin{enumerate}[nosep, itemsep=3pt]
-  \item[\color{zomp}\bfseries 1.] $\textcolor{zomp}{\ang{EBA}}=\textcolor{zomp}{\ang{EAB}}$ \hfill ($EAB$ isoscele)
-  \item[\bfseries 2.] $\ang{BEF}=\textcolor{zomp}{\ang{EAB}}+\textcolor{zomp}{\ang{EBA}}=2\,\textcolor{zomp}{\ang{EAB}}$
+  \item[\color{zomp}\bfseries 1.] $\textcolor{zomp}{\ang{OBA}}=\textcolor{zomp}{\ang{OAB}}$ \hfill ($OAB$ isoscele)
+  \item[\bfseries 2.] $\ang{BOF}=\textcolor{zomp}{\ang{OAB}}+\textcolor{zomp}{\ang{OBA}}=2\,\textcolor{zomp}{\ang{OAB}}$
     \hfill (1, \cref{teo:somma})
-  \item[\color{carrotorange}\bfseries 3.] $\ang{FEC}=2\,\textcolor{carrotorange}{\ang{EAC}}$
-    \hfill (come 1 e 2, in $EAC$)
-  \item[\color{imperialred}\bfseries 4.] $\textcolor{imperialred}{\ang{BEC}}=\ang{BEF}+\ang{FEC}
-    =2\,(\textcolor{zomp}{\ang{EAB}}+\textcolor{carrotorange}{\ang{EAC}})=2\,\ang{BAC}$ \hfill (2, 3)
+  \item[\color{carrotorange}\bfseries 3.] $\ang{FOC}=2\,\textcolor{carrotorange}{\ang{OAC}}$
+    \hfill (come 1 e 2, in $OAC$)
+  \item[\color{imperialred}\bfseries 4.] $\textcolor{imperialred}{\ang{BOC}}=\ang{BOF}+\ang{FOC}
+    =2\,(\textcolor{zomp}{\ang{OAB}}+\textcolor{carrotorange}{\ang{OAC}})=2\,\ang{BAC}$ \hfill (2, 3)
 \end{enumerate}
 \smallskip
-Nel punto 2, $\ang{BEF}$ è l'angolo esterno di $EAB$ in $E$. Se $E$ è esterno all'angolo $\ang{BAC}$, gli
+Nel punto 2, $\ang{BOF}$ è l'angolo esterno di $OAB$ in $O$. Se $O$ è esterno all'angolo $\ang{BAC}$, gli
 angoli si sottraggono invece di sommarsi.}{%
 \begin{tikzpicture}[glato=3.8]
-  \coordinate (E) at (1.7,1.7);
-  \coordinate (A) at ($(E)+(100:1.6)$); \coordinate (B) at ($(E)+(220:1.6)$); \coordinate (C) at ($(E)+(320:1.6)$);
-  \coordinate (F) at ($(E)+(280:1.6)$);
-  \draw[glinea] (E) circle (1.6);
+  \coordinate (O) at (1.7,1.7);
+  \coordinate (A) at ($(O)+(100:1.6)$); \coordinate (B) at ($(O)+(220:1.6)$); \coordinate (C) at ($(O)+(320:1.6)$);
+  \coordinate (F) at ($(O)+(280:1.6)$);
+  \draw[glinea] (O) circle (1.6);
   \draw[glinea] (B) -- (A) -- (C);
   \draw[gnuovo, dashed] (A) -- (F);
-  \draw[glinea, gtratto] (E) -- (A);
-  \draw[glinea, gtratto] (E) -- (B);
-  \draw[glinea, gtratto] (E) -- (C);
-  \archi{1}{7mm}{B--A--E} \archi{1}{4mm}{E--B--A}
-  \archi[gangolob]{2}{7mm}{E--A--C} \archi[gangolob]{2}{4mm}{A--C--E}
-  \archi[gangoloc]{1}{3mm}{B--E--C}
+  \draw[glinea, gtratto] (O) -- (A);
+  \draw[glinea, gtratto] (O) -- (B);
+  \draw[glinea, gtratto] (O) -- (C);
+  \archi{1}{7mm}{B--A--O} \archi{1}{4mm}{O--B--A}
+  \archi[gangolob]{2}{7mm}{O--A--C} \archi[gangolob]{2}{4mm}{A--C--O}
+  \archi[gangoloc]{1}{3mm}{B--O--C}
   \gp[above]{A} \gp[left]{B} \gp[right]{C} \gp[below]{F}
-  \fill (E) circle (1.4pt) node[right=2pt,font=\small] {$E$};
+  \fill (O) circle (1.4pt) node[right=2pt,font=\small] {$O$};
 \end{tikzpicture}}
 \end{dimostrazione}
 
@@ -2579,32 +2703,32 @@ $\ang{BAC}=90^\circ$.
 \end{corollario}
 
 \begin{dimostrazione}
-Sia $E$ il centro, punto medio del diametro $BC$.
+Sia $O$ il centro, punto medio del diametro $BC$.
 
 \affianca[0.6]{%
 \begin{enumerate}[nosep, itemsep=3pt]
-  \item[\color{zomp}\bfseries 1.] $\textcolor{zomp}{\ang{B}}=\textcolor{zomp}{\ang{EAB}}$ \hfill ($EAB$ isoscele)
-  \item[\color{carrotorange}\bfseries 2.] $\textcolor{carrotorange}{\ang{C}}=\textcolor{carrotorange}{\ang{EAC}}$
-    \hfill ($EAC$ isoscele)
+  \item[\color{zomp}\bfseries 1.] $\textcolor{zomp}{\ang{B}}=\textcolor{zomp}{\ang{OAB}}$ \hfill ($OAB$ isoscele)
+  \item[\color{carrotorange}\bfseries 2.] $\textcolor{carrotorange}{\ang{C}}=\textcolor{carrotorange}{\ang{OAC}}$
+    \hfill ($OAC$ isoscele)
   \item[\bfseries 3.] $180^\circ=\textcolor{zomp}{\ang{B}}+\textcolor{carrotorange}{\ang{C}}+\ang{BAC}
     =2\,\ang{BAC}$ \hfill (1, 2, \cref{teo:somma})
 \end{enumerate}
 \smallskip
-Nel punto 3, $\textcolor{zomp}{\ang{EAB}}+\textcolor{carrotorange}{\ang{EAC}}=\ang{BAC}$. Quindi
+Nel punto 3, $\textcolor{zomp}{\ang{OAB}}+\textcolor{carrotorange}{\ang{OAC}}=\ang{BAC}$. Quindi
 $\ang{BAC}=90^\circ$.}{%
 \begin{tikzpicture}[glato=3.8]
-  \coordinate (E) at (1.7,0); \coordinate (B) at (0.1,0); \coordinate (C) at (3.3,0); \coordinate (A) at ($(E)+(60:1.6)$);
-  \draw[glinea] (E) circle (1.6);
+  \coordinate (O) at (1.7,0); \coordinate (B) at (0.1,0); \coordinate (C) at (3.3,0); \coordinate (A) at ($(O)+(60:1.6)$);
+  \draw[glinea] (O) circle (1.6);
   \draw[glinea] (B) -- (A) -- (C);
-  \draw[glinea, gtratto] (B) -- (E);
-  \draw[glinea, gtratto] (E) -- (C);
-  \draw[gnuovo, gtratto] (E) -- (A);
+  \draw[glinea, gtratto] (B) -- (O);
+  \draw[glinea, gtratto] (O) -- (C);
+  \draw[gnuovo, gtratto] (O) -- (A);
   \pic[gangolo] {angle=C--B--A};
-  \pic[gangolo] {angle=B--A--E};
+  \pic[gangolo] {angle=B--A--O};
   \archi[gangolob]{2}{4.5mm}{A--C--B}
-  \archi[gangolob]{2}{6mm}{E--A--C}
+  \archi[gangolob]{2}{6mm}{O--A--C}
   \gp[left]{B} \gp[right]{C} \gp[above]{A}
-  \fill (E) circle (1.4pt) node[below,font=\small] {$E$};
+  \fill (O) circle (1.4pt) node[below,font=\small] {$O$};
 \end{tikzpicture}}
 \end{dimostrazione}
 
@@ -2623,7 +2747,7 @@ Dimostra che i due segmenti di tangente condotti da un punto esterno a una circo
 \end{esercizio}
 
 \begin{esercizio}[La tangente con Talete]
-La circonferenza che ha per diametro $EA$, dove $E$ è il centro della circonferenza data e $A$ un punto esterno,
+La circonferenza che ha per diametro $OA$, dove $O$ è il centro della circonferenza data e $A$ un punto esterno,
 la incontra in $B$ e $B'$. Dimostra che $AB$ e $AB'$ sono tangenti.
 \end{esercizio}
 
@@ -2728,7 +2852,7 @@ quadrati costruiti sui cateti.
 Sia $ABC$ rettangolo in $A$.
 \begin{enumerate}
   \item Costruisci i quadrati $BDEC$, $ABFG$ e $ACKH$ sui tre lati, all'esterno del triangolo (esercizio
-  \emph{Il quadrato su un lato}).
+  \ref{es:quadrato-lato}).
   \item Traccia la parallela a $BD$ passante per $A$. Chiama $M$ e $L$ i punti in cui incontra $BC$ e $DE$.
   \item Traccia i segmenti $AD$ e $FC$.
 \end{enumerate}
