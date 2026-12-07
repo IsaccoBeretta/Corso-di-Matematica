@@ -609,11 +609,27 @@
   \textbf{\Cref{#1}} (ripreso da pagina~\pageref{#1}).\ \emph{#2}
   \end{tcolorbox}}
 
-% --- Livello di Euclidea: \begin{livello}{$\alpha$1}{Titolo} consegna \end{livello} ---
-\newenvironment{livello}[2]{%
+% --- Livello di Euclidea: \begin{livello}{$\alpha$1}{Titolo} consegna \obiettivo{...} \end{livello} ---
+% \obiettivo{disegno}: figurina dell'obiettivo, a destra della consegna (come nel gioco).
+% Dati in nero, risultato in blu; \gpo[pos]{P} punto dato con nome, \pon{(x,y)} punto risultato.
+\newsavebox{\livelloFig}\newsavebox{\livelloTxt}
+\newcommand{\obiettivo}[1]{%
+  \global\setbox\livelloFig=\hbox{\begin{tikzpicture}[x=0.42cm,y=0.42cm]#1\end{tikzpicture}}}
+\newcommand{\gpo}[2][above]{\draw[fill=white, line width=0.5pt] (#2) circle (1.5pt)
+  node[#1, font=\scriptsize, inner sep=2.5pt] {$#2$};}
+\newcommand{\pon}[1]{\draw[lapislazuli, fill=white, line width=0.6pt] #1 circle (1.5pt);}
+\NewDocumentEnvironment{livello}{m m +b}{%
   \begin{tcolorbox}[forma fascia=darkcyan]%
-  \textbf{\color{darkcyan!70!black}Livello #1} (#2).\quad\ignorespaces
-}{\end{tcolorbox}}
+  \global\setbox\livelloFig=\hbox{}%
+  \sbox{\livelloTxt}{\begin{minipage}[c]{\dimexpr\linewidth-2.6cm\relax}%
+    \textbf{\color{darkcyan!70!black}Livello #1} (#2).\quad #3\end{minipage}}%
+  \ifdim\wd\livelloFig>0pt
+    \usebox{\livelloTxt}\hfill\begin{minipage}[c]{2.3cm}\centering\usebox{\livelloFig}\end{minipage}%
+  \else
+    \textbf{\color{darkcyan!70!black}Livello #1} (#2).\quad #3%
+  \fi
+  \end{tcolorbox}}{}
+
 
 % --- Testo e figura: \affianca[frazione]{testo}{figura} ---
 % Testo corto: testo a sinistra, figura a destra (larga circa 0.97-frazione).
@@ -643,6 +659,20 @@
 % --- Angoli e equivalenza fra figure ---
 \newcommand{\ang}[1]{\widehat{#1}}
 \newcommand{\equivalente}{\mathrel{\dot{=}}}
+\newcommand{\areaq}[1]{\tikz[baseline=0pt]\filldraw[fill=#1!40, draw=black!60, line width=0.3pt] (0,0) rectangle (0.75em,0.75em);}
+
+% scritta bicolore: #1 sopra la diagonale, #2 sotto, #3 testo (math)
+\newcommand{\bicolore}[3]{%
+  \tikz[baseline=(t.base)]{%
+    \node[inner sep=0pt, opacity=0] (t) {$#3$};
+    \begin{scope}
+      \clip (t.south west) -- (t.north west) -- (t.north east) -- cycle;
+      \node[inner sep=0pt, text=#1] at (t) {$#3$};
+    \end{scope}
+    \begin{scope}
+      \clip (t.south west) -- (t.south east) -- (t.north east) -- cycle;
+      \node[inner sep=0pt, text=#2] at (t) {$#3$};
+    \end{scope}}}
 
 % --- Stili delle figure ---
 % Dati del problema: glinea (nero); linee della costruzione: gcostr (grigio);
