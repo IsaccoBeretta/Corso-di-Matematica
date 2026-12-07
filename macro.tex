@@ -726,3 +726,223 @@
 \newcommand{\figura}[3]{\par\smallskip\begin{center}
   \pgfmathsetlengthmacro\gunita{#1\linewidth/#2}%
   \begin{tikzpicture}[x=\gunita,y=\gunita]#3\end{tikzpicture}\end{center}}
+
+% --- Cassetta degli attrezzi -------------------------------------------------
+% \DefAttrezzo{chiave}{Nome}{icona tikz}{frase}: definisce un attrezzo (qui sotto).
+% \attrezzo{chiave}: subito dopo il teorema; lo segnala a margine e lo mette in cassetta.
+% \usa{chiave}: nome dell'attrezzo con link, da usare nelle giustificazioni.
+% \cassetta: riquadro con tutti gli attrezzi messi in cassetta fin qui.
+% Le icone sono disegnate nel riquadro (0,0)--(4,3).
+\makeatletter
+\newcommand{\cassetta@lista}{}
+\newcommand{\DefAttrezzo}[4]{%
+  \expandafter\def\csname attr@nome@#1\endcsname{#2}%
+  \expandafter\def\csname attr@icona@#1\endcsname{#3}%
+  \expandafter\def\csname attr@frase@#1\endcsname{#4}}
+\newcommand{\iconaAttrezzo}[1]{%
+  \begin{tikzpicture}[x=0.3cm, y=0.3cm, line width=0.6pt, baseline=(current bounding box.center),
+      icarco/.style={line width=0.5pt, angle radius=1.8mm}]
+    \useasboundingbox (0,0) rectangle (4,3);
+    \csname attr@icona@#1\endcsname
+  \end{tikzpicture}}
+\newcommand{\attrezzo}[1]{%
+  \phantomsection\label{attr:#1}%
+  \g@addto@macro\cassetta@lista{\cassetta@voce{#1}}%
+  \graffito{\textbf{In cassetta:}\par\smallskip\iconaAttrezzo{#1}\par
+    \textup{\textbf{\csname attr@nome@#1\endcsname}}}}
+\newcommand{\usa}[1]{\hyperref[attr:#1]{\textit{\csname attr@nome@#1\endcsname}}}
+\newif\ifcassetta@destra
+\newcommand{\cassetta@voce}[1]{%
+  \begin{minipage}[t]{0.485\linewidth}
+    \begin{minipage}[c]{1.3cm}\iconaAttrezzo{#1}\end{minipage}\hfill
+    \begin{minipage}[c]{\dimexpr\linewidth-1.5cm\relax}\raggedright
+      {\small\textbf{\csname attr@nome@#1\endcsname}}~{\scriptsize(p.~\pageref{attr:#1})}\par
+      {\footnotesize\csname attr@frase@#1\endcsname}
+    \end{minipage}
+  \end{minipage}%
+  \ifcassetta@destra\par\medskip\global\cassetta@destrafalse
+  \else\hfill\global\cassetta@destratrue\fi}
+\newcommand{\cassetta}{%
+  \begin{tcolorbox}[forma fascia=lapislazuli]
+  \textbf{\color{lapislazuli}Cassetta degli attrezzi}\par\medskip\noindent
+  \global\cassetta@destrafalse
+  \cassetta@lista
+  \end{tcolorbox}}
+\makeatother
+
+% \usati{chiave,chiave,...}: in testa a una dimostrazione, gli attrezzi che usa.
+% \utili{chiave,...}: in un esercizio, gli attrezzi suggeriti.
+\makeatletter
+\newcommand{\iconaMini}[1]{\hyperref[attr:#1]{{\setlength{\fboxsep}{0.8pt}%
+  \fcolorbox{lapislazuli!45}{white}{\scalebox{0.5}{\iconaAttrezzo{#1}}}}}}
+\newcommand{\attrezzi@riga}[2]{%
+  {\footnotesize\color{lapislazuli!70!black}\textbf{#1:}}%
+  \@for\attr@k:=#2\do{\ \mbox{\iconaMini{\attr@k}\,{\footnotesize\csname attr@nome@\attr@k\endcsname}}}%
+  \par\smallskip\noindent\ignorespaces}
+\newcommand{\usati}[1]{\attrezzi@riga{Attrezzi}{#1}}
+\newcommand{\utili}[1]{\par\smallskip\noindent\attrezzi@riga{Attrezzi utili}{#1}}
+\makeatother
+
+% --- Attrezzi del capitolo di geometria euclidea ---
+\DefAttrezzo{lal}{LAL}{%
+  \coordinate (A) at (0.4,0.4); \coordinate (B) at (3.6,0.4); \coordinate (C) at (1.3,2.7);
+  \draw (B) -- (C);
+  \draw[gtratto] (A) -- (B); \draw[gtratto2] (A) -- (C);
+  \pic[icarco, draw=zomp] {angle=B--A--C};}
+  {Due lati e l'angolo fra essi compreso congruenti: triangoli congruenti.}
+\DefAttrezzo{isoscele}{Isoscele}{%
+  \coordinate (A) at (2,2.8); \coordinate (B) at (0.6,0.3); \coordinate (C) at (3.4,0.3);
+  \draw (B) -- (C);
+  \draw[gtratto] (A) -- (B); \draw[gtratto] (A) -- (C);
+  \pic[icarco, draw=zomp] {angle=C--B--A}; \pic[icarco, draw=zomp] {angle=A--C--B};}
+  {Due lati congruenti se e solo se sono congruenti gli angoli opposti.}
+\DefAttrezzo{lll}{LLL}{%
+  \coordinate (A) at (0.4,0.4); \coordinate (B) at (3.6,0.4); \coordinate (C) at (1.3,2.7);
+  \draw[gtratto] (A) -- (B); \draw[gtratto2] (A) -- (C); \draw[gtratto3] (B) -- (C);}
+  {Tre lati congruenti: triangoli congruenti.}
+\DefAttrezzo{ala}{ALA}{%
+  \coordinate (A) at (0.4,0.4); \coordinate (B) at (3.6,0.4); \coordinate (C) at (1.3,2.7);
+  \draw (A) -- (C) -- (B); \draw[gtratto] (A) -- (B);
+  \pic[icarco, draw=zomp] {angle=B--A--C}; \pic[icarco, draw=carrotorange] {angle=C--B--A};}
+  {Un lato e i due angoli adiacenti congruenti: triangoli congruenti.}
+\DefAttrezzo{asse}{Asse}{%
+  \coordinate (A) at (0.4,0.6); \coordinate (B) at (3.6,0.6); \coordinate (P) at (2,2.6);
+  \draw (A) -- (B);
+  \draw[lapislazuli] (2,0) -- (2,3);
+  \draw[gtratto, line width=0.5pt] (P) -- (A); \draw[gtratto, line width=0.5pt] (P) -- (B);
+  \fill (P) circle (1.1pt);}
+  {$P$ sta sull'asse di $AB$ se e solo se $PA=PB$.}
+\DefAttrezzo{opposti}{Opposti al vertice}{%
+  \coordinate (O) at (2,1.5); \coordinate (P) at (3.8,2.5); \coordinate (Q) at (0.2,0.5);
+  \coordinate (R) at (3.4,0.2); \coordinate (S) at (0.6,2.8);
+  \draw (P) -- (Q) (R) -- (S);
+  \pic[icarco, draw=zomp] {angle=R--O--P}; \pic[icarco, draw=zomp] {angle=S--O--Q};}
+  {Angoli opposti al vertice sono congruenti.}
+\DefAttrezzo{esterno}{Angolo esterno}{%
+  \coordinate (A) at (1.2,2.6); \coordinate (B) at (0.2,0.4); \coordinate (C) at (2.6,0.4); \coordinate (D) at (3.9,0.4);
+  \draw (A) -- (B) -- (C) -- cycle; \draw[gaiuto, line width=0.5pt] (C) -- (D);
+  \pic[icarco, draw=imperialred, angle radius=2.4mm] {angle=D--C--A};
+  \pic[icarco, draw=zomp] {angle=B--A--C};}
+  {L'angolo esterno è maggiore di ciascuno dei due interni non adiacenti.}
+\DefAttrezzo{tangente}{Tangente}{%
+  \coordinate (O) at (2,1.7); \coordinate (T) at (2,0.5); \coordinate (X) at (3,0.5);
+  \draw (O) circle (1.2); \draw (O) -- (T);
+  \draw[lapislazuli] (0.2,0.5) -- (3.8,0.5);
+  \pic[gretto, line width=0.4pt, angle radius=1.2mm] {right angle=X--T--O};}
+  {La perpendicolare al raggio nel suo estremo è tangente.}
+\DefAttrezzo{zeta}{Zeta}{%
+  \coordinate (G) at (2.6,2.4); \coordinate (H) at (1.4,0.6);
+  \coordinate (R) at (0.2,2.4); \coordinate (S) at (3.8,0.6);
+  \draw (0.2,2.4) -- (3.8,2.4) (0.2,0.6) -- (3.8,0.6);
+  \draw[lapislazuli] (3,3) -- (1,0);
+  \pic[icarco, draw=zomp] {angle=R--G--H}; \pic[icarco, draw=zomp] {angle=S--H--G};}
+  {Due rette sono parallele se e solo se una trasversale forma con esse alterni interni congruenti.}
+\DefAttrezzo{somma}{Somma $180^\circ$}{%
+  \coordinate (A) at (1.2,2.6); \coordinate (B) at (0.2,0.4); \coordinate (C) at (3.8,0.4);
+  \draw (A) -- (B) -- (C) -- cycle;
+  \pic[icarco, draw=zomp] {angle=B--A--C}; \pic[icarco, draw=carrotorange] {angle=C--B--A};
+  \pic[icarco, draw=imperialred] {angle=A--C--B};}
+  {Gli angoli di un triangolo hanno somma $180^\circ$; l'angolo esterno è la somma dei due interni non adiacenti.}
+\DefAttrezzo{laa}{LAA}{%
+  \coordinate (A) at (0.4,0.4); \coordinate (B) at (3.6,0.4); \coordinate (C) at (1.3,2.7);
+  \draw (A) -- (B) (B) -- (C); \draw[gtratto] (A) -- (C);
+  \pic[icarco, draw=zomp] {angle=B--A--C}; \pic[icarco, draw=carrotorange] {angle=C--B--A};}
+  {Due angoli e un lato corrispondente congruenti: triangoli congruenti.}
+\DefAttrezzo{latoangolo}{Lato grande, angolo grande}{%
+  \coordinate (A) at (0.6,2.7); \coordinate (B) at (0.3,0.4); \coordinate (C) at (3.8,0.4);
+  \draw (A) -- (B) -- (C); \draw[imperialred, line width=0.9pt] (A) -- (C);
+  \pic[icarco, draw=imperialred] {angle=C--B--A};}
+  {In un triangolo il lato maggiore sta opposto all'angolo maggiore, e viceversa.}
+\DefAttrezzo{scorciatoia}{Scorciatoia}{%
+  \coordinate (A) at (0.3,0.6); \coordinate (B) at (3.7,0.6); \coordinate (C) at (1.6,2.6);
+  \draw[gaiuto, line width=0.5pt] (A) -- (C) -- (B);
+  \draw[lapislazuli, line width=0.9pt] (A) -- (B);
+  \fill (A) circle (1.1pt) (B) circle (1.1pt);}
+  {Ogni lato di un triangolo è minore della somma degli altri due.}
+\DefAttrezzo{parallelogramma}{Parallelogramma}{%
+  \coordinate (A) at (0.2,0.5); \coordinate (B) at (2.9,0.5); \coordinate (C) at (3.8,2.5); \coordinate (D) at (1.1,2.5);
+  \draw[gtratto] (A) -- (B); \draw[gtratto] (D) -- (C);
+  \draw[gtratto2] (B) -- (C); \draw[gtratto2] (A) -- (D);
+  \draw[gaiuto, line width=0.4pt] (A) -- (C) (B) -- (D);}
+  {Lati e angoli opposti congruenti; le diagonali si incontrano nel loro punto medio.}
+\DefAttrezzo{diagrett}{Diagonali del rettangolo}{%
+  \draw (0.3,0.4) rectangle (3.7,2.6);
+  \draw[lapislazuli, gtratto] (2,1.5) -- (0.3,0.4); \draw[lapislazuli, gtratto] (2,1.5) -- (3.7,0.4);
+  \draw[lapislazuli, gtratto] (2,1.5) -- (3.7,2.6); \draw[lapislazuli, gtratto] (2,1.5) -- (0.3,2.6);}
+  {Le diagonali sono congruenti e si incontrano nel loro punto medio.}
+\DefAttrezzo{diagrombo}{Diagonali del rombo}{%
+  \coordinate (O) at (2,1.5); \coordinate (X) at (3.8,1.5); \coordinate (Y) at (2,2.9);
+  \draw (0.2,1.5) -- (2,0.1) -- (3.8,1.5) -- (2,2.9) -- cycle;
+  \draw[lapislazuli] (0.2,1.5) -- (3.8,1.5) (2,0.1) -- (2,2.9);
+  \pic[gretto, line width=0.4pt, angle radius=1.2mm] {right angle=X--O--Y};}
+  {Le diagonali sono perpendicolari e si incontrano nel loro punto medio.}
+\DefAttrezzo{rettangoli}{Ipotenusa e cateto}{%
+  \coordinate (A) at (0.5,2.7); \coordinate (B) at (0.5,0.4); \coordinate (C) at (3.7,0.4);
+  \draw (B) -- (C); \draw[gtratto] (A) -- (B); \draw[gtratto2] (A) -- (C);
+  \pic[gretto, line width=0.4pt, angle radius=1.2mm] {right angle=C--B--A};}
+  {Triangoli rettangoli con ipotenusa e un cateto congruenti sono congruenti.}
+\DefAttrezzo{bisettrice}{Bisettrice}{%
+  \coordinate (A) at (0.2,0.3); \coordinate (P) at ($(A)+(22:3)$);
+  \coordinate (H) at ($(A)!(P)!(3.9,0.3)$); \coordinate (K) at ($(A)!(P)!($(A)+(44:3.5)$)$);
+  \draw (3.9,0.3) -- (A) -- ($(A)+(44:3.7)$);
+  \draw[gaiuto, line width=0.4pt] (A) -- ($(A)+(22:3.6)$);
+  \draw[lapislazuli, gtratto] (P) -- (H); \draw[lapislazuli, gtratto] (P) -- (K);
+  \fill (P) circle (1.1pt);}
+  {$P$ sta sulla bisettrice se e solo se ha la stessa distanza dai due lati.}
+\DefAttrezzo{incentro}{Incentro}{%
+  \coordinate (A) at (0.2,0.2); \coordinate (B) at (3.8,0.2); \coordinate (C) at (1.4,2.8);
+  \draw (A) -- (B) -- (C) -- cycle;
+  \draw[lapislazuli] (1.663,1.136) circle (0.936);
+  \fill (1.663,1.136) circle (1.1pt);}
+  {Le bisettrici di un triangolo si incontrano nel centro della circonferenza inscritta.}
+\DefAttrezzo{corda}{Diametro e corda}{%
+  \coordinate (O) at (2,1.5); \coordinate (M) at (2,0.75); \coordinate (X) at (3,0.75);
+  \draw (O) circle (1.4);
+  \draw[lapislazuli] (0.79,0.8) -- (3.21,0.8);
+  \draw (2,0.1) -- (2,2.9);
+  \pic[gretto, line width=0.4pt, angle radius=1.2mm] {right angle=X--M--O};}
+  {Un diametro passa per il punto medio di una corda se e solo se le è perpendicolare.}
+\DefAttrezzo{tangente2}{Tangente $\perp$ raggio}{%
+  \coordinate (O) at (2,1.7); \coordinate (T) at (2,0.5); \coordinate (X) at (3,0.5);
+  \draw (O) circle (1.2); \draw[lapislazuli] (O) -- (T);
+  \draw (0.2,0.5) -- (3.8,0.5);
+  \pic[gretto, line width=0.4pt, angle radius=1.2mm] {right angle=X--T--O};}
+  {La tangente è perpendicolare al raggio nel punto di contatto.}
+\DefAttrezzo{doppio}{Angolo doppio}{%
+  \coordinate (O) at (2,1.5); \coordinate (A) at ($(O)+(100:1.4)$);
+  \coordinate (B) at ($(O)+(215:1.4)$); \coordinate (C) at ($(O)+(325:1.4)$);
+  \draw (O) circle (1.4);
+  \draw (B) -- (A) -- (C); \draw[lapislazuli] (B) -- (O) -- (C);
+  \pic[icarco, draw=zomp] {angle=B--A--C};
+  \pic[icarco, draw=imperialred, angle radius=1.4mm] {angle=B--O--C};}
+  {L'angolo al centro è il doppio dell'angolo alla circonferenza.}
+\DefAttrezzo{talete}{Talete}{%
+  \coordinate (B) at (0.6,0.4); \coordinate (C) at (3.4,0.4); \coordinate (A) at ($(2,0.4)+(60:1.4)$);
+  \draw (C) arc[start angle=0, end angle=180, radius=1.4] -- cycle;
+  \draw[lapislazuli] (B) -- (A) -- (C);
+  \pic[gretto, line width=0.4pt, angle radius=1.2mm] {right angle=B--A--C};}
+  {Un angolo alla circonferenza che insiste su un diametro è retto.}
+
+  \DefAttrezzo{stesseparallele}{Stesse parallele}{%
+  \draw[gcostr] (0,2.5) -- (4,2.5) (0,0.5) -- (4,0.5);
+  \fill[lapislazuli, fill opacity=0.3] (0.2,0.5) -- (1.6,0.5) -- (2.1,2.5) -- (0.7,2.5) -- cycle;
+  \fill[carrotorange, fill opacity=0.35] (0.2,0.5) -- (1.6,0.5) -- (3.8,2.5) -- (2.4,2.5) -- cycle;
+  \draw (0.2,0.5) -- (1.6,0.5) -- (2.1,2.5) -- (0.7,2.5) -- cycle
+        (0.2,0.5) -- (2.4,2.5) -- (3.8,2.5) -- (1.6,0.5);}
+  {Parallelogrammi con la stessa base e il lato opposto sulla stessa parallela sono equivalenti.}
+\DefAttrezzo{mezzo}{Mezzo parallelogramma}{%
+  \draw[gcostr] (0,2.5) -- (4,2.5) (0,0.5) -- (4,0.5);
+  \fill[lapislazuli!25] (0.4,0.5) -- (2.2,0.5) -- (3.4,2.5) -- (1.6,2.5) -- cycle;
+  \draw (0.4,0.5) -- (2.2,0.5) -- (3.4,2.5) -- (1.6,2.5) -- cycle;
+  \fill[imperialred, fill opacity=0.3] (0.4,0.5) -- (2.2,0.5) -- (2.7,2.5) -- cycle;
+  \draw[imperialred] (0.4,0.5) -- (2.7,2.5) -- (2.2,0.5);}
+  {Un triangolo è metà di un parallelogramma con la stessa base e il lato opposto sulla parallela per il
+  terzo vertice; triangoli così sono equivalenti.}
+
+  \DefAttrezzo{pitagora}{Pitagora}{%
+  \coordinate (A) at (1.5,1.2); \coordinate (B) at (2.6,1.2); \coordinate (C) at (1.5,2.0);
+  \filldraw[fill=lapislazuli!30, line width=0.4pt] (A) -- (B) -- (2.6,0.1) -- (1.5,0.1) -- cycle;
+  \filldraw[fill=carrotorange!35, line width=0.4pt] (A) -- (C) -- (0.7,2.0) -- (0.7,1.2) -- cycle;
+  \filldraw[fill=zomp!30, line width=0.4pt] (B) -- (3.4,2.3) -- (2.3,3.1) -- (C) -- cycle;
+  \draw (A) -- (B) -- (C) -- cycle;}
+  {Il quadrato sull'ipotenusa è equivalente alla somma dei quadrati sui cateti.}

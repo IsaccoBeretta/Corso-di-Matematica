@@ -18,6 +18,10 @@ In due casi l'ordine dei livelli non lo permette, perché la dimostrazione richi
 usa un livello successivo. Allora dimostriamo subito quello che si può e lasciamo un \emph{conto aperto},
 segnato a margine; lo chiudiamo, con un altro segno a margine, appena abbiamo gli strumenti.
 
+Quando dimostriamo un risultato che useremo spesso, lo mettiamo nella \emph{cassetta degli attrezzi}: lo
+segnaliamo a margine con un nome breve e un disegnino che lo ricorda. All'inizio di ogni sezione la cassetta
+riassume gli attrezzi disponibili fino a quel punto.
+
 Accanto ai titoli riportiamo, quando c'è, il numero della proposizione corrispondente degli \emph{Elementi}:
 I.5 è la quinta proposizione del primo libro.
 
@@ -311,6 +315,7 @@ Se due triangoli hanno congruenti due lati e l'angolo fra essi compreso, allora 
   \end{scope}
 }
 \end{teorema}
+\attrezzo{lal}
 
 \begin{osservazione}
 \label{oss:criteri}
@@ -339,7 +344,7 @@ costruzione: per gli angoli la vedremo nel livello $\beta$4.
 \end{tikzpicture}}
 \end{proposizione}
 
-\begin{dimostrazione}
+\begin{dimostrazione}\usati{lal}
 \affianca[0.6]{Sia $ABC$ con $AB=AC$. Confrontiamo il triangolo $ABC$ con sé stesso, letto nell'ordine
 $ACB$: $AB=AC$, $AC=AB$, e l'angolo $\ang{A}$ è in comune. Per \crit{LAL} $ABC\cong ACB$, quindi
 $\ang{B}=\ang{C}$.}{%
@@ -432,6 +437,7 @@ Scambiando $B$ e $C$ si ottiene $AB\ge AC$. Quindi $AB=AC$.
 Un triangolo è isoscele, cioè ha due lati congruenti, se e solo se sono congruenti anche gli angoli opposti
 a quei lati.
 \end{teorema}
+\attrezzo{isoscele}
 
 \begin{dimostrazione}
 Un verso è la \cref{prop:I5}, l'altro è la parte (b) dell'\cref{es:ponte}.
@@ -455,8 +461,9 @@ Se due triangoli hanno i tre lati congruenti, allora sono congruenti.
   \end{scope}
 }
 \end{teorema}
+\attrezzo{lll}
 
-\begin{dimostrazione}
+\begin{dimostrazione}\usati{isoscele,lal}
 Siano $ABC$ e $A'B'C'$ con $AB=A'B'$, $AC=A'C'$, $BC=B'C'$, e sia $AB$ il lato più lungo. Spostiamo
 $A'B'C'$ in modo che $A'$ cada su $A$ e $B'$ su $B$, con $C'$ dalla parte opposta di $C$
 (\cref{oss:spostare}). Ora $AC'=AC$ e $BC'=BC$. Tracciamo $CC'$.
@@ -513,6 +520,7 @@ Se due triangoli hanno congruenti due angoli e il lato fra essi compreso, allora
   \end{scope}
 }
 \end{teorema}
+\attrezzo{ala}
 
 \begin{dimostrazione}
 Siano $ABC$ e $A'B'C'$ con $BC=B'C'$, $\ang{B}=\ang{B'}$, $\ang{C}=\ang{C'}$. Spostiamo $A'B'C'$ in modo che
@@ -554,15 +562,18 @@ congruenti. Viceversa, dimostra che un triangolo con i tre angoli congruenti ha 
 \begin{esercizio}[Segmenti incrociati]
 Nel triangolo isoscele $ABC$, con $AB=AC$, prendi $D$ su $AB$ ed $E$ su $AC$ con $AD=AE$. Dimostra che
 $BE=CD$ e che $\ang{ABE}=\ang{ACD}$.
+\utili{lal}
 \end{esercizio}
 
 \begin{esercizio}[La mediana dell'isoscele]
 Nel triangolo isoscele $ABC$, con $AB=AC$, sia $M$ il punto di $BC$ con $BM=MC$. Dimostra che
 $\ang{BAM}=\ang{CAM}$ e che $AM$ è perpendicolare a $BC$.
+\utili{lll}
 \end{esercizio}
 
 \begin{esercizio}[Prolungare la base]
 Nel triangolo isoscele $ABC$, con $AB=AC$, prolunga la base oltre $B$ fino a $D$ e oltre $C$ fino a $E$, con $BD=CE$. Dimostra che il triangolo $ADE$ è isoscele.
+\utili{isoscele,lal}
 \end{esercizio}
 
 \begin{esercizio}[Con \crit{ALA}]
@@ -573,27 +584,32 @@ $\ang{BCD}=\ang{CBE}$. Dimostra che $BE=CD$.
 \begin{esercizio}[L'aquilone]
 Il quadrilatero $ABCD$ ha $AB=AD$ e $CB=CD$. Dimostra che $\ang{B}=\ang{D}$ e che la diagonale $AC$ divide a
 metà gli angoli in $A$ e in $C$.
+\utili{lll}
 \end{esercizio}
 
 \begin{esercizio}[Lati opposti congruenti]
 Disegna due segmenti $AB$ e $AD$ con un estremo in comune. Traccia la circonferenza di centro $D$ con raggio
 $AB$ e quella di centro $B$ con raggio $AD$, e chiama $C$ il punto in cui si incontrano dalla parte opposta di
 $A$ rispetto a $BD$. Il quadrilatero $ABCD$ ha $AB=CD$ e $AD=BC$: dimostra che $\ang{A}=\ang{C}$.
+\utili{lll}
 \end{esercizio}
 
 \begin{esercizio}[Mediane di triangoli congruenti]
 I triangoli $ABC$ e $A'B'C'$ sono congruenti. Siano $M$ su $BC$ con $BM=MC$ e $M'$ su $B'C'$ con $B'M'=M'C'$.
 Dimostra che $AM=A'M'$.
+\utili{lal}
 \end{esercizio}
 
 \begin{esercizio}[Due circonferenze]
 Due circonferenze di centri $O$ e $O'$ si incontrano nei punti $P$ e $Q$. Dimostra che
 $\ang{OPO'}=\ang{OQO'}$.
+\utili{lll}
 \end{esercizio}
 
 \begin{esercizio}[Un triangolo dentro un equilatero]
 Nel triangolo equilatero $ABC$ prendi un punto all'interno di ciascun lato, cioè fra i suoi estremi: $D$ su
 $AB$, $E$ su $BC$, $F$ su $CA$, tali che $AD=BE=CF$. Dimostra che il triangolo $DEF$ è equilatero.
+\utili{lal}
 \end{esercizio}
 
 \begin{esercizio}[I.6 con \crit{ALA}]
@@ -626,6 +642,8 @@ segmento $CC'$ può tagliare $AB$ fra $A$ e $B$ oppure fuori: dimostra il teorem
 \section{Livelli Alpha}
 \label{sec:euclide-alpha}
 % ============================================================
+
+\cassetta
 
 Risolvendo i livelli, Euclidea \emph{sblocca} nuovi strumenti: una costruzione risolta una volta diventa una
 mossa sola. Li segnaliamo a margine.
@@ -706,7 +724,7 @@ Costruisci un angolo di $60^\circ$ che ha come lato la semiretta data, di origin
 \end{figcostr}
 \end{costruzione}
 
-\begin{dimostrazione}
+\begin{dimostrazione}\usati{isoscele}
 Il triangolo $ABC$, tratteggiato in figura, è equilatero, come in $\alpha$1. È isoscele rispetto a ciascun
 lato, quindi i suoi tre angoli sono congruenti (\cref{teo:isoscele}). Che ciascuno misuri $60^\circ$, cioè un
 terzo di $180^\circ$, segue dalla somma degli angoli di un triangolo: la dimostreremo prima del livello
@@ -767,7 +785,7 @@ Costruisci l'asse del segmento $AB$.
 \end{figcostr}
 \end{costruzione}
 
-\begin{dimostrazione}
+\begin{dimostrazione}\usati{lll,lal}
 Sia $M$ il punto in cui la retta $CD$ taglia $AB$. Dobbiamo dimostrare due cose: che $M$ è il punto medio di
 $AB$ e che $CD$ è perpendicolare ad $AB$. Come in $\alpha$1, i triangoli $ABC$ e $ABD$ sono equilateri,
 quindi $CA=CB$ e $DA=DB$.
@@ -840,8 +858,9 @@ $PA=PB$ in figura.}{%
   \gp[below]{A} \gp[below]{B} \gp[above right]{P}
 \end{tikzpicture}}
 \end{teorema}
+\attrezzo{asse}
 
-\begin{dimostrazione}
+\begin{dimostrazione}\usati{lal,lll}
 Sia $M$ il punto medio di $AB$. Dobbiamo dimostrare due cose: se $P$ sta sull'asse, allora $PA=PB$; se
 $PA=PB$, allora $P$ sta sull'asse.
 
@@ -895,6 +914,7 @@ come $\alpha$ e $\alpha'$. Angoli opposti al vertice sono congruenti.}{%
   \fill (O) circle (1.3pt); \node[font=\small] at (-12:0.42) {$O$};
 \end{tikzpicture}}
 \end{teorema}
+\attrezzo{opposti}
 
 \begin{dimostrazione}
 $\alpha$ e $\beta$ sono adiacenti, e anche $\alpha'$ e $\beta$: in entrambi i casi la somma è un angolo piatto.
@@ -919,8 +939,9 @@ $\ang{A}$ e $\ang{B}$ sono i suoi \emph{interni non adiacenti}.}{%
 \label{prop:I16}
 Un angolo esterno di un triangolo è maggiore di ciascuno dei due angoli interni non adiacenti.
 \end{proposizione}
+\attrezzo{esterno}
 
-\begin{dimostrazione}
+\begin{dimostrazione}\usati{opposti,lal}
 Dimostriamo che $\ang{ACD}>\ang{A}$. Sia $E$ il punto medio di $AC$. Tracciamo la semiretta $BE$ e prendiamo su
 di essa, oltre $E$, il punto $F$ con $EF=BE$. Tracciamo $CF$.
 
@@ -983,8 +1004,9 @@ raggio $OA$ è tangente.}{%
   \gp[above]{O} \gp[below]{A}
 \end{tikzpicture}}
 \end{teorema}
+\attrezzo{tangente}
 
-\begin{dimostrazione}
+\begin{dimostrazione}\usati{isoscele,esterno}
 Sia $r$ la retta perpendicolare a $OA$ in $A$. \textit{Per assurdo:} $r$ incontra la circonferenza in un altro
 punto $P$. Sia $Q$ un punto di $r$ dalla parte opposta di $P$ rispetto ad $A$.
 
@@ -1133,7 +1155,7 @@ Inscrivi una circonferenza nel quadrato $ABCD$.
 \end{figcostr}
 \end{costruzione}
 
-\begin{dimostrazione}
+\begin{dimostrazione}\usati{lll,asse,isoscele,lal,tangente}
 \textit{Tesi:} la circonferenza di centro $F$ passante per $E$ passa anche per i punti medi $G$, $H$, $K$ degli
 altri lati, ed è tangente ai lati in tutti e quattro i punti. Basta dimostrarlo per $G$: proveremo che $FB$
 divide a metà l'angolo retto in $B$, e da qui che $FGB\cong FEB$.
@@ -1193,6 +1215,7 @@ altri tre? Perché?
 \begin{esercizio}[Isosceli su una base]
 Disegna un segmento $AB$ e costruisci il suo asse. Costruisci tre triangoli isosceli diversi che hanno $AB$
 come base, e spiega perché sono isosceli.
+\utili{asse}
 \end{esercizio}
 
 \begin{esercizio}[Un rombo con due triangoli]
@@ -1203,6 +1226,7 @@ equilatero $BCD$. Dimostra che $ABDC$ è un rombo.
 \begin{esercizio}[Il centro sta sull'asse]
 Si consideri una retta $r$ e un suo punto $O$. Si disegni la circonferenza di centro $O$ con raggio a
 piacere, e si chiamino $A$ e $B$ i punti in cui incontra $r$. Si dimostri che l'asse di $AB$ passa per $O$.
+\utili{asse}
 \end{esercizio}
 
 \begin{esercizio}[Segmenti che si tagliano a metà]
@@ -1210,15 +1234,18 @@ Si considerino due rette $r$ e $s$ che si incontrano in $O$, con un angolo a pia
 circonferenza di centro $O$ e si chiamino $A$ e $B$ i punti in cui incontra $r$; poi una seconda
 circonferenza di centro $O$, con raggio diverso, e si chiamino $C$ e $D$ i punti in cui incontra $s$. Si
 dimostri che $AC=BD$ e $AD=BC$.
+\utili{opposti,lal}
 \end{esercizio}
 
 \begin{esercizio}[La diagonale del rombo]
 Nel rombo $ABCD$ traccia la diagonale $AC$. Dimostra che divide il rombo in due triangoli congruenti e che
 divide a metà gli angoli in $A$ e in $C$.
+\utili{lll}
 \end{esercizio}
 
 \begin{esercizio}[Diagonali perpendicolari]
 Dimostra che le diagonali di un rombo sono perpendicolari.
+\utili{lll,asse}
 \end{esercizio}
 
 \begin{esercizio}[L'esagono regolare]
@@ -1246,6 +1273,7 @@ $A$.
     \cref{oss:spostare}, e guarda dove finisce $A$.)
   \item Dimostra che la perpendicolare a $OO'$ in $A$ è tangente a entrambe le circonferenze.
 \end{enumerate}
+\utili{tangente}
 \figura{0.55}{6.4}{%
   \coordinate (O) at (0,0); \coordinate (O') at (3,0);
   \coordinate (A) at (1.436,0.20); \coordinate (A') at (1.436,-0.20);
@@ -1272,6 +1300,7 @@ $A$.
     possono essere due: se ci fossero due rette $PH$ e $PK$ perpendicolari a $r$, come in figura, che
     triangolo si formerebbe?
 \end{enumerate}
+\utili{esterno}
 \figura{0.45}{5}{%
   \coordinate (P) at (2.1,2.4); \coordinate (H) at (1.6,0); \coordinate (K) at (2.6,0);
   \draw[glinea] (0,0) -- (4.2,0) node[above left, font=\small] {$r$};
@@ -1360,7 +1389,7 @@ Due rette tagliate da una trasversale sono parallele se la trasversale forma con
 \end{itemize}
 \end{proposizione}
 
-\begin{dimostrazione}
+\begin{dimostrazione}\usati{opposti,esterno}
 Basta il caso degli alterni interni: gli altri due si riconducono a questo con gli angoli opposti al vertice e
 gli adiacenti. Sia dunque $\alpha=\beta'$.
 
@@ -1559,8 +1588,9 @@ Una trasversale che taglia due rette parallele forma
   \item angoli coniugati interni con somma $180^\circ$.
 \end{itemize}
 \end{proposizione}
+\attrezzo{zeta}
 
-\begin{dimostrazione}
+\begin{dimostrazione}\usati{opposti}
 Basta il caso degli alterni interni: gli altri due si riconducono a questo con gli angoli opposti al vertice e
 gli adiacenti, come nella \cref{prop:I27}. Siano $r$ e $r'$ parallele, tagliate da $t$ in $G$ e $H$. Per $G$
 tracciamo \textbf{la retta $s$ che forma con $t$ un angolo alterno interno congruente a $\beta'$}.
@@ -1613,7 +1643,7 @@ Nel rettangolo $ABCD$, con $AB>AD$, inscrivi un rombo che ha in comune con il re
 \end{figcostr}
 \end{costruzione}
 
-\begin{dimostrazione}
+\begin{dimostrazione}\usati{zeta,ala,asse}
 \textit{Tesi:} $AECF$ è un rombo, cioè $AE=EC=CF=FA$. Confrontiamo i triangoli $AOE$ e $COF$ per avere
 $AE=CF$; gli altri due lati seguono dall'asse.
 
@@ -1702,7 +1732,7 @@ Costruisci il centro della circonferenza data.
 \end{figcostr}
 \end{costruzione}
 
-\begin{dimostrazione}
+\begin{dimostrazione}\usati{asse}
 \textit{Tesi:} il centro $O$ della circonferenza sta su entrambi gli assi, quindi è il punto in cui si
 incontrano.
 
@@ -1766,7 +1796,7 @@ Prendi un punto $A$ su $r$.
 \end{figcostr}
 \end{costruzione}
 
-\begin{dimostrazione}
+\begin{dimostrazione}\usati{lll,zeta}
 $AP=AB$ perché raggi della circonferenza 1; $PQ=AP$ e $BQ=AB$ perché raggi delle circonferenze 2 e 3.
 
 \affianca[0.55]{%
@@ -1800,8 +1830,9 @@ $AP=AB$ perché raggi della circonferenza 1; $PQ=AP$ e $BQ=AB$ perché raggi del
   \node[font=\small] at (1.6,-0.45) {$\alpha+\beta+\gamma=180^\circ$};
 \end{tikzpicture}}
 \end{teorema}
+\attrezzo{somma}
 
-\begin{dimostrazione}
+\begin{dimostrazione}\usati{zeta}
 Tracciamo per $A$ la parallela a $BC$ con la costruzione della \cref{prop:I31}: la circonferenza di centro
 $B$ passante per $A$ incontra $BC$ in $F$; le circonferenze di centro $A$ e di centro $F$ passanti per $B$ si
 incontrano in $E$. Sia $D$ un punto della retta $AE$ dalla parte opposta di $E$.
@@ -1834,13 +1865,13 @@ Gli alterni interni sono congruenti per la \cref{prop:I29}. L'angolo esterno in 
 $\ang{C}$, quindi per 4 è congruente a $\ang{A}+\ang{B}$.
 \end{dimostrazione}
 
-\begin{lemma}[\crit{ALA} generalizzato]
+\begin{lemma}[\crit{LAA}]
 \label{lem:laa}
-Nel criterio \crit{ALA} non serve che il lato sia compreso fra i due angoli: basta che i due triangoli abbiano
-congruenti due angoli e un lato qualsiasi, purché in posizione corrispondente.
+Nel criterio \crit{ALA} non serve che il lato sia compreso fra i due angoli: basta che i due triangoli abbiano congruenti due angoli e un lato qualsiasi, purché in posizione corrispondente.
 \end{lemma}
+\attrezzo{laa}
 
-\begin{dimostrazione}
+\begin{dimostrazione}\usati{somma,ala}
 La somma degli angoli di un triangolo è $180^\circ$ (\cref{teo:somma}). Se due angoli sono congruenti, anche
 il terzo lo è, perché è ciò che manca per arrivare a $180^\circ$. Così i triangoli hanno i tre angoli
 congruenti, e qualunque lato si scelga è compreso fra due di essi: si applica \crit{ALA}.
@@ -1881,7 +1912,7 @@ Inscrivi un quadrato nella circonferenza di centro $O$, dato un suo vertice $A$.
 \end{figcostr}
 \end{costruzione}
 
-\begin{dimostrazione}
+\begin{dimostrazione}\usati{lal,isoscele,somma}
 $AB$ e $CD$ sono diametri: si incontrano nel centro $O$, punto medio per entrambi, e sono perpendicolari ($CD$ è asse di $AB$).
 
 \affianca[0.6]{%
@@ -1932,8 +1963,9 @@ Nel triangolo in figura $\ang{B}>\ang{A}>\ang{C}$, quindi $AC>BC>AB$.}{%
   \gp[above]{A} \gp[left]{B} \gp[right]{C}
 \end{tikzpicture}}
 \end{proposizione}
+\attrezzo{latoangolo}
 
-\begin{dimostrazione}
+\begin{dimostrazione}\usati{isoscele,esterno}
 Dimostriamo che se $AC>AB$ allora $\ang{B}>\ang{C}$. Tracciamo la circonferenza di centro $A$ passante per
 $B$. Poiché $AC>AB$, il punto $C$ è esterno: la circonferenza incontra il lato $AC$ in un punto $D$, con
 $AD=AB$. Tracciamo $BD$.
@@ -1970,8 +2002,9 @@ $\ang{B}=\ang{C}$ (\cref{teo:isoscele}); se $AC<AB$, per la prima parte $\ang{B}
 \label{prop:I20}
 In ogni triangolo ciascun lato è minore della somma degli altri due.
 \end{proposizione}
+\attrezzo{scorciatoia}
 
-\begin{dimostrazione}
+\begin{dimostrazione}\usati{isoscele,latoangolo}
 Mostriamo che $BC<BA+AC$. Prolunghiamo $BA$ oltre $A$ e tracciamo la circonferenza di centro $A$ passante
 per $C$: chiamiamo $D$ il punto in cui incontra il prolungamento, così $AD=AC$. Tracciamo $CD$.
 \figura{0.7}{5.6}{%
@@ -2032,6 +2065,7 @@ la loro somma? Vale lo stesso per ogni triangolo?
   \item Quanto vale la somma degli angoli di un poligono convesso di $n$ lati? (Suggerimento: traccia tutte
     le diagonali che partono da uno stesso vertice. Quanti triangoli ottieni?)
 \end{enumerate}
+\utili{somma}
 \end{esercizio}
 
 \begin{esercizio}[Un'altra figura]
@@ -2046,54 +2080,65 @@ Usando la costruzione di $\alpha$2, costruisci un triangolo con angoli di $30^\c
 % ---------- classici: congruenze e proprietà ----------
 \begin{esercizio}[Angoli acuti del triangolo rettangolo]
 Dimostra che in un triangolo rettangolo i due angoli acuti hanno somma $90^\circ$.
+\utili{somma}
 \end{esercizio}
 
 \begin{esercizio}[Due perpendicolari]
 Dimostra che due rette perpendicolari a una stessa retta sono parallele fra loro.
+\utili{zeta}
 \end{esercizio}
 
 \begin{esercizio}[Parallela alla base]
 Nel triangolo isoscele $ABC$, con $AB=AC$, una retta parallela alla base $BC$ incontra $AB$ in $D$ e $AC$ in
 $E$. Dimostra che anche il triangolo $ADE$ è isoscele.
+\utili{zeta,isoscele}
 \end{esercizio}
 
 \begin{esercizio}[Le mediane dell'isoscele]
 Nel triangolo isoscele $ABC$, con $AB=AC$, siano $M$ il punto medio di $AC$ e $N$ il punto medio di $AB$.
 Dimostra che $BM=CN$.
+\utili{lal}
 \end{esercizio}
 
 \begin{esercizio}[Un segmento fra due parallele]
 Le rette $r$ e $s$ sono parallele; $A$ sta su $r$, $B$ su $s$, e $M$ è il punto medio di $AB$. Una retta per $M$
 incontra $r$ in $C$ e $s$ in $D$. Dimostra che $M$ è anche il punto medio di $CD$.
+\utili{zeta,opposti,ala}
 \end{esercizio}
 
 \begin{esercizio}[L'angolo esterno dell'isoscele]
 Nel triangolo isoscele $ABC$, con $AB=AC$, traccia per $A$ la parallela a $BC$. Dimostra che divide a metà
 l'angolo esterno in $A$.
+\utili{zeta,isoscele}
 \end{esercizio}
 
 \begin{esercizio}[Equilateri sui lati]
 Sui lati $AB$ e $AC$ del triangolo $ABC$ costruisci, verso l'esterno, i triangoli equilateri $ABD$ e $ACE$.
 Dimostra che $BE=CD$. (Suggerimento: confronta i triangoli $ABE$ e $ADC$; quanto misurano gli angoli in $A$?)
+\utili{lal}
 \end{esercizio}
 
 \begin{esercizio}[Due equilateri affiancati]
 I punti $A$, $B$, $C$ sono allineati, con $B$ fra $A$ e $C$. Dalla stessa parte della retta costruisci i
 triangoli equilateri $ABD$ e $BCE$. Dimostra che $AE=CD$.
+\utili{lal}
 \end{esercizio}
 
 \begin{esercizio}[Un angolo retto nascosto]
 Nel triangolo isoscele $ABC$, con $AB=AC$, prolunga $BA$ oltre $A$ fino a $D$, con $AD=AB$. Dimostra che
 $\ang{BCD}=90^\circ$. (Suggerimento: i triangoli $ABC$ e $ACD$ sono isosceli.)
+\utili{isoscele,somma}
 \end{esercizio}
 
 \begin{esercizio}[L'ipotenusa]
 Dimostra che, se un triangolo è rettangolo, allora l'ipotenusa è il lato maggiore.
+\utili{somma,latoangolo}
 \end{esercizio}
 
 \begin{esercizio}[La corda più lunga]
 Dimostra che in una circonferenza nessuna corda è più lunga di un diametro. (Suggerimento: unisci gli estremi
 della corda con il centro.)
+\utili{scorciatoia}
 \end{esercizio}
 
 % ---------- teoria: proposizioni di Euclide ----------
@@ -2106,12 +2151,14 @@ $B$.)
 \begin{esercizio}[I.33 -- Lati paralleli e congruenti]
 Nel quadrilatero $ABCD$ i lati $AB$ e $CD$ sono paralleli e congruenti. Dimostra che anche $AD$ e $BC$ sono
 paralleli e congruenti.
+\utili{zeta,lal}
 \end{esercizio}
 
 \begin{esercizio}[I.21 -- Un punto dentro il triangolo]
 Sia $D$ un punto interno al triangolo $ABC$. Dimostra che $DB+DC<AB+AC$ e che $\ang{BDC}>\ang{BAC}$.
 (Suggerimento: prolunga $BD$ fino a incontrare $AC$ e usa due volte la \cref{prop:I20}; per gli angoli, la
 \cref{prop:I16}.)
+\utili{scorciatoia,esterno}
 \end{esercizio}
 
 \begin{esercizio}[I.24 -- La cerniera]
@@ -2128,6 +2175,7 @@ I triangoli $ABC$ e $A'B'C'$ hanno $AB=A'B'$, $AC=A'C'$ e $\ang{A}>\ang{A'}$. Di
 \emph{Suggerimento}: sposta il triangolo $ABC$ in modo che $A$ cada su $A'$ e $B$ su $B'$, con $C$ dalla stessa
 parte di $C'$, come in figura. Nel triangolo $B'C'C$, quale angolo è maggiore, quello in $C'$ o quello in $C$?
 
+\utili{isoscele,latoangolo}
 \figura{0.75}{7.6}{%
   \begin{scope}[shift={(1.7,2.1)}]
     \coordinate (A) at (0,0); \coordinate (B) at (-1.618,-1.772); \coordinate (C) at (0.927,-1.772);
@@ -2163,6 +2211,8 @@ scrivi perché funziona.}
 \section{Livelli Beta}
 \label{sec:euclide-beta}
 % ============================================================
+
+\cassetta
 
 \begin{definizione}[Bisettrice]
 \label{def:bisettrice}
@@ -2210,7 +2260,7 @@ Costruisci la bisettrice dell'angolo di vertice $A$.
 \end{figcostr}
 \end{costruzione}
 
-\begin{dimostrazione}
+\begin{dimostrazione}\usati{asse,lll}
 $AB=AC$ perché sono raggi, quindi $A$ sta sull'asse di $BC$ (\cref{teo:asse}). Sia $M$ il punto medio di $BC$.
 
 \affianca[0.6]{%
@@ -2334,7 +2384,7 @@ Costruisci un angolo congruente all'angolo dato, di vertice $O$, che abbia un la
 \end{figcostr}
 \end{costruzione}
 
-\begin{dimostrazione}
+\begin{dimostrazione}\usati{lll}
 I triangoli $OAB$ e $OBD$, tratteggiati in figura, hanno i tre lati congruenti: $OA=OD$ e $OB$ sono raggi della
 prima circonferenza, $BA=BD$ raggi della seconda. Per \crit{LLL} (\cref{teo:lll}) sono congruenti, quindi
 $\ang{BOD}=\ang{AOB}$.
@@ -2364,8 +2414,9 @@ Se un quadrilatero è un parallelogramma, allora
   \item le diagonali si incontrano nel loro punto medio.
 \end{itemize}
 \end{proposizione}
+\attrezzo{parallelogramma}
 
-\begin{dimostrazione}
+\begin{dimostrazione}\usati{zeta,ala}
 Sia $ABDC$ il parallelogramma, con $AB\parallel CD$ e $AC\parallel BD$. Tracciamo la diagonale $BC$.
 
 \affianca[0.6]{%
@@ -2429,6 +2480,7 @@ Gli alterni interni sono congruenti per la \cref{prop:I29}.}{%
 \label{es:rombo-par}
 Dimostra che un quadrilatero con i lati opposti congruenti è un parallelogramma. Deduci che ogni rombo è un
 parallelogramma.
+\utili{lll,zeta}
 \end{esercizio}
 
 \begin{teorema}[Diagonali del rettangolo]
@@ -2441,8 +2493,9 @@ il \emph{centro}.
   \fill (1.7,1) circle (1.6pt);
 }
 \end{teorema}
+\attrezzo{diagrett}
 
-\begin{dimostrazione}
+\begin{dimostrazione}\usati{zeta,parallelogramma,lal,ala}
 Sia $ABCD$ il rettangolo e $O$ il punto d'incontro delle diagonali.
 
 \affianca[0.6]{%
@@ -2486,8 +2539,9 @@ perpendicolari.
   \fill (1.7,1) circle (1.6pt);
 }
 \end{teorema}
+\attrezzo{diagrombo}
 
-\begin{dimostrazione}
+\begin{dimostrazione}\usati{parallelogramma,asse}
 Sia $ABCD$ il rombo.
 
 \affianca[0.6]{%
@@ -2517,14 +2571,35 @@ Sia $ABCD$ il rombo.
 
 \begin{definizione}[Equivalenza]
 \label{def:equivalenza}
-\leavevmode\par\affianca{Due figure sono \emph{equivalenti}, $\mathcal{F}\equivalente\mathcal{G}$, se hanno
-la stessa area. Figure congruenti sono equivalenti, ma non il contrario: il quadrato e il triangolo in figura
-sono equivalenti.}{%
-\begin{tikzpicture}[glato=5.2]
-  \filldraw[glinea, fill=lapislazuli!15] (0,0) rectangle (1.4,1.4);
-  \node at (1.85,0.7) {$\equivalente$};
-  \filldraw[glinea, fill=lapislazuli!15] (2.3,0) -- (5.1,0) -- (2.3,1.4) -- cycle;
-\end{tikzpicture}}
+Due figure sono \emph{equivalenti}, $\mathcal{F}\equivalente\mathcal{G}$, se hanno la stessa area. Euclide non
+misura le aree con numeri: per mostrare che due figure sono equivalenti aggiunge o toglie pezzi congruenti
+(\cref{noz:comuni}). Figure congruenti sono equivalenti, ma non il contrario: il rettangolo e il parallelogramma in figura sono equivalenti, ma non congruenti.
+\figura{0.95}{13.4}{%
+  % rettangolo
+  \fill[lapislazuli!15] (0,0) rectangle (3,2);
+  \fill[carrotorange!35] (0,0) -- (1,2) -- (0,2) -- cycle;
+  \draw[glinea] (0,0) rectangle (3,2);
+  \draw[gaiuto] (0,0) -- (1,2);
+  \node[font=\small] at (1.5,-0.45) {rettangolo};
+  \node at (3.75,1) {$\longrightarrow$};
+  % spostamento
+  \begin{scope}[xshift=4.5*\gunita]
+    \draw[glinea] (0,0) -- (3,0) -- (3,2) -- (1,2) -- cycle;
+    \draw[gaiuto] (0,0) -- (0,2) -- (1,2);
+    \fill[carrotorange!35] (3,0) -- (4,2) -- (3,2) -- cycle;
+    \draw[glinea] (3,0) -- (4,2) -- (3,2);
+    \node[font=\small] at (2,-0.45) {togli e aggiungi};
+  \end{scope}
+  \node at (9.25,1) {$\longrightarrow$};
+  % parallelogramma
+  \begin{scope}[xshift=10*\gunita]
+    \fill[lapislazuli!15] (0,0) -- (3,0) -- (4,2) -- (1,2) -- cycle;
+    \fill[carrotorange!35] (3,0) -- (4,2) -- (3,2) -- cycle;
+    \draw[glinea] (0,0) -- (3,0) -- (4,2) -- (1,2) -- cycle;
+    \draw[gaiuto] (3,0) -- (3,2);
+    \node[font=\small] at (2,-0.45) {parallelogramma};
+  \end{scope}
+}
 \end{definizione}
 
 \begin{livello}{$\beta$5}{Taglia il rettangolo}
@@ -2557,7 +2632,7 @@ Traccia una retta passante per il punto $O$ che divida il rettangolo $ABCD$ in d
 \end{figcostr}
 \end{costruzione}
 
-\begin{dimostrazione}
+\begin{dimostrazione}\usati{opposti,zeta,ala,diagrett,parallelogramma}
 \def\Ta{\areaq{imperialred}}\def\Tb{\areaq{lapislazuli}}%
 \def\Ra{\areaq{zomp}}\def\Rb{\areaq{carrotorange}}%
 Sia $E$ il centro del rettangolo $ABCD$, e supponiamo che la retta $OE$ incontri $AB$ in $P$ e $CD$ in $Q$.
@@ -2684,7 +2759,7 @@ Traccia la tangente alla circonferenza di centro $O$ nel suo punto $A$.
 \end{figcostr}
 \end{costruzione}
 
-\begin{dimostrazione}
+\begin{dimostrazione}\usati{tangente}
 La retta costruita è perpendicolare al raggio $OA$ nel punto $A$, quindi è tangente (\cref{teo:tangente}).
 \end{dimostrazione}
 
@@ -2713,7 +2788,7 @@ Traccia la circonferenza di centro $O$ tangente alla retta data.
 \end{figcostr}
 \end{costruzione}
 
-\begin{dimostrazione}
+\begin{dimostrazione}\usati{tangente}
 La retta è perpendicolare al raggio $OA$ nel suo estremo $A$, quindi è tangente (\cref{teo:tangente}).
 \end{dimostrazione}
 
@@ -2739,8 +2814,9 @@ perpendicolare a $r$ condotto da $P$.}{%
 \label{teo:rettangoli}
 Due triangoli rettangoli con l'ipotenusa e un cateto congruenti sono congruenti.
 \end{teorema}
+\attrezzo{rettangoli}
 
-\begin{dimostrazione}
+\begin{dimostrazione}\usati{isoscele,laa}
 Siano $ABC$ e $A'B'C'$ rettangoli in $B$ e $B'$, con $AC=A'C'$ e $AB=A'B'$. Spostiamo $A'B'C'$ in modo che $A'$
 cada su $A$ e $B'$ su $B$, con $C'$ dalla parte opposta di $C$ rispetto alla retta $AB$ (\cref{oss:spostare}).
 
@@ -2749,7 +2825,7 @@ cada su $A$ e $B'$ su $B$, con $C'$ dalla parte opposta di $C$ rispetto alla ret
   \item[\bfseries 1.] $C$, $B$, $C'$ sono allineati \hfill (angoli retti in $B$)
   \item[\color{zomp}\bfseries 2.] $\textcolor{zomp}{\ang{C}}=\textcolor{zomp}{\ang{C'}}$
     \hfill ($ACC'$ isoscele)
-  \item[\bfseries 3.] $ABC\cong ABC'$ \hfill (\crit{\textcolor{imperialred}{A}L\textcolor{zomp}{A}} generalizzato)
+  \item[\bfseries 3.] $ABC\cong ABC'$ \hfill (\crit{L\textcolor{imperialred}{A}\textcolor{zomp}{A}})
 \end{enumerate}
 \smallskip
 Quindi $ABC\cong A'B'C'$.}{%
@@ -2780,15 +2856,16 @@ lati: $PH=PK$ in figura.}{%
   \gp[left]{A} \gp[right]{P} \gp[below]{H} \gp[above left]{K}
 \end{tikzpicture}}
 \end{teorema}
+\attrezzo{bisettrice}
 
-\begin{dimostrazione}
+\begin{dimostrazione}\usati{laa,rettangoli}
 Siano $H$ e $K$ i piedi delle perpendicolari da $P$ ai due lati. Dobbiamo dimostrare due cose: se $P$ sta
 sulla bisettrice, allora $PH=PK$; se $PH=PK$, allora $P$ sta sulla bisettrice.
 
 \affianca[0.6]{%
 \textit{Se $P$ sta sulla bisettrice:}
 \begin{enumerate}[nosep, itemsep=3pt]
-  \item[\bfseries 1.] $APH\cong APK$ \hfill (\crit{\textcolor{zomp}{A}L\textcolor{imperialred}{A}} generalizzato)
+  \item[\bfseries 1.] $APH\cong APK$ \hfill (\crit{L\textcolor{zomp}{A}\textcolor{imperialred}{A}})
   \item[\color{lapislazuli}\bfseries 2.] $\textcolor{lapislazuli}{PH}=\textcolor{lapislazuli}{PK}$ \hfill (1)
 \end{enumerate}
 
@@ -2816,8 +2893,9 @@ sulla bisettrice, allora $PH=PK$; se $PH=PK$, allora $P$ sta sulla bisettrice.
 Le tre bisettrici di un triangolo passano per uno stesso punto $I$, equidistante dai tre lati. La
 circonferenza di centro $I$ e raggio questa distanza è tangente ai tre lati.
 \end{proposizione}
+\attrezzo{incentro}
 
-\begin{dimostrazione}
+\begin{dimostrazione}\usati{bisettrice,tangente}
 Tracciamo solo due bisettrici, quelle di $\ang{A}$ e di $\ang{C}$, e chiamiamo $I$ il punto in cui si
 incontrano. Vogliamo dimostrare che anche la terza, quella di $\ang{B}$, passa per $I$. Da $I$ tracciamo le
 perpendicolari ai tre lati. Nei punti 1, 2 e 4 usiamo il \cref{teo:bisettrice}.
@@ -2897,7 +2975,7 @@ Inscrivi una circonferenza nel rombo $ABCD$.
 \end{figcostr}
 \end{costruzione}
 
-\begin{dimostrazione}
+\begin{dimostrazione}\usati{bisettrice,lll,tangente}
 \textit{Obiettivo:} mostrare che $O$ ha la stessa distanza dai quattro lati. Allora la circonferenza di centro
 $O$ passante per $E$ passa anche per i piedi delle perpendicolari sugli altri lati, ed è tangente in tutti e
 quattro.
@@ -2954,11 +3032,13 @@ al raggio: è tangente (\cref{teo:tangente}).}{%
 \begin{esercizio}[Circocentro]
 Traccia gli assi dei tre lati di un triangolo. Spiega perché si incontrano in un punto, e perché la
 circonferenza con centro in quel punto passa per i tre vertici.
+\utili{asse}
 \end{esercizio}
 
 \begin{esercizio}[Mediana, altezza, bisettrice]
 Dimostra che, se un triangolo è isoscele, allora la mediana relativa alla base (il segmento che unisce il
 vertice al punto medio della base) è anche altezza e bisettrice. 
+\utili{lll}
 \end{esercizio}
 
 \begin{esercizio}[Angoli da costruire]
@@ -2973,12 +3053,15 @@ Costruisci un quadrato che ha come lato il segmento $AB$, e spiega perché la fi
 \begin{esercizio}[La perpendicolare è la più corta]
 Dimostra che la distanza di un punto $P$ da una retta $r$ è minore della lunghezza di qualsiasi altro
 segmento che unisce $P$ a un punto di $r$.
+\utili{somma,latoangolo}
 \end{esercizio}
 
 % ============================================================
 \section{Circonferenza}
 \label{sec:euclide-circonferenza}
 % ============================================================
+
+\cassetta
 
 \begin{definizione}[Punti interni ed esterni]
 \leavevmode\par\affianca{Un punto è \emph{interno} alla circonferenza se dista dal centro meno del raggio,
@@ -2997,8 +3080,9 @@ segmento che unisce $P$ a un punto di $r$.
 \label{prop:III3}
 Un diametro passa per il punto medio di una corda se e solo se è perpendicolare alla corda.
 \end{proposizione}
+\attrezzo{corda}
 
-\begin{dimostrazione}
+\begin{dimostrazione}\usati{asse}
 \affianca[0.6]{Il centro $O$ ha la stessa distanza dagli estremi della corda, quindi sta sul suo asse
 (\cref{teo:asse}). L'asse è l'unica retta per $O$ perpendicolare alla corda, ed è l'unica retta per $O$ che
 passa per il punto medio.}{%
@@ -3018,8 +3102,9 @@ passa per il punto medio.}{%
 \label{teo:tangente-inv}
 Se una retta è tangente alla circonferenza in un punto $A$, allora è perpendicolare al raggio $OA$.
 \end{teorema}
+\attrezzo{tangente2}
 
-\begin{dimostrazione}
+\begin{dimostrazione}\usati{lal}
 Dimostriamo la contronominale: \textbf{una retta $r$ per $A$ che \emph{non} è perpendicolare a $OA$ incontra la
 circonferenza in un secondo punto}, quindi non è tangente.
 
@@ -3080,7 +3165,7 @@ Siano $O$ il centro e $A$ il punto esterno.
 \end{figcostr}
 \end{costruzione}
 
-\begin{dimostrazione}
+\begin{dimostrazione}\usati{tangente,lal}
 \textit{Obiettivo:} mostrare che $\ang{OBA}$ è retto; allora $AB$ è tangente (\cref{teo:tangente}). Lo
 ricaviamo dall'angolo retto $\ang{ODF}$, che c'è per costruzione, confrontando i triangoli $OAB$ e $OFD$.
 
@@ -3147,8 +3232,9 @@ vertice nel centro $O$.}{%
 Se $A$ ed $O$ stanno dalla stessa parte della retta $BC$, allora l'angolo al centro è il doppio dell'angolo alla
 circonferenza: $\ang{BOC}=2\,\ang{BAC}$.
 \end{proposizione}
+\attrezzo{doppio}
 
-\begin{dimostrazione}
+\begin{dimostrazione}\usati{isoscele,somma}
 Supponiamo che $O$ sia interno all'angolo $\ang{BAC}$, e sia $F$ il secondo punto in cui la retta $AO$ incontra
 la circonferenza. Dimostriamo che ogni
 parte di $\ang{BOC}$ è il doppio della parte corrispondente di $\ang{BAC}$.
@@ -3204,14 +3290,192 @@ $\ang{BAC}=90^\circ$ per qualunque punto $A$ della circonferenza, diverso da $B$
   \fill (O) circle (1.3pt) node[below, font=\small] {$O$};
 }
 \end{corollario}
+\attrezzo{talete}
 
-\begin{dimostrazione}
+\begin{dimostrazione}\usati{doppio}
 Il centro $O$ è il punto medio del diametro $BC$, quindi l'angolo al centro $\ang{BOC}$ è piatto. Per la
 \cref{prop:III20} l'angolo alla circonferenza ne è la metà: $\ang{BAC}=180^\circ/2=90^\circ$.
 \end{dimostrazione}
 
 \subsection*{Esercizi}
 
+% ---------- per tutti: calcolo e riconoscimento ----------
+\begin{esercizio}[Vero o falso?]
+Per ciascuna affermazione di' se è vera o falsa, e perché.
+\begin{enumerate}[label=(\alph*)]
+  \item Ogni retta che passa per un punto della circonferenza è tangente.
+  \item Nessuna corda è più lunga di un diametro.
+  \item Un angolo alla circonferenza è sempre minore di $90^\circ$.
+  \item Il centro sta sull'asse di ogni corda.
+\end{enumerate}
+\end{esercizio}
+
+\begin{esercizio}[Angolo al centro]
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item Un angolo alla circonferenza misura $35^\circ$. Quanto misura l'angolo al centro corrispondente?
+  \item Un angolo al centro misura $130^\circ$. Quanto misura un angolo alla circonferenza corrispondente,
+    con il vertice dalla stessa parte del centro?
+  \item In figura $\ang{BOC}=100^\circ$. Quanto misurano $\ang{BAC}$ e $\ang{OBC}$?
+\end{enumerate}
+\utili{doppio,isoscele}
+\figura{0.3}{3.6}{%
+  \coordinate (O) at (1.8,1.6);
+  \coordinate (A) at ($(O)+(105:1.5)$); \coordinate (B) at ($(O)+(220:1.5)$); \coordinate (C) at ($(O)+(320:1.5)$);
+  \draw[glinea] (O) circle (1.5);
+  \draw[glinea] (B) -- (A) -- (C) (B) -- (C);
+  \draw[gnuovo] (B) -- (O) -- (C);
+  \pic[gangoloc, "$100^\circ$", angle eccentricity=1.5, angle radius=3.5mm, font=\scriptsize] {angle=B--O--C};
+  \pic[gangolo, "$?$", angle eccentricity=1.5, angle radius=6mm, font=\scriptsize] {angle=B--A--C};
+  \pic[gangolob, "$?$", angle eccentricity=1.3, angle radius=5mm, font=\scriptsize] {angle=C--B--O};
+  \gp[above]{A} \gp[left]{B} \gp[right]{C}
+  \fill (O) circle (1.3pt) node[above, font=\small] {$O$};
+}
+\end{esercizio}
+
+\begin{esercizio}[Triangolo nel semicerchio]
+$BC$ è un diametro della circonferenza di centro $O$, e $A$ un punto della circonferenza con
+$\ang{ABC}=35^\circ$. Quanto misurano $\ang{BAC}$, $\ang{ACB}$ e $\ang{AOC}$?
+\utili{talete,doppio}
+\figura{0.3}{3.6}{%
+  \coordinate (O) at (1.8,1.6);
+  \coordinate (B) at ($(O)+(180:1.5)$); \coordinate (C) at ($(O)+(0:1.5)$); \coordinate (A) at ($(O)+(70:1.5)$);
+  \draw[glinea] (O) circle (1.5);
+  \draw[glinea] (B) -- (C) (B) -- (A) -- (C);
+  \draw[gaiuto] (O) -- (A);
+  \pic[gangolo, "$35^\circ$", angle eccentricity=1.7, angle radius=6mm, font=\scriptsize] {angle=C--B--A};
+  \gp[left]{B} \gp[right]{C} \gp[above]{A}
+  \fill (O) circle (1.3pt) node[below, font=\small] {$O$};
+}
+\end{esercizio}
+
+\begin{esercizio}[Tangente e raggio]
+Da un punto $P$ esterno alla circonferenza di centro $O$ è tracciata la tangente, che la tocca in $T$. Se
+$\ang{TPO}=24^\circ$, quanto misura $\ang{TOP}$? Perché?
+\utili{tangente2,somma}
+\figura{0.35}{4.6}{%
+  \coordinate (O) at (1.3,1.3); \coordinate (P) at ($(O)+(2.95,0)$); \coordinate (T) at ($(O)+(66:1.2)$);
+  \draw[glinea] (O) circle (1.2);
+  \draw[gnuovo] (P) -- ($(P)!1.35!(T)$);
+  \draw[glinea] (O) -- (T) (O) -- (P);
+  \pic[gangolo, "$24^\circ$", angle eccentricity=1.8, angle radius=6mm, font=\scriptsize] {angle=T--P--O};
+  \pic[gangolob, "$?$", angle eccentricity=1.6, angle radius=4mm, font=\scriptsize] {angle=P--O--T};
+  \gp[above]{T} \gp[right]{P}
+  \fill (O) circle (1.3pt) node[below left, font=\small] {$O$};
+}
+\end{esercizio}
+
+% ---------- classici: dimostrazioni ----------
+\begin{esercizio}[III.21 -- Angoli sullo stesso arco]
+\label{es:III21}
+I punti $A$ e $A'$ stanno sulla circonferenza, dalla stessa parte della corda $BC$ in cui sta il centro.
+Dimostra che $\ang{BAC}=\ang{BA'C}$. (Suggerimento: confronta entrambi con l'angolo al centro.)
+\utili{doppio}
+\figura{0.3}{3.6}{%
+  \coordinate (O) at (1.8,1.6);
+  \coordinate (B) at ($(O)+(210:1.5)$); \coordinate (C) at ($(O)+(330:1.5)$);
+  \coordinate (A) at ($(O)+(125:1.5)$); \coordinate (A') at ($(O)+(60:1.5)$);
+  \draw[glinea] (O) circle (1.5);
+  \draw[glinea] (B) -- (C);
+  \draw[gnuovo] (B) -- (A) -- (C) (B) -- (A') -- (C);
+  \pic[gangolo, angle radius=5mm] {angle=B--A--C};
+  \pic[gangolo, angle radius=5mm] {angle=B--A'--C};
+  \gp[left]{B} \gp[right]{C} \gp[above left]{A} \gp[above right]{A'}
+  \fill (O) circle (1.3pt);
+}
+\end{esercizio}
+
+\begin{esercizio}[Tangenti congruenti]
+Da un punto $P$ esterno alla circonferenza di centro $O$ escono le due tangenti, che la toccano in $A$ e in
+$B$. Dimostra che $PA=PB$ e che $PO$ è la bisettrice di $\ang{APB}$. (Suggerimento: confronta i triangoli
+$OAP$ e $OBP$.)
+\utili{tangente2,rettangoli}
+\figura{0.35}{4.6}{%
+  \coordinate (O) at (1.3,1.4); \coordinate (P) at ($(O)+(3,0)$);
+  \coordinate (A) at ($(O)+(66.4:1.2)$); \coordinate (B) at ($(O)+(-66.4:1.2)$);
+  \draw[glinea] (O) circle (1.2);
+  \draw[gnuovo] (P) -- ($(P)!1.3!(A)$) (P) -- ($(P)!1.3!(B)$);
+  \draw[gaiuto] (O) -- (A) (O) -- (B) (O) -- (P);
+  \gp[above]{A} \gp[below]{B} \gp[right]{P}
+  \fill (O) circle (1.3pt) node[left, font=\small] {$O$};
+}
+\end{esercizio}
+
+\begin{esercizio}[La tangente con Talete]
+Sia $O$ il centro di una circonferenza e $P$ un punto esterno. La circonferenza di diametro $OP$ incontra la
+circonferenza data in $A$ e in $B$. Dimostra che $PA$ e $PB$ sono tangenti. È una costruzione delle tangenti
+da $P$ più breve di quella della \cref{prop:III17}.
+\utili{talete,tangente}
+\figura{0.35}{4.6}{%
+  \coordinate (O) at (1.3,1.4); \coordinate (P) at ($(O)+(3,0)$); \coordinate (M) at ($(O)!0.5!(P)$);
+  \coordinate (A) at ($(O)+(66.4:1.2)$); \coordinate (B) at ($(O)+(-66.4:1.2)$);
+  \draw[glinea] (O) circle (1.2);
+  \draw[gcostr] (M) circle (1.5);
+  \draw[gaiuto] (O) -- (P);
+  \draw[gnuovo] (P) -- (A) (P) -- (B);
+  \gp[above]{A} \gp[below]{B} \gp[right]{P}
+  \fill (O) circle (1.3pt) node[left, font=\small] {$O$};
+}
+\end{esercizio}
+
+\begin{esercizio}[Inverso di Talete]
+Il triangolo $ABC$ è rettangolo in $A$, e $M$ è il punto medio dell'ipotenusa $BC$. Dimostra che $MA=MB=MC$:
+quindi $A$ sta sulla circonferenza di diametro $BC$. (Suggerimento: prolunga $AM$ oltre $M$ fino a $D$, con
+$MD=AM$. Che quadrilatero è $ABDC$? Usa il \cref{teo:diag-rettangolo}.)
+\utili{diagrett}
+\figura{0.3}{3.8}{%
+  \coordinate (A) at (0.6,1.9); \coordinate (B) at (0,0); \coordinate (C) at (3.6,0);
+  \coordinate (M) at ($(B)!0.5!(C)$);
+  \draw[glinea] (A) -- (B) -- (C) -- cycle;
+  \draw[gnuovo] (A) -- (M);
+  \pic[gretto] {right angle=B--A--C};
+  \gp[above]{A} \gp[left]{B} \gp[right]{C} \gp[below]{M}
+}
+\end{esercizio}
+
+\begin{esercizio}[III.14 -- Corde e distanza dal centro]
+Dimostra che due corde di una circonferenza sono congruenti se e solo se hanno la stessa distanza dal centro.
+(Suggerimento: il piede della perpendicolare dal centro è il punto medio della corda, \cref{prop:III3}.)
+\utili{corda,rettangoli}
+\figura{0.3}{3.6}{%
+  \coordinate (O) at (1.8,1.6);
+  \coordinate (P) at ($(O)+(200:1.5)$); \coordinate (Q) at ($(O)+(100:1.5)$);
+  \coordinate (R) at ($(O)+(30:1.5)$); \coordinate (S) at ($(O)+(-70:1.5)$);
+  \draw[glinea] (O) circle (1.5);
+  \draw[gnuovo] (P) -- (Q) (R) -- (S);
+  \coordinate (H) at ($(P)!0.5!(Q)$); \coordinate (K) at ($(R)!0.5!(S)$);
+  \draw[gaiuto] (O) -- (H) (O) -- (K);
+  \pic[gretto] {right angle=Q--H--O};
+  \pic[gretto] {right angle=O--K--R};
+  \fill (O) circle (1.3pt);
+}
+\end{esercizio}
+
+\begin{esercizio}[Quadrilatero inscritto]
+\label{es:inscritto}
+Un quadrilatero ha i vertici su una circonferenza e il centro al suo interno. Dimostra che gli angoli opposti
+hanno somma $180^\circ$. (Suggerimento: i due angoli al centro corrispondenti formano un angolo giro.)
+\utili{doppio}
+\figura{0.3}{3.6}{%
+  \coordinate (O) at (1.8,1.6);
+  \coordinate (A) at ($(O)+(200:1.5)$); \coordinate (B) at ($(O)+(290:1.5)$);
+  \coordinate (C) at ($(O)+(10:1.5)$); \coordinate (D) at ($(O)+(120:1.5)$);
+  \draw[glinea] (O) circle (1.5);
+  \draw[gnuovo] (A) -- (B) -- (C) -- (D) -- cycle;
+  \pic[gangolo, angle radius=4.5mm] {angle=B--A--D};
+  \pic[gangolob, angle radius=4.5mm] {angle=D--C--B};
+  \gp[left]{A} \gp[below]{B} \gp[right]{C} \gp[above]{D}
+  \fill (O) circle (1.3pt);
+}
+\end{esercizio}
+
+\begin{esercizio}[Parallelogramma inscritto]
+Dimostra che un parallelogramma con i vertici su una circonferenza è un rettangolo. (Suggerimento: usa la
+\cref{prop:I34} e l'\cref{es:inscritto}.)
+\utili{parallelogramma}
+\end{esercizio}
+
+% ---------- Euclidea ----------
 \begin{esercizio}[Un'altra costruzione dell'angolo di $30^\circ$]
 \label{es:trenta}
 Euclidea accetta per $\beta$3 anche questa costruzione. Sono dati la semiretta e la sua origine $A$.
@@ -3226,6 +3490,7 @@ Dimostra che $\ang{CAD}=30^\circ$.
 
 \emph{Suggerimento}: che triangolo è $BCD$? Quanto misura quindi l'angolo al centro $\ang{CBD}$? Usa la
 \cref{prop:III20}.
+\utili{doppio}
 \figura{0.5}{5.6}{%
   \coordinate (A) at (0,0); \coordinate (B) at (1.2,1.2); \coordinate (C) at (2.4,0);
   \coordinate (D) at (2.839,1.639);
@@ -3238,104 +3503,108 @@ Dimostra che $\ang{CAD}=30^\circ$.
 }
 \end{esercizio}
 
-\begin{esercizio}[Tangenti congruenti]
-Dimostra che i due segmenti di tangente condotti da un punto esterno a una circonferenza sono congruenti.
-\end{esercizio}
-
-\begin{esercizio}[La tangente con Talete]
-La circonferenza che ha per diametro $OA$, dove $O$ è il centro della circonferenza data e $A$ un punto esterno,
-la incontra in $B$ e $B'$. Dimostra che $AB$ e $AB'$ sono tangenti.
-\end{esercizio}
-
-\begin{esercizio}[III.14]
-Dimostra che due corde di una circonferenza sono congruenti se e solo se hanno la stessa distanza dal centro.
-\end{esercizio}
-
-\begin{esercizio}[Quadrilatero inscritto]
-Un quadrilatero ha i vertici su una circonferenza e il centro al suo interno. Dimostra che gli angoli opposti
-hanno somma $180^\circ$.
-\end{esercizio}
-
 % ============================================================
 \section{Aree e teorema di Pitagora}
 \label{sec:euclide-pitagora}
 % ============================================================
 
-Euclide non misura le aree con numeri: confronta le figure, tagliandole e ricomponendole.
-
-\begin{definizione}[Equivalenza per scomposizione]
-\label{def:figure-equivalenti}
-Per Euclide due poligoni sono equivalenti (\cref{def:equivalenza}) se si possono tagliare in pezzi a due a due
-congruenti, come in figura.
-\figura{0.75}{9}{%
-  \fill[garea] (0,0) -- (1,0) -- (1,2) -- cycle;
-  \draw[glinea] (0,0) rectangle (3.4,2);
-  \draw[gnuovo] (0,0) -- (1,2);
-  \node at (4.3,1) {$\equivalente$};
-  \begin{scope}[xshift=5.2*\gunita]
-    \fill[garea] (3.4,0) -- (4.4,0) -- (4.4,2) -- cycle;
-    \draw[glinea] (1,0) -- (4.4,0) -- (4.4,2) -- (1,2) -- cycle;
-    \draw[gnuovo] (3.4,0) -- (4.4,2);
-    \draw[gaiuto] (0,0) -- (1,2) (0,0) -- (1,0);
-  \end{scope}
-}
-\end{definizione}
+\cassetta
 
 \begin{proposizione}[I.35 -- Parallelogrammi fra le stesse parallele]
 \label{prop:I35}
 Due parallelogrammi con la stessa base e i lati opposti sulla stessa parallela alla base sono equivalenti.
+\figura{0.6}{7.8}{%
+  \coordinate (B) at (0,0); \coordinate (C) at (2.4,0);
+  \coordinate (A) at (0.6,1.8); \coordinate (D) at (3,1.8);
+  \coordinate (E) at (4.2,1.8); \coordinate (F) at (6.6,1.8);
+  \draw[gcostr] (-0.6,1.8) -- (7.2,1.8) (-0.6,0) -- (7.2,0);
+  \fill[lapislazuli, fill opacity=0.25] (A) -- (B) -- (C) -- (D) -- cycle;
+  \fill[carrotorange, fill opacity=0.35] (E) -- (B) -- (C) -- (F) -- cycle;
+  \draw[glinea] (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw[glinea] (E) -- (B) (C) -- (F) -- (E);
+  \gp[above]{A} \gp[below]{B} \gp[below]{C} \gp[above]{D} \gp[above]{E} \gp[above]{F}
+}
 \end{proposizione}
+\attrezzo{stesseparallele}
 
-\begin{dimostrazione}
-Siano $ABCD$ ed $EBCF$ i parallelogrammi, con $AD$ ed $EF$ sulla stessa parallela a $BC$, e sia $G$ il punto in
-cui $BE$ incontra $CD$.
-
+\begin{dimostrazione}\usati{parallelogramma,zeta,lal}
+\def\Q{\areaq{lapislazuli}}\def\R{\areaq{imperialred}}%
+\def\S{\areaq{zomp}}\def\U{\areaq{carrotorange}}%
+Siano $ABCD$ ed $EBCF$ i parallelogrammi, e sia $G$ il punto in cui $BE$ incontra $CD$. Le rette $BE$ e $CD$
+dividono la figura in quattro regioni: \Q~$=ABGD$, \R~$=DGE$, \S~$=GBC$, \U~$=GCFE$.
+\figura{0.75}{7.8}{%
+  \coordinate (B) at (0,0); \coordinate (C) at (2.4,0);
+  \coordinate (A) at (0.6,1.8); \coordinate (D) at (3,1.8);
+  \coordinate (E) at (4.2,1.8); \coordinate (F) at (6.6,1.8);
+  \coordinate (G) at (2.8,1.2);
+  \fill[lapislazuli!25]  (A) -- (B) -- (G) -- (D) -- cycle;
+  \fill[imperialred!25]  (D) -- (G) -- (E) -- cycle;
+  \fill[zomp!25]         (G) -- (B) -- (C) -- cycle;
+  \fill[carrotorange!25] (G) -- (C) -- (F) -- (E) -- cycle;
+  \draw[glinea, gtratto] (A) -- (B); \draw[glinea, gtratto] (D) -- (C);
+  \draw[glinea] (B) -- (C) (C) -- (F) (A) -- (F) (B) -- (E);
+  \archi[gangolo, draw=viola]{1}{4mm}{B--A--E} \archi[gangolo, draw=viola]{1}{4mm}{C--D--F}
+  \gp[above]{A} \gp[below]{B} \gp[below]{C} \gp[above]{D} \gp[above]{E} \gp[above]{F}
+  \fill (G) circle (1.4pt) node[below right,font=\small] {$G$};
+}
 \begin{enumerate}[nosep, itemsep=3pt]
   \item[\bfseries 1.] $AB=DC$ \hfill (\cref{prop:I34})
-  \item[\bfseries 2.] $AE=DF$ \hfill ($AD=BC=EF$ per la \cref{prop:I34}, e $AE=AD+DE$, $DF=DE+EF$)
-  \item[\color{zomp}\bfseries 3.] $\textcolor{zomp}{\ang{BAE}}=\textcolor{zomp}{\ang{CDF}}$
-    \hfill (corrispondenti, \cref{prop:I29})
-  \item[\bfseries 4.] $ABE\cong DCF$ \hfill (\crit{L\textcolor{zomp}{A}L})
-  \item[\bfseries 5.] $ABCD\equivalente ABE-DGE+GBC$ e $EBCF\equivalente DCF-DGE+GBC$ \hfill (figura)
+  \item[\bfseries 2.] $AE=DF$ \hfill ($AD=BC=EF$ per la \cref{prop:I34}, e $DE$ in comune)
+  \item[\color{viola}\bfseries 3.] $\textcolor{viola}{\ang{BAE}}=\textcolor{viola}{\ang{CDF}}$
+    \hfill (corrispondenti, $AB\parallel DC$, \cref{prop:I29})
+  \item[\bfseries 4.] $\bicolore{lapislazuli}{imperialred}{ABE}\cong\bicolore{imperialred}{carrotorange}{DCF}$
+    \hfill (\crit{L\textcolor{viola}{A}L})
+  \item[\bfseries 5.] \Q${}+{}$\R${}={}$\R${}+{}$\U \hfill (4)
+  \item[\bfseries 6.] \Q${}={}$\U \hfill (5, \emph{togliendo uguali})
+  \item[\bfseries 7.] \Q${}+{}$\S${}={}$\S${}+{}$\U \hfill (6, \emph{aggiungendo uguali})
 \end{enumerate}
 \smallskip
-Per 4 e 5, togliendo e aggiungendo gli stessi triangoli a figure congruenti, $ABCD\equivalente EBCF$
-(nozioni comuni).
-\figura{0.85}{6.6}{%
-  \coordinate (B) at (0,0); \coordinate (C) at (2,0);
-  \coordinate (A) at (0.5,1.4); \coordinate (D) at (2.5,1.4);
-  \coordinate (E) at (3.2,1.4); \coordinate (F) at (5.2,1.4);
-  \coordinate (G) at (2.370,1.037);
-  \fill[garea] (A) -- (B) -- (G) -- (D) -- cycle;
-  \fill[gareab] (G) -- (C) -- (F) -- (E) -- cycle;
-  \draw[gcostr] (-0.6,1.4) -- (5.8,1.4) (-0.6,0) -- (5.8,0);
-  \draw[glinea] (A) -- (B) -- (C) -- (D) (B) -- (E) (C) -- (F) -- (E);
-  \archi{1}{4mm}{B--A--E} \archi{1}{4mm}{C--D--F}
-  \gp[above]{A} \gp[below]{B} \gp[below]{C} \gp[above]{D} \gp[above]{E} \gp[above]{F}
-  \fill (G) circle (1.4pt) node[right,font=\small] {$G$};
-}
+Il punto 7 dice che $ABCD$ ed $EBCF$ sono equivalenti.
 \end{dimostrazione}
 
 \begin{proposizione}[I.37, I.41 -- Triangoli fra le stesse parallele]
 \label{prop:I37}
 Due triangoli con la stessa base e il terzo vertice sulla stessa parallela alla base sono equivalenti. Un
 parallelogramma con la stessa base e il lato opposto su quella parallela è il doppio di ciascuno.
+\figura{0.5}{6.4}{%
+  \coordinate (B) at (0,0); \coordinate (C) at (2.4,0);
+  \coordinate (A) at (1.4,1.6); \coordinate (D) at (3.8,1.6);
+  \draw[gcostr] (-0.6,1.6) -- (5.4,1.6) (-0.6,0) -- (5.4,0);
+  \fill[lapislazuli, fill opacity=0.25] (A) -- (B) -- (C) -- cycle;
+  \fill[carrotorange, fill opacity=0.35] (D) -- (B) -- (C) -- cycle;
+  \draw[glinea] (A) -- (B) -- (C) -- cycle (B) -- (D) -- (C);
+  \gp[above]{A} \gp[below]{B} \gp[below]{C} \gp[above]{D}
+}
 \end{proposizione}
+\attrezzo{mezzo}
 
-\begin{dimostrazione}
-Ogni triangolo è metà di un parallelogramma con la stessa base, tagliato dalla diagonale
-(\cref{prop:I34}). I parallelogrammi sono equivalenti (\cref{prop:I35}), quindi lo sono le loro metà.
-\figura{0.85}{6.9}{%
-  \coordinate (B) at (0,0); \coordinate (C) at (2,0);
-  \coordinate (A) at (1.2,1.3); \coordinate (D) at (3.3,1.3);
-  \coordinate (E) at (-0.8,1.3); \coordinate (F) at (5.3,1.3);
-  \fill[garea] (A) -- (B) -- (C) -- cycle;
-  \fill[gareab] (D) -- (B) -- (C) -- cycle;
-  \draw[gcostr] (-1.0,1.3) -- (5.6,1.3) (-1.0,0) -- (5.6,0);
-  \draw[glinea] (A) -- (B) -- (C) -- cycle (D) -- (B) (D) -- (C);
-  \draw[gnuovo] (B) -- (E) (C) -- (F);
+\begin{dimostrazione}\usati{parallelogramma}
+\def\Ta{\areaq{lapislazuli}}\def\Tb{\areaq{carrotorange}}%
+Siano \Ta~$=\textcolor{lapislazuli}{ABC}$ e \Tb~$=\textcolor{carrotorange}{DBC}$ i due triangoli. Tracciamo per
+$B$ la parallela ad $AC$ e per $C$ la parallela a $BD$: incontrano la retta $AD$ in $E$ e in $F$. Otteniamo i
+parallelogrammi $EBCA$ e $BCFD$, entrambi con base $BC$.
+\figura{0.75}{7.8}{%
+  \coordinate (B) at (0,0); \coordinate (C) at (2.4,0);
+  \coordinate (A) at (1.4,1.6); \coordinate (D) at (3.8,1.6);
+  \coordinate (E) at (-1,1.6); \coordinate (F) at (6.2,1.6);
+  \draw[gcostr] (-1.4,1.6) -- (6.8,1.6) (-1.4,0) -- (6.8,0);
+  \fill[lapislazuli, fill opacity=0.25] (E) -- (B) -- (C) -- (A) -- cycle;
+  \fill[carrotorange, fill opacity=0.35] (B) -- (C) -- (F) -- (D) -- cycle;
+  \draw[glinea] (A) -- (B) -- (C) -- cycle (B) -- (D) -- (C);
+  \draw[gnuovo] (B) -- (E) -- (A) (C) -- (F) -- (D);
   \gp[above]{A} \gp[below]{B} \gp[below]{C} \gp[above]{D} \gp[above]{E} \gp[above]{F}
 }
+\begin{enumerate}[nosep, itemsep=3pt]
+  \item[\color{lapislazuli}\bfseries 1.] $EBCA={}$\Ta${}+{}$\Ta${}=2\,$\Ta
+    \hfill (diagonale $AB$, \cref{prop:I34})
+  \item[\color{carrotorange}\bfseries 2.] $BCFD={}$\Tb${}+{}$\Tb${}=2\,$\Tb \hfill (diagonale $CD$, \cref{prop:I34})
+  \item[\bfseries 3.] $EBCA\equivalente BCFD$ \hfill (stessa base, \cref{prop:I35})
+  \item[\bfseries 4.] $2\,$\Ta${}={}2\,$\Tb \hfill (1, 2, 3)
+  \item[\bfseries 5.] \Ta${}={}$\Tb \hfill (4, metà di figure equivalenti)
+\end{enumerate}
+\smallskip
+Un parallelogramma con base $BC$ e lato opposto sulla retta $AD$ è equivalente a $EBCA$
+(\cref{prop:I35}), cioè a $2\,$\Ta.
 \end{dimostrazione}
 
 \begin{teorema}[I.47 -- Teorema di Pitagora]
@@ -3343,6 +3612,7 @@ Ogni triangolo è metà di un parallelogramma con la stessa base, tagliato dalla
 Se un triangolo è rettangolo, allora il quadrato costruito sull'ipotenusa è equivalente alla somma dei
 quadrati costruiti sui cateti.
 \end{teorema}
+\attrezzo{pitagora}
 
 \begin{costruzione}
 Sia $ABC$ rettangolo in $A$.
@@ -3380,21 +3650,73 @@ Sia $ABC$ rettangolo in $A$.
 \end{figcostr}
 \end{costruzione}
 
-\begin{dimostrazione}
+\begin{dimostrazione}\usati{lal,mezzo}
+Dimostriamo che il rettangolo $\textcolor{lapislazuli}{BDLM}$ è equivalente al quadrato
+$\textcolor{lapislazuli}{ABFG}$, passando per i triangoli congruenti $\textcolor{imperialred}{ABD}$ e
+$\textcolor{imperialred}{FBC}$: ciascuno è metà di una delle due figure. In viola, nelle figure, le due
+parallele fra cui stanno triangolo e parallelogramma. Allo stesso modo
+$\textcolor{carrotorange}{MLEC}\equivalente\textcolor{carrotorange}{ACKH}$, e sommando si ottiene la tesi.
+\figura{0.95}{17.2}{%
+  \def\puntiPitagora{%
+    \coordinate (B) at (1.92,0); \coordinate (C) at (5.92,0); \coordinate (A) at (3.36,1.92);
+    \coordinate (D) at (1.92,-4); \coordinate (E) at (5.92,-4);
+    \coordinate (F) at (0,1.44); \coordinate (G) at (1.44,3.36);
+    \coordinate (H) at (5.28,4.48); \coordinate (K) at (7.84,2.56);
+    \coordinate (L) at (3.36,-4); \coordinate (M) at (3.36,0);}
+  \def\telaioPitagora{%
+    \draw[gcostr] (B) -- (D) -- (E) -- (C) (A) -- (G) -- (F) -- (B) (A) -- (H) -- (K) -- (C) (M) -- (L);
+    \draw[glinea] (A) -- (B) -- (C) -- cycle;
+    \pic[gretto] {right angle=B--A--C};}
+  % rettangolo BDLM e triangolo ABD
+  \begin{scope}
+    \puntiPitagora
+    \fill[lapislazuli!25] (B) -- (D) -- (L) -- (M) -- cycle;
+    \telaioPitagora
+    \fill[imperialred, fill opacity=0.2] (A) -- (B) -- (D) -- cycle;
+    \draw[imperialred, line width=0.8pt] (A) -- (D);
+    \draw[viola!60, line width=0.8pt] ($(B)+(0,1.6)$) -- ($(D)+(0,-0.3)$) (A) -- (L);
+    \draw[zomp, line width=0.9pt, gtratto] (B) -- (A);
+    \draw[marrone, line width=0.9pt, gtratto2] (B) -- (D);
+    \pic[draw=carrotorange, line width=0.7pt, angle radius=4mm] {angle=D--B--A};
+    \gp[above right]{A} \gp[left]{B} \gp[above right]{C} \gp[below left]{D} \gp[left]{F} \gp[above]{G}
+    \gp[below]{L} \gp[below right]{M} \gp[below right]{E}
+    \node[font=\small] at (3.9,-4.8) {$\textcolor{lapislazuli}{BDLM}=2\,\textcolor{imperialred}{ABD}$};
+  \end{scope}
+  % quadrato ABFG e triangolo FBC
+  \begin{scope}[xshift=9.2*\gunita]
+    \puntiPitagora
+    \fill[lapislazuli!25] (A) -- (B) -- (F) -- (G) -- cycle;
+    \telaioPitagora
+    \fill[imperialred, fill opacity=0.2] (F) -- (B) -- (C) -- cycle;
+    \draw[imperialred, line width=0.8pt] (F) -- (C);
+    \draw[viola!60, line width=0.8pt] ($(F)!-0.3!(B)$) -- ($(F)!1.5!(B)$) ($(G)!-0.07!(C)$) -- ($(G)!1.07!(C)$);
+    \draw[zomp, line width=0.9pt, gtratto] (B) -- (F);
+    \draw[marrone, line width=0.9pt, gtratto2] (B) -- (C);
+    \pic[draw=carrotorange, line width=0.7pt, angle radius=4mm] {angle=C--B--F};
+    \gp[above right]{A} \gp[below left]{B} \gp[above right]{C} \gp[below left]{D} \gp[left]{F} \gp[above]{G}
+    \gp[below]{L} \gp[below right]{M} \gp[below right]{E}
+    \node[font=\small] at (3.9,-4.8) {$\textcolor{lapislazuli}{ABFG}=2\,\textcolor{imperialred}{FBC}$};
+  \end{scope}
+}
 \begin{enumerate}[nosep, itemsep=3pt]
-  \item[\bfseries 1.] $G$, $A$, $C$ sono allineati \hfill ($\ang{BAG}+\ang{BAC}=90^\circ+90^\circ$)
-  \item[\bfseries 2.] $ABD\cong FBC$ \hfill (\crit{LAL}: $AB=FB$, $BD=BC$, $\ang{ABD}=\ang{FBC}=90^\circ+\ang{ABC}$)
-  \item[\color{lapislazuli}\bfseries 3.] $BDLM$ è il doppio di $ABD$ \hfill (base $BD$, lato $ML$ sulla parallela $AL$,
-    \cref{prop:I37})
-  \item[\color{lapislazuli}\bfseries 4.] $ABFG$ è il doppio di $FBC$ \hfill (base $FB$, lato $GA$ sulla retta $GC$,
-    \cref{prop:I37})
-  \item[\color{lapislazuli}\bfseries 5.] $BDLM\equivalente ABFG$ \hfill (2, 3, 4)
-  \item[\color{carrotorange}\bfseries 6.] $MLEC\equivalente ACKH$ \hfill (come 2--5, con $AE$ e $BK$)
-  \item[\bfseries 7.] $BDEC=\textcolor{lapislazuli}{BDLM}+\textcolor{carrotorange}{MLEC}
-    \equivalente\textcolor{lapislazuli}{ABFG}+\textcolor{carrotorange}{ACKH}$ \hfill (5, 6)
+  \item[\bfseries 1.] $G$, $A$, $C$ sono allineati \hfill ($\ang{GAB}$ e $\ang{BAC}$ retti)
+  \item[\color{zomp}\bfseries 2.] $\textcolor{zomp}{AB}=\textcolor{zomp}{FB}$ \hfill (lati di $ABFG$)
+  \item[\color{marrone}\bfseries 3.] $\textcolor{marrone}{BD}=\textcolor{marrone}{BC}$ \hfill (lati di $BDEC$)
+  \item[\color{carrotorange}\bfseries 4.] $\textcolor{carrotorange}{\ang{ABD}}=\textcolor{carrotorange}{\ang{FBC}}$
+    \hfill (entrambi $90^\circ+\ang{ABC}$)
+  \item[\color{imperialred}\bfseries 5.] $\textcolor{imperialred}{ABD}\cong\textcolor{imperialred}{FBC}$
+    \hfill (\crit{\textcolor{zomp}{L}\textcolor{carrotorange}{A}\textcolor{marrone}{L}})
+  \item[\color{lapislazuli}\bfseries 6.] $\textcolor{lapislazuli}{BDLM}=2\,\textcolor{imperialred}{ABD}$
+    \hfill (prop.~\labelcref{prop:I37}: base $BD$, $A$ su $ML$)
+  \item[\color{lapislazuli}\bfseries 7.] $\textcolor{lapislazuli}{ABFG}=2\,\textcolor{imperialred}{FBC}$
+    \hfill (prop.~\labelcref{prop:I37}: base $FB$, $C$ su $GA$, per 1)
+  \item[\color{lapislazuli}\bfseries 8.] $\textcolor{lapislazuli}{BDLM}\equivalente\textcolor{lapislazuli}{ABFG}$
+    \hfill (5, 6, 7)
+  \item[\color{carrotorange}\bfseries 9.] $\textcolor{carrotorange}{MLEC}\equivalente\textcolor{carrotorange}{ACKH}$
+    \hfill (come 2--8, con i triangoli $AEC$ e $BKC$)
+  \item[\bfseries 10.] $BDEC=\textcolor{lapislazuli}{BDLM}+\textcolor{carrotorange}{MLEC}
+    \equivalente\textcolor{lapislazuli}{ABFG}+\textcolor{carrotorange}{ACKH}$ \hfill (8, 9)
 \end{enumerate}
-\smallskip
-Nella figura della costruzione, le parti in azzurro corrispondono ai punti 3--5, quelle in arancio al punto 6.
 \end{dimostrazione}
 
 \begin{proposizione}[I.48 -- Inversa del teorema di Pitagora]
@@ -3403,38 +3725,13 @@ Se il quadrato su un lato di un triangolo è equivalente alla somma dei quadrati
 l'angolo opposto a quel lato è retto.
 \end{proposizione}
 
-\begin{dimostrazione}
-Sia $ABC$ il triangolo, con il quadrato su $BC$ equivalente alla somma dei quadrati su $AB$ e $AC$. Tracciamo
-in $A$ la perpendicolare ad $AC$, dalla parte opposta a $B$, e prendiamo su di essa $D$ con $AD=AB$.
-
-\affianca[0.6]{%
-\begin{enumerate}[nosep, itemsep=3pt]
-  \item[\bfseries 1.] quadrato su $DC\equivalente{}$ quadrati su $AD$ e $AC$ \hfill (\cref{teo:pitagora})
-  \item[\bfseries 2.] quadrato su $DC\equivalente{}$ quadrato su $BC$ \hfill (1, $AD=AB$, ipotesi)
-  \item[\color{lapislazuli}\bfseries 3.] $\textcolor{lapislazuli}{DC}=\textcolor{lapislazuli}{BC}$
-    \hfill (2)
-  \item[\bfseries 4.] $DAC\cong BAC$ \hfill (\crit{LLL})
-  \item[\color{imperialred}\bfseries 5.] $\ang{BAC}=\textcolor{imperialred}{\ang{DAC}}=90^\circ$ \hfill (4)
-\end{enumerate}
-\smallskip
-Il punto 3 vale perché quadrati equivalenti hanno lati congruenti.}{%
-\begin{tikzpicture}[glato=4.6]
-  \coordinate (A) at (0,0); \coordinate (C) at (2.8,0); \coordinate (B) at (0.35,1.86); \coordinate (D) at (0,-1.893);
-  \draw[glinea] (A) -- (C);
-  \draw[glinea, gtratto] (A) -- (B);
-  \draw[gnuovo, gtratto2] (B) -- (C);
-  \draw[glinea, gtratto] (A) -- (D);
-  \draw[gnuovo, gtratto2] (D) -- (C);
-  \pic[gretto, imperialred] {right angle=C--A--D};
-  \gp[left]{A} \gp[right]{C} \gp[above]{B} \gp[below]{D}
-\end{tikzpicture}}
+\begin{dimostrazione}\usati{pitagora,lll}
+Sia $ABC$ il triangolo, con il quadrato su $BC$ equivalente alla somma dei quadrati su $AB$ e $AC$.
+Costruiamo un triangolo rettangolo $A'B'C'$, con l'angolo retto in $A'$ e i cateti $A'B'=AB$ e $A'C'=AC$.
+Per il teorema di Pitagora il quadrato su $B'C'$ è equivalente alla somma dei quadrati su $AB$ e $AC$, cioè
+al quadrato su $BC$; quindi $B'C'=BC$, perché quadrati equivalenti hanno lati congruenti. I due triangoli
+hanno i tre lati congruenti: per \crit{LLL} sono congruenti, e l'angolo in $A$ è retto come quello in $A'$.
 \end{dimostrazione}
-
-\begin{osservazione}
-Misurando i lati con un'unità fissata, il teorema diventa $a^2=b^2+c^2$, dove $a$ è l'ipotenusa e $b$, $c$ i
-cateti. Con i due cateti lunghi $1$ si ottiene $a^2=2$: è il problema che ci ha portati ai numeri reali
-(\cref{cap:reali}).
-\end{osservazione}
 
 \subsection*{Esercizi}
 
