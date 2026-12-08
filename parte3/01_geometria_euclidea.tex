@@ -3735,52 +3735,265 @@ hanno i tre lati congruenti: per \crit{LLL} sono congruenti, e l'angolo in $A$ �
 
 \subsection*{Esercizi}
 
+% ---------- per tutti: calcolo e riconoscimento ----------
+\begin{esercizio}[Vero o falso?]
+Per ciascuna affermazione di' se è vera o falsa, e perché.
+\begin{enumerate}[label=(\alph*)]
+  \item Due figure congruenti sono equivalenti.
+  \item Due triangoli equivalenti sono congruenti.
+  \item Due rettangoli equivalenti hanno lo stesso perimetro.
+  \item Un parallelogramma è equivalente al rettangolo con la stessa base e il lato opposto sulla stessa
+    parallela alla base.
+\end{enumerate}
+\end{esercizio}
+
 \begin{esercizio}[La mediana]
-Dimostra che la mediana di un triangolo lo divide in due triangoli equivalenti.
-\end{esercizio}
-
-\begin{esercizio}[Il vertice che scivola]
-In GeoGebra disegna una retta $r$ e una sua parallela $s$, e un triangolo con la base su $r$ e il vertice su
-$s$. Misura l'area con lo strumento \strumento{Area} e trascina il vertice lungo $s$. Che cosa osservi?
-Quale proposizione lo spiega?
-\end{esercizio}
-
-\begin{esercizio}[Il quadrato doppio]
-Dimostra che il quadrato costruito sulla diagonale di un quadrato è equivalente al doppio del quadrato dato.
+\label{es:mediana}
+La \emph{mediana} di un triangolo relativa a un lato è il segmento che unisce il punto medio di quel lato al
+vertice opposto. Dimostra che ogni mediana divide il triangolo in due triangoli equivalenti.
+\utili{mezzo}
 \end{esercizio}
 
 \begin{esercizio}[La corda con i nodi]
-Gli agrimensori egizi tracciavano angoli retti con una corda divisa da nodi in $12$ tratti uguali, tesa a
-formare un triangolo di lati $3$, $4$ e $5$ tratti. Perché funziona?
+Ogni anno la piena del Nilo copriva i campi e cancellava i confini. Quando l'acqua si ritirava, gli
+agrimensori egizi, i \emph{tenditori di corda}, dovevano ritracciarli, e per farlo servivano angoli retti. Si
+racconta che usassero una corda divisa da nodi in $12$ tratti uguali: tesa fra tre persone, formava un
+triangolo di lati $3$, $4$ e $5$ tratti. Perché l'angolo fra i lati di $3$ e $4$ tratti è retto?
+\vspace{5pt}
+\begin{center}
+  \includegraphics[width=0.6\linewidth]{img/tenditori-di-corda.png}
+\end{center}
+\utili{pitagora}
+\end{esercizio}
+
+\begin{esercizio}[Quadrati doppi, tripli, \dots]
+Dato un quadrato, costruisci con riga e compasso un quadrato equivalente al suo doppio, poi uno equivalente al
+triplo, poi uno equivalente al quintuplo. Si può arrivare a qualunque multiplo? Se il lato del quadrato dato misura $1$, quanto misurano i lati dei quadrati che hai costruito? Il lato del quadrato doppio è un numero razionale (\cref{teo:razionali-radice-due})?
+\utili{pitagora}
+\end{esercizio}
+
+% ---------- classici: dimostrazioni ----------
+\begin{esercizio}[Base per altezza diviso due]
+L'\emph{altezza} di un triangolo relativa a un lato è la distanza del vertice opposto dalla retta di quel
+lato (\cref{def:distanza}). Dimostra che un triangolo è equivalente al rettangolo che ha la stessa altezza e
+per base metà della base del triangolo. Per questo l'area del triangolo è $\frac{b\cdot h}{2}$.
+\utili{mezzo}
+\end{esercizio}
+
+\begin{esercizio}[Quattro triangoli]
+Dimostra che le diagonali dividono un parallelogramma in quattro triangoli equivalenti. (Suggerimento: usa
+l'\cref{es:mediana}.)
+\utili{parallelogramma}
+\end{esercizio}
+
+\begin{esercizio}[Il trapezio isoscele]
+Un \emph{trapezio} è un quadrilatero con due lati paralleli, le \emph{basi}, e gli altri due non paralleli. È
+\emph{isoscele} se i lati non paralleli sono congruenti. Dimostra che in un trapezio isoscele gli angoli
+adiacenti alla base maggiore sono congruenti. (Suggerimento: traccia per $D$ la parallela a $BC$.)
+\utili{parallelogramma,isoscele,zeta}
+\figura{0.3}{4.4}{%
+  \coordinate (A) at (0,0); \coordinate (B) at (4,0); \coordinate (C) at (3,1.6); \coordinate (D) at (1,1.6);
+  \coordinate (E) at (2,0);
+  \draw[glinea] (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw[gaiuto] (D) -- (E);
+  \draw[glinea, gtratto] (A) -- (D) (B) -- (C);
+  \pic[gangolo, angle radius=4mm] {angle=B--A--D};
+  \pic[gangolo, angle radius=4mm] {angle=C--B--A};
+  \gp[below left]{A} \gp[below right]{B} \gp[above right]{C} \gp[above left]{D} \gp[below]{E}
+}
+\end{esercizio}
+
+\begin{esercizio}[Dal trapezio al triangolo]
+Nel trapezio $ABCD$, di basi $AB$ e $CD$, sia $M$ il punto medio di $BC$. La retta $DM$ incontra la retta
+$AB$ in $E$. Dimostra che il trapezio è equivalente al triangolo $AED$, e che $AE$ è la somma delle basi.
+Deduci che l'area del trapezio è $\frac{(b_1+b_2)\cdot h}{2}$.
+\utili{opposti,zeta,ala}
+\figura{0.4}{5}{%
+  \coordinate (A) at (0,0); \coordinate (B) at (3,0); \coordinate (C) at (2.2,1.6); \coordinate (D) at (0.6,1.6);
+  \coordinate (M) at (2.6,0.8); \coordinate (E) at (4.6,0);
+  \fill[lapislazuli!25] (D) -- (C) -- (M) -- cycle;
+  \fill[lapislazuli!25] (E) -- (B) -- (M) -- cycle;
+  \draw[glinea] (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw[gaiuto] (B) -- (E);
+  \draw[gnuovo] (D) -- (E);
+  \gp[below left]{A} \gp[below]{B} \gp[above right]{C} \gp[above left]{D} \gp[below right]{E}
+  \fill (M) circle (1.3pt) node[right, font=\small] {$M$};
+}
+\end{esercizio}
+
+% ---------- teoria: proposizioni di Euclide ----------
+\begin{esercizio}[VI.8 -- Secondo teorema di Euclide]
+\label{es:euclide2}
+Nel triangolo $ABC$, rettangolo in $A$, traccia l'altezza $AM$ relativa all'ipotenusa. Dimostra che il
+quadrato su $AM$ è equivalente al rettangolo di lati $BM$ e $MC$. (Suggerimento: applica il teorema di
+Pitagora ai triangoli $ABM$, $AMC$ e $ABC$, e scomponi il quadrato su $BC$ con l'\cref{es:II4}.)
+\utili{pitagora}
+\end{esercizio}
+
+\begin{esercizio}[II.4 -- Prodotti con le figure]
+\label{es:II4}
+Il punto $C$ divide il segmento $AB$ in $AC=a$ e $CB=b$. Le parallele ai lati del quadrato su $AB$, tracciate
+come in figura, lo dividono in due quadrati, di lati $a$ e $b$, e in due rettangoli di lati $a$ e $b$: è la
+proposizione II.4 di Euclide: 
+$$(a+b)^2=a^2+b^2+2ab.$$ 
+Allo stesso modo, disegna una figura
+che mostri ciascuna di queste uguaglianze.
+\begin{enumerate}[label=(\alph*)]
+  \item $a(b+c)=ab+ac$
+  \item $(a+b)(a-b)=a^2-b^2$, con $a>b$
+  \item $(a-b)^2=a^2+b^2-2ab$, con $a>b$
+\end{enumerate}
+\figura{0.3}{4.4}{%
+  \coordinate (A) at (0,0); \coordinate (C) at (2.2,0); \coordinate (B) at (3.6,0);
+  \fill[lapislazuli!25] (0,0) rectangle (2.2,2.2);
+  \fill[carrotorange!35] (2.2,2.2) rectangle (3.6,3.6);
+  \fill[zomp!20] (2.2,0) rectangle (3.6,2.2) (0,2.2) rectangle (2.2,3.6);
+  \draw[glinea] (0,0) rectangle (3.6,3.6);
+  \draw[gaiuto] (2.2,0) -- (2.2,3.6) (0,2.2) -- (3.6,2.2);
+  \node[font=\small] at (1.1,1.1) {$a^2$}; \node[font=\small] at (2.9,2.9) {$b^2$};
+  \node[font=\small] at (2.9,1.1) {$ab$}; \node[font=\small] at (1.1,2.9) {$ab$};
+  \gp[below]{A} \gp[below]{C} \gp[below]{B}
+}
+\end{esercizio}
+
+\begin{esercizio}[VI.8 -- Secondo teorema di Euclide]
+\label{es:euclide2}
+Nel triangolo $ABC$, rettangolo in $A$, sia $M$ il piede della perpendicolare da $A$ a $BC$. Dimostra che il
+quadrato su $AM$ è equivalente al rettangolo di lati $BM$ e $MC$. (Suggerimento: applica il teorema di
+Pitagora ai triangoli $ABM$, $AMC$ e $ABC$, e scomponi il quadrato su $BC$ con l'\cref{es:II4}.)
+\utili{pitagora}
+\figura{0.3}{4.4}{%
+  \coordinate (B) at (0.2,0); \coordinate (C) at (4.2,0); \coordinate (A) at (1.2,1.732); \coordinate (M) at (1.2,0);
+  \draw[glinea] (A) -- (B) -- (C) -- cycle;
+  \draw[gnuovo] (A) -- (M);
+  \pic[gretto] {right angle=B--A--C};
+  \pic[gretto] {right angle=C--M--A};
+  \gp[above]{A} \gp[below left]{B} \gp[below right]{C} \gp[below]{M}
+}
+\end{esercizio}
+
+\begin{esercizio}[Pitagora con i ritagli]
+I due quadrati in figura hanno lato $a+b$, e ciascuno contiene quattro copie del triangolo rettangolo di
+cateti $a$ e $b$. Dimostra che la parte bianca a sinistra è un quadrato che ha per lato l'ipotenusa, e che a
+destra le parti bianche sono i quadrati sui cateti. Deduci il teorema di Pitagora.
+\utili{somma}
+\figura{0.6}{7.6}{%
+  \def\a{1.2} \def\L{3.2}
+  % sinistra
+  \fill[lapislazuli!25] (0,0) -- (\a,0) -- (0,2) -- cycle;
+  \fill[lapislazuli!25] (\L,0) -- (\L,\a) -- (\a,0) -- cycle;
+  \fill[lapislazuli!25] (\L,\L) -- (2,\L) -- (\L,\a) -- cycle;
+  \fill[lapislazuli!25] (0,\L) -- (0,2) -- (2,\L) -- cycle;
+  \draw[glinea] (0,0) rectangle (\L,\L);
+  \draw[glinea] (\a,0) -- (\L,\a) -- (2,\L) -- (0,2) -- cycle;
+  \node[font=\small] at (1.6,1.6) {$c^2$};
+  \node[font=\scriptsize, below] at (0.6,0) {$a$}; \node[font=\scriptsize, below] at (2.2,0) {$b$};
+  % destra
+  \begin{scope}[xshift=4.4*\gunita]
+    \fill[lapislazuli!25] (\a,0) rectangle (\L,\a) (0,\a) rectangle (\a,\L);
+    \draw[glinea] (0,0) rectangle (\L,\L);
+    \draw[glinea] (\a,0) -- (\a,\L) (0,\a) -- (\L,\a) (\a,0) -- (\L,\a) (0,\a) -- (\a,\L);
+    \node[font=\small] at (0.6,0.6) {$a^2$}; \node[font=\small] at (2.2,2.2) {$b^2$};
+    \node[font=\scriptsize, below] at (0.6,0) {$a$}; \node[font=\scriptsize, below] at (2.2,0) {$b$};
+  \end{scope}
+}
+\end{esercizio}
+
+\begin{esercizio}[La mediana, di nuovo]
+Nel triangolo $ABC$ sia $M$ il punto medio di $BC$. Dimostra che $B$ e $C$ hanno la stessa distanza dalla retta
+$AM$. Ritrova così il risultato dell'\cref{es:mediana}.
+\utili{opposti,laa}
+\end{esercizio}
+
+\begin{esercizio}[L'area del rombo]
+Dimostra che un rombo è equivalente alla metà del rettangolo che ha per lati le sue diagonali.
+\utili{diagrombo,mezzo}
+\end{esercizio}
+
+\begin{esercizio}[Le diagonali del trapezio]
+Le diagonali del trapezio $ABCD$, di basi $AB$ e $CD$, si incontrano in $O$. Dimostra che i triangoli $AOD$ e
+$BOC$ sono equivalenti. (Suggerimento: confronta prima $ABD$ e $ABC$.)
+\utili{mezzo}
+\end{esercizio}
+
+\begin{esercizio}[Un punto nel parallelogramma]
+Sia $P$ un punto interno al parallelogramma $ABCD$. Dimostra che i triangoli $PAB$ e $PCD$, insieme, sono
+equivalenti a metà del parallelogramma. (Suggerimento: traccia per $P$ la parallela ad $AB$.)
+\utili{parallelogramma,mezzo}
+\end{esercizio}
+
+\begin{esercizio}[I.43 -- I complementi]
+Sia $P$ un punto della diagonale $AC$ del parallelogramma $ABCD$. Le parallele ai lati passanti per $P$
+dividono $ABCD$ in quattro parallelogrammi: due sono attraversati dalla diagonale, gli altri due, colorati in
+figura, no. Dimostra che i due parallelogrammi colorati sono equivalenti.
+\utili{parallelogramma}
+\figura{0.35}{5.6}{%
+  \coordinate (A) at (0,0); \coordinate (B) at (4,0); \coordinate (C) at (5,2.4); \coordinate (D) at (1,2.4);
+  \coordinate (P) at (2,0.96);
+  \fill[lapislazuli!25] (1.6,0) -- (B) -- (4.4,0.96) -- (P) -- cycle;
+  \fill[carrotorange!35] (0.4,0.96) -- (P) -- (2.6,2.4) -- (D) -- cycle;
+  \draw[glinea] (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw[gaiuto] (A) -- (C);
+  \draw[gnuovo] (0.4,0.96) -- (4.4,0.96) (1.6,0) -- (2.6,2.4);
+  \gp[below left]{A} \gp[below right]{B} \gp[above right]{C} \gp[above left]{D}
+  \fill (P) circle (1.3pt) node[above left, font=\small] {$P$};
+}
+\end{esercizio}
+
+\begin{esercizio}[Il teorema di Viviani]
+Sia $P$ un punto interno a un triangolo equilatero. Dimostra che la somma delle distanze di $P$ dai tre lati è
+congruente all'altezza del triangolo. (Suggerimento: dividi il triangolo in tre triangoli con il vertice in $P$
+e usa l'esercizio \emph{Base per altezza diviso due}.)
+\utili{mezzo}
+\end{esercizio}
+
+\begin{esercizio}[I quadrati sui lati]
+Sui lati $AB$ e $AC$ del triangolo $ABC$ costruisci, all'esterno, i quadrati $ABDE$ e $ACFG$. Dimostra che
+$BG=CE$. Dimostra poi che $BG$ e $CE$ sono perpendicolari.
+\utili{lal,somma}
+\figura{0.45}{9.4}{%
+  \coordinate (A) at (1.4,2.4); \coordinate (B) at (0,0); \coordinate (C) at (4,0);
+  \coordinate (D) at (-2.4,1.4); \coordinate (E) at (-1,3.8);
+  \coordinate (F) at (6.4,2.6); \coordinate (G) at (3.8,5);
+  \draw[gcostr] (A) -- (B) -- (D) -- (E) -- cycle (A) -- (C) -- (F) -- (G) -- cycle;
+  \draw[glinea] (A) -- (B) -- (C) -- cycle;
+  \draw[gnuovo] (B) -- (G) (C) -- (E);
+  \gp[above=2pt]{A} \gp[below left]{B} \gp[below right]{C} \gp[left]{D} \gp[above left]{E} \gp[right]{F} \gp[above right]{G}
+}
+\end{esercizio}
+
+\begin{esercizio}[La bandiera britannica]
+Sia $P$ un punto interno al rettangolo $ABCD$. Dimostra che la somma dei quadrati su $PA$ e su $PC$ è
+equivalente alla somma dei quadrati su $PB$ e su $PD$. (Suggerimento: traccia per $P$ le perpendicolari ai
+lati.)
+\utili{rettangoli,parallelogramma,pitagora}
+\figura{0.3}{4.6}{%
+  \coordinate (A) at (0,0); \coordinate (B) at (4,0); \coordinate (C) at (4,2.6); \coordinate (D) at (0,2.6);
+  \coordinate (P) at (1.4,1.7);
+  \draw[glinea] (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw[lapislazuli, line width=0.9pt] (A) -- (P) -- (C);
+  \draw[carrotorange, line width=0.9pt] (B) -- (P) -- (D);
+  \gp[below left]{A} \gp[below right]{B} \gp[above right]{C} \gp[above left]{D}
+  \fill (P) circle (1.3pt) node[above, font=\small] {$P$};
+}
 \end{esercizio}
 
 % ============================================================
 \section{Conclusione}
 % ============================================================
 
-Siamo partiti da poco: quattro mosse (segnare punti, tracciare rette e circonferenze, intersecarle), i
-postulati, le nozioni comuni e un solo criterio accettato senza dimostrazione, \crit{LAL}. Da qui abbiamo
-costruito asse, punto medio, bisettrice, perpendicolari e tangenti, e ogni volta che una costruzione chiedeva
-un perché ci siamo fermati a dimostrarlo.
+Gli \emph{Elementi} di Euclide, scritti intorno al 300 a.C., sono il primo esempio di una disciplina matematica costruita per intero a partire da principi dichiarati. Molti dei loro risultati erano noti da secoli a Egizi, Babilonesi e Greci, ma come regole pratiche o fatti isolati. Euclide li trasforma in una teoria: ogni affermazione ha una dimostrazione, e ogni dimostrazione si appoggia su qualcosa di già stabilito.
 
-Strada facendo sono arrivati risultati che all'inizio sembravano fuori portata. Gli angoli di un triangolo
-hanno sempre somma $180^\circ$, qualunque sia il triangolo. Ogni angolo che insiste su un diametro è retto. Le
-tre bisettrici di un triangolo si incontrano in un punto. Il quadrato sull'ipotenusa è equivalente alla somma
-dei quadrati sui cateti, e lo abbiamo dimostrato senza misurare nulla. Nessuno di questi fatti si vede
-guardando la figura: li abbiamo ottenuti solo ragionando.
+L'opera di Euclide è monumentale: tredici libri e 465 proposizioni, ciascuna con la sua dimostrazione. Da parte nostra ne abbiamo affrontata una piccola parte, una trentina di risultati, quasi tutti presi dal primo libro, che ne conta 48. Eppure già questi bastano a costruire la struttura della figura, in cui ogni risultato poggia su quelli necessari a dimostrarlo.
 
-La figura mostra la struttura che abbiamo costruito, come un albero. Ogni attrezzo della cassetta è un
-nodo, appoggiato sugli attrezzi del livello sotto che servono a dimostrarlo. Le radici sono i primi quattro
-postulati e le nozioni comuni, e reggono tutto: il ramo di sinistra usa solo quelli. Il quinto postulato è
-una seconda radice, più in alto, che si innesta su Zeta insieme all'angolo esterno: da lì parte il ramo di
-destra, con parallele, somma degli angoli, parallelogrammi e aree, fino a Pitagora. Anche altri risultati di
-destra usano attrezzi di sinistra; per non intrecciare i rami, quei collegamenti non sono disegnati.
-Togliendo il quinto postulato cade tutto il ramo di destra e resta in piedi quello di sinistra: è da questa
-osservazione che sono nate le geometrie non euclidee.
+C'è poi un insegnamento che va oltre la geometria. Gli oggetti di questo capitolo sono i più accessibili che
+la matematica conosca: si disegnano, si osservano, il nostro senso dello spazio li riconosce prima ancora che
+il ragionamento li nomini. Eppure, proprio qui, la distanza fra capire e saper dimostrare appare in tutta la sua ampiezza. Una figura persuade, ma mostra un solo caso e può ingannare; una dimostrazione vale per tutti, anche per quelli che nessuno disegnerà mai. La sua strada è più lenta, ma conduce più lontano: a verità che l'intuizione non avrebbe raggiunto, non perché siano oscure, ma perché stanno in fondo a una catena di passaggi, ciascuno semplice, che soltanto il ragionamento sa mettere in fila.
 
-È il metodo degli \emph{Elementi}: poche regole accettate e, un passo dopo l'altro, tutto il resto. Per
-duemila anni è stato il modello di come si costruisce una teoria, in matematica e non solo.
+Chi ha studiato con profitto questo capitolo non ha acquisito soltanto una trentina di teoremi, ma il metodo che li produce. Dovrebbe ora sentirsi a proprio agio nell'affrontare una dimostrazione di media difficoltà, in geometria euclidea e non solo, ed essere in grado di dimostrare risultati che qui non compaiono, riconoscendo di volta in volta quali strumenti richiedono e in quale ordine disporli.
 
+\begin{figure}[p]
+\makebox[\linewidth][c]{
 \begin{tikzpicture}[x=1.9cm, y=1.9cm, attr/.style={inner sep=1pt, align=center, font=\scriptsize\bfseries, text width=1.72cm, fill=white},
     post/.style={draw=accento, rounded corners=2pt, fill=white, inner sep=3pt, align=center, font=\scriptsize\bfseries}]
   \node[attr] (lal) at (-0.79,1.21) {\iconaAttrezzo{lal}\\[1pt]\nomeAttrezzo{lal}};
@@ -3810,7 +4023,7 @@ duemila anni è stato il modello di come si costruisce una teoria, in matematica
   \node[attr] (mezzo) at (5.56,8.06) {\iconaAttrezzo{mezzo}\\[1pt]\nomeAttrezzo{mezzo}};
   \node[attr] (pitagora) at (5.63,9.05) {\iconaAttrezzo{pitagora}\\[1pt]\nomeAttrezzo{pitagora}};
   \node[post, fill=principiobar!8, draw=principiobar, line width=1.4pt,
-      inner xsep=9pt, inner ysep=7pt] (p5) at (3.66,2.88)
+      inner xsep=9pt, inner ysep=7pt] (p5) at (3.46,2.48)
       {Postulato 5\\[1pt]\textmd{(parallele)}};
 % bordo interno sottile
 \draw[principiobar, line width=0.4pt]
@@ -3835,7 +4048,7 @@ duemila anni è stato il modello di come si costruisce una teoria, in matematica
     \draw (p5) -- (zeta);
     \draw (zeta) -- (somma);
     \draw (somma) -- (laa);
-    \draw (ala) -- (laa);
+    \draw (ala) to[out=90,in=-85] (5,3.8) to[out=95,in=-85] (laa);
     \draw (isoscele) -- (latoangolo);
     \draw (esterno) -- (latoangolo);
     \draw (latoangolo) -- (scorciatoia);
@@ -3858,4 +4071,9 @@ duemila anni è stato il modello di come si costruisce una teoria, in matematica
     \draw (stesseparallele) -- (mezzo);
     \draw (mezzo) -- (pitagora);
   \end{scope}
-\end{tikzpicture}
+\end{tikzpicture}}
+\caption[Le dipendenze fra i risultati del capitolo]{Diagramma di Hasse dei risultati dimostrati nel
+capitolo. In basso le radici: i postulati e le nozioni comuni. Ogni risultato poggia su quelli, collegati
+sotto di lui, che servono a dimostrarlo. Il quinto postulato entra solo attraverso Zeta. La disuguaglianza triangolare (Scorciatoia) e LLL, per esempio, valgono anche senza.}
+\label{fig:euclide-dipendenze}
+\end{figure}
