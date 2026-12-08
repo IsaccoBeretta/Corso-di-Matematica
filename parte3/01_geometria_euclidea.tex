@@ -3578,7 +3578,7 @@ parallelogramma con la stessa base e il lato opposto su quella parallela è il d
 \end{proposizione}
 \attrezzo{mezzo}
 
-\begin{dimostrazione}\usati{parallelogramma}
+\begin{dimostrazione}\usati{parallelogramma,stesseparallele}
 \def\Ta{\areaq{lapislazuli}}\def\Tb{\areaq{carrotorange}}%
 Siano \Ta~$=\textcolor{lapislazuli}{ABC}$ e \Tb~$=\textcolor{carrotorange}{DBC}$ i due triangoli. Tracciamo per
 $B$ la parallela ad $AC$ e per $C$ la parallela a $BD$: incontrano la retta $AD$ in $E$ e in $F$. Otteniamo i
@@ -3758,11 +3758,104 @@ formare un triangolo di lati $3$, $4$ e $5$ tratti. Perché funziona?
 \section{Conclusione}
 % ============================================================
 
-Siamo partiti da quattro mosse, segnare punti, tracciare rette e circonferenze, intersecarle, e da queste
-abbiamo costruito asse, punto medio, bisettrice, perpendicolari e tangenti. Ogni volta che una costruzione
-chiedeva un perché ci siamo fermati a dimostrarlo, a partire da un solo criterio accettato, \crit{LAL}, e dai
-postulati. È il metodo degli \emph{Elementi}: poche regole accettate, e da queste tutto il resto.
+Siamo partiti da poco: quattro mosse (segnare punti, tracciare rette e circonferenze, intersecarle), i
+postulati, le nozioni comuni e un solo criterio accettato senza dimostrazione, \crit{LAL}. Da qui abbiamo
+costruito asse, punto medio, bisettrice, perpendicolari e tangenti, e ogni volta che una costruzione chiedeva
+un perché ci siamo fermati a dimostrarlo.
 
-Non abbiamo mai misurato lunghezze con i numeri. Fissando sul piano due rette perpendicolari e un'unità di
-misura, ogni punto diventa una coppia di numeri reali e ogni figura un'equazione: è la \emph{geometria
-analitica}, dove il teorema di Pitagora diventa la formula della distanza fra due punti.
+Strada facendo sono arrivati risultati che all'inizio sembravano fuori portata. Gli angoli di un triangolo
+hanno sempre somma $180^\circ$, qualunque sia il triangolo. Ogni angolo che insiste su un diametro è retto. Le
+tre bisettrici di un triangolo si incontrano in un punto. Il quadrato sull'ipotenusa è equivalente alla somma
+dei quadrati sui cateti, e lo abbiamo dimostrato senza misurare nulla. Nessuno di questi fatti si vede
+guardando la figura: li abbiamo ottenuti solo ragionando.
+
+La figura mostra la struttura che abbiamo costruito, come un albero. Ogni attrezzo della cassetta è un
+nodo, appoggiato sugli attrezzi del livello sotto che servono a dimostrarlo. Le radici sono i primi quattro
+postulati e le nozioni comuni, e reggono tutto: il ramo di sinistra usa solo quelli. Il quinto postulato è
+una seconda radice, più in alto, che si innesta su Zeta insieme all'angolo esterno: da lì parte il ramo di
+destra, con parallele, somma degli angoli, parallelogrammi e aree, fino a Pitagora. Anche altri risultati di
+destra usano attrezzi di sinistra; per non intrecciare i rami, quei collegamenti non sono disegnati.
+Togliendo il quinto postulato cade tutto il ramo di destra e resta in piedi quello di sinistra: è da questa
+osservazione che sono nate le geometrie non euclidee.
+
+È il metodo degli \emph{Elementi}: poche regole accettate e, un passo dopo l'altro, tutto il resto. Per
+duemila anni è stato il modello di come si costruisce una teoria, in matematica e non solo.
+
+\begin{tikzpicture}[x=1.9cm, y=1.9cm, attr/.style={inner sep=1pt, align=center, font=\scriptsize\bfseries, text width=1.72cm, fill=white},
+    post/.style={draw=accento, rounded corners=2pt, fill=white, inner sep=3pt, align=center, font=\scriptsize\bfseries}]
+  \node[attr] (lal) at (-0.79,1.21) {\iconaAttrezzo{lal}\\[1pt]\nomeAttrezzo{lal}};
+  \node[attr] (isoscele) at (1.00,3.00) {\iconaAttrezzo{isoscele}\\[1pt]\nomeAttrezzo{isoscele}};
+  \node[attr] (lll) at (-0.38,6.89) {\iconaAttrezzo{lll}\\[1pt]\nomeAttrezzo{lll}};
+  \node[attr] (ala) at (5.00,2.00) {\iconaAttrezzo{ala}\\[1pt]\nomeAttrezzo{ala}};
+  \node[attr] (asse) at (0.73,10.22) {\iconaAttrezzo{asse}\\[1pt]\nomeAttrezzo{asse}};
+  \node[attr] (opposti) at (0.92,0.99) {\iconaAttrezzo{opposti}\\[1pt]\nomeAttrezzo{opposti}};
+  \node[attr] (esterno) at (1.00,2.00) {\iconaAttrezzo{esterno}\\[1pt]\nomeAttrezzo{esterno}};
+  \node[attr] (tangente) at (0.9,5.3) {\iconaAttrezzo{tangente}\\[1pt]\nomeAttrezzo{tangente}};
+  \node[attr] (zeta) at (4.00,4.00) {\iconaAttrezzo{zeta}\\[1pt]\nomeAttrezzo{zeta}};
+  \node[attr] (somma) at (4.34,5.29) {\iconaAttrezzo{somma}\\[1pt]\nomeAttrezzo{somma}};
+  \node[attr] (laa) at (3.00,6.00) {\iconaAttrezzo{laa}\\[1pt]\nomeAttrezzo{laa}};
+  \node[attr] (latoangolo) at (2.39,3.90) {\iconaAttrezzo{latoangolo}\\[1pt]\nomeAttrezzo{latoangolo}};
+  \node[attr] (scorciatoia) at (2.64,5.00) {\iconaAttrezzo{scorciatoia}\\[1pt]\nomeAttrezzo{scorciatoia}};
+  \node[attr] (parallelogramma) at (5.72,4.87) {\iconaAttrezzo{parallelogramma}\\[1pt]\nomeAttrezzo{parallelogramma}};
+  \node[attr] (diagrett) at (6.24,5.96) {\iconaAttrezzo{diagrett}\\[1pt]\nomeAttrezzo{diagrett}};
+  \node[attr] (diagrombo) at (2.41,10.97) {\iconaAttrezzo{diagrombo}\\[1pt]\nomeAttrezzo{diagrombo}};
+  \node[attr] (rettangoli) at (1.93,7.04) {\iconaAttrezzo{rettangoli}\\[1pt]\nomeAttrezzo{rettangoli}};
+  \node[attr] (bisettrice) at (1.71,8.11) {\iconaAttrezzo{bisettrice}\\[1pt]\nomeAttrezzo{bisettrice}};
+  \node[attr] (incentro) at (1.09,9.12) {\iconaAttrezzo{incentro}\\[1pt]\nomeAttrezzo{incentro}};
+  \node[attr] (corda) at (0.88,11.22) {\iconaAttrezzo{corda}\\[1pt]\nomeAttrezzo{corda}};
+  \node[attr] (tangente2) at (-0.80,2.23) {\iconaAttrezzo{tangente2}\\[1pt]\nomeAttrezzo{tangente2}};
+  \node[attr] (doppio) at (3.08,8.08) {\iconaAttrezzo{doppio}\\[1pt]\nomeAttrezzo{doppio}};
+  \node[attr] (talete) at (2.61,9.12) {\iconaAttrezzo{talete}\\[1pt]\nomeAttrezzo{talete}};
+  \node[attr] (stesseparallele) at (5.37,7.01) {\iconaAttrezzo{stesseparallele}\\[1pt]\nomeAttrezzo{stesseparallele}};
+  \node[attr] (mezzo) at (5.56,8.06) {\iconaAttrezzo{mezzo}\\[1pt]\nomeAttrezzo{mezzo}};
+  \node[attr] (pitagora) at (5.63,9.05) {\iconaAttrezzo{pitagora}\\[1pt]\nomeAttrezzo{pitagora}};
+  \node[post, fill=principiobar!8, draw=principiobar, line width=1.4pt,
+      inner xsep=9pt, inner ysep=7pt] (p5) at (3.66,2.88)
+      {Postulato 5\\[1pt]\textmd{(parallele)}};
+% bordo interno sottile
+\draw[principiobar, line width=0.4pt]
+  ([shift={(2.6pt,-2.6pt)}]p5.north west) rectangle ([shift={(-2.6pt,2.6pt)}]p5.south east);
+% rombi agli angoli
+\foreach \c in {north west, north east, south west, south east}
+  \fill[principiobar] (p5.\c) +(0,3pt) -- +(3pt,0) -- +(0,-3pt) -- +(-3pt,0) -- cycle;
+  \node[post, fill=principiobar!5, draw=principiobar, line width=1pt] (post) at (0.96,-0.01)
+      {Postulati 1--4\\[1pt]\textmd{e nozioni comuni}};
+  \begin{scope}[on background layer, black!45, line width=0.6pt]
+    \draw (post) -- (lal);
+    \draw (lal) -- (isoscele);
+    \draw (isoscele) -- (lll);
+    \draw (post) -- (ala);
+    \draw (lll) -- (asse);
+    \draw (post) -- (opposti);
+    \draw (opposti) -- (esterno);
+    \draw (lal) -- (esterno);
+    \draw (isoscele) -- (tangente);
+    %\draw (esterno) -- (tangente);
+    \draw (esterno) -- (zeta);
+    \draw (p5) -- (zeta);
+    \draw (zeta) -- (somma);
+    \draw (somma) -- (laa);
+    \draw (ala) -- (laa);
+    \draw (isoscele) -- (latoangolo);
+    \draw (esterno) -- (latoangolo);
+    \draw (latoangolo) -- (scorciatoia);
+    \draw (zeta) -- (parallelogramma);
+    \draw (ala) -- (parallelogramma);
+    \draw (parallelogramma) -- (diagrett);
+    \draw (parallelogramma) -- (diagrombo);
+    \draw (asse) -- (diagrombo);
+    \draw (isoscele) -- (rettangoli);
+    \draw (laa) -- (rettangoli);
+    \draw (rettangoli) -- (bisettrice);
+    \draw (bisettrice) -- (incentro);
+    \draw (tangente) -- (incentro);
+    \draw (asse) -- (corda);
+    \draw (lal) -- (tangente2);
+    \draw (isoscele) -- (doppio);
+    \draw (somma) -- (doppio);
+    \draw (doppio) -- (talete);
+    \draw (parallelogramma) -- (stesseparallele);
+    \draw (stesseparallele) -- (mezzo);
+    \draw (mezzo) -- (pitagora);
+  \end{scope}
+\end{tikzpicture}

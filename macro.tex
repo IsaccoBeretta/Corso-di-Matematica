@@ -751,6 +751,7 @@
   \graffito{\textbf{In cassetta:}\par\smallskip\iconaAttrezzo{#1}\par
     \textup{\textbf{\csname attr@nome@#1\endcsname}}}}
 \newcommand{\usa}[1]{\hyperref[attr:#1]{\textit{\csname attr@nome@#1\endcsname}}}
+\newcommand{\nomeAttrezzo}[1]{\csname attr@nome@#1\endcsname}
 \newif\ifcassetta@destra
 \newcommand{\cassetta@voce}[1]{%
   \begin{minipage}[t]{0.485\linewidth}
@@ -812,7 +813,7 @@
   \draw[gtratto, line width=0.5pt] (P) -- (A); \draw[gtratto, line width=0.5pt] (P) -- (B);
   \fill (P) circle (1.1pt);}
   {$P$ sta sull'asse di $AB$ se e solo se $PA=PB$.}
-\DefAttrezzo{opposti}{Opposti al vertice}{%
+\DefAttrezzo{opposti}{Angoli opposti}{%
   \coordinate (O) at (2,1.5); \coordinate (P) at (3.8,2.5); \coordinate (Q) at (0.2,0.5);
   \coordinate (R) at (3.4,0.2); \coordinate (S) at (0.6,2.8);
   \draw (P) -- (Q) (R) -- (S);
@@ -824,7 +825,7 @@
   \pic[icarco, draw=imperialred, angle radius=2.4mm] {angle=D--C--A};
   \pic[icarco, draw=zomp] {angle=B--A--C};}
   {L'angolo esterno è maggiore di ciascuno dei due interni non adiacenti.}
-\DefAttrezzo{tangente}{Tangente}{%
+\DefAttrezzo{tangente}{$\perp \to$ Tangente}{%
   \coordinate (O) at (2,1.7); \coordinate (T) at (2,0.5); \coordinate (X) at (3,0.5);
   \draw (O) circle (1.2); \draw (O) -- (T);
   \draw[lapislazuli] (0.2,0.5) -- (3.8,0.5);
@@ -848,7 +849,7 @@
   \draw (A) -- (B) (B) -- (C); \draw[gtratto] (A) -- (C);
   \pic[icarco, draw=zomp] {angle=B--A--C}; \pic[icarco, draw=carrotorange] {angle=C--B--A};}
   {Due angoli e un lato corrispondente congruenti: triangoli congruenti.}
-\DefAttrezzo{latoangolo}{Lato grande, angolo grande}{%
+\DefAttrezzo{latoangolo}{Lato - angolo}{%
   \coordinate (A) at (0.6,2.7); \coordinate (B) at (0.3,0.4); \coordinate (C) at (3.8,0.4);
   \draw (A) -- (B) -- (C); \draw[imperialred, line width=0.9pt] (A) -- (C);
   \pic[icarco, draw=imperialred] {angle=C--B--A};}
@@ -859,18 +860,18 @@
   \draw[lapislazuli, line width=0.9pt] (A) -- (B);
   \fill (A) circle (1.1pt) (B) circle (1.1pt);}
   {Ogni lato di un triangolo è minore della somma degli altri due.}
-\DefAttrezzo{parallelogramma}{Parallelogramma}{%
+\DefAttrezzo{parallelogramma}{Lati a coppie}{%
   \coordinate (A) at (0.2,0.5); \coordinate (B) at (2.9,0.5); \coordinate (C) at (3.8,2.5); \coordinate (D) at (1.1,2.5);
   \draw[gtratto] (A) -- (B); \draw[gtratto] (D) -- (C);
   \draw[gtratto2] (B) -- (C); \draw[gtratto2] (A) -- (D);
   \draw[gaiuto, line width=0.4pt] (A) -- (C) (B) -- (D);}
   {Lati e angoli opposti congruenti; le diagonali si incontrano nel loro punto medio.}
-\DefAttrezzo{diagrett}{Diagonali del rettangolo}{%
+\DefAttrezzo{diagrett}{Diagonali uguali}{%
   \draw (0.3,0.4) rectangle (3.7,2.6);
   \draw[lapislazuli, gtratto] (2,1.5) -- (0.3,0.4); \draw[lapislazuli, gtratto] (2,1.5) -- (3.7,0.4);
   \draw[lapislazuli, gtratto] (2,1.5) -- (3.7,2.6); \draw[lapislazuli, gtratto] (2,1.5) -- (0.3,2.6);}
   {Le diagonali sono congruenti e si incontrano nel loro punto medio.}
-\DefAttrezzo{diagrombo}{Diagonali del rombo}{%
+\DefAttrezzo{diagrombo}{Diagonali $\perp$}{%
   \coordinate (O) at (2,1.5); \coordinate (X) at (3.8,1.5); \coordinate (Y) at (2,2.9);
   \draw (0.2,1.5) -- (2,0.1) -- (3.8,1.5) -- (2,2.9) -- cycle;
   \draw[lapislazuli] (0.2,1.5) -- (3.8,1.5) (2,0.1) -- (2,2.9);
@@ -902,7 +903,7 @@
   \draw (2,0.1) -- (2,2.9);
   \pic[gretto, line width=0.4pt, angle radius=1.2mm] {right angle=X--M--O};}
   {Un diametro passa per il punto medio di una corda se e solo se le è perpendicolare.}
-\DefAttrezzo{tangente2}{Tangente $\perp$ raggio}{%
+\DefAttrezzo{tangente2}{Tangente $\to \perp$}{%
   \coordinate (O) at (2,1.7); \coordinate (T) at (2,0.5); \coordinate (X) at (3,0.5);
   \draw (O) circle (1.2); \draw[lapislazuli] (O) -- (T);
   \draw (0.2,0.5) -- (3.8,0.5);
@@ -930,7 +931,7 @@
   \draw (0.2,0.5) -- (1.6,0.5) -- (2.1,2.5) -- (0.7,2.5) -- cycle
         (0.2,0.5) -- (2.4,2.5) -- (3.8,2.5) -- (1.6,0.5);}
   {Parallelogrammi con la stessa base e il lato opposto sulla stessa parallela sono equivalenti.}
-\DefAttrezzo{mezzo}{Mezzo parallelogramma}{%
+\DefAttrezzo{mezzo}{Mezza area}{%
   \draw[gcostr] (0,2.5) -- (4,2.5) (0,0.5) -- (4,0.5);
   \fill[lapislazuli!25] (0.4,0.5) -- (2.2,0.5) -- (3.4,2.5) -- (1.6,2.5) -- cycle;
   \draw (0.4,0.5) -- (2.2,0.5) -- (3.4,2.5) -- (1.6,2.5) -- cycle;
